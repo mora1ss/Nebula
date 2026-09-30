@@ -22,8 +22,32 @@ Item {
         : ServiceWallpaper.filteredWallpapers
     readonly property int itemCount: root.items ? root.items.length : 0
 
-    readonly property bool pickedIsCurrent: !root.online && root.picked !== null
-        && root.picked === ServiceWallpaper.currentCachePath
+    readonly property string pickedLocal: root.online ? ServiceWallpaper.localFor(root.picked) : ""
+    readonly property string pickedFile: root.online ? root.pickedLocal
+        : root.picked ? ServiceWallpaper.getOriginalPath(root.picked) : ""
+    readonly property var pickedInfo: ServiceWallpaper.infoFor(root.pickedFile)
+    onPickedFileChanged: ServiceWallpaper.requestInfo(root.pickedFile)
+
+    readonly property string metaText: {
+        if (!root.online && !root.pickedInfo) return ""
+        const parts = []
+        if (root.pickedInfo) {
+            parts.push(root.pickedInfo.width + " × " + root.pickedInfo.height)
+            parts.push(ServiceWallpaper.formatBytes(root.pickedInfo.bytes))
+        } else if (root.online && root.idOf(root.picked) !== "") {
+            parts.push((root.picked.resolution || "").replace("x", " × "))
+            parts.push(ServiceWallpaper.formatBytes(root.picked.fileSize))
+        }
+        const f = root.online ? (root.picked && root.picked.fullUrl ? root.picked.fullUrl : "") : root.pickedFile
+        const ext = f.split("?")[0].split(".").pop().toUpperCase()
+        if (f && ext.length <= 4) parts.push(ext === "JPEG" ? "JPG" : ext)
+        if (root.online && root.pickedLocal !== "") parts.push("Downloaded")
+        return parts.filter(p => p !== "").join("  ·  ")
+    }
+
+    readonly property bool pickedIsCurrent: root.online
+        ? root.pickedLocal !== "" && root.pickedLocal === ServiceWallpaper.currentSource
+        : root.picked !== null && root.picked === ServiceWallpaper.currentCachePath
     readonly property var preview: !root.online && root.picked ? ServiceWallpaper.previewFor(root.picked) : null
     readonly property bool downloading: root.online && root.idOf(root.picked) !== ""
         && ServiceWallpaper.downloadingId === root.idOf(root.picked)
@@ -49,7 +73,9 @@ Item {
 
     function apply(it) {
         if (!it) return
-        if (root.online) ServiceWallpaper.downloadAndSetWallpaper(it)
+        const local = root.online ? ServiceWallpaper.localFor(it) : ""
+        if (local !== "") ServiceWallpaper.applyFile(local)
+        else if (root.online) ServiceWallpaper.downloadAndSetWallpaper(it)
         else ServiceWallpaper.setWallpaper(it)
     }
 
@@ -262,23 +288,101 @@ Item {
                 Image {
                     id: heroThumb
                     anchors.fill: parent
-                    source: root.thumbOf(root.picked)
+                    visible: root.online && root.pickedLocal === ""
+                    source: root.online && root.pickedLocal === "" ? root.thumbOf(root.picked) : ""
                     sourceSize.width: 320
                     sourceSize.height: 320
                     asynchronous: true
                     fillMode: Image.PreserveAspectCrop
                 }
 
-                Image {
+                Item {
                     id: heroFull
                     anchors.fill: parent
-                    source: !root.online && root.picked ? "file://" + ServiceWallpaper.getOriginalPath(root.picked) : ""
-                    sourceSize.width: 1280
-                    sourceSize.height: 720
-                    asynchronous: true
-                    fillMode: Image.PreserveAspectCrop
-                    opacity: status === Image.Ready ? 1 : 0
-                    Behavior on opacity { EffectsAnim { speed: "default" } }
+                    visible: !root.online || root.pickedLocal !== ""
+
+                    readonly property string wanted: heroFull.visible && root.pickedFile !== "" ? "file://" + root.pickedFile : ""
+                    property Image front: null
+
+                    function other(img) {
+                        return img === fullA ? fullB : fullA
+                    }
+
+                    function show(img) {
+                        if (img === heroFull.front || img.source.toString() !== heroFull.wanted)
+                            return
+                        const old = heroFull.front
+                        img.z = 1
+                        if (old)
+                            old.z = 0
+                        heroFull.front = img
+                        heroFade.stop()
+                        img.opacity = 0
+                        heroFade.target = img
+                        heroFade.start()
+                    }
+
+                    function settle() {
+                        if (heroFull.front)
+                            heroFull.other(heroFull.front).opacity = 0
+                    }
+
+                    onWantedChanged: {
+                        if (heroFull.wanted === "") {
+                            heroFade.stop()
+                            fullA.source = ""
+                            fullB.source = ""
+                            fullA.opacity = 0
+                            fullB.opacity = 0
+                            heroFull.front = null
+                            return
+                        }
+                        if (heroFull.front && heroFull.front.source.toString() === heroFull.wanted) {
+                            heroFull.other(heroFull.front).source = ""
+                            return
+                        }
+                        if (heroFade.running) {
+                            heroFade.complete()
+                            heroFull.settle()
+                        }
+                        const back = heroFull.front ? heroFull.other(heroFull.front) : fullA
+                        back.source = heroFull.wanted
+                        if (back.status === Image.Ready)
+                            heroFull.show(back)
+                    }
+
+                    Component.onCompleted: if (heroFull.wanted !== "") fullA.source = heroFull.wanted
+
+                    EffectsAnim {
+                        id: heroFade
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        speed: "default"
+                        onFinished: heroFull.settle()
+                    }
+
+                    Image {
+                        id: fullA
+                        anchors.fill: parent
+                        sourceSize.width: 1280
+                        sourceSize.height: 720
+                        asynchronous: true
+                        fillMode: Image.PreserveAspectCrop
+                        opacity: 0
+                        onStatusChanged: if (status === Image.Ready) heroFull.show(fullA)
+                    }
+
+                    Image {
+                        id: fullB
+                        anchors.fill: parent
+                        sourceSize.width: 1280
+                        sourceSize.height: 720
+                        asynchronous: true
+                        fillMode: Image.PreserveAspectCrop
+                        opacity: 0
+                        onStatusChanged: if (status === Image.Ready) heroFull.show(fullB)
+                    }
                 }
 
                 Rectangle {
@@ -357,7 +461,15 @@ Item {
                     }
                     CustomText {
                         Layout.fillWidth: true
-                        content: root.online ? "Downloads to your wallpaper folder"
+                        visible: root.metaText !== ""
+                        content: root.metaText
+                        size: 12
+                        weight: 500
+                        customColor: pal.text
+                    }
+                    CustomText {
+                        Layout.fillWidth: true
+                        content: root.online ? (root.pickedLocal !== "" ? "Already in your wallpaper folder" : "Downloads to your wallpaper folder")
                             : root.pickedIsCurrent ? "Your shell is wearing these colours"
                             : root.preview ? "Your shell will take these colours"
                             : "Reading colours…"
@@ -367,9 +479,17 @@ Item {
                     }
                 }
 
+                SeedSwatches {
+                    id: heroSeeds
+                    visible: !root.online && !ServiceWallpaper.gowallActive && heroSeeds.seeds.length > 1
+                    path: !root.online ? root.pickedFile : ""
+                    disc: 26
+                    ring: pal.primary
+                }
+
                 Row {
                     spacing: 6
-                    visible: !root.online
+                    visible: !root.online && !heroSeeds.visible
                     Repeater {
                         model: [pal.primary, pal.primaryContainer, pal.secondary, pal.secondaryContainer, pal.tertiary, pal.tertiaryContainer]
                         Rectangle {
@@ -400,14 +520,14 @@ Item {
                         anchors.centerIn: parent
                         spacing: 8
                         MaterialIconSymbol {
-                            content: root.online ? "download" : "check"
+                            content: root.online && root.pickedLocal === "" ? "download" : "check"
                             iconSize: 20
                             customColor: applyBtn.usable ? pal.primaryText : pal.subtext
                         }
                         CustomText {
                             content: root.downloading ? "Downloading " + Math.round(ServiceWallpaper.downloadProgress * 100) + "%"
                                 : root.pickedIsCurrent ? "In use"
-                                : root.online ? "Download & apply" : "Apply wallpaper"
+                                : root.online && root.pickedLocal === "" ? "Download & apply" : "Apply wallpaper"
                             size: 14
                             weight: 600
                             customColor: applyBtn.usable ? pal.primaryText : pal.subtext
@@ -704,6 +824,23 @@ Item {
                                     content: "favorite"
                                     iconSize: 16
                                     customColor: "white"
+                                }
+
+                                Rectangle {
+                                    visible: root.online && ServiceWallpaper.localFor(cell.modelData) !== ""
+                                    anchors.left: parent.left
+                                    anchors.top: parent.top
+                                    anchors.margins: 8
+                                    width: 26
+                                    height: 26
+                                    radius: 13
+                                    color: Qt.rgba(0, 0, 0, 0.55)
+                                    MaterialIconSymbol {
+                                        anchors.centerIn: parent
+                                        content: "download_done"
+                                        iconSize: 16
+                                        customColor: "white"
+                                    }
                                 }
                             }
 
