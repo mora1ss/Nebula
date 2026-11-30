@@ -513,28 +513,25 @@ ok "Templates in $MATUGEN_DIR/templates"
 
 # ── Hyprland config ───────────────────────────────────────────────────────────
 step "Hyprland config"
-HYPR_OWN=false
-[[ -f "$HYPR_DIR/hyprland.lua" ]] && HYPR_OWN=true
-if $HYPR_OWN; then
-  info "Keeping your Hyprland config. Nebula only adds its own files in $HYPR_DIR/nebula/."
-else
-  hb=y
-  if $ask && [[ -d "$HYPR_DIR" ]]; then
-    echo -e "  Back up ${CYAN}$HYPR_DIR${RESET} before Nebula's starter config is copied in? [Y/n]"
-    read -rp "   ❯ " hb
-  fi
-  if [[ -d "$HYPR_DIR" && "${hb,,}" != "n" ]]; then
-    HYPR_BAK="$HYPR_DIR.bak.$(date +%s)"
-    cp -a "$HYPR_DIR" "$HYPR_BAK"
-    ok "Backed up to $HYPR_BAK"
-  fi
-  mkdir -p "$HYPR_DIR/lua"
-  cp "$INSTALL_DIR/config/hypr/hyprland.lua" "$HYPR_DIR/"
-  for f in "$INSTALL_DIR/config/hypr/lua/"*.lua; do
-    [[ "$(basename "$f")" == "colors.lua" && -f "$HYPR_DIR/lua/colors.lua" ]] && continue
-    cp "$f" "$HYPR_DIR/lua/"
-  done
+if [[ -f "$HYPR_DIR/hyprland.lua" ]]; then
+  info "Existing hyprland.lua found. Backing up and installing Nebula starter."
 fi
+hb=y
+if $ask && [[ -d "$HYPR_DIR" ]]; then
+  echo -e "  Back up ${CYAN}$HYPR_DIR${RESET} before Nebula's starter config is copied in? [Y/n]"
+  read -rp "   ❯ " hb
+fi
+if [[ -d "$HYPR_DIR" && "${hb,,}" != "n" ]]; then
+  HYPR_BAK="$HYPR_DIR.bak.$(date +%s)"
+  cp -a "$HYPR_DIR" "$HYPR_BAK"
+  ok "Backed up to $HYPR_BAK"
+fi
+mkdir -p "$HYPR_DIR/lua"
+cp "$INSTALL_DIR/config/hypr/hyprland.lua" "$HYPR_DIR/"
+for f in "$INSTALL_DIR/config/hypr/lua/"*.lua; do
+  [[ "$(basename "$f")" == "colors.lua" && -f "$HYPR_DIR/lua/colors.lua" ]] && continue
+  cp "$f" "$HYPR_DIR/lua/"
+done
 
 mkdir -p "$HYPR_DIR/nebula"
 NEBULA_KEYS=true
@@ -552,11 +549,7 @@ for name in "${HYPR_FILES[@]}"; do
   "$INSTALL_DIR/bin/nebula" hypr require "$HYPR_DIR/nebula/$name.lua" >/dev/null || warn "Could not add $name.lua to hyprland.lua"
 done
 $NEBULA_KEYS || info "Nebula's shortcuts were not added, so they can't clash with yours. \`nebula setup\` checks them against your keys and can add them."
-if $HYPR_OWN; then
-  ok "nebula/ → $HYPR_DIR (your hyprland.lua now requires it)"
-else
-  ok "Starter hyprland.lua, lua/ and nebula/ → $HYPR_DIR"
-fi
+ok "Starter hyprland.lua, lua/ and nebula/ → $HYPR_DIR"
 
 # ── terminal: kitty, starship, fastfetch greeter ─────────────────────────────
 step "Terminal: kitty, Starship, greeter"
