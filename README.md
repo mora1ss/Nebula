@@ -75,7 +75,7 @@ The shell does its background work through one command, and you can use it too:
 ```bash
 nebula start                          # or stop, restart
 nebula setup                          # wallpaper, colours and apps, step by step
-nebula wallpaper set ~/wallpaper/forest.png
+nebula wallpaper set ~/Pictures/Wallpapers/forest.png
 nebula scheme set --mode light        # or --variant vibrant
 nebula apps                           # which apps follow the palette
 nebula doctor                         # anything missing?

@@ -542,12 +542,29 @@ MIGRATED="$("$INSTALL_DIR/bin/nebula" migrate --quiet 2>/dev/null)"
 
 # ── wallpaper directory ───────────────────────────────────────────────────────
 step "Wallpaper directory"
-WALLPAPER_DIR="$HOME/wallpaper"
-[[ -d "$WALLPAPER_DIR" ]] || { mkdir -p "$WALLPAPER_DIR"; ok "Created $WALLPAPER_DIR"; }
-if [[ -z "$(ls -A "$WALLPAPER_DIR" 2>/dev/null)" ]]; then
-  cp "$INSTALL_DIR/assets/wallpapers/nebula-default.jpg" "$WALLPAPER_DIR/" && ok "Added a starter wallpaper"
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+mkdir -p "$WALLPAPER_DIR"
+ok "Wallpapers directory → $WALLPAPER_DIR"
+
+info "Cloning wallpapers from mora1ss/shell-wallpapers..."
+WP_TMP="$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/nebula-wallpapers.XXXXXX")"
+if git clone --depth 1 https://github.com/mora1ss/shell-wallpapers.git "$WP_TMP"; then
+  if [[ -d "$WP_TMP/images" ]]; then
+    cp -n "$WP_TMP/images/"* "$WALLPAPER_DIR"/ 2>/dev/null || true
+    ok "Wallpapers copied to $WALLPAPER_DIR"
+  else
+    warn "shell-wallpapers repo has no images/ directory — skipping clone copy"
+  fi
+else
+  warn "Could not clone shell-wallpapers — skipping wallpaper download"
 fi
-ok "Wallpapers → $WALLPAPER_DIR"
+rm -rf "$WP_TMP"
+
+# nebula-default.jpg is the default wallpaper and fallback
+cp -n "$INSTALL_DIR/assets/wallpapers/nebula-default.jpg" "$WALLPAPER_DIR/" \
+  && ok "nebula-default.jpg available as default/fallback" \
+  || warn "Could not copy nebula-default.jpg fallback"
+ok "Wallpapers ready → $WALLPAPER_DIR"
 
 # ── services ──────────────────────────────────────────────────────────────────
 step "Systemd services"
@@ -721,7 +738,7 @@ echo -e "${GREEN}${BOLD}  ✓  Nebula installed${RESET}  ${DIM}in $((ELAPSED / 6
 echo -e "${DIM}  ${RULE}${RESET}"
 echo ""
 echo -e "  ${BOLD}launch${RESET}      ${CYAN}nebula start${RESET}"
-echo -e "  ${BOLD}wallpapers${RESET}  ${CYAN}~/wallpaper/${RESET}"
+echo -e "  ${BOLD}wallpapers${RESET}  ${CYAN}~/Pictures/Wallpapers/${RESET}"
 echo -e "  ${BOLD}set up${RESET}      ${CYAN}nebula setup${RESET}  ${DIM}(once the shell is running)${RESET}"
 echo -e "  ${BOLD}remove${RESET}      ${CYAN}nebula uninstall${RESET}"
 echo ""

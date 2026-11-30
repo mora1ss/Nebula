@@ -21,7 +21,7 @@ Item {
     readonly property bool iconsOn: root.theme.gowallIcons ?? false
     readonly property bool inverted: root.theme.gowallInvert ?? false
     readonly property bool shellOn: root.theme.gowallShell ?? false
-    readonly property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Quickshell.env("HOME") + "/wallpaper")
+    readonly property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Quickshell.env("HOME") + "/Pictures/Wallpapers")
     readonly property string fill: Settings.wallpaperFillOrDefault(SettingsConfig.general.wallpaperFill)
     readonly property var appNames: ({
         kitty: "kitty", tmux: "tmux", starship: "Starship", btop: "btop", hyprland: "Hyprland borders",

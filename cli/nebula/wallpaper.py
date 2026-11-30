@@ -94,7 +94,7 @@ def current() -> str:
 
 
 def wallpaper_dir() -> Path:
-    d = settings.section("general").get("wallpaperDir") or str(HOME / "wallpaper")
+    d = settings.section("general").get("wallpaperDir") or str(HOME / "Pictures/Wallpapers")
     return Path(os.path.expanduser(d))
 
 

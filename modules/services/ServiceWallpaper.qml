@@ -13,7 +13,7 @@ pragma ComponentBehavior: Bound
 Singleton {
     id: root
 
-    property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Quickshell.env("HOME") + "/wallpaper")
+    property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Quickshell.env("HOME") + "/Pictures/Wallpapers")
 
     onWallpaperDirChanged: {
         if (folderModel.folder.toString() !== "") {

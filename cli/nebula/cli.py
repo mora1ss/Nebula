@@ -411,7 +411,7 @@ def _starter_wallpaper() -> str:
     from pathlib import Path
     from nebula import settings
     from nebula.wallpaper import IMAGE_EXTS
-    folder = Path(os.path.expanduser(settings.section("general").get("wallpaperDir") or str(HOME / "wallpaper")))
+    folder = Path(os.path.expanduser(settings.section("general").get("wallpaperDir") or str(HOME / "Pictures/Wallpapers")))
     starter = folder / "nebula-default.jpg"
     if starter.is_file():
         return str(starter)

@@ -52,7 +52,7 @@ Item {
 
     readonly property string prettyDir: {
         const home = Quickshell.env("HOME") ?? ""
-        const dir = SettingsConfig.general.wallpaperDir ?? (home + "/wallpaper")
+        const dir = SettingsConfig.general.wallpaperDir ?? (home + "/Pictures/Wallpapers")
         return home !== "" && dir.startsWith(home) ? "~" + dir.slice(home.length) : dir
     }
 
