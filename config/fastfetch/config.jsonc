@@ -61,6 +61,11 @@
       "keyColor": "38;5;240"
     },
     {
+      "type": "packages",
+      "key": " ├─ 󰏖 ",
+      "keyColor": "38;5;240"
+    },
+    {
       "type": "wm",
       "key": " ├─ 󰨇 ",
       "keyColor": "38;5;240"
