@@ -670,8 +670,8 @@ done
 $NEBULA_KEYS || info "Nebula's shortcuts were not added, so they can't clash with yours. \`nebula setup\` checks them against your keys and can add them."
 ok "Starter hyprland.lua, lua/ and nebula/ → $HYPR_DIR"
 
-# ── terminal: kitty, starship, fastfetch greeter ─────────────────────────────
-step "Terminal: kitty, Starship, greeter"
+# ── terminal: kitty, starship, fastfetch ──────────────────────────────────────
+step "Terminal: kitty, Starship, fastfetch"
 KITTY_DIR="$XDG_CONFIG_HOME/kitty"
 FETCH_DIR="$XDG_CONFIG_HOME/fastfetch"
 kb=y
@@ -691,28 +691,13 @@ if [[ "${kb,,}" != "n" ]]; then
   fi
 fi
 
-mkdir -p "$KITTY_DIR" "$FETCH_DIR"
+mkdir -p "$KITTY_DIR" "$FETCH_DIR" "$FETCH_DIR/imgs"
 cp "$INSTALL_DIR/config/kitty/kitty.conf" "$KITTY_DIR/"
 [[ -f "$KITTY_DIR/colors.conf" ]] || cp "$INSTALL_DIR/config/kitty/colors.conf" "$KITTY_DIR/"
-install -m755 "$INSTALL_DIR/config/fastfetch/nebula-fetch" "$FETCH_DIR/nebula-fetch"
+cp "$INSTALL_DIR/config/fastfetch/config.jsonc" "$FETCH_DIR/config.jsonc"
+cp "$INSTALL_DIR/config/fastfetch/imgs/"* "$FETCH_DIR/imgs/"
 cp "$INSTALL_DIR/config/starship.toml" "$XDG_CONFIG_HOME/starship.toml"
-ok "kitty.conf → $KITTY_DIR, starship.toml → $XDG_CONFIG_HOME, nebula-fetch → $FETCH_DIR"
-
-GREETER="$FETCH_DIR/nebula-fetch"
-for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
-  [[ -f "$rc" ]] || continue
-  extra=(); [[ "$rc" == *zshrc ]] && extra=("$XDG_CONFIG_HOME/zshrc")
-  if grep -rqs "nebula-fetch" "$rc" "${extra[@]}"; then
-    ok "Greeter already in $rc"
-  else
-    printf '\n# Nebula greeter\n[[ $- == *i* && -x "%s" ]] && "%s"\n' "$GREETER" "$GREETER" >> "$rc"
-    ok "Greeter added to $rc"
-  fi
-done
-if [[ -f "$FISH_CONF" ]] && ! grep -q "nebula-fetch" "$FISH_CONF"; then
-  printf '\n# Nebula greeter\nstatus is-interactive; and test -x "%s"; and "%s"\n' "$GREETER" "$GREETER" >> "$FISH_CONF"
-  ok "Greeter added to $FISH_CONF"
-fi
+ok "kitty.conf → $KITTY_DIR, starship.toml → $XDG_CONFIG_HOME, fastfetch config → $FETCH_DIR"
 
 for sh in bash zsh; do
   rc="$HOME/.${sh}rc"
