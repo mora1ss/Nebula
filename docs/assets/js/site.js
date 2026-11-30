@@ -41,7 +41,7 @@ const NAV = [
   },
 ];
 
-const REPO = "https://github.com/iamSt3el/Nebula";
+const REPO = "https://github.com/mora1ss/Nebula";
 
 const ICON = {
   chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg>',

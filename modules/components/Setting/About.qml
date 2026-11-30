@@ -22,9 +22,9 @@ Item {
     readonly property string revision: root.info.revision ?? ""
     readonly property bool dirty: root.revision.endsWith("*")
     readonly property var links: [
-        { icon: "code", title: "GitHub", subtitle: "Source and releases", url: "https://github.com/iamSt3el/Nebula" },
-        { icon: "bug_report", title: "Report an issue", subtitle: "Opens a new issue on GitHub", url: "https://github.com/iamSt3el/Nebula/issues/new" },
-        { icon: "star", title: "Star the project", subtitle: "", url: "https://github.com/iamSt3el/Nebula" }
+        { icon: "code", title: "GitHub", subtitle: "Source and releases", url: "https://github.com/mora1ss/Nebula" },
+        { icon: "bug_report", title: "Report an issue", subtitle: "Opens a new issue on GitHub", url: "https://github.com/mora1ss/Nebula/issues/new" },
+        { icon: "star", title: "Star the project", subtitle: "", url: "https://github.com/mora1ss/Nebula" }
     ]
 
     function shown(v) {
