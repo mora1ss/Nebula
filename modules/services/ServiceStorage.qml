@@ -129,7 +129,7 @@ Singleton {
     Process {
         running: true
         command: ["bash", "-c",
-            "for c in nautilus dolphin thunar nemo pcmanfm-qt pcmanfm caja; do " +
+            "for c in ski nautilus dolphin thunar nemo pcmanfm-qt pcmanfm caja; do " +
             "command -v $c >/dev/null 2>&1 && { echo $c; exit 0; }; done; echo xdg-open"]
         stdout: SplitParser {
             onRead: line => {

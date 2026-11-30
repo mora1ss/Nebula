@@ -356,6 +356,108 @@ else
   "$AUR_HELPER" -S --needed --noconfirm "${AUR_PKGS_OPT[@]}" || warn "Optional AUR package failed (gowall)"
 fi
 
+# ── Ski file manager ──────────────────────────────────────────────────────────
+step "Ski file manager"
+SKI_REPO="ilyamiro/Ski"
+SKI_PREFIX="/usr/local"
+SKI_STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/nebula/ski-version"
+
+ski_stage_install() {
+  local stage="$1" prefix="$2" name
+
+  sudo install -Dm755 "$stage/usr/bin/ski" "$prefix/bin/ski" || return 1
+  sudo install -Dm644 "$stage/usr/share/applications/ski.desktop" "$prefix/share/applications/ski.desktop" || return 1
+  sudo install -Dm644 "$stage/usr/share/icons/hicolor/scalable/apps/ski.svg" "$prefix/share/icons/hicolor/scalable/apps/ski.svg" || return 1
+  sudo install -Dm644 "$stage/usr/share/xdg-desktop-portal/portals/ski.portal" "$prefix/share/xdg-desktop-portal/portals/ski.portal" || return 1
+  sudo mkdir -p -m 755 "$prefix/share/dbus-1/services" || return 1
+  for name in org.freedesktop.impl.portal.desktop.ski org.freedesktop.FileManager1; do
+    sed "s|/usr/bin/ski|$prefix/bin/ski|" "$stage/usr/share/dbus-1/services/$name.service" \
+      | sudo tee "$prefix/share/dbus-1/services/$name.service" >/dev/null || return 1
+  done
+  sudo install -Dm644 "$stage/usr/share/licenses/ski/LICENSE" "$prefix/share/licenses/ski/LICENSE" || return 1
+}
+
+ski_configure_defaults() {
+  command -v ski >/dev/null 2>&1 || return 0
+
+  if command -v xdg-mime >/dev/null 2>&1; then
+    xdg-mime default ski.desktop inode/directory 2>/dev/null || true
+    ok "Default file manager set to Ski (inode/directory)"
+  fi
+
+  local conf_dir="${XDG_CONFIG_HOME:-$HOME/.config}/xdg-desktop-portal"
+  local conf="$conf_dir/portals.conf"
+  local key="org.freedesktop.impl.portal.FileChooser"
+  mkdir -p "$conf_dir"
+  if [ ! -f "$conf" ]; then
+    printf '[preferred]\n%s=ski\n' "$key" > "$conf"
+  elif grep -q "^$key=" "$conf"; then
+    sed -i "s|^$key=.*|$key=ski|" "$conf"
+  elif grep -q '^\[preferred\]' "$conf"; then
+    sed -i "/^\[preferred\]/a $key=ski" "$conf"
+  else
+    printf '\n[preferred]\n%s=ski\n' "$key" >> "$conf"
+  fi
+  ok "XDG portal FileChooser set to Ski"
+
+  local env_dir="${XDG_CONFIG_HOME:-$HOME/.config}/environment.d"
+  mkdir -p "$env_dir"
+  printf 'GTK_USE_PORTAL=1\n' > "$env_dir/nebula-portal.conf"
+  ok "GTK_USE_PORTAL=1 written to $env_dir/nebula-portal.conf"
+}
+
+if [[ "$(uname -m)" != "x86_64" ]]; then
+  warn "Ski prebuilt packages are x86_64 only — skipping"
+else
+  _ski_current=""
+  [[ -x "$(command -v ski)" && -f "$SKI_STAMP" ]] && _ski_current="$(cat "$SKI_STAMP" 2>/dev/null || true)"
+
+  _ski_json="$(curl -fsSL --connect-timeout 15 --retry 3 "https://api.github.com/repos/$SKI_REPO/releases/latest" 2>/dev/null || true)"
+  _ski_tag="$(jq -r '.tag_name // empty' <<< "$_ski_json" 2>/dev/null || true)"
+  _ski_url="$(jq -r '[.assets[] | select(.name | test("x86_64-linux\\.tar\\.gz$"))][0].browser_download_url // empty' <<< "$_ski_json" 2>/dev/null || true)"
+  _ski_sums="$(jq -r '[.assets[] | select(.name == "SHA256SUMS")][0].browser_download_url // empty' <<< "$_ski_json" 2>/dev/null || true)"
+
+  if [[ -z "$_ski_tag" || -z "$_ski_url" ]]; then
+    warn "Could not resolve Ski release from GitHub — skipping"
+  elif [[ -n "$_ski_current" && "${_ski_tag#v}" == "$_ski_current" ]]; then
+    ok "Ski ${_ski_current} already installed"
+    ski_configure_defaults
+  else
+    info "Installing Ski ${_ski_tag#v} from $SKI_REPO..."
+    _ski_cache="${XDG_CACHE_HOME:-$HOME/.cache}"
+    mkdir -p "$_ski_cache"
+    _ski_work="$(mktemp -d "$_ski_cache/nebula-ski.XXXXXX")"
+    _ski_archive="$_ski_work/${_ski_url##*/}"
+
+    if curl -fL# --connect-timeout 15 --retry 3 "$_ski_url" -o "$_ski_archive"; then
+      _ski_ok=true
+      if [[ -n "$_ski_sums" ]] && curl -fsSL --connect-timeout 15 --retry 3 "$_ski_sums" -o "$_ski_work/SHA256SUMS"; then
+        if ! (cd "$_ski_work" && grep -F " ${_ski_archive##*/}" SHA256SUMS | sha256sum -c --quiet -); then
+          warn "Ski checksum verification failed — skipping"
+          _ski_ok=false
+        fi
+      fi
+
+      if $_ski_ok; then
+        mkdir -p "$_ski_work/stage"
+        if tar -xzf "$_ski_archive" -C "$_ski_work/stage" && ski_stage_install "$_ski_work/stage" "$SKI_PREFIX"; then
+          mkdir -p "$(dirname "$SKI_STAMP")"
+          printf '%s\n' "${_ski_tag#v}" > "$SKI_STAMP"
+          ok "Ski ${_ski_tag#v} installed"
+          command -v update-desktop-database >/dev/null 2>&1 && sudo update-desktop-database "$SKI_PREFIX/share/applications" >/dev/null 2>&1 || true
+          command -v gtk-update-icon-cache >/dev/null 2>&1 && sudo gtk-update-icon-cache -qf "$SKI_PREFIX/share/icons/hicolor" >/dev/null 2>&1 || true
+          ski_configure_defaults
+        else
+          warn "Ski installation failed"
+        fi
+      fi
+    else
+      warn "Could not download Ski — skipping"
+    fi
+    rm -rf "$_ski_work"
+  fi
+fi
+
 # Rubik (UI), Titan One and Google Sans Flex (display) and Literata (reading)
 # straight from the Google Fonts repo;
 # the ttf-rubik AUR package is broken

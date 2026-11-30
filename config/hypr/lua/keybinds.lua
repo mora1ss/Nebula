@@ -1,7 +1,7 @@
 local mainMod = "SUPER"
 
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "ski"
 local browser     = "firefox"
 
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
