@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Nebula Shell — standalone installer
-# Usage: bash <(curl -fsSL https://raw.githubusercontent.com/iamSt3el/Nebula/master/install.sh)
+# Usage: bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
 #        bash install.sh [--force] [--skip-sysupdate]
 #
 # Installs the Nebula shell and its Hyprland config (hyprland.lua, lua/, nebula/)
@@ -37,7 +37,7 @@ XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 
 # ── constants ─────────────────────────────────────────────────────────────────
-REPO_URL="https://github.com/iamSt3el/Nebula.git"
+REPO_URL="https://github.com/mora1ss/Nebula.git"
 LEGACY_DIR="$XDG_CONFIG_HOME/quickshell"
 INSTALL_DIR="$LEGACY_DIR/nebula"
 VENV_DIR="$XDG_STATE_HOME/quickshell/.venv"
@@ -132,7 +132,7 @@ echo -e "  ${DIM}repo${RESET}    ${CYAN}${REPO_URL}${RESET}"
 echo -e "  ${DIM}target${RESET}  ${CYAN}${INSTALL_DIR}${RESET}"
 echo -e "  ${DIM}venv${RESET}    ${CYAN}${VENV_DIR}${RESET}"
 
-REMOTE_JSON="$(curl -fsS --max-time 5 https://api.github.com/repos/iamSt3el/Nebula/commits/master 2>/dev/null)"
+REMOTE_JSON="$(curl -fsS --max-time 5 https://api.github.com/repos/mora1ss/Nebula/commits/master 2>/dev/null)"
 REMOTE_SHA="$(sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' <<<"$REMOTE_JSON" | head -n1)"
 REMOTE_DATE="$(sed -n 's/^ *"date": "\([^"]*\)".*/\1/p' <<<"$REMOTE_JSON" | head -n1)"
 if [[ -n "$REMOTE_SHA" ]]; then
@@ -152,7 +152,7 @@ SELF="$(readlink -f "$0" 2>/dev/null)"
 if [[ -n "$REMOTE_SHA" && -n "$LOCAL_SHA" && "$LOCAL_SHA" != "$REMOTE_SHA" && "$SELF" == "$LOCAL_DIR/install.sh" ]]; then
   echo ""
   echo -e "  ${YELLOW}▲ This installer is from your local copy, which is behind GitHub.${RESET}"
-  echo -e "  ${DIM}  For the latest installer run:${RESET} ${CYAN}bash <(curl -fsSL https://raw.githubusercontent.com/iamSt3el/Nebula/master/install.sh)${RESET}"
+  echo -e "  ${DIM}  For the latest installer run:${RESET} ${CYAN}bash <(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)${RESET}"
 fi
 echo ""
 echo -e "  ${DIM}If you already have ~/.config/hypr/hyprland.lua it is kept; Nebula only adds ~/.config/hypr/nebula/${RESET}"

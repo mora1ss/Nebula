@@ -9,12 +9,12 @@
 
 A Material You desktop shell for Hyprland, built with [Quickshell](https://quickshell.outfoxxed.me).
 
-[![Stars](https://img.shields.io/github/stars/iamSt3el/Nebula?style=flat-square&color=9ed49d&labelColor=1a1c19)](https://github.com/iamSt3el/Nebula/stargazers)
+[![Stars](https://img.shields.io/github/stars/mora1ss/Nebula?style=flat-square&color=9ed49d&labelColor=1a1c19)](https://github.com/mora1ss/Nebula/stargazers)
 [![License](https://img.shields.io/badge/license-GPL%20v3-9ed49d?style=flat-square&labelColor=1a1c19)](LICENSE)
 [![Tour](https://img.shields.io/badge/watch-the%20tour-9ed49d?style=flat-square&logo=youtube&logoColor=white&labelColor=1a1c19)](https://youtu.be/bYuwrP-WTCs)
-[![Website](https://img.shields.io/badge/website-iamst3el.github.io%2FNebula-9ed49d?style=flat-square&labelColor=1a1c19)](https://iamst3el.github.io/Nebula/)
+[![Website](https://img.shields.io/badge/website-mora1ss.github.io%2FNebula-9ed49d?style=flat-square&labelColor=1a1c19)](https://mora1ss.github.io/Nebula/)
 
-**[Website](https://iamst3el.github.io/Nebula/)** · [Install](#install) · [Command line](#command-line) · [Theming apps](#theming-other-apps)
+**[Website](https://mora1ss.github.io/Nebula/)** · [Install](#install) · [Command line](#command-line) · [Theming apps](#theming-other-apps)
 
 <br>
 
@@ -36,7 +36,7 @@ A Material You desktop shell for Hyprland, built with [Quickshell](https://quick
 Arch Linux only.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/iamSt3el/Nebula/master/install.sh)
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
 ```
 
 The installer pulls the packages, builds the plugins, sets up Python, and compiles the
@@ -102,7 +102,7 @@ it as `<file>.bak` before replacing it the first time.
 
 ## License
 
-[GNU GPL v3.0](LICENSE) · © 2026 iamSt3el
+[GNU GPL v3.0](LICENSE) · © 2026 mora1ss
 
 The material shape geometry in `plugins/Nebula/shapes.cpp` is a C++ port of
 rounded-polygon-qmljs by end_4, used under its original
