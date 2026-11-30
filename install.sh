@@ -212,7 +212,7 @@ has rsync || v sudo pacman -S --needed --noconfirm rsync
 ok "git, rsync"
 
 if ! has hyprland; then
-  warn "Hyprland not found. You should have a running Hyprland session before launching Nebula."
+  info "Hyprland not detected now (common on TTY installs). After rebooting into Hyprland, the shell starts automatically; if it does not, run 'nebula start'."
 fi
 
 # ── system update ─────────────────────────────────────────────────────────────
