@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Io
 import QtQuick
 import qs.modules.settings
 
@@ -77,5 +78,18 @@ Singleton {
         interval: 1500
         repeat: false
         onTriggered: root.toastVisible = false
+    }
+
+    GlobalShortcut {
+        name: "gameModeToggle"
+        description: "Toggle game mode"
+        onPressed: root.toggle()
+    }
+
+    IpcHandler {
+        target: "gamemode"
+        function toggle(): void { root.toggle() }
+        function on(): void { root.enable() }
+        function off(): void { root.disable() }
     }
 }
