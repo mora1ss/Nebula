@@ -47,7 +47,7 @@ Item {
     readonly property int monitorCount: Hyprland.monitors?.values?.length ?? 1
     readonly property bool showOtherIndicator: perMonitorMode && monitorCount > 1
 
-    readonly property string style: BarLayout.opt(root.itemId, "style") ?? "pill"
+    readonly property string style: BarLayout.opt(root.itemId, "style") ?? "connected"
     readonly property string screenName: layout.screen.name
     readonly property real screenW: layout.screen.width
     readonly property real screenH: layout.screen.height

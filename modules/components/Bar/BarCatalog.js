@@ -78,7 +78,7 @@ function musicOptions(style) {
 function build(env) {
     return [
         { id: "workspaces",    label: "Workspaces",    icon: "view_week",            group: "Core",
-          options: [{ key: "style", label: "Style", type: "grid", default: "pill",
+          options: [{ key: "style", label: "Style", type: "grid", default: "connected",
                       choices: [{ value: "pill",    label: "Pill",      icon: "view_week" },
                                 { value: "shapes",  label: "Shapes",    icon: "interests" },
                                 { value: "worm",    label: "Worm",      icon: "more_horiz" },
