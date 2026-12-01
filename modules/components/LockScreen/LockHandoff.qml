@@ -42,7 +42,7 @@ QtObject {
 
     function wallFor(mon, width) {
         const fill = Settings.wallpaperFillOrDefault(SettingsConfig.general.wallpaperFill)
-        const glideOn = (SettingsConfig.general.wallpaperGlide ?? true) && fill !== "full" && !ServiceGameMode.active
+        const glideOn = (SettingsConfig.general.wallpaperGlide ?? false) && fill !== "full" && !ServiceGameMode.active
         const overscan = glideOn ? 0.25 : 0
         let top = 1
         for (const w of Hyprland.workspaces.values)

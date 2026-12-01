@@ -551,7 +551,7 @@ Item {
                 StageSwitchRow {
                     title: "Workspace glide"
                     subtitle: root.fill === "full" ? "Off while the whole wallpaper is shown" : "The wallpaper slides a little when you switch workspace"
-                    checked: SettingsConfig.general.wallpaperGlide ?? true
+                    checked: SettingsConfig.general.wallpaperGlide ?? false
                     onToggled: on => root.patchGeneral({ wallpaperGlide: on })
                 }
 

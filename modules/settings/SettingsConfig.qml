@@ -130,7 +130,7 @@ Singleton {
             readonly property var _generalDefaults: ({
                 dock: true,
                 dockAutoHide: true,
-                wallpaperGlide: true,
+                wallpaperGlide: false,
                 wallpaperFill: "crop",
                 wallpaperPanelMode: "dock",
                 clipboardPanelMode: "dock",
@@ -191,7 +191,7 @@ Singleton {
             property var general: ({
                 dock: true,
                 dockAutoHide: true,
-                wallpaperGlide: true,
+                wallpaperGlide: false,
                 wallpaperFill: "crop",
                 wallpaperPanelMode: "dock",
                 clipboardPanelMode: "dock",
