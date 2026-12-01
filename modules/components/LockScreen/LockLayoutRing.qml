@@ -214,7 +214,11 @@ Item {
         secRun.duration = Math.max(1, Math.round((60 - sec) * 1000))
         secRun.start()
     }
-    Component.onCompleted: if (!root.preview) root.syncSec()
+    Component.onCompleted: {
+        ServiceWeather.retain()
+        if (!root.preview) root.syncSec()
+    }
+    Component.onDestruction: ServiceWeather.release()
 
     Connections {
         target: root.context

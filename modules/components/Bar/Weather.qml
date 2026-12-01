@@ -56,4 +56,6 @@ Rectangle{
         cursorShape: Qt.PointingHandCursor
         onClicked:root.clicked()
     }
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }

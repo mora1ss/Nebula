@@ -127,4 +127,6 @@ Item {
         content: "Sunrise " + (ServiceWeather.astronomy?.sunrise ?? "") + " · Sunset " + (ServiceWeather.astronomy?.sunset ?? "")
         visible: hov.containsMouse
     }
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }

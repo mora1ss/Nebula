@@ -152,4 +152,6 @@ Item {
     }
 
     readonly property int rainPeak: Math.max(0, ...root.hours.slice(0, 6).map(h => h.rain))
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }

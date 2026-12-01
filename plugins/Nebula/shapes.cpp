@@ -1138,6 +1138,8 @@ std::shared_ptr<const Polygon> shapeLocked(const QString &name)
         return it.value();
     Polygon p = build(name);
     std::shared_ptr<const Polygon> ptr = p.cubics.empty() ? nullptr : std::make_shared<const Polygon>(std::move(p));
+    if (cache.size() >= 128)
+        cache.clear();
     cache.insert(name, ptr);
     return ptr;
 }
@@ -1166,6 +1168,8 @@ std::shared_ptr<const Morph> morph(const QString &from, const QString &to)
     const auto a = shapeLocked(src);
     const auto b = shapeLocked(to);
     std::shared_ptr<const Morph> m = (a && b) ? std::make_shared<const Morph>(*a, *b) : nullptr;
+    if (cache.size() >= 256)
+        cache.clear();
     cache.insert(key, m);
     return m;
 }

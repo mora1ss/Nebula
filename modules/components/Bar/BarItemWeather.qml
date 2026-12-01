@@ -83,4 +83,6 @@ Item {
             onClicked: if (root.clickable && root.host) root.host.openPanel("weather", root)
         }
     }
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }

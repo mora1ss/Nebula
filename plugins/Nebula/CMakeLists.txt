@@ -22,6 +22,8 @@ qt_add_qml_module(nebulaplugin
     SOURCES
         systemstats.h
         systemstats.cpp
+        processsampler.h
+        processsampler.cpp
         sparkline.h
         sparkline.cpp
         shapes.h

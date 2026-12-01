@@ -554,6 +554,13 @@ Item {
                     checked: SettingsConfig.general.wallpaperGlide ?? true
                     onToggled: on => root.patchGeneral({ wallpaperGlide: on })
                 }
+
+                StageSwitchRow {
+                    title: "Performance mode"
+                    subtitle: "Reduces visual effects and background work to lower CPU and RAM usage"
+                    checked: SettingsConfig.general.performanceMode ?? false
+                    onToggled: on => root.patchGeneral({ performanceMode: on })
+                }
             }
         }
 

@@ -185,6 +185,7 @@ Singleton {
                 motionScheme: "expressive",
                 holidayCountry: "",
                 editTipSeen: false,
+                performanceMode: false,
             })
 
             property var general: ({
@@ -245,6 +246,7 @@ Singleton {
                 motionScheme: "expressive",
                 holidayCountry: "",
                 editTipSeen: false,
+                performanceMode: false,
             })
 
             onGeneralChanged: {

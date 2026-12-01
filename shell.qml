@@ -36,6 +36,7 @@ import qs.modules.settings
 ShellRoot{
     readonly property bool soundFxOn: Features.soundFx && ServiceSoundFx.enabled
     readonly property bool genieOn: Features.genie && ServiceGenie.ready
+    readonly property bool perf: SettingsConfig.general.performanceMode ?? false
 
     DockServices{}
 
@@ -71,7 +72,7 @@ ShellRoot{
 
     Shutdown{}
     Loader{
-        active: Features.visualiser && !ServiceGameMode.hideWidgets
+        active: Features.visualiser && !ServiceGameMode.hideWidgets && !root.perf
         sourceComponent: Vis {}
     }
     
@@ -116,8 +117,8 @@ ShellRoot{
 
     PieMenu {}
 
-    EdgeLight {}
-    ThemeFlip {}
+    Loader { active: !root.perf; sourceComponent: Component { EdgeLight {} } }
+    Loader { active: !root.perf; sourceComponent: Component { ThemeFlip {} } }
     CenterPanels {}
 
     WallpaperLayer {}

@@ -602,4 +602,6 @@ Item {
             }
         }
     }
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }

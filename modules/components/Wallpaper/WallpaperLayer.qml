@@ -27,7 +27,7 @@ Scope {
     readonly property string fill: Settings.wallpaperFillOrDefault(SettingsConfig.general.wallpaperFill)
     readonly property int fillMode: root.fill === "full" ? Image.PreserveAspectFit
         : root.fill === "fill" ? Image.Stretch : Image.PreserveAspectCrop
-    readonly property bool glideOn: (SettingsConfig.general.wallpaperGlide ?? true) && root.fill !== "full"
+    readonly property bool glideOn: (SettingsConfig.general.wallpaperGlide ?? true) && root.fill !== "full" && !(SettingsConfig.general.performanceMode ?? false)
         && !ServiceGameMode.active
     readonly property real overscan: root.glideOn ? 0.25 : 0
     readonly property int glideSpan: {

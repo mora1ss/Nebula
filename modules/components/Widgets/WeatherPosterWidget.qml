@@ -104,4 +104,6 @@ WidgetHost {
             customColor: Colors.tertiaryContainerText
         }
     }
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }

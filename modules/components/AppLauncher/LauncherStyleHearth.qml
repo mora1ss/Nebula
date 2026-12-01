@@ -43,7 +43,11 @@ Item {
     }
 
     onRChanged: nav.sync()
-    Component.onCompleted: nav.sync()
+    Component.onCompleted: {
+        ServiceWeather.retain()
+        nav.sync()
+    }
+    Component.onDestruction: ServiceWeather.release()
 
     function reset() {
         nav.activeIndex = 0

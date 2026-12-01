@@ -13,10 +13,26 @@ Scope {
     id: spot
 
     property bool on: false
+    property bool alive: false
     readonly property real dim: SettingsConfig.general?.spotlightDim ?? 0.55
     readonly property var active: Hyprland.activeToplevel?.lastIpcObject ?? null
 
     function toggle() { spot.on = !spot.on }
+
+    onOnChanged: {
+        if (spot.on) {
+            aliveOff.stop()
+            spot.alive = true
+        } else {
+            aliveOff.restart()
+        }
+    }
+
+    Timer {
+        id: aliveOff
+        interval: 500
+        onTriggered: if (!spot.on) spot.alive = false
+    }
 
     GlobalShortcut {
         name: "spotlight"
@@ -40,7 +56,7 @@ Scope {
     }
 
     Variants {
-        model: Quickshell.screens
+        model: spot.alive ? Quickshell.screens : []
 
         delegate: PanelWindow {
             id: win

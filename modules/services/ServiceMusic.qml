@@ -252,7 +252,8 @@ Singleton{
         onTriggered: {
             if (ServiceMusic.activePlayer) {
                 ServiceMusic.activePlayer.positionChanged()
-                ServiceMusic.refreshLength()
+                if (ServiceMusic.trackLength <= 0)
+                    ServiceMusic.refreshLength()
             }
         }
     }

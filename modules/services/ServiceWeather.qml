@@ -15,9 +15,25 @@ Singleton {
     property bool isLoading: false
     property bool hasError: false
     property var lastUpdated: null
+    property int _refCount: 0
+    readonly property bool active: root._refCount > 0
 
     readonly property string cli: Quickshell.shellDir + "/bin/nebula"
     readonly property string cachePath: Quickshell.env("HOME") + "/.cache/quickshell/weather.json"
+
+    function retain() {
+        root._refCount++
+    }
+
+    function release() {
+        if (root._refCount > 0)
+            root._refCount--
+    }
+
+    onActiveChanged: {
+        if (root.active)
+            root.fetchWeather()
+    }
 
     // Weather data properties
     property var currentCondition: null
@@ -139,10 +155,9 @@ Singleton {
     Timer {
         id: refreshTimer
         interval: root.refreshInterval
-        running: true
+        running: root.active
         repeat: true
         onTriggered: root.fetchWeather()
-        Component.onCompleted: root.fetchWeather()
     }
 
     function refresh() {

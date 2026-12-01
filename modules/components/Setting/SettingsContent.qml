@@ -36,12 +36,14 @@ Item {
 
     property real t: 0
     Component.onCompleted: {
+        ServiceWeather.retain()
         if (GlobalStates.settingsOpen) {
             root.currentPage = GlobalStates.settingsPage
             root.shownPage = root.currentPage
         }
         root.t = Qt.binding(() => GlobalStates.settingsOpen ? 1 : 0)
     }
+    Component.onDestruction: ServiceWeather.release()
     Behavior on t {
         NumberAnimation {
             duration: GlobalStates.settingsOpen ? M3Motion.panel.openDuration : M3Motion.panel.closeDuration

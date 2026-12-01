@@ -110,4 +110,6 @@ WidgetHost {
             customColor: Colors.outline
         }
     }
+    Component.onCompleted: ServiceWeather.retain()
+    Component.onDestruction: ServiceWeather.release()
 }
