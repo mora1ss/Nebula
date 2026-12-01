@@ -20,13 +20,12 @@ Singleton {
     property bool active: false
 
     // Which sub-effects are enabled, from settings
-    readonly property bool optHideBar:     SettingsConfig.gameMode?.hideBar     ?? true
     readonly property bool optHideWidgets: SettingsConfig.gameMode?.hideWidgets ?? true
     readonly property bool optDnd:         SettingsConfig.gameMode?.dnd         ?? true
     readonly property bool optHyprPerf:    SettingsConfig.gameMode?.hyprPerf    ?? true
 
     // What consumers actually bind to
-    readonly property bool hideBar:     active && optHideBar
+    readonly property bool hideBar:     false
     readonly property bool hideWidgets: active && optHideWidgets
     readonly property bool dndActive:   active && optDnd
 

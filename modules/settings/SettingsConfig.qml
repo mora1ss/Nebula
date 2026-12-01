@@ -712,14 +712,14 @@ Singleton {
             }
 
             readonly property var _gameModeDefaults: ({
-                hideBar: true,
+                hideBar: false,
                 hideWidgets: true,
                 dnd: true,
                 hyprPerf: true
             })
 
             property var gameMode: ({
-                hideBar: true,
+                hideBar: false,
                 hideWidgets: true,
                 dnd: true,
                 hyprPerf: true

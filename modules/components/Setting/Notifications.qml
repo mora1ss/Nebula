@@ -302,12 +302,7 @@ Item {
 
                 StageHeading { text: "While it is on" }
 
-                StageSwitchRow {
-                    title: "Hide the bar"
-                    subtitle: "Window gaps drop to zero too"
-                    checked: root.game.hideBar ?? true
-                    onToggled: on => root.patchGame({ hideBar: on })
-                }
+
 
                 StageSwitchRow {
                     title: "Hide widgets and dock"
