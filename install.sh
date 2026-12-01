@@ -754,6 +754,30 @@ if [[ -f "$FISH_CONF" ]] && ! grep -q "starship init" "$FISH_CONF"; then
   ok "Starship added to $FISH_CONF"
 fi
 
+# CachyOS sets fish_greeting to run fastfetch; comment it out to avoid duplicate greeter behavior.
+CACHYOS_FISH="/usr/share/cachyos-fish-config/cachyos-config.fish"
+if [[ -f "$CACHYOS_FISH" ]] && grep -q '^function fish_greeting' "$CACHYOS_FISH" && grep -q '^[[:space:]]*fastfetch$' "$CACHYOS_FISH"; then
+  sudo python3 - "$CACHYOS_FISH" <<'PY'
+import sys, re, pathlib
+p = pathlib.Path(sys.argv[1])
+s = p.read_text()
+old = """## Run fastfetch as welcome message
+function fish_greeting
+    fastfetch
+end
+"""
+new = """# ## Run fastfetch as welcome message
+# function fish_greeting
+#     fastfetch
+# end
+"""
+if old in s and new not in s:
+    p.write_text(s.replace(old, new))
+    print("patched")
+PY
+  ok "Commented fastfetch fish_greeting in $CACHYOS_FISH"
+fi
+
 # ── done ──────────────────────────────────────────────────────────────────────
 ELAPSED=$((SECONDS - START_TS))
 
