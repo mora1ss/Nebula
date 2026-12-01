@@ -434,11 +434,10 @@ def _first_colors() -> bool:
 def _welcome_notice() -> None:
     if not shutil.which("notify-send"):
         return
-    icon = str(SHELL_DIR / "assets" / "applications" / "nebula-settings.svg")
-    script = ('sleep 8; a=$(notify-send -a Nebula -i "$1" -A "setup=Open setup" "Welcome to Nebula" '
+    script = ('sleep 8; a=$(notify-send -a Nebula -A "setup=Open setup" "Welcome to Nebula" '
               '"Pick a wallpaper, colours and the features you want. It takes about a minute."); '
               '[ "$a" = setup ] && exec "$0" setup')
-    _spawn(["sh", "-c", script, str(SHELL_DIR / "bin" / "nebula"), icon])
+    _spawn(["sh", "-c", script, str(SHELL_DIR / "bin" / "nebula")])
 
 
 def cmd_start(a) -> int:

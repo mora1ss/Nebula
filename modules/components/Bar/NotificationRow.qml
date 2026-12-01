@@ -199,7 +199,7 @@ Item {
                             id: appIconImage
                             anchors.fill: parent
                             anchors.margins: 6
-                            source: row.usesSymbol ? "" : IconUtil.getIconPath(row.notifData?.appIcon ?? "")
+                            source: row.usesSymbol ? "" : IconUtil.getIconPath(row.notifData?.appIcon || row.notifData?.appName || "")
                             sourceSize: Qt.size(24, 24)
                             fillMode: Image.PreserveAspectFit
                             visible: !row.usesSymbol && status === Image.Ready
