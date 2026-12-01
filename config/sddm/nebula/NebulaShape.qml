@@ -59,8 +59,8 @@ Item {
         scale: shapeScale
         transformOrigin: Item.TopLeft
         readonly property real shapeScale: root.implicitSize / 100
-        layer.enabled: true
-        layer.samples: 4
+        preferredRendererType: Shape.CurveRenderer
+        antialiasing: true
 
         ShapePath {
             fillColor: root.color

@@ -492,8 +492,13 @@ Rectangle {
                         spacing: 10 * root.u
 
                         Item {
+                            id: passInputWrap
                             Layout.fillWidth: true
                             Layout.fillHeight: true
+
+                            readonly property var shapeNames: ["circle","square","squircle","diamond","triangle","pentagon","hexagon","octagon","heart","star5","pill","arch","clover4","cookie4","cookie6","cookie9","cookie12","flower","puffy","bun","ghostish","sunny","verySunny","burst","softBurst","boom","softBoom","pixelCircle","pixelTriangle"]
+
+                            ListModel { id: shapesModel }
 
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
@@ -504,20 +509,102 @@ Rectangle {
                                 visible: passInput.text.length === 0 && !passInput.activeFocus
                             }
 
+                            ListView {
+                                id: shapesView
+                                anchors.left: parent.left
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 30 * root.u
+                                orientation: Qt.Horizontal
+                                spacing: 5 * root.u
+                                clip: true
+                                interactive: false
+                                model: shapesModel
+
+                                onCountChanged: Qt.callLater(positionViewAtEnd)
+
+                                delegate: Item {
+                                    id: shapeDelegate
+                                    required property int index
+                                    required property int shapeIndex
+                                    width: 30 * root.u
+                                    height: 30 * root.u
+
+                                    property int currentShape: shapeIndex
+                                    property real shapeScale: 1.0
+
+                                    NebulaShape {
+                                        id: shapeItem
+                                        anchors.centerIn: parent
+                                        implicitSize: 30 * root.u
+                                        shapeName: passInputWrap.shapeNames[shapeDelegate.currentShape] || "circle"
+                                        color: root.cText
+                                        scale: shapeDelegate.shapeScale
+                                        Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+                                    }
+
+                                    Timer {
+                                        interval: 100
+                                        running: true
+                                        repeat: false
+                                        onTriggered: {
+                                            shapeDelegate.currentShape = 0
+                                            shapeDelegate.shapeScale = 0.62
+                                        }
+                                    }
+                                }
+
+                                footer: Item {
+                                    width: 8 * root.u
+                                    height: 30 * root.u
+                                    Rectangle {
+                                        anchors.left: parent.left
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: 2 * root.u
+                                        height: 24 * root.u
+                                        radius: 1
+                                        color: root.cPrimary
+                                        visible: passInput.activeFocus
+                                        SequentialAnimation on opacity {
+                                            running: passInput.activeFocus
+                                            loops: Animation.Infinite
+                                            NumberAnimation { to: 0; duration: 500; easing.type: Easing.InOutSine }
+                                            NumberAnimation { to: 1; duration: 500; easing.type: Easing.InOutSine }
+                                        }
+                                    }
+                                }
+                            }
+
                             TextInput {
                                 id: passInput
                                 anchors.fill: parent
                                 verticalAlignment: TextInput.AlignVCenter
-                                font.family: root.sans
-                                font.pixelSize: Math.round(24 * root.u)
-                                color: root.cText
+                                font.pixelSize: 20
+                                color: "transparent"
                                 echoMode: TextInput.Password
-                                passwordCharacter: "•"
-                                selectionColor: Qt.alpha(root.cPrimary, 0.4)
-                                selectedTextColor: root.cText
+                                inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
+                                selectionColor: "transparent"
+                                selectedTextColor: "transparent"
+                                cursorDelegate: Item {}
                                 clip: true
                                 enabled: !root.busy
-                                selectByMouse: true
+                                focus: true
+                                selectByMouse: false
+
+                                property int trackedLength: 0
+                                onLengthChanged: {
+                                    if (length > trackedLength) {
+                                        for (let i = 0; i < length - trackedLength; i++) {
+                                            const idx = (shapesModel.count % (passInputWrap.shapeNames.length - 1)) + 1
+                                            shapesModel.append({ shapeIndex: idx })
+                                        }
+                                    } else {
+                                        for (let i = 0; i < trackedLength - length; i++)
+                                            if (shapesModel.count > 0)
+                                                shapesModel.remove(shapesModel.count - 1)
+                                    }
+                                    trackedLength = length
+                                }
                                 onTextChanged: root.failed = false
                                 onAccepted: doLogin()
                                 Keys.onEscapePressed: passInput.text = ""
