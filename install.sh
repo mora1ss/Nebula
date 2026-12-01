@@ -754,41 +754,6 @@ if [[ -f "$FISH_CONF" ]] && ! grep -q "starship init" "$FISH_CONF"; then
   ok "Starship added to $FISH_CONF"
 fi
 
-# CachyOS sets fish_greeting to run fastfetch; disable it to avoid duplicate/default greeting.
-CACHYOS_FISH="/usr/share/cachyos-fish-config/cachyos-config.fish"
-if [[ -f "$CACHYOS_FISH" ]]; then
-  sudo python3 - "$CACHYOS_FISH" <<'PY'
-import sys, pathlib
-p = pathlib.Path(sys.argv[1])
-s = p.read_text()
-replacements = [
-    ("""## Run fastfetch as welcome message
-function fish_greeting
-    fastfetch
-end
-""",
-     """## Nebula: disable fastfetch/default fish greeting
-function fish_greeting
-end
-"""),
-    ("""# ## Run fastfetch as welcome message
-# function fish_greeting
-#     fastfetch
-# end
-""",
-     """## Nebula: disable fastfetch/default fish greeting
-function fish_greeting
-end
-"""),
-]
-for old, new in replacements:
-    if old in s and new not in s:
-        p.write_text(s.replace(old, new))
-        print("patched")
-        break
-PY
-  ok "Disabled fastfetch fish_greeting in $CACHYOS_FISH"
-fi
 
 # ── done ──────────────────────────────────────────────────────────────────────
 ELAPSED=$((SECONDS - START_TS))
