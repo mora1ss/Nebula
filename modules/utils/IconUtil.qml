@@ -96,6 +96,12 @@ Item {
     }
 
     function getIconPath(windowClass, fallback = "application-x-executable") {
+        const icon = (windowClass ?? "").toString()
+        if (icon.startsWith("file://") || icon.startsWith("/"))
+            return icon
+        const lower = icon.toLowerCase()
+        if (lower === "nebula" || lower === "nebula-settings" || lower.includes("nebula-settings"))
+            return Qt.resolvedUrl("../../assets/applications/nebula-settings.svg")
         return themeIcon(getIconName(windowClass), fallback)
     }
 

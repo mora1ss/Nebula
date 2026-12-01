@@ -79,7 +79,7 @@ ColumnLayout {
                 id: appIcon
                 anchors.fill: parent
                 anchors.margins: root.iconBox * 0.16
-                source: iconRect.symbol !== "" ? "" : IconUtil.getIconPath(root.notif?.appIcon ?? "")
+                source: iconRect.symbol !== "" ? "" : IconUtil.getIconPath(root.notif?.appIcon || root.notif?.appName || "")
                 sourceSize.width: 88
                 sourceSize.height: 88
                 fillMode: Image.PreserveAspectFit

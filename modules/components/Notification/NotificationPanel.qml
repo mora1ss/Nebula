@@ -277,7 +277,7 @@ Item {
                                 id: panelIcon
                                 anchors.fill: parent
                                 anchors.margins: 7
-                                source: iconRect.usesSymbol ? "" : IconUtil.getIconPath(slot.notif?.appIcon ?? "")
+                                source: iconRect.usesSymbol ? "" : IconUtil.getIconPath(slot.notif?.appIcon || slot.notif?.appName || "")
                                 sourceSize.width: 88
                                 sourceSize.height: 88
                                 fillMode: Image.PreserveAspectFit
