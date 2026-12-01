@@ -670,8 +670,53 @@ def _map_to_papirus_color(hex_color: str) -> str:
         return _determine_papirus_hue(r, g, b, brightness, use_pale=False)
 
 
+def _write_conf_key(path: Path, key: str, value: str, section: str) -> bool:
+    """Write key=value into an INI-like config. Creates file/section if missing."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lines = path.read_text(errors="ignore").splitlines() if path.is_file() else []
+        for i, line in enumerate(lines):
+            if line.strip().startswith(key + "="):
+                lines[i] = f"{key}={value}"
+                path.write_text("\n".join(lines) + "\n")
+                return True
+        section_idx = next((i for i, l in enumerate(lines) if l.strip().lower() == f"[{section.lower()}]"), -1)
+        if section_idx >= 0:
+            lines.insert(section_idx + 1, f"{key}={value}")
+        else:
+            if lines and lines[-1].strip() != "":
+                lines.append("")
+            lines.append(f"[{section}]")
+            lines.append(f"{key}={value}")
+        path.write_text("\n".join(lines) + "\n")
+        return True
+    except Exception:
+        return False
+
+
+def _apply_icon_theme_files(icon_theme: str) -> None:
+    """Apply icon theme to qt6ct/qt5ct/gtk configs so Qt apps (incl. Quickshell) pick it up."""
+    home = Path.home()
+    targets = [
+        (home / ".config/qt6ct/qt6ct.conf", "icon_theme", "Appearance"),
+        (home / ".config/qt5ct/qt5ct.conf", "icon_theme", "Appearance"),
+        (home / ".config/gtk-3.0/settings.ini", "gtk-icon-theme-name", "Settings"),
+        (home / ".config/gtk-4.0/settings.ini", "gtk-icon-theme-name", "Settings"),
+    ]
+    for path, key, section in targets:
+        _write_conf_key(path, key, icon_theme, section)
+    try:
+        subprocess.Popen(
+            ["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", icon_theme],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        pass
+
+
 def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = False, enabled=None) -> None:
-    """Recolor Papirus folder icons and switch GTK icon theme to Papirus."""
+    """Recolor Papirus folder icons and switch icon theme to Papirus."""
     if enabled is not None and "papirus" not in enabled:
         return
     if keep_icon_theme:
@@ -681,15 +726,19 @@ def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = Fa
         print("[gen_colors] gowall icons active — leaving the icon theme alone", flush=True)
         return
 
+    icon_theme = "Papirus-Dark" if mode == "dark" else "Papirus-Light"
+
     if not any(p.exists() for p in _PAPIRUS_PATHS):
+        # Still apply icon theme config if Papirus is installed in standard locations we missed
+        _apply_icon_theme_files(icon_theme)
         return
 
     if subprocess.run(["which", "papirus-folders"], capture_output=True).returncode != 0:
         print("[gen_colors] papirus-folders not found — skipping icon sync", flush=True)
+        _apply_icon_theme_files(icon_theme)
         return
 
     color = _map_to_papirus_color(primary_hex)
-    icon_theme = "Papirus-Dark" if mode == "dark" else "Papirus-Light"
     if enabled is not None:
         _report("papirus", "ok", f"Folders set to {color}")
     print(f"[gen_colors] papirus-folders → {color} ({icon_theme})", flush=True)
@@ -704,13 +753,13 @@ def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = Fa
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,
             )
-        subprocess.Popen(
-            ["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", icon_theme],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        _apply_icon_theme_files(icon_theme)
     except Exception as e:
         print(f"[gen_colors] papirus-folders ERROR: {e}", file=sys.stderr)
+        try:
+            _apply_icon_theme_files(icon_theme)
+        except Exception:
+            pass
 
 
 # ── Font sync ──────────────────────────────────────────────────────────────────

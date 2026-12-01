@@ -308,10 +308,10 @@ PACMAN_PKGS=(
   kitty fastfetch librsvg starship
   gcc cmake extra-cmake-modules
   sddm
-  hicolor-icon-theme papirus-icon-theme
+  hicolor-icon-theme papirus-icon-theme qt6ct
 )
 pacman -Qq quickshell-git &>/dev/null || PACMAN_PKGS+=(quickshell)
-PACMAN_PKGS_OPT=(ddcutil yt-dlp easyeffects qt6ct adw-gtk-theme)
+PACMAN_PKGS_OPT=(ddcutil yt-dlp easyeffects adw-gtk-theme)
 v sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
 sudo pacman -S --needed --noconfirm "${PACMAN_PKGS_OPT[@]}" \
   || warn "Optional packages failed (${PACMAN_PKGS_OPT[*]})"
@@ -741,6 +741,37 @@ for sh in bash zsh; do
   fi
 done
 
+
+# ── default icon theme (fresh installs need a sensible default) ───────────────
+step "Default icon theme"
+ICON_THEME="Papirus-Dark"
+mkdir -p "$XDG_CONFIG_HOME/qt6ct" "$XDG_CONFIG_HOME/qt5ct" "$XDG_CONFIG_HOME/gtk-3.0" "$XDG_CONFIG_HOME/gtk-4.0"
+for f in "$XDG_CONFIG_HOME/qt6ct/qt6ct.conf" "$XDG_CONFIG_HOME/qt5ct/qt5ct.conf"; do
+  if [[ -f "$f" ]]; then
+    if grep -q '^icon_theme=' "$f"; then
+      sed -i "s/^icon_theme=.*/icon_theme=$ICON_THEME/" "$f"
+    elif grep -q '^\[Appearance\]' "$f"; then
+      sed -i "/^\[Appearance\]/a icon_theme=$ICON_THEME" "$f"
+    fi
+  else
+    printf '[Appearance]\nicon_theme=%s\n' "$ICON_THEME" > "$f"
+  fi
+done
+for f in "$XDG_CONFIG_HOME/gtk-3.0/settings.ini" "$XDG_CONFIG_HOME/gtk-4.0/settings.ini"; do
+  if [[ -f "$f" ]]; then
+    if grep -q '^gtk-icon-theme-name=' "$f"; then
+      sed -i "s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=$ICON_THEME/" "$f"
+    elif grep -q '^\[Settings\]' "$f"; then
+      sed -i "/^\[Settings\]/a gtk-icon-theme-name=$ICON_THEME" "$f"
+    fi
+  else
+    printf '[Settings]\ngtk-icon-theme-name=%s\n' "$ICON_THEME" > "$f"
+  fi
+done
+if has gsettings; then
+  gsettings set org.gnome.desktop.interface icon-theme "$ICON_THEME" >/dev/null 2>&1 || true
+fi
+ok "Default icon theme set to $ICON_THEME"
 
 # ── done ──────────────────────────────────────────────────────────────────────
 ELAPSED=$((SECONDS - START_TS))
