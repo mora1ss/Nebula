@@ -769,8 +769,13 @@ Item {
                 return
             }
             const id = BarLayout.panelHostItem(kind)
-            if (!layout.isPrimary || !barBlock.hasItem(id) || barBlock.clickedKind === kind)
+            if (!layout.isPrimary || barBlock.clickedKind === kind)
                 return
+            if (!barBlock.hasItem(id)) {
+                if (kind === "power")
+                    GlobalStates.shutdownWindow = true
+                return
+            }
             const it = barBlock.itemFor(id)
             if (it)
                 barBlock.openPanel(kind, it)
