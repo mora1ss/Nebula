@@ -642,16 +642,6 @@ patch_profile "$HOME/.bashrc"
 patch_profile "$HOME/.zshrc"
 patch_profile "$HOME/.profile"
 
-FISH_CONF="$XDG_CONFIG_HOME/fish/config.fish"
-if [[ -f "$FISH_CONF" ]] && ! grep -q "NEBULA_VENV" "$FISH_CONF"; then
-  {
-    echo ""
-    echo "# Nebula shell"
-    echo "set -gx NEBULA_VENV \"$VENV_DIR\""
-    echo "set -gx QML_IMPORT_PATH \"\$HOME/.local/lib/qt6/qml\" \$QML_IMPORT_PATH"
-  } >> "$FISH_CONF"
-  ok "Patched: $FISH_CONF"
-fi
 
 # ── colour templates ──────────────────────────────────────────────────────────
 # Nebula renders app colours itself (`nebula apps`) from these templates;
@@ -749,10 +739,6 @@ for sh in bash zsh; do
     ok "Starship added to $rc"
   fi
 done
-if [[ -f "$FISH_CONF" ]] && ! grep -q "starship init" "$FISH_CONF"; then
-  printf '\n# Starship prompt\nstatus is-interactive; and command -q starship; and starship init fish | source\n' >> "$FISH_CONF"
-  ok "Starship added to $FISH_CONF"
-fi
 
 
 # ── done ──────────────────────────────────────────────────────────────────────
