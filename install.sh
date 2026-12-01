@@ -14,7 +14,7 @@ BOLD='\033[1m'; DIM='\033[2m'; RESET='\033[0m'
 RULE='──────────────────────────────────────────────────────────────'
 
 STEP_N=0
-TOTAL_STEPS=20
+TOTAL_STEPS=21
 WARNINGS=()
 START_TS=$SECONDS
 
@@ -246,9 +246,7 @@ if legacy_install; then
   mv "$LEGACY_DIR" "$MOVE_TMP" && mkdir -p "$LEGACY_DIR" && mv "$MOVE_TMP" "$INSTALL_DIR" \
     || die "Could not move $LEGACY_DIR to $INSTALL_DIR"
   ok "Moved $LEGACY_DIR → $INSTALL_DIR"
-  if grep -rqsF "$LEGACY_DIR/greeter.qml" /etc/greetd; then
-    warn "Your greetd config still runs $LEGACY_DIR/greeter.qml — change it to $INSTALL_DIR/greeter.qml"
-  fi
+  # greetd greeter removed; SDDM theme is configured separately.
 fi
 if [[ -d "$INSTALL_DIR/.git" ]]; then
   warn "$INSTALL_DIR already exists."
@@ -309,6 +307,7 @@ PACMAN_PKGS=(
   noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-fira-sans ttf-fira-code ttf-jetbrains-mono ttf-firacode-nerd
   kitty fastfetch librsvg starship
   gcc cmake extra-cmake-modules
+  sddm
 )
 pacman -Qq quickshell-git &>/dev/null || PACMAN_PKGS+=(quickshell)
 PACMAN_PKGS_OPT=(ddcutil papirus-icon-theme yt-dlp easyeffects qt6ct adw-gtk-theme)
@@ -566,6 +565,46 @@ cp -n "$INSTALL_DIR/assets/wallpapers/nebula-default.jpg" "$WALLPAPER_DIR/" \
   || warn "Could not copy nebula-default.jpg fallback"
 ok "Wallpapers ready → $WALLPAPER_DIR"
 
+# ── SDDM theme (Nebula) ───────────────────────────────────────────────────────
+step "SDDM theme (Nebula)"
+SDDM_THEME_SRC="$INSTALL_DIR/config/sddm/nebula"
+SDDM_THEME_DST="/usr/share/sddm/themes/nebula"
+SDDM_CONF_DIR="/etc/sddm.conf.d"
+SDDM_CONF="$SDDM_CONF_DIR/nebula.conf"
+
+if [[ -d "$SDDM_THEME_SRC" ]]; then
+  v sudo install -d "$SDDM_THEME_DST"
+  v sudo cp -a "$SDDM_THEME_SRC/." "$SDDM_THEME_DST/"
+  v sudo chmod -R a+rX "$SDDM_THEME_DST"
+  ok "Theme installed → $SDDM_THEME_DST"
+
+  v sudo install -d "$SDDM_CONF_DIR"
+  printf '[Theme]\nCurrent=nebula\n' | sudo tee "$SDDM_CONF" >/dev/null
+  ok "SDDM config written → $SDDM_CONF"
+
+  # Enable SDDM for next boot, but do NOT start/restart it now.
+  if sudo systemctl enable sddm.service 2>/dev/null; then
+    ok "sddm.service enabled (takes effect on next reboot)"
+  else
+    warn "Could not enable sddm.service"
+  fi
+
+  # Disable other known display managers for next boot only (no --now).
+  for dm in gdm lightdm lxdm greetd ly emptty; do
+    if systemctl is-enabled "$dm.service" &>/dev/null; then
+      if sudo systemctl disable "$dm.service" 2>/dev/null; then
+        ok "$dm.service disabled for next reboot (not stopped now)"
+      else
+        warn "Could not disable $dm.service; check DM conflicts before reboot"
+      fi
+    fi
+  done
+
+  info "SDDM was configured but NOT started. It will be ready after reboot."
+else
+  warn "SDDM theme source not found at $SDDM_THEME_SRC; skipping SDDM setup"
+fi
+
 # ── services ──────────────────────────────────────────────────────────────────
 step "Systemd services"
 for svc in pipewire wireplumber; do
@@ -738,6 +777,7 @@ else
 fi
 echo -e "  ${DIM}Hyprland pages in Settings are off until you turn them on in Settings › Features.${RESET}"
 echo -e "  ${DIM}Log out and back in to start Nebula with Hyprland.${RESET}"
+echo -e "  ${DIM}SDDM Nebula theme is configured and enabled for next reboot (not started now).${RESET}"
 echo ""
 echo -e "  ${YELLOW}Nebula needs Hyprland 0.56+ with a Lua config.${RESET} ${DIM}hyprland.conf is not supported.${RESET}"
 echo ""

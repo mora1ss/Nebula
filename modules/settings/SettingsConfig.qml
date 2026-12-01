@@ -23,14 +23,11 @@ Singleton {
     property alias dashboard: settingsAdapter.dashboard
     property alias sleep: settingsAdapter.sleep
     property alias lockscreen: settingsAdapter.lockscreen
-    property alias greeter: settingsAdapter.greeter
     property alias bar: settingsAdapter.bar
     property alias hypr: settingsAdapter.hypr
     property alias features: settingsAdapter.features
 
     property bool settingsReady: false
-
-    property bool greeterMode: false
 
     readonly property string loginName: {
         const u = Quickshell.env("USER") ?? ""
@@ -47,14 +44,12 @@ Singleton {
 
     function useDefaults() {
         migrateGuard.stop()
-        if (!root.greeterMode) {
-            root.freshInstall = true
-            settingsAdapter.features = Features.freshDefaults()
-            settingsAdapter.general = Features.freshGeneral(settingsAdapter.general)
-            settingsAdapter.hypr = Object.assign({}, settingsAdapter.hypr ?? {}, { targets: {
-                displays: { mode: "off", file: "" }, windows: { mode: "off", file: "" },
-                input: { mode: "off", file: "" }, binds: { mode: "off", file: "" } } })
-        }
+        root.freshInstall = true
+        settingsAdapter.features = Features.freshDefaults()
+        settingsAdapter.general = Features.freshGeneral(settingsAdapter.general)
+        settingsAdapter.hypr = Object.assign({}, settingsAdapter.hypr ?? {}, { targets: {
+            displays: { mode: "off", file: "" }, windows: { mode: "off", file: "" },
+            input: { mode: "off", file: "" }, binds: { mode: "off", file: "" } } })
         root.settingsReady = true
         writeTimer.restart()
     }
@@ -120,7 +115,7 @@ Singleton {
         onLoadFailed: error => {
             if (error != FileViewError.FileNotFound)
                 return
-            if (root.migrationTried || root.greeterMode) {
+            if (root.migrationTried) {
                 root.useDefaults()
                 return
             }
@@ -689,8 +684,7 @@ Singleton {
                 showStatus: true,
                 showMusic: true,
                 showPower: true,
-                showAvatar: true,
-                greeterAvatar: true
+                showAvatar: true
             })
 
             property var lockscreen: ({
@@ -701,8 +695,7 @@ Singleton {
                 showStatus: true,
                 showMusic: true,
                 showPower: true,
-                showAvatar: true,
-                greeterAvatar: true
+                showAvatar: true
             })
 
             onLockscreenChanged: {
@@ -715,28 +708,6 @@ Singleton {
                 if (needsPatch)
                     lockscreen = Object.assign({}, d, cur)
             }
-
-            readonly property var _greeterDefaults: ({
-                layout: "veil"
-            })
-
-            property var greeter: ({
-                layout: "veil"
-            })
-
-            onGreeterChanged: {
-                const d = _greeterDefaults
-                const cur = greeter || {}
-                let needsPatch = false
-                for (const k in d) {
-                    if (cur[k] === undefined) { needsPatch = true; break }
-                }
-                if (needsPatch)
-                    greeter = Object.assign({}, d, cur)
-            }
-
-
-
 
             readonly property var _gameModeDefaults: ({
                 hideBar: true,

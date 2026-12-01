@@ -491,7 +491,7 @@ Singleton {
     }
 
     function _migrate() {
-        if (root.cfg.targets !== undefined || SettingsConfig.greeterMode)
+        if (root.cfg.targets !== undefined)
             return
         const all = {}
         for (const a of root.areas) {

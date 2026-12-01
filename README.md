@@ -27,7 +27,7 @@ A Material You desktop shell for Hyprland, built with [Quickshell](https://quick
 - **A bar and dock you edit in place.** Any screen edge, drag items around, undo.
 - **Dashboard and desktop widgets** laid out on grids you build yourself.
 - **Launcher** for apps, maths (`=`), shell commands (`>`), emoji (`:`) and open windows (`w`).
-- **Lock screen** with seven animated layouts, and an optional greetd greeter.
+- **Lock screen** with seven animated layouts.
 - **Everyday tools:** notifications, clipboard history, screenshots and recording, a wallpaper browser with Wallhaven search, and your phone over KDE Connect: a Phone panel for files, links and clipboard, plus bar items for its battery, notifications and calls.
 
 ## Install

@@ -42,11 +42,7 @@ Scope {
 
                 readonly property real u: Math.min(width / 1920, height / 1080)
                 readonly property var styles: LockCatalog.variants
-                property bool greeterInstalled: false
-                property string target: "lock"
-                readonly property bool targetGreeter: root.greeterInstalled && root.target === "greeter"
-                readonly property int appliedIndex: LockCatalog.indexOf(
-                    (root.targetGreeter ? SettingsConfig.greeter : SettingsConfig.lockscreen)?.layout)
+                readonly property int appliedIndex: LockCatalog.indexOf(SettingsConfig.lockscreen?.layout)
                 property int sel: LockCatalog.indexOf(SettingsConfig.lockscreen?.layout)
                 property int named: root.sel
                 property int dir: 1
@@ -76,14 +72,10 @@ Scope {
 
                 function apply() {
                     const v = root.styles[root.sel].value
-                    if (root.targetGreeter) {
-                        SettingsConfig.greeter = Object.assign({}, SettingsConfig.greeter, { layout: v })
-                    } else {
-                        const base = Object.assign({}, SettingsConfig.lockscreen)
-                        delete base.clockStyle
-                        delete base.placement
-                        SettingsConfig.lockscreen = Object.assign(base, { layout: v })
-                    }
+                    const base = Object.assign({}, SettingsConfig.lockscreen)
+                    delete base.clockStyle
+                    delete base.placement
+                    SettingsConfig.lockscreen = Object.assign(base, { layout: v })
                     if (root.leaving)
                         return
                     root.leaving = true
@@ -122,8 +114,6 @@ Scope {
                     swap.go(root.sel)
                     nameSwap.restart()
                 }
-                onTargetChanged: root.select(root.appliedIndex)
-
                 Keys.onPressed: event => {
                     if (event.key === Qt.Key_Left) root.select(root.sel - 1, -1)
                     else if (event.key === Qt.Key_Right) root.select(root.sel + 1, 1)
@@ -133,12 +123,6 @@ Scope {
                     else if (event.key === Qt.Key_Escape) root.dismiss()
                     else return
                     event.accepted = true
-                }
-
-                Process {
-                    running: true
-                    command: ["bash", "-c", "systemctl is-enabled greetd >/dev/null 2>&1 && grep -rqs -e greeter.qml /etc/greetd/ && echo yes || echo no"]
-                    stdout: StdioCollector { onStreamFinished: root.greeterInstalled = text.trim() === "yes" }
                 }
 
                 property real enter: 0
@@ -272,19 +256,6 @@ Scope {
 
                     MaterialIconSymbol { content: "lock"; iconSize: Math.round(30 * root.u); customColor: Colors.primary }
                     CustomText { content: "Lock screen style"; size: Math.round(24 * root.u); weight: 600 }
-
-                    M3ButtonGroup {
-                        visible: root.greeterInstalled
-                        Layout.preferredHeight: 46 * root.u
-                        iconSize: Math.round(20 * root.u)
-                        textSize: Math.round(17 * root.u)
-                        model: [
-                            { value: "lock",    label: "Lock screen",  icon: "lock" },
-                            { value: "greeter", label: "Login screen", icon: "login" }
-                        ]
-                        activeCheck: v => root.target === v
-                        onSegmentClicked: v => root.target = v
-                    }
 
                     Item { Layout.fillWidth: true }
 
@@ -511,7 +482,6 @@ Scope {
                         sourceComponent: LockPreview {
                             live: true
                             layoutStyle: root.styles[Math.max(0, layer.idx)].value
-                            greeter: root.targetGreeter
                         }
                     }
                 }
@@ -687,7 +657,6 @@ Scope {
                                             active: root.thumbsWanted
                                             sourceComponent: LockPreview {
                                                 layoutStyle: thumb.modelData.value
-                                                greeter: root.targetGreeter
                                             }
                                         }
                                     }
@@ -751,7 +720,7 @@ Scope {
                         spacing: 12 * root.u
                         MaterialIconSymbol { content: "check_circle"; iconSize: Math.round(24 * root.u); customColor: Colors.inversePrimary }
                         CustomText {
-                            content: root.styles[root.sel].label + (root.targetGreeter ? " is your login screen" : " is your lock screen")
+                            content: root.styles[root.sel].label + " is your lock screen"
                             size: Math.round(20 * root.u)
                             weight: 600
                             customColor: Colors.inverseSurfaceText

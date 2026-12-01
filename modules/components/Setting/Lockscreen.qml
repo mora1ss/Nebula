@@ -15,10 +15,7 @@ Item {
     anchors.fill: parent
 
     readonly property var cfg: SettingsConfig.lockscreen ?? ({})
-    readonly property var greeterCfg: SettingsConfig.greeter ?? ({})
     readonly property string activeLayout: L.LockCatalog.normalize(root.cfg.layout)
-    readonly property string activeGreeter: L.LockCatalog.normalize(root.greeterCfg.layout)
-    property bool greeterInstalled: false
     readonly property var clockFaces: [
         { value: "off", label: "Off", icon: "block" },
         { value: "display", label: "Display", icon: "content_cut" },
@@ -45,22 +42,10 @@ Item {
         SettingsConfig.lockscreen = Object.assign(base, o)
     }
 
-    Process {
-        running: true
-        command: ["bash", "-c",
-            "systemctl is-enabled greetd >/dev/null 2>&1 "
-            + "&& grep -rqs -e greeter.qml /etc/greetd/ "
-            + "&& echo yes || echo no"]
-        stdout: StdioCollector {
-            onStreamFinished: root.greeterInstalled = text.trim() === "yes"
-        }
-    }
-
     component PreviewCard: Rectangle {
         id: card
 
         property string layoutStyle: ""
-        property bool greeter: false
         default property alias actions: actionRow.data
         readonly property var entry: L.LockCatalog.entry(card.layoutStyle)
 
@@ -86,7 +71,6 @@ Item {
                 L.LockPreview {
                     anchors.fill: parent
                     layoutStyle: card.layoutStyle
-                    greeter: card.greeter
                 }
             }
 
@@ -589,15 +573,6 @@ Item {
             StageHeading { text: "More" }
 
             StageNavRow {
-                visible: root.greeterInstalled
-                icon: "login"
-                title: "Login screen"
-                subtitle: "Shown by greetd before you sign in"
-                value: L.LockCatalog.entry(root.activeGreeter).label
-                target: "login"
-            }
-
-            StageNavRow {
                 icon: "build"
                 title: "Rewrite the idle config"
                 subtitle: "If the steps stop firing after a Hyprland update"
@@ -654,35 +629,6 @@ Item {
                     options: root.fieldStyles
                     current: root.cfg.field ?? "split"
                     onPicked: v => root.patch({ field: v })
-                }
-            }
-        }
-
-        StageLazy {
-            stageId: "login"
-
-            StagePage {
-                stageId: "login"
-                title: "Login screen"
-
-                StageNote {
-                    content: "Shown by greetd before you sign in. It is a login screen only, so it has no music, weather, battery or network."
-                }
-
-                Loader {
-                    Layout.fillWidth: true
-                    active: root.greeterInstalled
-                    visible: active
-                    sourceComponent: PreviewCard {
-                        layoutStyle: root.activeGreeter
-                        greeter: true
-
-                        M3Button {
-                            icon: "style"
-                            label: "Choose style"
-                            onClicked: GlobalStates.lockSelectorOpen = true
-                        }
-                    }
                 }
             }
         }

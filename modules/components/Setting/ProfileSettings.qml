@@ -18,7 +18,6 @@ Item {
     readonly property string avatar: SettingsConfig.general.profile ?? ""
     readonly property string greetingStyle: SettingsConfig.general.greetingStyle ?? "time"
     readonly property bool lockAvatar: (SettingsConfig.lockscreen ?? ({})).showAvatar ?? true
-    readonly property bool greeterAvatar: (SettingsConfig.lockscreen ?? ({})).greeterAvatar ?? true
     readonly property string displayFamily: SettingsConfig.general.displayFont ?? "Titan One"
     readonly property bool focusing: ServiceFocus.phase === "focus" || ServiceFocus.phase === "break"
     readonly property string mode: root.focusing ? "focus" : ServiceNotification.dnd ? "quiet" : "available"
@@ -43,7 +42,7 @@ Item {
         return ["showProfileBadge", "showProfileDay", "showProfileStatus", "showProfileMachine",
                 "showProfileShape", "showProfileRings"].filter(k => w[k] === true).length
     }
-    readonly property int photoPlaces: [root.lockAvatar, root.greeterAvatar, root.barAvatar, root.profileWidgets > 0].filter(x => x).length
+    readonly property int photoPlaces: [root.lockAvatar, root.barAvatar, root.profileWidgets > 0].filter(x => x).length
 
     function setGeneral(patch) {
         SettingsConfig.general = Object.assign({}, SettingsConfig.general, patch)
@@ -350,14 +349,6 @@ Item {
                     subtitle: "Next to the clock, in the layouts that have one"
                     checked: root.lockAvatar
                     onToggled: on => root.setLock({ showAvatar: on })
-                }
-
-                StageSwitchRow {
-                    icon: "login"
-                    title: "Login screen"
-                    subtitle: "Above the password field before you sign in"
-                    checked: root.greeterAvatar
-                    onToggled: on => root.setLock({ greeterAvatar: on })
                 }
 
                 StageSwitchRow {

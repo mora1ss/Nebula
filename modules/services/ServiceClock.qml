@@ -72,7 +72,7 @@ Singleton{
         root.loadHolidays();
     }
 
-    Component.onCompleted: if (!SettingsConfig.greeterMode) root.loadHolidays()
+    Component.onCompleted: root.loadHolidays()
 
     onHolidayCountryChanged: root.resetHolidays()
 

@@ -89,16 +89,6 @@ def _restores() -> list:
     return out
 
 
-def _greetd_uses_us() -> bool:
-    try:
-        for f in Path("/etc/greetd").rglob("*"):
-            if f.is_file() and str(SHELL_DIR) in f.read_text(errors="ignore"):
-                return True
-    except OSError:
-        pass
-    return False
-
-
 def _has_local_changes(path: Path) -> bool:
     import subprocess
     if not (path / ".git").exists():
@@ -175,8 +165,6 @@ def run(purge: bool = False, assume_yes: bool = False) -> int:
     notes = []
     if SYSTEM_BIN.exists():
         notes.append(f"Remove the command with: sudo rm {SYSTEM_BIN}")
-    if _greetd_uses_us():
-        notes.append("Your greetd config still starts Nebula's greeter. Point /etc/greetd/config.toml at another greeter.")
     baks = sorted(HOME.joinpath(".config").glob("hypr.bak.*"))
     if baks:
         notes.append(f"Your Hyprland folder from before Nebula is in {_short(baks[0])}.")

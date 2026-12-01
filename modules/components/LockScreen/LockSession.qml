@@ -9,7 +9,7 @@ import qs.modules.utils
 QtObject {
     id: root
 
-    readonly property bool greeter: SettingsConfig.greeterMode
+    readonly property bool greeter: false
     property string identity: ""
 
     readonly property color _surface: Colors.surface
@@ -31,17 +31,7 @@ QtObject {
         stateKana: "ロック中"
     })
 
-    readonly property var greeterCfg: Object.assign({}, root.lockCfg, {
-        showAvatar: (SettingsConfig.lockscreen ?? ({})).greeterAvatar ?? true,
-        showStatus: false,
-        showMusic: false,
-        stateLine: "sign in",
-        stateSlug: "SIGN IN",
-        stateMark: "解錠",
-        stateKana: "ログイン"
-    })
-
-    readonly property var cfg: root.greeter ? root.greeterCfg : root.lockCfg
+    readonly property var cfg: root.lockCfg
 
     readonly property int hour24: parseInt(ServiceClock.hour)
     readonly property string hour: String(root.hour24 % 12 === 0 ? 12 : root.hour24 % 12)

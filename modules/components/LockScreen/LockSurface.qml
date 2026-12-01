@@ -13,14 +13,14 @@ Item {
 
     property LockContext context: null
     property bool exiting: false
-    property bool greeter: LockSession.greeter
+    property bool greeter: false
     property url desk: ""
     property url bar: ""
     property bool primary: true
     property var shellScreen: null
     focus: true
 
-    readonly property var _cfg: (root.greeter ? SettingsConfig.greeter : SettingsConfig.lockscreen) ?? ({})
+    readonly property var _cfg: SettingsConfig.lockscreen ?? ({})
     readonly property string variantStyle: LockCatalog.normalize(root._cfg.layout)
     readonly property Item layoutItem: layoutLoader.item
     readonly property bool _desk: deskImage.status === Image.Ready

@@ -196,17 +196,7 @@ def convert(image: str, theme: str, invert: bool = False, nn: bool = False) -> s
         _log("gowall is not installed — passing the original through")
         return image
 
-    fresh = not CACHE_DIR.is_dir()
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    if fresh:
-        # The greetd greeter (uid greeter) reads the wallpaper straight out of
-        # this cache; the inherited default ACL grants r-- , which is not enough
-        # to traverse a directory.
-        try:
-            subprocess.run(["setfacl", "-m", "u:greeter:rx", str(CACHE_DIR)],
-                           capture_output=True, timeout=5)
-        except Exception:
-            pass
 
     theme_key = "off"
     theme_arg = ""
