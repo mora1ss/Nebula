@@ -718,17 +718,20 @@ Item {
                                             opacity: entry.flying ? 0 : 1
 
                                             Image {
+                                                id: rowIconImg
                                                 anchors.fill: parent
-                                                visible: entry.iconPath !== ""
-                                                source: entry.iconPath
+                                                visible: status === Image.Ready
+                                                source: entry.iconPath !== "" ? entry.iconPath : ""
                                                 sourceSize.width: 36
                                                 sourceSize.height: 36
                                                 fillMode: Image.PreserveAspectFit
+                                                asynchronous: true
+                                                smooth: true
                                             }
 
                                             Rectangle {
                                                 anchors.fill: parent
-                                                visible: entry.iconPath === ""
+                                                visible: !rowIconImg.visible
                                                 radius: entry.modelData.kind === "web" ? 18 : 12
                                                 color: entry.modelData.kind === "web" ? Colors.surfaceContainerHighest : Colors.tertiaryContainer
                                                 MaterialIconSymbol {
@@ -807,17 +810,20 @@ Item {
                                                     opacity: entry.flying ? 0 : 1
 
                                                     Image {
+                                                        id: heroIconImg
                                                         anchors.fill: parent
-                                                        visible: (heroBox.d.iconPath ?? "") !== ""
-                                                        source: heroBox.d.iconPath ?? ""
+                                                        visible: status === Image.Ready
+                                                        source: (heroBox.d.iconPath ?? "") !== "" ? (heroBox.d.iconPath ?? "") : ""
                                                         sourceSize.width: 48
                                                         sourceSize.height: 48
                                                         fillMode: Image.PreserveAspectFit
+                                                        asynchronous: true
+                                                        smooth: true
                                                     }
 
                                                     Rectangle {
                                                         anchors.fill: parent
-                                                        visible: (heroBox.d.iconPath ?? "") === ""
+                                                        visible: !heroIconImg.visible
                                                         radius: 16
                                                         color: Colors.tertiaryContainer
                                                         MaterialIconSymbol {
@@ -1164,19 +1170,21 @@ Item {
                                 height: root.lerp(flyIcon.s.height, flyIcon.d.height, entry.mp)
 
                                 Image {
+                                    id: flyIconImg
                                     anchors.fill: parent
-                                    visible: entry.iconPath !== ""
-                                    source: flyIcon.visible ? entry.iconPath : ""
+                                    visible: status === Image.Ready
+                                    source: flyIcon.visible && entry.iconPath !== "" ? entry.iconPath : ""
                                     sourceSize.width: 48
                                     sourceSize.height: 48
                                     fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
                                     smooth: true
                                     mipmap: true
                                 }
 
                                 Rectangle {
                                     anchors.fill: parent
-                                    visible: entry.iconPath === ""
+                                    visible: !flyIconImg.visible
                                     radius: width / 3
                                     color: Colors.tertiaryContainer
 

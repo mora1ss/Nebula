@@ -403,12 +403,24 @@ Item {
                         color: Qt.alpha(Colors.primary, 0.1)
 
                         Image {
+                            id: ctxMenuIcon
                             anchors.centerIn: parent
                             width: 26; height: 26
                             source: IconUtil.getDesktopIconPath(ctxMenu.targetApp?.icon ?? "")
                             sourceSize.width: 26
                             sourceSize.height: 26
                             fillMode: Image.PreserveAspectFit
+                            asynchronous: true
+                            smooth: true
+                            visible: status === Image.Ready
+                        }
+
+                        MaterialIconSymbol {
+                            anchors.centerIn: parent
+                            content: "apps"
+                            iconSize: 18
+                            customColor: Colors.primary
+                            visible: !ctxMenuIcon.visible
                         }
                     }
 

@@ -59,6 +59,7 @@ ListView {
                 Behavior on color { ColorAnimation { duration: 100 } }
 
                 Image {
+                    id: resultIcon
                     anchors.centerIn: parent
                     width: 26; height: 26
                     sourceSize.width: 26
@@ -67,15 +68,17 @@ ListView {
                         ? IconUtil.getIconPath(item.modelData.iconName)
                         : ""
                     fillMode: Image.PreserveAspectFit
+                    asynchronous: true
+                    smooth: true
                     visible: status === Image.Ready
                 }
 
                 MaterialIconSymbol {
                     anchors.centerIn: parent
-                    content: item.modelData.symbol ?? ""
+                    content: item.modelData.symbol ?? "apps"
                     iconSize: 20
                     customColor: item.isActive ? Colors.primaryContainerText : Colors.primary
-                    visible: (item.modelData.iconName ?? "").length === 0
+                    visible: !resultIcon.visible
                 }
             }
 
