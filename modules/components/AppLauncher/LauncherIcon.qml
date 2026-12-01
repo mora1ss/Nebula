@@ -1,5 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
+import Quickshell.Widgets
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
@@ -22,15 +24,11 @@ Item {
     onSizeChanged: ServiceLauncher.noteIconSize(root.size)
     Component.onCompleted: ServiceLauncher.noteIconSize(root.size)
 
-    Image {
+    IconImage {
         id: img
         anchors.fill: parent
-        sourceSize.width: root.size
-        sourceSize.height: root.size
-        source: root.iconSource !== "" ? root.iconSource : ""
-        fillMode: Image.PreserveAspectFit
+        source: root.iconSource !== "" ? root.iconSource : Quickshell.iconPath("application-x-executable", "image-missing")
         asynchronous: true
-        smooth: true
         visible: status === Image.Ready
     }
 

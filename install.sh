@@ -308,9 +308,10 @@ PACMAN_PKGS=(
   kitty fastfetch librsvg starship
   gcc cmake extra-cmake-modules
   sddm
+  hicolor-icon-theme papirus-icon-theme
 )
 pacman -Qq quickshell-git &>/dev/null || PACMAN_PKGS+=(quickshell)
-PACMAN_PKGS_OPT=(ddcutil papirus-icon-theme yt-dlp easyeffects qt6ct adw-gtk-theme)
+PACMAN_PKGS_OPT=(ddcutil yt-dlp easyeffects qt6ct adw-gtk-theme)
 v sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
 sudo pacman -S --needed --noconfirm "${PACMAN_PKGS_OPT[@]}" \
   || warn "Optional packages failed (${PACMAN_PKGS_OPT[*]})"
