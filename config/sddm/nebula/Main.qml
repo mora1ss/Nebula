@@ -90,14 +90,20 @@ Rectangle {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null
         currentIndex: root.sessionIndex
-        visible: false; width: 0; height: 0
+        opacity: 0
+        width: 100
+        height: 100
+        z: -100
         delegate: Item { property string sName: model.name || "" }
     }
     ListView {
         id: userHelper
         model: typeof userModel !== "undefined" ? userModel : null
         currentIndex: root.userIndex
-        visible: false; width: 0; height: 0
+        opacity: 0
+        width: 100
+        height: 100
+        z: -100
         delegate: Item {
             property string uName: model.realName || model.name || ""
             property string uLogin: model.name || ""
@@ -128,7 +134,9 @@ Rectangle {
     Timer { id: busyGuard; interval: 15000; onTriggered: { root.busy = false; passInput.forceActiveFocus() } }
 
     Component.onCompleted: {
-        if (typeof keyboard !== "undefined") keyboard.enabled = true
+        if (typeof keyboard !== "undefined" && keyboard.enabled !== undefined) {
+            try { keyboard.enabled = true } catch(e) {}
+        }
         passInput.forceActiveFocus()
     }
 
@@ -757,8 +765,17 @@ Rectangle {
         }
         if (typeof sddm !== "undefined") {
             busyGuard.restart()
-            const user = root.userLogin()
-            sddm.login(user, pass, root.sessionIndex)
+            let user = root.userLogin()
+            if (!user || user.length === 0) {
+                if (typeof userModel !== "undefined" && userModel.lastUser)
+                    user = userModel.lastUser
+            }
+            let sIdx = root.sessionIndex
+            if (typeof sessionModel !== "undefined") {
+                if (sIdx < 0 && sessionModel.lastIndex >= 0) sIdx = sessionModel.lastIndex
+                if (sIdx < 0) sIdx = 0
+            }
+            sddm.login(user, pass, sIdx)
         } else {
             root.busy = false
         }
