@@ -95,7 +95,7 @@ PanelWindow{
             textureSize: Qt.size(1280, 720)
             sourceItem: backdropRaw
             hideSource: true
-            live: true
+            live: !(SettingsConfig.general.performanceMode ?? false)
         }
 
         MultiEffect {
@@ -103,7 +103,7 @@ PanelWindow{
             source: backdropSharp
             width: widgetScreen.width
             height: widgetScreen.height
-            blurEnabled: true
+            blurEnabled: !(SettingsConfig.general.performanceMode ?? false)
             blur: 1.0
             blurMax: 48
             saturation: -0.1

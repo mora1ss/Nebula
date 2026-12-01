@@ -685,6 +685,15 @@ Singleton {
         detailProc.running = true
     }
 
+    function _capMap(map, max) {
+        const keys = Object.keys(map)
+        if (keys.length <= max) return map
+        const next = {}
+        for (let i = keys.length - max; i < keys.length; i++)
+            next[keys[i]] = map[keys[i]]
+        return next
+    }
+
     property var onlineThumbs: ({})
     property var onlineThumbMiss: ({})
     property var _onlineThumbNext: null
@@ -1247,7 +1256,7 @@ Singleton {
                             uploader: d.uploader ? d.uploader.username : "",
                             source: d.source || ""
                         }
-                        root.onlineDetails = next
+                        root.onlineDetails = root._capMap(next, 200)
                     }
                 } catch (e) {
                     console.warn("[ServiceWallpaper] Wallhaven details unreadable for", detailProc._id)
@@ -1271,7 +1280,7 @@ Singleton {
                 thumbBatch._got[id] = true
                 const next = Object.assign({}, root.onlineThumbs)
                 next[id] = root.onlineThumbDir + "/" + id + ".jpg"
-                root.onlineThumbs = next
+                root.onlineThumbs = root._capMap(next, 400)
             }
         }
         onExited: {
@@ -1279,7 +1288,7 @@ Singleton {
             if (miss.length > 0) {
                 const next = Object.assign({}, root.onlineThumbMiss)
                 for (const id of miss) next[id] = true
-                root.onlineThumbMiss = next
+                root.onlineThumbMiss = root._capMap(next, 400)
             }
             Qt.callLater(root._runThumbs)
         }
@@ -1293,7 +1302,7 @@ Singleton {
             if (exitCode === 0) {
                 const next = Object.assign({}, root.onlineThumbs)
                 next[onlineThumbProc._id] = onlineThumbProc._path
-                root.onlineThumbs = next
+                root.onlineThumbs = root._capMap(next, 400)
                 root.requestPreview(onlineThumbProc._path)
             }
             const queued = root._onlineThumbNext
@@ -1329,11 +1338,15 @@ Singleton {
 
     Timer {
         id: downloadPoller
-        interval: 300
+        interval: 500
         repeat: true
         running: false
         onTriggered: {
-            if (root._partialPath.length > 0 && !fileSizeChecker.running) {
+            if (root.downloadingId === "" || root._partialPath.length === 0) {
+                downloadPoller.stop()
+                return
+            }
+            if (!fileSizeChecker.running) {
                 fileSizeChecker._buf = ""
                 fileSizeChecker.command = ["stat", "-c", "%s", root._partialPath]
                 fileSizeChecker.running = true

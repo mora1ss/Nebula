@@ -15,6 +15,8 @@ Singleton {
     // Averaged down to exactly 12 groups — one per cookie12 star tip
     property var cavaData12: []
 
+    property var _smoothedBuf: []
+
     readonly property real attackAt30: 0.6
     readonly property real decayAt30: 0.15
 
@@ -59,6 +61,7 @@ Singleton {
         if (_refCount === 0) {
             cavaData = []
             cavaData12 = []
+            _smoothedBuf = []
         }
     }
 
@@ -109,30 +112,43 @@ CAVAEOF
 
                 // Smooth or initialise the full array
                 let smoothed
-                if (root.cavaData.length !== newPoints.length) {
+                const prevBuf = root._smoothedBuf
+                let dataChanged = prevBuf.length !== newPoints.length || root.cavaData.length !== newPoints.length
+                if (prevBuf.length !== newPoints.length) {
                     smoothed = newPoints
                 } else {
-                    smoothed = []
+                    smoothed = new Array(newPoints.length)
                     for (let i = 0; i < newPoints.length; i++) {
-                        const prev = root.cavaData[i]
+                        const prev = prevBuf[i]
                         const next = newPoints[i]
                         const k = next > prev ? root.attackFactor : root.decayFactor
-                        smoothed.push(prev + (next - prev) * k)
+                        const v = prev + (next - prev) * k
+                        smoothed[i] = v
+                        if (!dataChanged && Math.abs(v - (root.cavaData[i] ?? 0)) > 0.001)
+                            dataChanged = true
                     }
                 }
-                root.cavaData = smoothed
+                root._smoothedBuf = smoothed
+
+                if (dataChanged)
+                    root.cavaData = smoothed
 
                 // Average into 12 groups for the cookie12 star tips
                 const n = smoothed.length
-                const grouped = []
+                const grouped = new Array(12)
+                let groupedChanged = root.cavaData12.length !== 12
                 for (let g = 0; g < 12; g++) {
                     const start = Math.floor(g * n / 12)
                     const end   = Math.floor((g + 1) * n / 12)
                     let sum = 0
                     for (let j = start; j < end; j++) sum += smoothed[j]
-                    grouped.push(end > start ? sum / (end - start) : 0)
+                    const v = end > start ? sum / (end - start) : 0
+                    grouped[g] = v
+                    if (!groupedChanged && Math.abs(v - (root.cavaData12[g] ?? 0)) > 0.001)
+                        groupedChanged = true
                 }
-                root.cavaData12 = grouped
+                if (groupedChanged)
+                    root.cavaData12 = grouped
             }
         }
     }
