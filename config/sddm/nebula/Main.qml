@@ -69,7 +69,19 @@ Rectangle {
         return (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" && userModel.lastUser ? userModel.lastUser : "user")
     }
     function userIcon() {
-        return (userHelper.currentItem && userHelper.currentItem.uIcon) ? userHelper.currentItem.uIcon : ""
+        const i = (userHelper.currentItem && userHelper.currentItem.uIcon) ? userHelper.currentItem.uIcon : ""
+        if (i !== "") return i
+        const login = userLogin()
+        if (login !== "" && login !== "user") {
+            const faces = [
+                "file:///var/lib/AccountsService/icons/" + login,
+                "file:///home/" + login + "/.face.icon",
+                "file:///home/" + login + "/.face"
+            ]
+            for (let f = 0; f < faces.length; f++)
+                if (faces[f] !== "") return faces[f]
+        }
+        return ""
     }
     function sessionName() {
         return (sessionHelper.currentItem && sessionHelper.currentItem.sName) ? sessionHelper.currentItem.sName : "Session"
@@ -398,10 +410,25 @@ Rectangle {
                     color: Qt.alpha(root.cPrimary, 0.18)
                 }
 
+                property var avatarCandidates: {
+                    const out = []
+                    const i = (userHelper.currentItem && userHelper.currentItem.uIcon) ? userHelper.currentItem.uIcon : ""
+                    if (i !== "") out.push(i)
+                    const login = root.userLogin()
+                    if (login !== "" && login !== "user") {
+                        out.push("file:///var/lib/AccountsService/icons/" + login)
+                        out.push("file:///home/" + login + "/.face.icon")
+                        out.push("file:///home/" + login + "/.face")
+                    }
+                    return out
+                }
+                property int avatarCandidateIndex: 0
+                onAvatarCandidatesChanged: avatarCandidateIndex = 0
+
                 Image {
                     id: avatarImg
                     anchors.fill: parent
-                    source: root.userIcon()
+                    source: parent.avatarCandidates.length > parent.avatarCandidateIndex ? parent.avatarCandidates[parent.avatarCandidateIndex] : ""
                     fillMode: Image.PreserveAspectCrop
                     smooth: true
                     asynchronous: true
@@ -412,6 +439,10 @@ Rectangle {
                         maskSource: avatarMask
                         maskThresholdMin: 0.5
                         maskSpreadAtMin: 1.0
+                    }
+                    onStatusChanged: {
+                        if (status === Image.Error && parent.avatarCandidateIndex < parent.avatarCandidates.length - 1)
+                            parent.avatarCandidateIndex += 1
                     }
                 }
                 Item {

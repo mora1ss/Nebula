@@ -139,4 +139,49 @@ Singleton {
             }
         }
     }
+
+    property string _lastSyncedAvatar: ""
+    property bool _faceSyncReady: false
+
+    function syncFaceIcon(userInitiated) {
+        const src = root.avatar ?? ""
+        if (src === root._lastSyncedAvatar)
+            return
+        root._lastSyncedAvatar = src
+        const home = Quickshell.env("HOME") ?? ""
+        if (home === "")
+            return
+        const face = home + "/.face"
+        const faceIcon = home + "/.face.icon"
+        const updateAccounts = userInitiated ? "1" : "0"
+        if (src === "") {
+            faceSync.command = ["bash", "-c",
+                "rm -f \"$1\" \"$2\"; "
+                + "if [ \"$3\" = 1 ]; then uid=$(id -u); busctl --system call org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User SetIconFile s \"\" >/dev/null 2>&1 || true; fi",
+                "bash", face, faceIcon, updateAccounts]
+        } else {
+            faceSync.command = ["bash", "-c",
+                "src=\"$1\"; face=\"$2\"; icon=\"$3\"; upd=\"$4\"; [ -f \"$src\" ] || exit 0; "
+                + "cp -f \"$src\" \"$face\"; cp -f \"$src\" \"$icon\"; chmod 644 \"$face\" \"$icon\" 2>/dev/null || true; "
+                + "if [ \"$upd\" = 1 ]; then uid=$(id -u); busctl --system call org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User SetIconFile s \"$icon\" >/dev/null 2>&1 || true; fi",
+                "bash", src, face, faceIcon, updateAccounts]
+        }
+        faceSync.running = true
+    }
+
+    onAvatarChanged: {
+        if (root._faceSyncReady)
+            Qt.callLater(function() { root.syncFaceIcon(true) })
+    }
+
+    Component.onCompleted: {
+        Qt.callLater(function() {
+            root.syncFaceIcon(false)
+            root._faceSyncReady = true
+        })
+    }
+
+    Process {
+        id: faceSync
+    }
 }
