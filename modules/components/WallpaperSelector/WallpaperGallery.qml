@@ -896,6 +896,8 @@ Item {
                     anchors.fill: parent
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
+                    topMargin: 4
+                    bottomMargin: 12
                     readonly property int cols: Math.max(3, Math.round(width / 190))
                     cellWidth: Math.floor(width / cols)
                     cellHeight: Math.round((cellWidth - 14) * 10 / 16) + 14
