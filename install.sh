@@ -296,7 +296,7 @@ fi
 # ── pacman packages ───────────────────────────────────────────────────────────
 step "Pacman packages"
 PACMAN_PKGS=(
-  hyprland hypridle hyprpicker
+  hyprland hypridle hyprpicker hyprpolkitagent
   pipewire pipewire-pulse wireplumber libpipewire libpulse
   networkmanager bluez bluez-utils upower
   python grim slurp wf-recorder swappy wl-clipboard wtype ffmpeg ffmpegthumbnailer
@@ -608,7 +608,7 @@ fi
 
 # ── services ──────────────────────────────────────────────────────────────────
 step "Systemd services"
-for svc in pipewire wireplumber; do
+for svc in pipewire wireplumber hyprpolkitagent; do
   systemctl --user enable --now "$svc" 2>/dev/null && ok "$svc (user)" || warn "Could not enable $svc"
 done
 for svc in NetworkManager bluetooth upower; do
