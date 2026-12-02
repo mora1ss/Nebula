@@ -143,28 +143,46 @@ Singleton {
     property string _lastSyncedAvatar: ""
     property bool _faceSyncReady: false
 
-    function syncFaceIcon(userInitiated) {
+    function syncFaceIcon(forceAccounts) {
         const src = root.avatar ?? ""
-        if (src === root._lastSyncedAvatar)
+        const changed = src !== root._lastSyncedAvatar
+        if (!changed && !forceAccounts)
             return
-        root._lastSyncedAvatar = src
+        if (changed)
+            root._lastSyncedAvatar = src
+
         const home = Quickshell.env("HOME") ?? ""
         if (home === "")
             return
         const face = home + "/.face"
         const faceIcon = home + "/.face.icon"
-        const updateAccounts = userInitiated ? "1" : "0"
+        const syncAccounts = (changed || forceAccounts) ? "1" : "0"
+
         if (src === "") {
             faceSync.command = ["bash", "-c",
-                "rm -f \"$1\" \"$2\"; "
-                + "if [ \"$3\" = 1 ]; then uid=$(id -u); busctl --system call org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User SetIconFile s \"\" >/dev/null 2>&1 || true; fi",
-                "bash", face, faceIcon, updateAccounts]
+                "face=\"$1\"; icon=\"$2\"; sync=\"$3\"; "
+                + "rm -f \"$face\" \"$icon\"; "
+                + "if [ \"$sync\" = 1 ]; then "
+                + "uid=$(id -u); "
+                + "out=$(busctl --system call org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User SetIconFile s \"\" 2>&1); rc=$?; "
+                + "if [ $rc -ne 0 ]; then echo \"[ServiceProfile] AccountsService clear failed: $out\" >&2; else echo \"[ServiceProfile] AccountsService icon cleared\"; fi; "
+                + "fi",
+                "bash", face, faceIcon, syncAccounts]
         } else {
             faceSync.command = ["bash", "-c",
-                "src=\"$1\"; face=\"$2\"; icon=\"$3\"; upd=\"$4\"; [ -f \"$src\" ] || exit 0; "
-                + "cp -f \"$src\" \"$face\"; cp -f \"$src\" \"$icon\"; chmod 644 \"$face\" \"$icon\" 2>/dev/null || true; "
-                + "if [ \"$upd\" = 1 ]; then uid=$(id -u); busctl --system call org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User SetIconFile s \"$icon\" >/dev/null 2>&1 || true; fi",
-                "bash", src, face, faceIcon, updateAccounts]
+                "src=\"$1\"; face=\"$2\"; icon=\"$3\"; sync=\"$4\"; "
+                + "[ -f \"$src\" ] || { echo \"[ServiceProfile] avatar missing: $src\" >&2; exit 0; }; "
+                + "if ! cp -f \"$src\" \"$face\" || ! cp -f \"$src\" \"$icon\"; then echo \"[ServiceProfile] failed to copy face icons\" >&2; exit 0; fi; "
+                + "chmod 644 \"$face\" \"$icon\" 2>/dev/null || true; "
+                + "if [ \"$sync\" = 1 ]; then "
+                + "uid=$(id -u); "
+                + "cur=$(busctl --system get-property org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User IconFile 2>/dev/null | sed -n 's/^s \"\\(.*\\)\"$/\\1/p'); "
+                + "if [ \"$cur\" != \"$icon\" ]; then "
+                + "out=$(busctl --system call org.freedesktop.Accounts /org/freedesktop/Accounts/User$uid org.freedesktop.Accounts.User SetIconFile s \"$icon\" 2>&1); rc=$?; "
+                + "if [ $rc -ne 0 ]; then echo \"[ServiceProfile] AccountsService sync failed: $out\" >&2; else echo \"[ServiceProfile] AccountsService icon synced\"; fi; "
+                + "else echo \"[ServiceProfile] AccountsService icon already set\"; fi; "
+                + "fi",
+                "bash", src, face, faceIcon, syncAccounts]
         }
         faceSync.running = true
     }
@@ -176,12 +194,24 @@ Singleton {
 
     Component.onCompleted: {
         Qt.callLater(function() {
-            root.syncFaceIcon(false)
+            root.syncFaceIcon(true)
             root._faceSyncReady = true
         })
     }
 
     Process {
         id: faceSync
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const msg = text.trim()
+                if (msg !== "") console.log(msg)
+            }
+        }
+        stderr: StdioCollector {
+            onStreamFinished: {
+                const msg = text.trim()
+                if (msg !== "") console.warn(msg)
+            }
+        }
     }
 }
