@@ -11,9 +11,8 @@ A Material You desktop shell for Hyprland, built with [Quickshell](https://quick
 
 [![Stars](https://img.shields.io/github/stars/mora1ss/Nebula?style=flat-square&color=9ed49d&labelColor=1a1c19)](https://github.com/mora1ss/Nebula/stargazers)
 [![License](https://img.shields.io/badge/license-GPL%20v3-9ed49d?style=flat-square&labelColor=1a1c19)](LICENSE)
-[![Tour](https://img.shields.io/badge/watch-the%20tour-9ed49d?style=flat-square&logo=youtube&logoColor=white&labelColor=1a1c19)](https://youtu.be/bYuwrP-WTCs)
 
-[Install](#install) · [Command line](#command-line) · [Theming apps](#theming-other-apps)
+[Install](#installation) · [Command line](#command-line)
 
 <br>
 
@@ -21,53 +20,100 @@ A Material You desktop shell for Hyprland, built with [Quickshell](https://quick
 
 </div>
 
-## What's inside
+<details open>
+<summary><h2>Showcase</h2></summary>
 
-- **Colours from your wallpaper.** A Material You palette for the shell, and for your other apps if you want it.
-- **A bar and dock you edit in place.** Any screen edge, drag items around, undo.
-- **Dashboard and desktop widgets** laid out on grids you build yourself.
-- **Launcher** for apps, maths (`=`), shell commands (`>`), emoji (`:`) and open windows (`w`).
-- **Lock screen** with seven animated layouts.
-- **Everyday tools:** notifications, clipboard history, screenshots and recording, a wallpaper browser with Wallhaven search, and your phone over KDE Connect: a Phone panel for files, links and clipboard, plus bar items for its battery, notifications and calls.
+<table>
+  <tr>
+    <td width="33%"><a href="assets/showcase/dashboard.png"><img src="assets/showcase/dashboard.png" alt="Nebula dashboard"></a></td>
+    <td width="33%"><a href="assets/showcase/power.png"><img src="assets/showcase/power.png" alt="Nebula power menu"></a></td>
+    <td width="33%"><a href="assets/showcase/widgets.png"><img src="assets/showcase/widgets.png" alt="Nebula widgets"></a></td>
+  </tr>
+</table>
 
-## Install
+</details>
+<details>
+<summary><h2>Installation</h2></summary>
 
-Arch Linux only.
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
-```
-
-The installer pulls the packages, builds the plugins, sets up Python, and compiles the
-`nebula` command and installs it to `/usr/local/bin`. For Hyprland it adds
-`~/.config/hypr/nebula/` with what the shell needs (its shortcuts, layer rules, environment
-and `nebula start`) and one `require` line per file in your `hyprland.lua`. If you have
-your own `hyprland.lua`, nothing else is touched and Nebula's shortcuts are left out so they
-can't clash with yours; `nebula setup` checks them against your keys and can add them.
-Without one, it copies a starter config
-(`hyprland.lua` plus `lua/` with monitors, settings, animations, rules and keybinds),
-offering to back up the folder first.
-
-The Displays, Windows, Keyboard & mouse and Shortcuts pages in Settings are off until you
-turn them on in Settings › Features. Each one saves either to a file Nebula owns in
-`~/.config/hypr/nebula/`, or into a marked block at the end of a file of yours that you
-pick. Nebula never rewrites anything outside that block.
-
-It also sets up kitty (`~/.config/kitty/kitty.conf`), the Starship prompt and a
-Fastfetch config (`~/.config/fastfetch/config.jsonc` and `imgs/`), again offering a
-backup first.
-
-> [!IMPORTANT]
+> **Important**
 > Nebula needs **Hyprland 0.56 or newer with a Lua config** (`~/.config/hypr/hyprland.lua`).
 > The classic `hyprland.conf` format is not supported: the shell sends Hyprland its
 > commands in Lua, which a `.conf` setup rejects. The installer's `hyprland.lua` is
 > built from Hyprland's own defaults, so a `.conf` user starts from a working Lua config.
 
-Then log in again and run `nebula setup` to pick a wallpaper, your colours and which
-apps follow them. Running the installer again replaces the files in `~/.config/hypr/nebula/`
-that it ships, so keep your own changes in a file of your own.
+Arch Linux and CachyOS only.
 
-## Command line
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
+```
+
+The installer takes care of the main setup:
+
+- Pulls packages, builds plugins, and sets up Python.
+- Compiles the `nebula` command and installs it to `/usr/local/bin`.
+- Adds `~/.config/hypr/nebula/` with the Hyprland files the shell needs (shortcuts, layer rules, environment and `nebula start`) and one `require` line per file in your `hyprland.lua`.
+- If you already have your own `hyprland.lua`, it leaves it alone and does not add Nebula shortcuts, so they cannot clash with yours; `nebula setup` can check and add them.
+- Without a `hyprland.lua`, it copies a starter config (`hyprland.lua` plus `lua/` with monitors, settings, animations, rules and keybinds), offering to back up the folder first.
+- Sets up kitty (`~/.config/kitty/kitty.conf`), Starship and Fastfetch (`~/.config/fastfetch/config.jsonc` and `imgs/`), offering a backup first.
+
+> **Note**
+> The Displays, Windows, Keyboard & mouse and Shortcuts pages in Settings are off until you
+> turn them on in **Settings › Features**. Each one saves either to a file Nebula owns in
+> `~/.config/hypr/nebula/`, or into a marked block at the end of a file of yours that you
+> pick. Nebula never rewrites anything outside that block.
+
+After installing, log in again and run:
+
+```bash
+nebula setup
+```
+
+`nebula setup` walks you through wallpaper, colours, and which apps follow them. Running the installer again replaces the files in `~/.config/hypr/nebula/` that it ships, so keep your own changes in a file of your own.
+
+</details>
+<details>
+<summary><h2>What's inside</h2></summary>
+
+### Desktop & layout
+
+| Feature | What it does | Where |
+|---|---|---|
+| **Editable bar and dock** | Place the bar or dock on any screen edge, drag items around, and undo changes in place | Bar / dock |
+| **Dashboard and desktop widgets** | Build your own layouts on grids with the widgets you want | Dashboard, desktop |
+| **Wallpaper browser** | Browse local wallpapers and search Wallhaven from inside the shell | Wallpaper selector |
+
+### Launcher & search
+
+| Feature | What it does | Where |
+|---|---|---|
+| **App launcher** | Launch apps, do maths with `=`, run shell commands with `>`, pick emoji with `:`, and switch open windows with `w` | Launcher |
+
+### Lock screen & session
+
+| Feature | What it does | Where |
+|---|---|---|
+| **Animated lock screen** | Lock your session with seven animated layouts | Lock screen |
+| **Session controls** | Power, lock and session actions integrated into the shell | Session / shutdown UI |
+
+### Everyday tools
+
+| Feature | What it does | Where |
+|---|---|---|
+| **Notifications and clipboard** | Keep track of notifications and clipboard history without leaving the desktop | Notifications, clipboard |
+| **Screenshots and recording** | Capture screenshots and screen recordings from the shell | Screenshot tools |
+| **Phone integration** | Connect your phone over KDE Connect for files, links, clipboard, battery, notifications and calls | Phone panel / bar items |
+
+### Theming & personalization
+
+| Feature | What it does | Where |
+|---|---|---|
+| **Material You colours** | Generate a shell palette from your wallpaper | `nebula setup`, `nebula scheme` |
+| **App theming** | Optionally write the palette into supported apps with matugen-style templates | `nebula apps`, `nebula setup` |
+| **Wallpaper-driven workflow** | Set or randomize wallpapers and recolour the shell from the CLI | `nebula wallpaper`, `nebula scheme` |
+
+</details>
+<details>
+<summary><h2>Command line</h2></summary>
 
 The shell does its background work through one command, and you can use it too:
 
@@ -83,7 +129,7 @@ nebula uninstall                      # take Nebula out again (--purge deletes s
 
 `nebula help` lists everything else.
 
-## Theming other apps
+### Theming other apps
 
 The palette is always written to `~/.cache/quickshell/colors.json`. Nebula can also
 write it into kitty, tmux, Starship, btop, Hyprland, GTK, Qt, Papirus folders, Firefox and Zen
@@ -91,6 +137,8 @@ write it into kitty, tmux, Starship, btop, Hyprland, GTK, Qt, Papirus folders, F
 `~/.config/matugen/templates/`. Pick the apps in `nebula setup` or with
 `nebula apps enable|disable <id>`. If a file is one you wrote yourself, Nebula keeps
 it as `<file>.bak` before replacing it the first time.
+
+</details>
 
 ## Credits
 
@@ -106,3 +154,7 @@ it as `<file>.bak` before replacing it the first time.
 The material shape geometry in `plugins/Nebula/shapes.cpp` is a C++ port of
 rounded-polygon-qmljs by end_4, used under its original
 [Apache License 2.0](modules/MatrialShapes/LICENSE).
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=mora1ss/Nebula&type=Date)](https://star-history.com/#mora1ss/Nebula&Date)
