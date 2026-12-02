@@ -301,7 +301,7 @@ PACMAN_PKGS=(
   networkmanager bluez bluez-utils upower
   python grim slurp wf-recorder swappy wl-clipboard wtype ffmpeg ffmpegthumbnailer
   cava brightnessctl playerctl curl unzip jq xdg-utils xdg-user-dirs libnotify qrencode sound-theme-freedesktop
-  imagemagick kdeconnect sshfs mpv tesseract tesseract-data-eng gperftools
+  imagemagick kdeconnect sshfs mpv swayimg tesseract tesseract-data-eng gperftools
   qt6-base qt6-declarative qt6-wayland qt6-svg qt6-multimedia qt6-shadertools
   libqalculate
   noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-fira-sans ttf-fira-code ttf-jetbrains-mono ttf-firacode-nerd
@@ -406,6 +406,37 @@ ski_configure_defaults() {
   ok "GTK_USE_PORTAL=1 written to $env_dir/nebula-portal.conf"
 }
 
+configure_image_viewer_defaults() {
+  local desktop="swayimg.desktop"
+  local apps_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+  local src="$INSTALL_DIR/assets/applications/swayimg.desktop"
+
+  # Install a local override without NoDisplay so "Open With" shows swayimg
+  # even when the package ships NoDisplay=true (Ski filters NoDisplay apps).
+  if [[ -f "$src" ]]; then
+    mkdir -p "$apps_dir"
+    install -Dm644 "$src" "$apps_dir/$desktop"
+    ok "Swayimg desktop override installed ($apps_dir/$desktop)"
+  else
+    warn "Swayimg desktop override not found at $src"
+  fi
+
+  if command -v xdg-mime >/dev/null 2>&1; then
+    local mimes=(
+      image/avif image/bmp image/gif image/heif image/jpeg image/jpg image/jxl
+      image/pbm image/pjpeg image/png image/svg+xml image/tiff image/webp
+      image/x-bmp image/x-exr image/x-png image/x-portable-anymap
+      image/x-portable-bitmap image/x-portable-graymap image/x-portable-pixmap
+      image/x-targa image/x-tga
+    )
+    xdg-mime default "$desktop" "${mimes[@]}" 2>/dev/null || true
+    ok "Default image viewer set to Swayimg"
+  fi
+
+  command -v update-desktop-database >/dev/null 2>&1 \
+    && update-desktop-database "$apps_dir" >/dev/null 2>&1 || true
+}
+
 if [[ "$(uname -m)" != "x86_64" ]]; then
   warn "Ski prebuilt packages are x86_64 only — skipping"
 else
@@ -457,6 +488,8 @@ else
     rm -rf "$_ski_work"
   fi
 fi
+
+configure_image_viewer_defaults
 
 # Rubik (UI), Titan One and Google Sans Flex (display) and Literata (reading)
 # straight from the Google Fonts repo;
