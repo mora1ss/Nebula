@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
+import qs.modules.settings
 import qs.modules.customComponents
 
 Scope {
@@ -158,15 +159,15 @@ Scope {
             Rectangle {
                 id: card
                 anchors.centerIn: parent
-                width: Math.min(parent.width - 80, 520)
-                implicitHeight: content.implicitHeight + 40
+                width: Math.min(parent.width - 80, 500)
+                implicitHeight: content.implicitHeight + 32
                 height: implicitHeight
-                radius: 28
+                radius: 8
                 color: Colors.surfaceContainerHigh
                 border.width: 1
-                border.color: Qt.alpha(Colors.outlineVariant, 0.35)
+                border.color: Qt.alpha(Colors.outlineVariant, 0.22)
                 opacity: win.openProgress
-                scale: 0.96 + 0.04 * win.openProgress
+                scale: 0.97 + 0.03 * win.openProgress
 
                 // Prevent scrim click-through
                 MouseArea { anchors.fill: parent }
@@ -174,23 +175,32 @@ Scope {
                 ColumnLayout {
                     id: content
                     anchors.fill: parent
-                    anchors.margins: 20
+                    anchors.margins: 18
                     spacing: 14
 
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 12
+                        spacing: 14
 
                         Rectangle {
-                            Layout.preferredWidth: 44
-                            Layout.preferredHeight: 44
-                            radius: 14
+                            Layout.preferredWidth: 56
+                            Layout.preferredHeight: 56
+                            Layout.alignment: Qt.AlignTop
+                            radius: 10
                             color: Colors.primaryContainer
+
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: parent.radius
+                                color: "transparent"
+                                border.width: 1
+                                border.color: Qt.alpha(Colors.primary, 0.12)
+                            }
 
                             Image {
                                 id: iconImage
                                 anchors.fill: parent
-                                anchors.margins: 8
+                                anchors.margins: 10
                                 fillMode: Image.PreserveAspectFit
                                 asynchronous: true
                                 source: win.resolvedIconPath
@@ -200,15 +210,16 @@ Scope {
                             Text {
                                 anchors.centerIn: parent
                                 visible: !iconImage.visible
-                                text: "lock"
+                                text: "shield_lock"
                                 font.family: IconFont.family
-                                font.pixelSize: 24
+                                font.pixelSize: 30
                                 color: Colors.primaryContainerText
                             }
                         }
 
                         ColumnLayout {
                             Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignVCenter
                             spacing: 2
 
                             Text {
@@ -217,8 +228,9 @@ Scope {
                                     ? ServicePolkit.flow.message
                                     : "Authentication required"
                                 color: Colors.surfaceText
-                                font.pixelSize: 15
-                                font.weight: Font.DemiBold
+                                font.pixelSize: 18
+                                font.weight: Font.Medium
+                                font.family: SettingsConfig.general.displayFont ?? "Titan One"
                                 wrapMode: Text.Wrap
                             }
 
@@ -236,17 +248,17 @@ Scope {
                         }
 
                         Rectangle {
-                            Layout.preferredWidth: 32
-                            Layout.preferredHeight: 32
+                            Layout.preferredWidth: 30
+                            Layout.preferredHeight: 30
                             Layout.alignment: Qt.AlignTop
-                            radius: 16
-                            color: closeArea.containsMouse ? Qt.alpha(Colors.surfaceVariant, 0.8) : "transparent"
+                            radius: 10
+                            color: closeArea.containsMouse ? Qt.alpha(Colors.surfaceVariant, 0.65) : Qt.alpha(Colors.surfaceContainerHighest, 0.5)
 
                             Text {
                                 anchors.centerIn: parent
                                 text: "close"
                                 font.family: IconFont.family
-                                font.pixelSize: 18
+                                font.pixelSize: 16
                                 color: Colors.surfaceVariantText
                             }
 
@@ -263,20 +275,20 @@ Scope {
                     Rectangle {
                         Layout.fillWidth: true
                         visible: ServicePolkit.errorMessage !== ""
-                        implicitHeight: visible ? errorRow.implicitHeight + 16 : 0
-                        radius: 12
-                        color: Qt.alpha(Colors.errorContainer, 0.55)
+                        implicitHeight: visible ? errorRow.implicitHeight + 12 : 0
+                        radius: 6
+                        color: Qt.alpha(Colors.errorContainer, 0.45)
 
                         RowLayout {
                             id: errorRow
                             anchors.fill: parent
-                            anchors.margins: 8
+                            anchors.margins: 6
                             spacing: 8
 
                             Text {
                                 text: "error"
                                 font.family: IconFont.family
-                                font.pixelSize: 18
+                                font.pixelSize: 16
                                 color: Colors.error
                             }
 
@@ -292,24 +304,24 @@ Scope {
 
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 52
-                        radius: 16
+                        Layout.preferredHeight: 42
+                        radius: 12
                         color: Colors.surfaceContainerHighest
                         border.width: passwordField.activeFocus ? 2 : 1
                         border.color: ServicePolkit.errorMessage !== ""
                             ? Colors.error
-                            : passwordField.activeFocus ? Colors.primary : Qt.alpha(Colors.outlineVariant, 0.45)
+                            : passwordField.activeFocus ? Colors.primary : Qt.alpha(Colors.outlineVariant, 0.4)
 
                         RowLayout {
                             anchors.fill: parent
-                            anchors.leftMargin: 14
-                            anchors.rightMargin: 8
+                            anchors.leftMargin: 12
+                            anchors.rightMargin: 6
                             spacing: 8
 
                             Text {
                                 text: "key"
                                 font.family: IconFont.family
-                                font.pixelSize: 20
+                                font.pixelSize: 18
                                 color: passwordField.activeFocus ? Colors.primary : Colors.outline
                             }
 
@@ -327,7 +339,7 @@ Scope {
                                     return "Password";
                                 }
                                 placeholderColor: Colors.outline
-                                placeholderSize: 14
+                                placeholderSize: 13
                                 accentColor: ServicePolkit.errorMessage !== "" ? Colors.error : Colors.primary
                                 enabled: !win.isAuthenticating
 
@@ -335,12 +347,12 @@ Scope {
                             }
 
                             Rectangle {
-                                Layout.preferredWidth: 36
-                                Layout.preferredHeight: 36
-                                radius: 18
+                                Layout.preferredWidth: 30
+                                Layout.preferredHeight: 30
+                                radius: 15
                                 color: submitArea.containsMouse && !win.isAuthenticating
                                     ? Colors.primary
-                                    : Qt.alpha(Colors.primary, 0.18)
+                                    : Qt.alpha(Colors.primary, 0.16)
                                 opacity: passwordField.text.length > 0 ? 1 : 0.45
 
                                 Behavior on color { ColorAnimation { duration: 120 } }
@@ -350,7 +362,7 @@ Scope {
                                     anchors.centerIn: parent
                                     text: win.isAuthenticating ? "progress_activity" : "arrow_forward"
                                     font.family: IconFont.family
-                                    font.pixelSize: 20
+                                    font.pixelSize: 18
                                     color: submitArea.containsMouse && !win.isAuthenticating
                                         ? Colors.primaryText
                                         : Colors.primary
