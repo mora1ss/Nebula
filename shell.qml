@@ -29,6 +29,7 @@ import qs.modules.components.Wallpaper
 import qs.modules.components.EdgeNotes
 import qs.modules.components.Tuck
 import qs.modules.components.Spotlight
+import qs.modules.components.Polkit
 import qs.modules.customComponents
 import qs.modules.services
 import qs.modules.settings
@@ -129,6 +130,8 @@ ShellRoot{
     LazyLoader { active: Features.tuck; TuckTabs {} }
 
     Spotlight {}
+
+    PolkitDialog {}
 
     property bool screenTimeOn: Features.screenTime && ServiceScreenTime.enabled
     property bool scenesReady: Features.scenes && ServiceScenes.loaded

@@ -59,9 +59,6 @@ def check():
     tcmalloc = "/usr/lib/libtcmalloc_minimal.so.4"
     rows.append({"kind": "file", "name": "libtcmalloc_minimal", "package": "gperftools",
                  "what": "Lower memory use (nebula start preloads it)", "ok": os.path.exists(tcmalloc)})
-    polkit = shutil.which("hyprpolkitagent") or "/usr/lib/hyprpolkitagent/hyprpolkitagent"
-    rows.append({"kind": "file", "name": "hyprpolkitagent", "package": "hyprpolkitagent",
-                 "what": "Polkit authentication agent", "ok": os.path.exists(polkit) if os.path.isabs(polkit) else shutil.which(polkit) is not None})
     hypr_lua = HOME / ".config" / "hypr" / "hyprland.lua"
     rows.append({"kind": "file", "name": "~/.config/hypr/hyprland.lua", "package": "",
                  "what": "Lua Hyprland config (hyprland.conf is not supported)", "ok": hypr_lua.is_file()})
