@@ -410,6 +410,8 @@ configure_image_viewer_defaults() {
   local desktop="swayimg.desktop"
   local apps_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
   local src="$INSTALL_DIR/assets/applications/swayimg.desktop"
+  local swayimg_cfg_src="$INSTALL_DIR/config/swayimg/init.lua"
+  local swayimg_cfg_dir="${XDG_CONFIG_HOME:-$HOME/.config}/swayimg"
 
   # Install a local override without NoDisplay so "Open With" shows swayimg
   # even when the package ships NoDisplay=true (Ski filters NoDisplay apps).
@@ -419,6 +421,18 @@ configure_image_viewer_defaults() {
     ok "Swayimg desktop override installed ($apps_dir/$desktop)"
   else
     warn "Swayimg desktop override not found at $src"
+  fi
+
+  if [[ -f "$swayimg_cfg_src" ]]; then
+    mkdir -p "$swayimg_cfg_dir"
+    if [[ -f "$swayimg_cfg_dir/init.lua" ]]; then
+      cp "$swayimg_cfg_dir/init.lua" "$swayimg_cfg_dir/init.lua.bak.$(date +%s)"
+      ok "Backed up $swayimg_cfg_dir/init.lua"
+    fi
+    install -Dm644 "$swayimg_cfg_src" "$swayimg_cfg_dir/init.lua"
+    ok "Swayimg config installed ($swayimg_cfg_dir/init.lua)"
+  else
+    warn "Swayimg config not found at $swayimg_cfg_src"
   fi
 
   if command -v xdg-mime >/dev/null 2>&1; then
