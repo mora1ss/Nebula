@@ -1,7 +1,6 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import Qt.labs.platform
 import qs.modules.utils
 import qs.modules.settings
 import qs.modules.services
@@ -69,19 +68,13 @@ Item {
     }
 
     function pickPhoto() {
-        GlobalStates.fileDialogOpen = true
-        imagePicker.open()
+        imagePicker.openPicker(root.avatar)
     }
 
-    FileDialog {
+    ImageFilePicker {
         id: imagePicker
-        title: "Select a profile image"
-        nameFilters: ["Image files (*.png *.jpg *.jpeg *.webp *.gif)"]
-        onAccepted: {
-            root.setGeneral({ profile: imagePicker.file.toString().replace(/^file:\/\//, "") })
-            GlobalStates.fileDialogOpen = false
-        }
-        onRejected: GlobalStates.fileDialogOpen = false
+        pickerTitle: "Select profile image"
+        onAccepted: path => root.setGeneral({ profile: path })
     }
 
     StageView {

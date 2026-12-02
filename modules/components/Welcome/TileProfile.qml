@@ -2,7 +2,6 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
-import Qt.labs.platform
 import qs.modules.utils
 import qs.modules.settings
 import qs.modules.customComponents
@@ -15,17 +14,12 @@ WelcomeTile {
 
     readonly property string avatar: SettingsConfig.general.profile ?? ""
 
-    FileDialog {
+    ImageFilePicker {
         id: imagePicker
-        title: "Select a profile image"
-        nameFilters: ["Image files (*.png *.jpg *.jpeg *.webp *.gif)"]
-        onAccepted: {
-            SettingsConfig.general = Object.assign({}, SettingsConfig.general, {
-                profile: imagePicker.file.toString().replace(/^file:\/\//, "")
-            })
-            GlobalStates.fileDialogOpen = false
+        pickerTitle: "Select profile image"
+        onAccepted: path => {
+            SettingsConfig.general = Object.assign({}, SettingsConfig.general, { profile: path })
         }
-        onRejected: GlobalStates.fileDialogOpen = false
     }
 
     RowLayout {
@@ -87,10 +81,7 @@ WelcomeTile {
             MouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
-                onClicked: {
-                    GlobalStates.fileDialogOpen = true
-                    imagePicker.open()
-                }
+                onClicked: imagePicker.openPicker(tile.avatar)
             }
         }
 
