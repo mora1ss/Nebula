@@ -18,17 +18,209 @@ TOTAL_STEPS=21
 WARNINGS=()
 START_TS=$SECONDS
 
-ok()     { echo -e "   ${GREEN}✓${RESET} $*"; }
-warn()   { echo -e "   ${YELLOW}▲${RESET} $*"; WARNINGS+=("$*"); }
-info()   { echo -e "   ${DIM}· $*${RESET}"; }
-step()   {
-  STEP_N=$((STEP_N + 1))
-  printf "\n${BOLD}${MAGENTA}%02d${RESET}${DIM}/%02d${RESET}  ${BOLD}%s${RESET}\n" \
-    "$STEP_N" "$TOTAL_STEPS" "$*"
-  echo -e "${DIM}${RULE}${RESET}"
+# ── visual mode (TUI progress, lyne-dots style) ───────────────────────────────
+VISUAL=false
+VISUAL_ACTIVE=false
+LOG_FILE=""
+UI_TTY="/dev/tty"
+UI_STEP_LABEL=""
+UI_STEP_STATUS="pending"
+UI_SPIN='⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'
+UI_SPIN_I=0
+UI_LAST_MSG=""
+declare -a UI_STEPS=()
+declare -a UI_STATUS=()   # pending|run|ok|warn|fail|skip
+
+_ui_log() { [[ -n "$LOG_FILE" ]] && printf '%s\n' "$*" >>"$LOG_FILE"; }
+
+ui_setup() {
+  local logdir="${XDG_CACHE_HOME:-$HOME/.cache}/nebula"
+  mkdir -p "$logdir"
+  LOG_FILE="$logdir/install-$(date +%Y%m%d-%H%M%S).log"
+  : >"$LOG_FILE"
+  VISUAL=true
 }
-banner() { echo -e "${BOLD}${CYAN}$*${RESET}"; }
-die()    { echo -e "\n  ${RED}${BOLD}✗ FATAL${RESET}  ${RED}$*${RESET}\n" >&2; exit 1; }
+
+SUDO_KEEPALIVE_PID=""
+
+ui_cleanup() {
+  if [[ -n "$SUDO_KEEPALIVE_PID" ]]; then
+    kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true
+    SUDO_KEEPALIVE_PID=""
+  fi
+  if $VISUAL_ACTIVE; then
+    printf '\033[0m\033[?25h\033[?1049l' >"$UI_TTY" 2>/dev/null || true
+    VISUAL_ACTIVE=false
+    [[ -n "${UI_STTY:-}" ]] && stty "$UI_STTY" <"$UI_TTY" 2>/dev/null || true
+    exec 1>&3 2>&4 2>/dev/null || true
+  fi
+}
+
+ui_enter() {
+  $VISUAL || return 0
+  $VISUAL_ACTIVE && return 0
+  if ! { [[ -w "$UI_TTY" && -r "$UI_TTY" ]] && (: >"$UI_TTY") && (: <"$UI_TTY"); } 2>/dev/null; then
+    VISUAL=false
+    return 0
+  fi
+  UI_STTY="$(stty -g <"$UI_TTY" 2>/dev/null || true)" 2>/dev/null || UI_STTY=""
+  # warm up sudo before taking over the screen; keepalive while running
+  if has sudo; then
+    (sudo -v <"$UI_TTY" >"$UI_TTY" 2>"$UI_TTY") 2>/dev/null || true
+    ( while true; do sleep 50; sudo -n -v >/dev/null 2>&1; done ) &
+    SUDO_KEEPALIVE_PID=$!
+  fi
+  exec 3>&1 4>&2
+  exec >>"$LOG_FILE" 2>&1
+  if ! printf '\033[?1049h\033[?25l\033[H\033[2J' >"$UI_TTY" 2>/dev/null; then
+    exec 1>&3 2>&4 2>/dev/null || true
+    VISUAL=false
+    VISUAL_ACTIVE=false
+    return 0
+  fi
+  VISUAL_ACTIVE=true
+  trap 'ui_cleanup' EXIT
+  trap 'ui_cleanup; exit 130' INT TERM
+}
+
+_ui_fit() {
+  local text="$1" width="$2"
+  if (( ${#text} > width )); then
+    printf '%s' "${text:0:$((width - 3))}..."
+  else
+    printf '%s' "$text"
+  fi
+}
+
+ui_draw() {
+  $VISUAL_ACTIVE || return 0
+  local cols rows width bar_w filled empty pct i idx mark label color spin
+  cols="$(tput cols <"$UI_TTY" 2>/dev/null || echo 80)"
+  rows="$(tput lines <"$UI_TTY" 2>/dev/null || echo 24)"
+  (( cols < 40 )) && cols=40
+  width=$((cols - 4))
+  (( width > 96 )) && width=96
+  pct=0
+  (( TOTAL_STEPS > 0 )) && pct=$(( STEP_N * 100 / TOTAL_STEPS ))
+  (( pct > 100 )) && pct=100
+  bar_w=$((width - 8))
+  (( bar_w < 10 )) && bar_w=10
+  filled=$((pct * bar_w / 100))
+  empty=$((bar_w - filled))
+
+  spin="${UI_SPIN:UI_SPIN_I%${#UI_SPIN}:1}"
+  UI_SPIN_I=$((UI_SPIN_I + 1))
+
+  local out=$'\033[H\033[2J'
+  out+=$'\033[1;36m'"  ███╗   ██╗███████╗██████╗ ██╗   ██╗██╗      █████╗"$'\033[0m\n'
+  out+=$'\033[1;36m'"  ████╗  ██║██╔════╝██╔══██╗██║   ██║██║     ██╔══██╗"$'\033[0m\n'
+  out+=$'\033[1;36m'"  ██╔██╗ ██║█████╗  ██████╔╝██║   ██║██║     ███████║"$'\033[0m\n'
+  out+=$'\033[1;36m'"  ██║╚██╗██║██╔══╝  ██╔══██╗██║   ██║██║     ██╔══██║"$'\033[0m\n'
+  out+=$'\033[1;36m'"  ██║ ╚████║███████╗██████╔╝╚██████╔╝███████╗██║  ██║"$'\033[0m\n'
+  out+=$'\033[1;36m'"  ╚═╝  ╚═══╝╚══════╝╚═════╝  ╚═════╝ ╚══════╝╚═╝  ╚═╝"$'\033[0m\n\n'
+  out+=$'\033[2m'"  instalador em modo automatico · log: $LOG_FILE"$'\033[0m\n\n'
+
+  out+="  "
+  for ((i=0; i<filled; i++)); do out+=$'\033[35m█\033[0m'; done
+  for ((i=0; i<empty; i++)); do out+=$'\033[2m░\033[0m'; done
+  out+=" $(printf '%3d%%' "$pct")"$'\n\n'
+
+  local max_show=$((rows - 16))
+  (( max_show < 5 )) && max_show=5
+  local start=0
+  local total=${#UI_STEPS[@]}
+  if (( total > max_show )); then start=$((total - max_show)); fi
+  if (( start > 0 )); then out+=$'\033[2m'"  ... $start passos anteriores"$'\033[0m\n'; fi
+  for ((idx=start; idx<total; idx++)); do
+    label="$(_ui_fit "${UI_STEPS[$idx]}" $((width - 8)))"
+    case "${UI_STATUS[$idx]:-pending}" in
+      run)  mark=$'\033[36m'"$spin"$'\033[0m'; color=$'\033[1m' ;;
+      ok)   mark=$'\033[32m✓\033[0m'; color=$'\033[0m' ;;
+      warn) mark=$'\033[33m▲\033[0m'; color=$'\033[33m' ;;
+      fail) mark=$'\033[31m✗\033[0m'; color=$'\033[31m' ;;
+      skip) mark=$'\033[2m-\033[0m'; color=$'\033[2m' ;;
+      *)    mark=$'\033[2m·\033[0m'; color=$'\033[2m' ;;
+    esac
+    out+="  $mark ${color}${label}"$'\033[0m\n'
+  done
+
+  if [[ -n "$UI_LAST_MSG" ]]; then
+    out+=$'\n\033[2m'"  $(_ui_fit "$UI_LAST_MSG" "$width")"$'\033[0m\n'
+  fi
+  printf '%s' "$out" >"$UI_TTY"
+}
+
+ui_tick() {
+  $VISUAL_ACTIVE || return 0
+  ui_draw
+}
+
+ui_set_msg() {
+  UI_LAST_MSG="$*"
+  _ui_log "[msg] $*"
+  ui_tick
+}
+
+ok()     {
+  _ui_log "[ok] $*"
+  if $VISUAL_ACTIVE; then
+    UI_LAST_MSG="✓ $*"
+    [[ ${#UI_STATUS[@]} -gt 0 ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="ok"
+    ui_draw
+  else
+    echo -e "   ${GREEN}✓${RESET} $*"
+  fi
+}
+warn()   {
+  WARNINGS+=("$*")
+  _ui_log "[warn] $*"
+  if $VISUAL_ACTIVE; then
+    UI_LAST_MSG="▲ $*"
+    [[ ${#UI_STATUS[@]} -gt 0 && "${UI_STATUS[$((${#UI_STATUS[@]} - 1))]}" == "run" ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="warn"
+    ui_draw
+  else
+    echo -e "   ${YELLOW}▲${RESET} $*"
+  fi
+}
+info()   {
+  _ui_log "[info] $*"
+  if $VISUAL_ACTIVE; then
+    UI_LAST_MSG="· $*"
+    ui_draw
+  else
+    echo -e "   ${DIM}· $*${RESET}"
+  fi
+}
+step()   {
+  if $VISUAL && ! $VISUAL_ACTIVE; then ui_enter; fi
+  if [[ ${#UI_STATUS[@]} -gt 0 && "${UI_STATUS[$((${#UI_STATUS[@]} - 1))]}" == "run" ]]; then
+    UI_STATUS[$((${#UI_STATUS[@]} - 1))]="ok"
+  fi
+  STEP_N=$((STEP_N + 1))
+  UI_STEP_LABEL="$*"
+  UI_STEPS+=("$(printf '%02d/%02d  %s' "$STEP_N" "$TOTAL_STEPS" "$*")")
+  UI_STATUS+=("run")
+  _ui_log ""
+  _ui_log "==> [$STEP_N/$TOTAL_STEPS] $*"
+  if $VISUAL_ACTIVE; then
+    UI_LAST_MSG=""
+    ui_draw
+  else
+    printf "\n${BOLD}${MAGENTA}%02d${RESET}${DIM}/%02d${RESET}  ${BOLD}%s${RESET}\n" \
+      "$STEP_N" "$TOTAL_STEPS" "$*"
+    echo -e "${DIM}${RULE}${RESET}"
+  fi
+}
+banner() { $VISUAL_ACTIVE || echo -e "${BOLD}${CYAN}$*${RESET}"; }
+die()    {
+  _ui_log "[fatal] $*"
+  if $VISUAL_ACTIVE; then
+    ui_cleanup
+  fi
+  echo -e "\n  ${RED}${BOLD}✗ FATAL${RESET}  ${RED}$*${RESET}\n" >&2
+  [[ -n "$LOG_FILE" ]] && echo -e "  ${DIM}log: $LOG_FILE${RESET}" >&2
+  exit 1
+}
 has()    { command -v "$1" &>/dev/null; }
 
 # ── XDG dirs ───────────────────────────────────────────────────────────────────
@@ -65,6 +257,9 @@ done
 
 $SKIP_SYSUPDATE && TOTAL_STEPS=$((TOTAL_STEPS - 1))
 
+# --force/-f: enable clean TUI progress view (output goes to log)
+if ! $ask; then ui_setup; fi
+
 # ── interactive wrapper (mirrors dots-hyprland's v()) ─────────────────────────
 # Shows the command, optionally waits for confirmation, and handles failures.
 v() {
@@ -79,14 +274,16 @@ v() {
         y|Y|"")  break ;;
         s|S)     execute=false; break ;;
         e|E)     die "Aborted by user." ;;
-        "!")     ask=false; break ;;
+        "!")     ask=false; $VISUAL || ui_setup; ui_enter; break ;;
         *)       echo -e "   ${DIM}enter y / s / e / !${RESET}" ;;
       esac
     done
   else
-    echo -e "   ${DIM}❯ $*${RESET}"
+    _ui_log "[run] $*"
+    if $VISUAL_ACTIVE; then ui_set_msg "❯ $*"; else echo -e "   ${DIM}❯ $*${RESET}"; fi
   fi
   if $execute; then
+    if $VISUAL_ACTIVE; then ui_set_msg "❯ $*"; fi
     x "$@"
   else
     warn "Skipped: $*"
@@ -98,14 +295,37 @@ x() {
   local status=0
   "$@" || status=$?
   while [[ $status -ne 0 ]]; do
-    echo -e "   ${RED}✗ failed${RESET}  ${YELLOW}$*${RESET}"
-    echo -e "   ${DIM}[r] retry    [i] ignore    [e] exit${RESET}"
-    read -rp "   ❯ " p
-    case $p in
-      r|R|"") "$@" && status=0 || status=$? ;;
-      i|I)    warn "Ignoring failure: $*"; return 0 ;;
-      e|E)    die "Aborted." ;;
-    esac
+    _ui_log "[fail] $* (exit $status)"
+    if $VISUAL_ACTIVE; then
+      [[ ${#UI_STATUS[@]} -gt 0 ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="fail"
+      UI_LAST_MSG="✗ falhou: $*"
+      ui_draw
+      printf '\n\033[0m\033[31m  ✗ falhou\033[0m  \033[33m%s\033[0m\n' "$*" >"$UI_TTY"
+      printf '\033[2m  [r] retry    [i] ignore    [e] exit\033[0m\n' >"$UI_TTY"
+      printf '  ❯ ' >"$UI_TTY"
+      local p=""
+      IFS= read -r p <"$UI_TTY" || p="e"
+      case $p in
+        r|R|"")
+          [[ ${#UI_STATUS[@]} -gt 0 ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="run"
+          UI_LAST_MSG="a repetir: $*"
+          ui_draw
+          "$@" && status=0 || status=$?
+          ;;
+        i|I) warn "Ignoring failure: $*"; return 0 ;;
+        e|E) die "Aborted." ;;
+        *) status=$status ;;
+      esac
+    else
+      echo -e "   ${RED}✗ failed${RESET}  ${YELLOW}$*${RESET}"
+      echo -e "   ${DIM}[r] retry    [i] ignore    [e] exit${RESET}"
+      read -rp "   ❯ " p
+      case $p in
+        r|R|"") "$@" && status=0 || status=$? ;;
+        i|I)    warn "Ignoring failure: $*"; return 0 ;;
+        e|E)    die "Aborted." ;;
+      esac
+    fi
   done
 }
 
@@ -822,6 +1042,10 @@ ok "Default icon theme set to $ICON_THEME"
 
 # ── done ──────────────────────────────────────────────────────────────────────
 ELAPSED=$((SECONDS - START_TS))
+if [[ ${#UI_STATUS[@]} -gt 0 && "${UI_STATUS[$((${#UI_STATUS[@]} - 1))]}" == "run" ]]; then
+  UI_STATUS[$((${#UI_STATUS[@]} - 1))]="ok"
+fi
+ui_cleanup
 
 echo ""
 echo -e "${GREEN}${BOLD}  ✓  Nebula installed${RESET}  ${DIM}in $((ELAPSED / 60))m $((ELAPSED % 60))s${RESET}"
@@ -847,6 +1071,11 @@ echo -e "  ${DIM}SDDM Nebula theme is configured and enabled for next reboot (no
 echo ""
 echo -e "  ${YELLOW}Nebula needs Hyprland 0.56+ with a Lua config.${RESET} ${DIM}hyprland.conf is not supported.${RESET}"
 echo ""
+
+if [[ -n "$LOG_FILE" ]]; then
+  echo -e "  ${DIM}log completo: ${CYAN}$LOG_FILE${RESET}"
+  echo ""
+fi
 
 if [[ ${#WARNINGS[@]} -gt 0 ]]; then
   echo -e "${DIM}  ${RULE}${RESET}"
