@@ -147,6 +147,19 @@ ui_draw() {
   if [[ -n "$UI_LAST_MSG" ]]; then
     out+=$'\n\033[2m'"  $(_ui_fit "$UI_LAST_MSG" "$width")"$'\033[0m\n'
   fi
+
+  local tail_lines=5 tail_out line clean
+  (( rows < 28 )) && tail_lines=3
+  if [[ -n "$LOG_FILE" && -f "$LOG_FILE" ]]; then
+    tail_out="$(tail -n "$tail_lines" "$LOG_FILE" 2>/dev/null | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g; s/\x1b][^\x07]*\x07//g; s/\r//g')"
+    if [[ -n "$tail_out" ]]; then
+      out+=$'\n\033[2m'"  ── log ──"$'\033[0m\n'
+      while IFS= read -r line; do
+        clean="$(_ui_fit "$line" "$((width - 4))")"
+        out+=$'\033[2m'"  │ $clean"$'\033[0m\n'
+      done <<< "$tail_out"
+    fi
+  fi
   printf '%s' "$out" >"$UI_TTY"
 }
 
@@ -291,9 +304,25 @@ v() {
 }
 
 # ── error-handling executor (mirrors dots-hyprland's x()) ─────────────────────
+_x_exec() {
+  local status=0
+  if $VISUAL_ACTIVE; then
+    "$@" </dev/null &
+    local pid=$!
+    while kill -0 "$pid" 2>/dev/null; do
+      ui_draw
+      sleep 0.15
+    done
+    wait "$pid" || status=$?
+  else
+    "$@" || status=$?
+  fi
+  return $status
+}
+
 x() {
   local status=0
-  "$@" || status=$?
+  _x_exec "$@" || status=$?
   while [[ $status -ne 0 ]]; do
     _ui_log "[fail] $* (exit $status)"
     if $VISUAL_ACTIVE; then
@@ -310,7 +339,7 @@ x() {
           [[ ${#UI_STATUS[@]} -gt 0 ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="run"
           UI_LAST_MSG="a repetir: $*"
           ui_draw
-          "$@" && status=0 || status=$?
+          _x_exec "$@" && status=0 || status=$?
           ;;
         i|I) warn "Ignoring failure: $*"; return 0 ;;
         e|E) die "Aborted." ;;
