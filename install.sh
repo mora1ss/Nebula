@@ -805,7 +805,6 @@ fi
 # ── WfRecorder plugin ─────────────────────────────────────────────────────────
 step "WfRecorder plugin"
 if [[ -f "$PLUGIN_DIR/build.sh" ]]; then
-  v sudo pacman -S --needed --noconfirm cmake extra-cmake-modules
   v bash "$PLUGIN_DIR/build.sh"
   ok "Plugin built"
 else

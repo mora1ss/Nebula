@@ -188,48 +188,48 @@ QPainterPath finish(const QPainterPath &p, qreal ratio, qreal r, const std::func
 {
     const QList<QPolygonF> polys = p.toSubpathPolygons();
     const int n = polys.size();
-    QList<qreal> area(n);
+    std::vector<qreal> area(static_cast<size_t>(n), 0.0);
     for (int i = 0; i < n; ++i)
-        area[i] = polyArea(polys[i]);
+        area[static_cast<size_t>(i)] = polyArea(polys[i]);
 
-    QList<int> owner(n, -1);
+    std::vector<int> owner(static_cast<size_t>(n), -1);
     for (int i = 0; i < n; ++i) {
         if (polys[i].isEmpty())
             continue;
         int depth = 0;
         int smallest = -1;
         for (int j = 0; j < n; ++j) {
-            if (j == i || area[j] <= area[i] || polys[j].isEmpty())
+            if (j == i || area[static_cast<size_t>(j)] <= area[static_cast<size_t>(i)] || polys[j].isEmpty())
                 continue;
             if (polys[j].containsPoint(polys[i].first(), Qt::OddEvenFill)) {
                 ++depth;
-                if (smallest < 0 || area[j] < area[smallest])
+                if (smallest < 0 || area[static_cast<size_t>(j)] < area[static_cast<size_t>(smallest)])
                     smallest = j;
             }
         }
         if (depth % 2 == 1)
-            owner[i] = smallest;
+            owner[static_cast<size_t>(i)] = smallest;
     }
 
-    QList<qreal> net(n, 0);
+    std::vector<qreal> net(static_cast<size_t>(n), 0.0);
     for (int i = 0; i < n; ++i) {
-        if (owner[i] < 0)
-            net[i] += area[i];
+        if (owner[static_cast<size_t>(i)] < 0)
+            net[static_cast<size_t>(i)] += area[static_cast<size_t>(i)];
         else
-            net[owner[i]] -= area[i];
+            net[static_cast<size_t>(owner[static_cast<size_t>(i)])] -= area[static_cast<size_t>(i)];
     }
     qreal largest = 0;
     for (int i = 0; i < n; ++i)
-        if (owner[i] < 0)
-            largest = std::max(largest, net[i]);
+        if (owner[static_cast<size_t>(i)] < 0)
+            largest = std::max(largest, net[static_cast<size_t>(i)]);
 
     QPainterPath out;
     out.setFillRule(Qt::OddEvenFill);
     for (int i = 0; i < n; ++i) {
         int outer = i;
-        while (owner[outer] >= 0)
-            outer = owner[outer];
-        if (net[outer] >= ratio * largest)
+        while (owner[static_cast<size_t>(outer)] >= 0)
+            outer = owner[static_cast<size_t>(outer)];
+        if (net[static_cast<size_t>(outer)] >= ratio * largest)
             addRounded(out, polys[i], r, cutAt);
     }
     return out;

@@ -13,6 +13,9 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
 endif()
 
 find_package(Qt6 6.2 REQUIRED COMPONENTS Core Gui Qml Quick ShaderTools)
+if(COMMAND qt_policy)
+    qt_policy(SET QTP0001 NEW)
+endif()
 qt_standard_project_setup()
 
 qt_add_qml_module(nebulaplugin
