@@ -555,7 +555,7 @@ PACMAN_PKGS=(
   networkmanager bluez bluez-utils upower
   python grim slurp wf-recorder swappy wl-clipboard wtype ffmpeg ffmpegthumbnailer
   cava brightnessctl playerctl curl unzip jq xdg-utils xdg-user-dirs libnotify qrencode sound-theme-freedesktop
-  imagemagick kdeconnect sshfs mpv swayimg tesseract tesseract-data-eng gperftools
+  imagemagick kdeconnect sshfs mpv swayimg zed tesseract tesseract-data-eng gperftools
   qt6-base qt6-declarative qt6-wayland qt6-svg qt6-multimedia qt6-shadertools
   libqalculate
   noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-fira-sans ttf-fira-code ttf-jetbrains-mono ttf-firacode-nerd
@@ -705,6 +705,30 @@ configure_image_viewer_defaults() {
     && update-desktop-database "$apps_dir" >/dev/null 2>&1 || true
 }
 
+configure_editor_defaults() {
+  local desktop="dev.zed.Zed.desktop"
+  local apps_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+
+  if ! command -v zeditor >/dev/null 2>&1 && [[ ! -f "/usr/share/applications/$desktop" ]] && [[ ! -f "$apps_dir/$desktop" ]]; then
+    warn "Zed not found — skipping default editor setup"
+    return 0
+  fi
+
+  if command -v xdg-mime >/dev/null 2>&1; then
+    local mimes=(
+      text/plain text/markdown text/x-python text/x-csrc
+      application/json application/x-shellscript
+    )
+    xdg-mime default "$desktop" "${mimes[@]}" 2>/dev/null || true
+    ok "Default editor set to Zed ($desktop)"
+  fi
+
+  local env_dir="${XDG_CONFIG_HOME:-$HOME/.config}/environment.d"
+  mkdir -p "$env_dir"
+  printf 'EDITOR=zeditor\nVISUAL=zeditor\n' > "$env_dir/nebula-editor.conf"
+  ok "EDITOR/VISUAL set to zeditor ($env_dir/nebula-editor.conf)"
+}
+
 if [[ "$(uname -m)" != "x86_64" ]]; then
   warn "Ski prebuilt packages are x86_64 only — skipping"
 else
@@ -758,6 +782,7 @@ else
 fi
 
 configure_image_viewer_defaults
+configure_editor_defaults
 
 # Rubik (UI), Titan One and Google Sans Flex (display) and Literata (reading)
 # straight from the Google Fonts repo;
@@ -926,13 +951,36 @@ ENV_BLOCK="
 # Nebula shell
 export NEBULA_VENV=\"$VENV_DIR\"
 export QML_IMPORT_PATH=\"\$HOME/.local/lib/qt6/qml:\${QML_IMPORT_PATH:-}\"
+export EDITOR=\"zeditor\"
+export VISUAL=\"zeditor\"
 "
 
 patch_profile() {
   local file="$1"
   [[ -f "$file" ]] || return
   if grep -q "NEBULA_VENV" "$file"; then
-    ok "Already patched: $file"
+    local changed=false
+    if ! grep -q '^export EDITOR=' "$file"; then
+      if grep -q '^export QML_IMPORT_PATH=' "$file"; then
+        sed -i '/^export QML_IMPORT_PATH=/a export EDITOR="zeditor"' "$file"
+      else
+        printf 'export EDITOR="zeditor"\n' >> "$file"
+      fi
+      changed=true
+    fi
+    if ! grep -q '^export VISUAL=' "$file"; then
+      if grep -q '^export EDITOR="zeditor"' "$file"; then
+        sed -i '/^export EDITOR="zeditor"/a export VISUAL="zeditor"' "$file"
+      else
+        printf 'export VISUAL="zeditor"\n' >> "$file"
+      fi
+      changed=true
+    fi
+    if $changed; then
+      ok "Updated editor env in: $file"
+    else
+      ok "Already patched: $file"
+    fi
   else
     echo "$ENV_BLOCK" >> "$file"
     ok "Patched: $file"

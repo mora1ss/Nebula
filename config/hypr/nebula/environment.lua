@@ -11,3 +11,6 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
 hl.env("QML_IMPORT_PATH", home .. "/.local/lib/qt6/qml")
 hl.env("NEBULA_VENV",     home .. "/.local/state/quickshell/.venv")
+
+hl.env("EDITOR", "zeditor")
+hl.env("VISUAL", "zeditor")

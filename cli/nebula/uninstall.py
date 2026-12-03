@@ -18,7 +18,7 @@ RC_FILES = [HOME / ".bashrc", HOME / ".zshrc", HOME / ".profile",
 REQUIRE = re.compile(r"""^\s*require\s*\(?\s*["']nebula\.[\w.]+["']\s*\)?\s*$""")
 BLOCK = re.compile(r"-- >>> Nebula: (\w+) >>>")
 RC_BODY = {
-    "# Nebula shell": ("export NEBULA_VENV", "export QML_IMPORT_PATH", "set -gx NEBULA_VENV", "set -gx QML_IMPORT_PATH"),
+    "# Nebula shell": ("export NEBULA_VENV", "export QML_IMPORT_PATH", "export EDITOR", "export VISUAL", "set -gx NEBULA_VENV", "set -gx QML_IMPORT_PATH", "set -gx EDITOR", "set -gx VISUAL"),
     "# Nebula greeter": ("nebula-fetch",),
 }
 
