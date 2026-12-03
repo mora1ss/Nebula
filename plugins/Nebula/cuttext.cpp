@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <functional>
 #include <cmath>
+#include <vector>
 
 namespace {
 
@@ -364,11 +365,11 @@ void CutText::rebuild()
     }
 
     const int n = shapes.size();
-    QList<QPainterPath> rings(n);
-    QList<QPainterPath> near(n);
+    std::vector<QPainterPath> rings(static_cast<size_t>(n));
+    std::vector<QPainterPath> near(static_cast<size_t>(n));
     for (int j = 0; j < n; ++j) {
-        rings[j] = ringOf(shapes[j], m_ring * kScale);
-        near[j] = ringOf(shapes[j], (m_ring + 1.5) * kScale);
+        rings[static_cast<size_t>(j)] = ringOf(shapes[j], m_ring * kScale);
+        near[static_cast<size_t>(j)] = ringOf(shapes[j], (m_ring + 1.5) * kScale);
     }
 
     const QTransform down = QTransform::fromScale(1 / kScale, 1 / kScale);

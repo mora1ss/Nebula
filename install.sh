@@ -14,7 +14,7 @@ BOLD='\033[1m'; DIM='\033[2m'; RESET='\033[0m'
 RULE='──────────────────────────────────────────────────────────────'
 
 STEP_N=0
-TOTAL_STEPS=21
+TOTAL_STEPS=23
 WARNINGS=()
 START_TS=$SECONDS
 
@@ -294,7 +294,7 @@ v() {
     done
   else
     _ui_log "[run] $*"
-    if $VISUAL_ACTIVE; then ui_set_msg "❯ $*"; else echo -e "   ${DIM}❯ $*${RESET}"; fi
+    if ! $VISUAL_ACTIVE; then echo -e "   ${DIM}❯ $*${RESET}"; fi
   fi
   if $execute; then
     if $VISUAL_ACTIVE; then ui_set_msg "❯ $*"; fi
