@@ -118,6 +118,23 @@ Item {
         push(appName)
 
         let bestName = ""
+        let bestSource = ""
+        const consider = (name, source) => {
+            if (source === "")
+                return false
+            // themeIcon() returns a file:// path for our local recolour indexes, or an
+            // image://icon URL from Quickshell.iconPath(). Accept both as resolved hits;
+            // only remember a non-file source as a last resort in case a later candidate
+            // resolves to a concrete file.
+            if (source.startsWith("file://"))
+                return true
+            if (bestSource === "") {
+                bestName = name
+                bestSource = source
+            }
+            return false
+        }
+
         for (let i = 0; i < candidates.length; i++) {
             const c = candidates[i]
             if (c.startsWith("file://") || c.startsWith("/") || c.startsWith("image://"))
@@ -126,21 +143,22 @@ Item {
             if (lower === "nebula" || lower === "nebula-settings" || lower.includes("nebula-settings"))
                 return Qt.resolvedUrl("../../assets/applications/nebula-settings.svg")
 
-            const mapped = getIconName(c)
-            if (mapped !== "") {
-                const p = themeIcon(mapped, "")
-                if (p.startsWith("file://"))
-                    return p
-                if (bestName === "")
-                    bestName = mapped
-            }
+            // Prefer the original icon name as-is (desktop Icon= is case-sensitive in
+            // practice), then fall back to the mapped/normalised window-class name.
             const direct = themeIcon(c, "")
-            if (direct.startsWith("file://"))
+            if (consider(c, direct))
                 return direct
-            if (bestName === "" && c !== "")
-                bestName = c
+
+            const mapped = getIconName(c)
+            if (mapped !== "" && mapped !== c) {
+                const p = themeIcon(mapped, "")
+                if (consider(mapped, p))
+                    return p
+            }
         }
 
+        if (bestSource !== "")
+            return bestSource
         if (bestName !== "")
             return themeIcon(bestName, fb)
 
