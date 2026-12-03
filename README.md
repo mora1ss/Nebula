@@ -41,9 +41,10 @@ A Material You desktop shell for Hyprland, built with [Quickshell](https://quick
 > commands in Lua, which a `.conf` setup rejects. The installer's `hyprland.lua` is
 > built from Hyprland's own defaults, so a `.conf` user starts from a working Lua config.
 
-Arch Linux and CachyOS only.
-
+Arch Linux and CachyOS might work on other Arch derivatives, but there’s no guarantee..
+If you intend to perform an automatic installation, install the AUR before running the installer.
 ```bash
+
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
 ```
 
