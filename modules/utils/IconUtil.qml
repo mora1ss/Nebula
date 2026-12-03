@@ -117,6 +117,7 @@ Item {
         push(icon)
         push(appName)
 
+        let bestName = ""
         for (let i = 0; i < candidates.length; i++) {
             const c = candidates[i]
             if (c.startsWith("file://") || c.startsWith("/") || c.startsWith("image://"))
@@ -124,14 +125,24 @@ Item {
             const lower = c.toLowerCase()
             if (lower === "nebula" || lower === "nebula-settings" || lower.includes("nebula-settings"))
                 return Qt.resolvedUrl("../../assets/applications/nebula-settings.svg")
+
             const mapped = getIconName(c)
             if (mapped !== "") {
                 const p = themeIcon(mapped, "")
-                if (p !== "") return p
+                if (p.startsWith("file://"))
+                    return p
+                if (bestName === "")
+                    bestName = mapped
             }
             const direct = themeIcon(c, "")
-            if (direct !== "") return direct
+            if (direct.startsWith("file://"))
+                return direct
+            if (bestName === "" && c !== "")
+                bestName = c
         }
+
+        if (bestName !== "")
+            return themeIcon(bestName, fb)
 
         const fbLower = fb.toLowerCase()
         if (fbLower === "nebula" || fbLower === "nebula-settings" || fbLower.includes("nebula-settings"))
