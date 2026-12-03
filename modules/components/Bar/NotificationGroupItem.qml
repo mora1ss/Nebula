@@ -6,6 +6,7 @@ import qs.modules.utils
 import qs.modules.settings
 import qs.modules.customComponents
 import qs.modules.services
+import qs.modules.components.Notification
 
 Item {
     id: root
@@ -309,38 +310,18 @@ Item {
                     anchors.topMargin: root.vPad
                     spacing: 10
 
-                    Rectangle {
+                    NotifAppIcon {
                         Layout.preferredWidth: 36
                         Layout.preferredHeight: 36
+                        size: 36
                         radius: 18
-                        color: root.usesSymbol ? Colors.primaryContainer
-                                               : Qt.alpha(Colors.primary, 0.12)
-
-                        MaterialIconSymbol {
-                            anchors.centerIn: parent
-                            content: root.symbol
-                            iconSize: 19
-                            customColor: Colors.primaryContainerText
-                            visible: root.usesSymbol
-                        }
-
-                        Image {
-                            id: groupIcon
-                            anchors.fill: parent
-                            anchors.margins: 6
-                            source: root.usesSymbol ? "" : IconUtil.getIconPath(root.group?.appIcon || root.group?.appName || "")
-                            sourceSize: Qt.size(24, 24)
-                            fillMode: Image.PreserveAspectFit
-                            visible: !root.usesSymbol && status === Image.Ready
-                        }
-
-                        MaterialIconSymbol {
-                            anchors.centerIn: parent
-                            content: "notifications"
-                            iconSize: 17
-                            customColor: Colors.primaryContainerText
-                            visible: !root.usesSymbol && groupIcon.status !== Image.Ready
-                        }
+                        iconMargin: 6
+                        symbolSize: 19
+                        appIcon: root.group?.appIcon ?? ""
+                        appName: root.group?.appName ?? ""
+                        symbol: root.symbol
+                        fallbackSymbol: "notifications"
+                        symbolColor: Colors.primaryContainerText
                     }
 
                     CustomText {

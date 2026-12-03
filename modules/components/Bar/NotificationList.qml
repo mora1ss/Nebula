@@ -6,6 +6,7 @@ import qs.modules.utils
 import qs.modules.settings
 import qs.modules.customComponents
 import qs.modules.services
+import qs.modules.components.Notification
 
 Item {
     id: root
@@ -259,7 +260,7 @@ Item {
             Repeater {
                 model: root.hiddenIcons
 
-                delegate: Rectangle {
+                delegate: Item {
                     id: shelfIcon
                     required property var modelData
                     required property int index
@@ -288,35 +289,18 @@ Item {
 
                     width: Math.round(22 * shelfIcon.grow)
                     height: width
-                    radius: width / 2
-                    color: shelfIcon.symbol !== "" ? Colors.primaryContainer
-                                                   : Qt.alpha(Colors.primary, 0.12)
 
-                    MaterialIconSymbol {
-                        anchors.centerIn: parent
-                        content: shelfIcon.symbol
-                        iconSize: 13 * shelfIcon.grow
-                        customColor: Colors.primaryContainerText
-                        visible: shelfIcon.symbol !== ""
-                    }
-
-                    Image {
-                        id: shelfImg
+                    NotifAppIcon {
                         anchors.fill: parent
-                        anchors.margins: 4
-                        source: shelfIcon.symbol !== ""
-                            ? "" : IconUtil.getIconPath(shelfIcon.modelData.appIcon ?? "")
-                        sourceSize: Qt.size(14, 14)
-                        fillMode: Image.PreserveAspectFit
-                        visible: shelfIcon.symbol === "" && status === Image.Ready
-                    }
-
-                    MaterialIconSymbol {
-                        anchors.centerIn: parent
-                        content: "notifications"
-                        iconSize: 12
-                        customColor: Colors.primaryContainerText
-                        visible: shelfIcon.symbol === "" && shelfImg.status !== Image.Ready
+                        size: Math.round(22 * shelfIcon.grow)
+                        radius: width / 2
+                        iconMargin: 4
+                        symbolSize: 13 * shelfIcon.grow
+                        appIcon: shelfIcon.modelData.appIcon ?? ""
+                        appName: shelfIcon.modelData.appName ?? ""
+                        symbol: shelfIcon.symbol
+                        fallbackSymbol: "notifications"
+                        symbolColor: Colors.primaryContainerText
                     }
                 }
             }

@@ -252,23 +252,17 @@ Item {
             radius: av.box / 2
             color: av.tile
 
-            Image {
-                id: appIcon
+            NotifAppIcon {
                 anchors.centerIn: parent
-                width: av.box * 0.62
-                height: width
-                source: (av.notif?.appIcon || av.notif?.appName) ? IconUtil.getIconPath(av.notif.appIcon || av.notif.appName, "") : ""
-                sourceSize: Qt.size(av.box * 2, av.box * 2)
-                fillMode: Image.PreserveAspectFit
-                visible: status === Image.Ready
-            }
-
-            MaterialIconSymbol {
-                anchors.centerIn: parent
-                visible: appIcon.status !== Image.Ready
-                content: av.notif?.isCritical ? "priority_high" : "notifications"
-                iconSize: av.box * 0.52
-                customColor: av.tileInk
+                size: Math.round(av.box * 0.62)
+                radius: size / 2
+                iconMargin: 0
+                symbolSize: av.box * 0.52
+                showBackground: false
+                appIcon: av.notif?.appIcon ?? ""
+                appName: av.notif?.appName ?? ""
+                fallbackSymbol: av.notif?.isCritical ? "priority_high" : "notifications"
+                symbolColor: av.tileInk
             }
         }
     }

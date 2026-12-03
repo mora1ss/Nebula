@@ -6,6 +6,7 @@ import qs.modules.utils
 import qs.modules.settings
 import qs.modules.customComponents
 import qs.modules.services
+import qs.modules.components.Notification
 
 Item {
     id: row
@@ -180,38 +181,18 @@ Item {
                     Layout.preferredHeight: 36
                     Layout.alignment: Qt.AlignTop
 
-                    Rectangle {
+                    NotifAppIcon {
                         anchors.fill: parent
                         visible: row.showIcon
+                        size: 36
                         radius: 18
-                        color: row.usesSymbol ? Colors.primaryContainer
-                                              : Qt.alpha(Colors.primary, 0.12)
-
-                        MaterialIconSymbol {
-                            anchors.centerIn: parent
-                            content: row.symbol
-                            iconSize: 19
-                            customColor: Colors.primaryContainerText
-                            visible: row.usesSymbol
-                        }
-
-                        Image {
-                            id: appIconImage
-                            anchors.fill: parent
-                            anchors.margins: 6
-                            source: row.usesSymbol ? "" : IconUtil.getIconPath(row.notifData?.appIcon || row.notifData?.appName || "")
-                            sourceSize: Qt.size(24, 24)
-                            fillMode: Image.PreserveAspectFit
-                            visible: !row.usesSymbol && status === Image.Ready
-                        }
-
-                        MaterialIconSymbol {
-                            anchors.centerIn: parent
-                            content: "notifications"
-                            iconSize: 17
-                            customColor: Colors.primaryContainerText
-                            visible: !row.usesSymbol && appIconImage.status !== Image.Ready
-                        }
+                        iconMargin: 6
+                        symbolSize: 19
+                        appIcon: row.notifData?.appIcon ?? ""
+                        appName: row.notifData?.appName ?? ""
+                        symbol: row.symbol
+                        fallbackSymbol: "notifications"
+                        symbolColor: Colors.primaryContainerText
                     }
 
                     Loader {

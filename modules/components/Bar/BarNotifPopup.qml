@@ -8,6 +8,7 @@ import qs.modules.services
 import qs.modules.customComponents
 import qs.modules.components.Osd
 import qs.modules.components.NotifKit
+import qs.modules.components.Notification
 
 Item {
     id: root
@@ -390,28 +391,18 @@ Item {
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignTop
 
-                        Image {
-                            id: appIcon
+                        NotifAppIcon {
                             anchors.fill: parent
-                            anchors.margins: 1
-                            source: IconUtil.getIconPath(pc.lead?.appIcon || pc.lead?.appName || "", "")
-                            sourceSize: Qt.size(72, 72)
-                            fillMode: Image.PreserveAspectFit
-                            visible: status === Image.Ready
-                        }
-
-                        Rectangle {
-                            anchors.fill: parent
-                            visible: appIcon.status !== Image.Ready
+                            size: 36
                             radius: 18
-                            color: pc.critical ? Qt.alpha(Colors.errorContainerText, 0.16) : Qt.alpha(Colors.primary, 0.14)
-
-                            MaterialIconSymbol {
-                                anchors.centerIn: parent
-                                content: pc.critical ? "priority_high" : "notifications"
-                                iconSize: 18
-                                customColor: pc.critical ? Colors.errorContainerText : Colors.primary
-                            }
+                            iconMargin: 1
+                            symbolSize: 18
+                            hideBackgroundWhenReady: true
+                            appIcon: pc.lead?.appIcon ?? ""
+                            appName: pc.lead?.appName ?? ""
+                            fallbackSymbol: pc.critical ? "priority_high" : "notifications"
+                            backgroundColor: pc.critical ? Qt.alpha(Colors.errorContainerText, 0.16) : Qt.alpha(Colors.primary, 0.14)
+                            symbolColor: pc.critical ? Colors.errorContainerText : Colors.primary
                         }
                     }
 

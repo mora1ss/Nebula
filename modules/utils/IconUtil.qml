@@ -91,25 +91,60 @@ Item {
     }
 
     function imageSource(src) {
-        const s = src ?? ""
-        return s.startsWith("image://icon//") ? "file://" + s.slice(13) : s
+        const s = (src ?? "").toString()
+        if (s.startsWith("image://icon//"))
+            return "file://" + s.slice(13)
+        return s
+    }
+
+    function normalizeIconInput(icon) {
+        const s = (icon ?? "").toString().trim()
+        if (s === "")
+            return ""
+        if (s.startsWith("image://icon//"))
+            return "file://" + s.slice(13)
+        return s
+    }
+
+    function resolveIconSource(icon, appName, fallback) {
+        const fb = (fallback === undefined || fallback === "") ? "application-x-executable" : fallback
+        const candidates = []
+        const push = v => {
+            const s = normalizeIconInput(v)
+            if (s !== "" && candidates.indexOf(s) === -1)
+                candidates.push(s)
+        }
+        push(icon)
+        push(appName)
+
+        for (let i = 0; i < candidates.length; i++) {
+            const c = candidates[i]
+            if (c.startsWith("file://") || c.startsWith("/") || c.startsWith("image://"))
+                return c
+            const lower = c.toLowerCase()
+            if (lower === "nebula" || lower === "nebula-settings" || lower.includes("nebula-settings"))
+                return Qt.resolvedUrl("../../assets/applications/nebula-settings.svg")
+            const mapped = getIconName(c)
+            if (mapped !== "") {
+                const p = themeIcon(mapped, "")
+                if (p !== "") return p
+            }
+            const direct = themeIcon(c, "")
+            if (direct !== "") return direct
+        }
+
+        const fbLower = fb.toLowerCase()
+        if (fbLower === "nebula" || fbLower === "nebula-settings" || fbLower.includes("nebula-settings"))
+            return Qt.resolvedUrl("../../assets/applications/nebula-settings.svg")
+        return themeIcon(fb, "image-missing")
     }
 
     function getIconPath(windowClass, fallback = "application-x-executable") {
-        const icon = (windowClass ?? "").toString()
-        if (icon.startsWith("file://") || icon.startsWith("/"))
-            return icon
-        const lower = icon.toLowerCase()
-        if (lower === "nebula" || lower === "nebula-settings" || lower.includes("nebula-settings"))
-            return Qt.resolvedUrl("../../assets/applications/nebula-settings.svg")
-        return themeIcon(getIconName(windowClass), fallback)
+        return resolveIconSource(windowClass, "", fallback)
     }
 
     function getDesktopIconPath(iconName, fallback = "application-x-executable") {
-        const icon = iconName ?? ""
-        if (icon.startsWith("file://") || icon.startsWith("/"))
-            return icon
-        return themeIcon(icon, fallback)
+        return resolveIconSource(iconName, "", fallback)
     }
 
     function getSystemIcon(iconName) {

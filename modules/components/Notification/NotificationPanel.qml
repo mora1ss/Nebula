@@ -240,12 +240,15 @@ Item {
                         anchors.topMargin: 12
                         spacing: 12
 
-                        Rectangle {
+                        NotifAppIcon {
                             id: iconRect
                             Layout.preferredWidth: 44
                             Layout.preferredHeight: 44
                             Layout.alignment: Qt.AlignTop
+                            size: 44
                             radius: 12
+                            iconMargin: 7
+                            symbolSize: 22
 
                             function resolveSymbol(appIcon, appName) {
                                 const ic = (appIcon || "").toLowerCase()
@@ -260,37 +263,11 @@ Item {
                                 return ""
                             }
 
-                            readonly property string symbol: iconRect.resolveSymbol(slot.notif?.appIcon, slot.notif?.appName)
-                            readonly property bool usesSymbol: iconRect.symbol !== ""
-
-                            color: iconRect.usesSymbol ? Colors.primaryContainer : Qt.alpha(Colors.primary, 0.12)
-
-                            MaterialIconSymbol {
-                                anchors.centerIn: parent
-                                content: iconRect.symbol
-                                iconSize: 22
-                                customColor: Colors.primaryContainerText
-                                visible: iconRect.usesSymbol
-                            }
-
-                            Image {
-                                id: panelIcon
-                                anchors.fill: parent
-                                anchors.margins: 7
-                                source: iconRect.usesSymbol ? "" : IconUtil.getIconPath(slot.notif?.appIcon || slot.notif?.appName || "")
-                                sourceSize.width: 88
-                                sourceSize.height: 88
-                                fillMode: Image.PreserveAspectFit
-                                visible: !iconRect.usesSymbol && status === Image.Ready
-                            }
-
-                            MaterialIconSymbol {
-                                anchors.centerIn: parent
-                                content: "notifications"
-                                iconSize: 20
-                                customColor: Colors.primaryContainerText
-                                visible: !iconRect.usesSymbol && panelIcon.status !== Image.Ready
-                            }
+                            appIcon: slot.notif?.appIcon ?? ""
+                            appName: slot.notif?.appName ?? ""
+                            symbol: resolveSymbol(slot.notif?.appIcon, slot.notif?.appName)
+                            fallbackSymbol: "notifications"
+                            symbolColor: Colors.primaryContainerText
                         }
 
                         ColumnLayout {

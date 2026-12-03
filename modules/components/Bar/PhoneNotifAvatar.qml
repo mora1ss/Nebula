@@ -37,7 +37,7 @@ Rectangle {
         id: pic
         anchors.fill: parent
         radius: root.size / 2
-        source: root.notif ? root.notif.icon : ""
+        source: IconUtil.normalizeIconInput(root.notif ? root.notif.icon : "")
         sourceSize: Qt.size(96, 96)
     }
 }

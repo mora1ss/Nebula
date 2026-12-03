@@ -58,33 +58,20 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 12
 
-        Rectangle {
+        NotifAppIcon {
             id: iconRect
             Layout.preferredWidth: root.iconBox
             Layout.preferredHeight: root.iconBox
             Layout.alignment: Qt.AlignTop
+            size: root.iconBox
             radius: root.iconBox * 0.28
-            readonly property string symbol: root.symbolFor(root.notif?.appIcon, root.notif?.appName)
-            color: iconRect.symbol !== "" ? Colors.primaryContainer : Qt.alpha(Colors.primary, 0.12)
-
-            MaterialIconSymbol {
-                anchors.centerIn: parent
-                content: iconRect.symbol !== "" ? iconRect.symbol : "notifications"
-                iconSize: Math.round(root.iconBox * 0.5)
-                customColor: Colors.primaryContainerText
-                visible: iconRect.symbol !== "" || appIcon.status !== Image.Ready
-            }
-
-            Image {
-                id: appIcon
-                anchors.fill: parent
-                anchors.margins: root.iconBox * 0.16
-                source: iconRect.symbol !== "" ? "" : IconUtil.getIconPath(root.notif?.appIcon || root.notif?.appName || "")
-                sourceSize.width: 88
-                sourceSize.height: 88
-                fillMode: Image.PreserveAspectFit
-                visible: iconRect.symbol === "" && status === Image.Ready
-            }
+            iconMargin: root.iconBox * 0.16
+            symbolSize: Math.round(root.iconBox * 0.5)
+            appIcon: root.notif?.appIcon ?? ""
+            appName: root.notif?.appName ?? ""
+            symbol: root.symbolFor(root.notif?.appIcon, root.notif?.appName)
+            fallbackSymbol: "notifications"
+            symbolColor: Colors.primaryContainerText
         }
 
         ColumnLayout {
