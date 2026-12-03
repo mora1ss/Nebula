@@ -14,7 +14,7 @@ BOLD='\033[1m'; DIM='\033[2m'; RESET='\033[0m'
 RULE='──────────────────────────────────────────────────────────────'
 
 STEP_N=0
-TOTAL_STEPS=23
+TOTAL_STEPS=22
 WARNINGS=()
 START_TS=$SECONDS
 
@@ -437,6 +437,22 @@ if [[ -f "$HYPR_DIR/hyprland.conf" && ! -f "$HYPR_DIR/hyprland.lua" ]]; then
 fi
 echo ""
 
+# ── AUR helper (before TUI/steps to avoid sudo prompt being hidden) ───────────
+AUR_HELPER=""
+for h in yay paru; do has "$h" && { AUR_HELPER="$h"; break; }; done
+
+if [[ -z "$AUR_HELPER" ]]; then
+  echo -e "\n  ${YELLOW}▲${RESET} No AUR helper found — installing yay-bin..."
+  has git || sudo pacman -S --needed --noconfirm git
+  sudo pacman -S --needed --noconfirm base-devel
+  tmpdir=$(mktemp -d)
+  git clone https://aur.archlinux.org/yay-bin.git "$tmpdir/yay-bin"
+  (cd "$tmpdir/yay-bin" && makepkg -si --noconfirm)
+  rm -rf "$tmpdir"
+  AUR_HELPER="yay"
+fi
+echo -e "  ${GREEN}✓${RESET} AUR helper: $AUR_HELPER"
+
 # ── offer backup ──────────────────────────────────────────────────────────────
 step "Backup (optional)"
 bk=n
@@ -474,22 +490,6 @@ if ! $SKIP_SYSUPDATE; then
     v sudo pacman -Syu --noconfirm
   fi
 fi
-
-# ── AUR helper ────────────────────────────────────────────────────────────────
-step "AUR helper"
-AUR_HELPER=""
-for h in yay paru; do has "$h" && { AUR_HELPER="$h"; break; }; done
-
-if [[ -z "$AUR_HELPER" ]]; then
-  warn "No AUR helper found — installing yay-bin..."
-  v sudo pacman -S --needed --noconfirm base-devel
-  tmpdir=$(mktemp -d)
-  v git clone https://aur.archlinux.org/yay-bin.git "$tmpdir/yay-bin"
-  (cd "$tmpdir/yay-bin" && x makepkg -si --noconfirm)
-  rm -rf "$tmpdir"
-  AUR_HELPER="yay"
-fi
-ok "AUR helper: $AUR_HELPER"
 
 # ── clone / update repo ───────────────────────────────────────────────────────
 step "Nebula source"
