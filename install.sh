@@ -328,9 +328,9 @@ x() {
     _ui_log "[fail] $* (exit $status)"
     if $VISUAL_ACTIVE; then
       [[ ${#UI_STATUS[@]} -gt 0 ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="fail"
-      UI_LAST_MSG="✗ falhou: $*"
+      UI_LAST_MSG="✗ failed: $*"
       ui_draw
-      printf '\n\033[0m\033[31m  ✗ falhou\033[0m  \033[33m%s\033[0m\n' "$*" >"$UI_TTY"
+      printf '\n\033[0m\033[31m  ✗ failed\033[0m  \033[33m%s\033[0m\n' "$*" >"$UI_TTY"
       printf '\033[2m  [r] retry    [i] ignore    [e] exit\033[0m\n' >"$UI_TTY"
       printf '  ❯ ' >"$UI_TTY"
       local p=""
@@ -338,7 +338,7 @@ x() {
       case $p in
         r|R|"")
           [[ ${#UI_STATUS[@]} -gt 0 ]] && UI_STATUS[$((${#UI_STATUS[@]} - 1))]="run"
-          UI_LAST_MSG="a repetir: $*"
+          UI_LAST_MSG="retrying: $*"
           ui_draw
           _x_exec "$@" && status=0 || status=$?
           ;;
@@ -1106,7 +1106,7 @@ echo -e "  ${YELLOW}Nebula needs Hyprland 0.56+ with a Lua config.${RESET} ${DIM
 echo ""
 
 if [[ -n "$LOG_FILE" ]]; then
-  echo -e "  ${DIM}log completo: ${CYAN}$LOG_FILE${RESET}"
+  echo -e "  ${DIM}full log: ${CYAN}$LOG_FILE${RESET}"
   echo ""
 fi
 
