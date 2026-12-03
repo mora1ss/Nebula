@@ -437,22 +437,6 @@ if [[ -f "$HYPR_DIR/hyprland.conf" && ! -f "$HYPR_DIR/hyprland.lua" ]]; then
 fi
 echo ""
 
-# ── AUR helper (before TUI/steps to avoid sudo prompt being hidden) ───────────
-AUR_HELPER=""
-for h in yay paru; do has "$h" && { AUR_HELPER="$h"; break; }; done
-
-if [[ -z "$AUR_HELPER" ]]; then
-  echo -e "\n  ${YELLOW}▲${RESET} No AUR helper found — installing yay-bin..."
-  has git || sudo pacman -S --needed --noconfirm git
-  sudo pacman -S --needed --noconfirm base-devel
-  tmpdir=$(mktemp -d)
-  git clone https://aur.archlinux.org/yay-bin.git "$tmpdir/yay-bin"
-  (cd "$tmpdir/yay-bin" && makepkg -si --noconfirm)
-  rm -rf "$tmpdir"
-  AUR_HELPER="yay"
-fi
-echo -e "  ${GREEN}✓${RESET} AUR helper: $AUR_HELPER"
-
 # ── offer backup ──────────────────────────────────────────────────────────────
 step "Backup (optional)"
 bk=n
@@ -470,6 +454,29 @@ case $bk in
     ;;
   *) info "Skipping backup" ;;
 esac
+
+# ── AUR helper (after backup, before TUI/! flow) ──────────────────────────────
+AUR_HELPER=""
+for h in yay paru; do has "$h" && { AUR_HELPER="$h"; break; }; done
+
+if [[ -z "$AUR_HELPER" ]]; then
+  if $ask; then
+    echo -e "  ${YELLOW}▲${RESET} Nenhum AUR helper detectado. Deseja instalar yay-bin? (necessário para continuar) [Y/n]"
+    read -rp "   ❯ " aur_choice
+    case "${aur_choice,,}" in
+      n|no) die "Instalação cancelada." ;;
+    esac
+  fi
+  info "Installing yay-bin..."
+  has git || sudo pacman -S --needed --noconfirm git
+  sudo pacman -S --needed --noconfirm base-devel
+  tmpdir=$(mktemp -d)
+  git clone https://aur.archlinux.org/yay-bin.git "$tmpdir/yay-bin"
+  (cd "$tmpdir/yay-bin" && makepkg -si --noconfirm)
+  rm -rf "$tmpdir"
+  AUR_HELPER="yay"
+fi
+ok "AUR helper: $AUR_HELPER"
 
 # ── base tools ────────────────────────────────────────────────────────────────
 step "Base tools"
