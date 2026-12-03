@@ -157,7 +157,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: host.groupPage
-        content: "Group"
+        content: I18n.t("bar.bar_edit_drawer_group.content_group", "Group")
         size: 13
         customColor: Colors.primary
     }
@@ -172,7 +172,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 4
                 visible: host.groupPage
-                content: "Items in this group"
+                content: I18n.t("bar.bar_edit_drawer_group.content_items_in_this_group", "Items in this group")
                 size: 13
                 customColor: Colors.primary
             }
@@ -206,7 +206,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: host.groupPage && host.groupMembers.length === 0
                 wrapMode: Text.WordWrap
-                content: "Empty. Add items below, then give the group a tint."
+                content: I18n.t("bar.bar_edit_drawer_group.content_empty_add_items_below_then_give_the_grou", "Empty. Add items below, then give the group a tint.")
                 size: 12
                 customColor: Colors.outline
             }
@@ -217,7 +217,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 4
                 visible: host.groupPage
-                content: "Add"
+                content: I18n.t("bar.bar_edit_drawer_group.content_add", "Add")
                 size: 13
                 customColor: Colors.primary
             }

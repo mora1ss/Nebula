@@ -20,10 +20,10 @@ Item {
     readonly property real remaining: Math.max(0, ServiceMusic.trackLength - (ServiceMusic.activePlayer?.position ?? 0))
 
     readonly property var rings: [
-                            { label: "CPU", value: ServiceSystemInfo.cpuUsage },
-                            { label: "Memory", value: ServiceSystemInfo.memUsage },
-                            { label: "Disk", value: ServiceSystemInfo.diskUsage },
-                            { label: "Battery", value: root.battery }
+                            { label: I18n.t("bar.dash_stage.label_cpu", "CPU"), value: ServiceSystemInfo.cpuUsage },
+                            { label: I18n.t("bar.dash_stage.label_memory", "Memory"), value: ServiceSystemInfo.memUsage },
+                            { label: I18n.t("bar.dash_stage.label_disk", "Disk"), value: ServiceSystemInfo.diskUsage },
+                            { label: I18n.t("bar.dash_stage.label_battery", "Battery"), value: root.battery }
                         ]
 
     implicitWidth: 980
@@ -137,7 +137,7 @@ Item {
 
                 CustomText {
                     Layout.topMargin: 12
-                    content: "Played earlier"
+                    content: I18n.t("bar.dash_stage.content_played_earlier", "Played earlier")
                     size: 13
                     weight: 600
                     customColor: Colors.surfaceVariantText
@@ -215,7 +215,7 @@ Item {
                     CustomText {
                         visible: root.history.length === 0
                         Layout.fillWidth: true
-                        content: "Songs you play show up here"
+                        content: I18n.t("bar.dash_stage.content_songs_you_play_show_up_here", "Songs you play show up here")
                         size: 13
                         weight: 500
                         customColor: Colors.outline
@@ -263,7 +263,7 @@ Item {
                             CustomText {
                                 id: upText
                                 anchors.centerIn: parent
-                                content: "Up " + ServiceProfile.uptimeText
+                                content: I18n.t("bar.dash_stage.content_up", "Up ") + ServiceProfile.uptimeText
                                 size: 12
                                 weight: 700
                                 customColor: Colors.tertiaryContainerText
@@ -309,7 +309,7 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "High " + root.wx.hi + ", low " + root.wx.lo + (root.wx.sunset ? ", sunset " + root.wx.sunset : "")
+                            content: I18n.t("bar.dash_stage.content_high", "High ") + root.wx.hi + ", low " + root.wx.lo + (root.wx.sunset ? ", sunset " + root.wx.sunset : "")
                             size: 12
                             weight: 500
                             customColor: Colors.surfaceVariantText

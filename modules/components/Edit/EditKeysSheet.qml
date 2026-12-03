@@ -17,45 +17,45 @@ Item {
     visible: sheet.openT > 0.01
 
     readonly property var groups: sheet.desktop ? [
-        { title: "Select", rows: [
-            { keys: ["Tab", "⇧ Tab"], text: "Next / previous widget" },
-            { keys: ["←", "↑", "→", "↓"], text: "Nearest widget that way" },
-            { keys: ["1", "2"], text: "Edges / Desktop" }
+        { title: I18n.t("edit.edit_keys_sheet.title_select", "Select"), rows: [
+            { keys: ["Tab", "⇧ Tab"], text: I18n.t("edit.edit_keys_sheet.text_next_previous_widget", "Next / previous widget") },
+            { keys: ["←", "↑", "→", "↓"], text: I18n.t("edit.edit_keys_sheet.text_nearest_widget_that_way", "Nearest widget that way") },
+            { keys: ["1", "2"], text: I18n.t("edit.edit_keys_sheet.text_edges_desktop", "Edges / Desktop") }
         ] },
-        { title: "Change", rows: [
-            { keys: ["Alt", "arrows"], text: "Move one cell" },
-            { keys: ["Enter"], text: "Options" },
-            { keys: ["Del"], text: "Remove (undo brings it back)" },
-            { keys: ["L"], text: "Lock or unlock" },
-            { keys: ["T"], text: "Turn portrait or landscape" },
-            { keys: ["A"], text: "Add sheet" }
+        { title: I18n.t("edit.edit_keys_sheet.title_change", "Change"), rows: [
+            { keys: ["Alt", "arrows"], text: I18n.t("edit.edit_keys_sheet.text_move_one_cell", "Move one cell") },
+            { keys: ["Enter"], text: I18n.t("edit.edit_keys_sheet.text_options", "Options") },
+            { keys: ["Del"], text: I18n.t("edit.edit_keys_sheet.text_remove_undo_brings_it_back", "Remove (undo brings it back)") },
+            { keys: ["L"], text: I18n.t("edit.edit_keys_sheet.text_lock_or_unlock", "Lock or unlock") },
+            { keys: ["T"], text: I18n.t("edit.edit_keys_sheet.text_turn_portrait_or_landscape", "Turn portrait or landscape") },
+            { keys: ["A"], text: I18n.t("edit.edit_keys_sheet.text_add_sheet", "Add sheet") }
         ] },
-        { title: "Session", rows: [
-            { keys: ["Ctrl", "Z"], text: "Undo · with ⇧ redo" },
-            { keys: ["Space"], text: "Hold to peek" },
-            { keys: ["Esc"], text: "Close card → deselect → leave" },
-            { keys: ["Ctrl", "S"], text: "Done" }
+        { title: I18n.t("edit.edit_keys_sheet.title_session", "Session"), rows: [
+            { keys: ["Ctrl", "Z"], text: I18n.t("edit.edit_keys_sheet.text_undo_with_redo", "Undo · with ⇧ redo") },
+            { keys: ["Space"], text: I18n.t("edit.edit_keys_sheet.text_hold_to_peek", "Hold to peek") },
+            { keys: ["Esc"], text: I18n.t("edit.edit_keys_sheet.text_close_card_deselect_leave", "Close card → deselect → leave") },
+            { keys: ["Ctrl", "S"], text: I18n.t("edit.edit_keys_sheet.text_done", "Done") }
         ] }
     ] : [
-        { title: "Select", rows: [
-            { keys: ["Tab", "⇧ Tab"], text: "Next / previous part" },
-            { keys: ["arrows"], text: "Along the edge" },
-            { keys: ["Backspace"], text: "Up a level: part → block → edge" },
-            { keys: ["1", "2"], text: "Edges / Desktop" }
+        { title: I18n.t("edit.edit_keys_sheet.title_select_2", "Select"), rows: [
+            { keys: ["Tab", "⇧ Tab"], text: I18n.t("edit.edit_keys_sheet.text_next_previous_part", "Next / previous part") },
+            { keys: ["arrows"], text: I18n.t("edit.edit_keys_sheet.text_along_the_edge", "Along the edge") },
+            { keys: ["Backspace"], text: I18n.t("edit.edit_keys_sheet.text_up_a_level_part_block_edge", "Up a level: part → block → edge") },
+            { keys: ["1", "2"], text: I18n.t("edit.edit_keys_sheet.text_edges_desktop_2", "Edges / Desktop") }
         ] },
-        { title: "Change", rows: [
-            { keys: ["Alt", "arrows"], text: "Move within the block" },
-            { keys: ["Alt", "⇧", "arrows"], text: "Move to the next block" },
-            { keys: ["Enter"], text: "Open its settings" },
-            { keys: ["Del"], text: "Remove (undo brings it back)" },
-            { keys: ["A"], text: "Add sheet" }
+        { title: I18n.t("edit.edit_keys_sheet.title_change_2", "Change"), rows: [
+            { keys: ["Alt", "arrows"], text: I18n.t("edit.edit_keys_sheet.text_move_within_the_block", "Move within the block") },
+            { keys: ["Alt", "⇧", "arrows"], text: I18n.t("edit.edit_keys_sheet.text_move_to_the_next_block", "Move to the next block") },
+            { keys: ["Enter"], text: I18n.t("edit.edit_keys_sheet.text_open_its_settings", "Open its settings") },
+            { keys: ["Del"], text: I18n.t("edit.edit_keys_sheet.text_remove_undo_brings_it_back_2", "Remove (undo brings it back)") },
+            { keys: ["A"], text: I18n.t("edit.edit_keys_sheet.text_add_sheet_2", "Add sheet") }
         ] },
-        { title: "Session", rows: [
-            { keys: ["Ctrl", "Z"], text: "Undo · with ⇧ redo" },
-            { keys: ["Space"], text: "Hold to peek" },
-            { keys: ["Alt"], text: "Hold to see every gap" },
-            { keys: ["Esc"], text: "Close card → deselect → leave" },
-            { keys: ["Ctrl", "S"], text: "Done" }
+        { title: I18n.t("edit.edit_keys_sheet.title_session_2", "Session"), rows: [
+            { keys: ["Ctrl", "Z"], text: I18n.t("edit.edit_keys_sheet.text_undo_with_redo_2", "Undo · with ⇧ redo") },
+            { keys: ["Space"], text: I18n.t("edit.edit_keys_sheet.text_hold_to_peek_2", "Hold to peek") },
+            { keys: ["Alt"], text: I18n.t("edit.edit_keys_sheet.text_hold_to_see_every_gap", "Hold to see every gap") },
+            { keys: ["Esc"], text: I18n.t("edit.edit_keys_sheet.text_close_card_deselect_leave_2", "Close card → deselect → leave") },
+            { keys: ["Ctrl", "S"], text: I18n.t("edit.edit_keys_sheet.text_done_2", "Done") }
         ] }
     ]
 
@@ -101,12 +101,12 @@ Item {
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Keys in edit mode"
+                    content: I18n.t("edit.edit_keys_sheet.content_keys_in_edit_mode", "Keys in edit mode")
                     size: 18
                     weight: 600
                 }
                 CustomText {
-                    content: "? toggles this"
+                    content: I18n.t("edit.edit_keys_sheet.content_toggles_this", "? toggles this")
                     size: 12
                     customColor: Colors.outline
                 }

@@ -9,13 +9,13 @@ WelcomeTile {
     id: tile
 
     icon: "monitor"
-    title: "DISPLAYS"
+    title: I18n.t("welcome.tile_displays.title_displays", "DISPLAYS")
 
     readonly property string primary: SettingsConfig.general.primaryMonitor ?? ""
 
     CustomText {
         Layout.fillWidth: true
-        content: "The primary screen carries the full bar and the widget canvas."
+        content: I18n.t("welcome.tile_displays.content_the_primary_screen_carries_the_full_bar", "The primary screen carries the full bar and the widget canvas.")
         size: 12
         customColor: Colors.outline
         wrapMode: Text.WordWrap
@@ -52,7 +52,7 @@ WelcomeTile {
 
         CustomText {
             Layout.fillWidth: true
-            content: "Split workspaces per monitor"
+            content: I18n.t("welcome.tile_displays.content_split_workspaces_per_monitor", "Split workspaces per monitor")
             size: 12
         }
     }

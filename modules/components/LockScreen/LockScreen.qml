@@ -189,7 +189,7 @@ Scope {
 
     GlobalShortcut {
         name: "lock"
-        description: "Lock the screen"
+        description: I18n.t("lock_screen.lock_screen.description_lock_the_screen", "Lock the screen")
 
         onPressed: root.requestLock()
     }

@@ -151,7 +151,7 @@ Item {
         Behavior on color { EffectsColorAnim {} }
         CustomText {
             anchors.centerIn: parent
-            content: "Today"
+            content: I18n.t("bar.calendar_panel_alt.content_today", "Today")
             size: 12
             weight: 700
             customColor: tdArea.containsMouse || root.onToday ? Colors.primaryText : Colors.surfaceText
@@ -396,7 +396,7 @@ Item {
                     CustomText {
                         visible: sheet.items.length === 0
                         Layout.topMargin: 2
-                        content: "Nothing planned"
+                        content: I18n.t("bar.calendar_panel_alt.content_nothing_planned", "Nothing planned")
                         size: 12
                         customColor: Colors.outline
                     }
@@ -446,7 +446,7 @@ Item {
                         CustomText {
                             Layout.preferredHeight: 20
                             Layout.alignment: Qt.AlignHCenter
-                            content: "W"
+                            content: I18n.t("bar.calendar_panel_alt.content_w", "W")
                             size: 11
                             weight: 600
                             customColor: Colors.outline
@@ -507,7 +507,7 @@ Item {
                 CustomText {
                     Layout.fillWidth: true
                     textFormat: Text.StyledText
-                    content: "Week <b>" + root.isoWeek(root.todayDate) + "</b>, " + parent.nEvents + " event" + (parent.nEvents === 1 ? "" : "s")
+                    content: I18n.t("bar.calendar_panel_alt.content_week_b", "Week <b>") + root.isoWeek(root.todayDate) + "</b>, " + parent.nEvents + " event" + (parent.nEvents === 1 ? "" : "s")
                              + (parent.nHolidays > 0 ? ", " + parent.nHolidays + " holiday" + (parent.nHolidays === 1 ? "" : "s") : "") + " this week"
                     size: 11
                     customColor: Colors.surfaceVariantText

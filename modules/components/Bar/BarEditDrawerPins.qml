@@ -17,7 +17,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Pinned apps"
+        content: I18n.t("bar.bar_edit_drawer_pins.content_pinned_apps", "Pinned apps")
         size: 13
         customColor: Colors.primary
     }
@@ -39,10 +39,10 @@ ColumnLayout {
                 readonly property var results: pinSection.query.trim().length === 0 ? []
                     : ServiceApps.fuzzyQuery(pinSection.query.trim()).slice(0, 8)
 
-                CustomText { content: "Pinned apps"; size: 13; customColor: Colors.primary }
+                CustomText { content: I18n.t("bar.bar_edit_drawer_pins.content_pinned_apps_2", "Pinned apps"); size: 13; customColor: Colors.primary }
 
                 CustomText {
-                    content: "Drag icons in the dock to reorder them, or onto this card to unpin."
+                    content: I18n.t("bar.bar_edit_drawer_pins.content_drag_icons_in_the_dock_to_reorder_them_o", "Drag icons in the dock to reorder them, or onto this card to unpin.")
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     size: 12
@@ -95,7 +95,7 @@ ColumnLayout {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: pinInput.text === ""
-                            content: "Search apps to pin"
+                            content: I18n.t("bar.bar_edit_drawer_pins.content_search_apps_to_pin", "Search apps to pin")
                             size: 13
                             customColor: Colors.outline
                         }

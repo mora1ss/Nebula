@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
 import qs.modules.services
+import qs.modules.settings
 import "../../MatrialShapes/" as MaterialShapes
 import "../../MatrialShapes/material-shapes.js" as MatrialSHapeFn
 
@@ -130,7 +131,7 @@ ColumnLayout {
 
         CustomText {
             anchors.centerIn: parent
-            content: "Today"
+            content: I18n.t("bar.calander.content_today", "Today")
             size: 12
             weight: 700
             customColor: todayHov.containsMouse || root.onToday ? Colors.primaryText

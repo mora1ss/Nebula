@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -76,7 +77,7 @@ Item {
                 onClicked: ServiceTools.stopRecording()
             }
 
-            CustomToolTip { content: "Click to stop recording"; visible: recHov.containsMouse }
+            CustomToolTip { content: I18n.t("bar.bar_item_rec.content_click_to_stop_recording", "Click to stop recording"); visible: recHov.containsMouse }
         }
     }
 }

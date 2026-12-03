@@ -40,10 +40,10 @@ Rectangle {
         ? ServiceCliphist.getEntryText(container.activeEntry).trim().replace(/^https?:\/\//, "").split("/")[0] : ""
 
     readonly property var filters: [
-        { value: "all",   label: "All " + container.counts.all },
-        { value: "text",  label: "Text " + container.counts.text },
-        { value: "image", label: "Images " + container.counts.image },
-        { value: "link",  label: "Links " + container.counts.link }
+        { value: "all",   label: I18n.t("clipboard.clipboard_content.label_all", "All ") + container.counts.all },
+        { value: "text",  label: I18n.t("clipboard.clipboard_content.label_text", "Text ") + container.counts.text },
+        { value: "image", label: I18n.t("clipboard.clipboard_content.label_images", "Images ") + container.counts.image },
+        { value: "link",  label: I18n.t("clipboard.clipboard_content.label_links", "Links ") + container.counts.link }
     ]
 
     function select(i) {
@@ -159,7 +159,7 @@ Rectangle {
                             CustomText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: searchInput.text.length === 0
-                                content: "Search clipboard"
+                                content: I18n.t("clipboard.clipboard_content.content_search_clipboard", "Search clipboard")
                                 size: 14
                                 customColor: Colors.outline
                             }
@@ -266,7 +266,7 @@ Rectangle {
                         onClicked: ServiceCliphist.refresh()
                     }
 
-                    CustomToolTip { visible: refreshArea.containsMouse; content: "Refresh" }
+                    CustomToolTip { visible: refreshArea.containsMouse; content: I18n.t("clipboard.clipboard_content.content_refresh", "Refresh") }
                 }
 
                 Rectangle {
@@ -292,7 +292,7 @@ Rectangle {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: container.confirmWipe
-                            content: "Clear all history"
+                            content: I18n.t("clipboard.clipboard_content.content_clear_all_history", "Clear all history")
                             size: 12
                             weight: 700
                             customColor: Colors.errorText
@@ -316,7 +316,7 @@ Rectangle {
                         }
                     }
 
-                    CustomToolTip { visible: wipeArea.containsMouse && !container.confirmWipe; content: "Clear all" }
+                    CustomToolTip { visible: wipeArea.containsMouse && !container.confirmWipe; content: I18n.t("clipboard.clipboard_content.content_clear_all", "Clear all") }
                 }
             }
         }
@@ -601,7 +601,7 @@ Rectangle {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "Enter copies, Delete removes, Tab switches filter"
+                            content: I18n.t("clipboard.clipboard_content.content_enter_copies_delete_removes_tab_switches", "Enter copies, Delete removes, Tab switches filter")
                             size: 11
                             customColor: Colors.outline
                             elide: Text.ElideRight
@@ -609,19 +609,19 @@ Rectangle {
                         M3Button {
                             variant: "text"
                             icon: "delete"
-                            label: "Delete"
+                            label: I18n.t("clipboard.clipboard_content.label_delete", "Delete")
                             onClicked: container.deleteActive()
                         }
                         M3Button {
                             visible: container.activeKind === "link"
                             variant: "tonal"
                             icon: "open_in_new"
-                            label: "Open"
+                            label: I18n.t("clipboard.clipboard_content.label_open", "Open")
                             onClicked: Qt.openUrlExternally(ServiceCliphist.getEntryText(container.activeEntry).trim())
                         }
                         M3Button {
                             icon: "content_copy"
-                            label: "Copy"
+                            label: I18n.t("clipboard.clipboard_content.label_copy", "Copy")
                             onClicked: container.copyActive()
                         }
                     }
@@ -630,7 +630,7 @@ Rectangle {
                 CustomText {
                     anchors.centerIn: parent
                     visible: container.activeEntry === ""
-                    content: "Select an entry to preview it"
+                    content: I18n.t("clipboard.clipboard_content.content_select_an_entry_to_preview_it", "Select an entry to preview it")
                     size: 13
                     customColor: Colors.outline
                 }

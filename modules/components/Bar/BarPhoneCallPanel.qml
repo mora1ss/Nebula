@@ -203,7 +203,7 @@ Item {
             }
 
             CustomText {
-                content: "Text back instead"
+                content: I18n.t("bar.bar_phone_call_panel.content_text_back_instead", "Text back instead")
                 size: 13
                 weight: 600
                 customColor: Colors.surfaceVariantText
@@ -241,7 +241,7 @@ Item {
                 visible: root.missed.length > 0
                 size: "xsmall"
                 variant: "tonal"
-                label: "Clear all"
+                label: I18n.t("bar.bar_phone_call_panel.label_clear_all", "Clear all")
                 onClicked: ServicePhone.clearMissed()
             }
         }

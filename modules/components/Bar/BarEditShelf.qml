@@ -95,7 +95,7 @@ EditKit.Card {
 
             CustomText {
                 Layout.fillWidth: true
-                content: "drag onto any edge · + drops it after your selection"
+                content: I18n.t("bar.bar_edit_shelf.content_drag_onto_any_edge_drops_it_after_your_s", "drag onto any edge · + drops it after your selection")
                 size: 12
                 weight: 400
                 customColor: Colors.outline
@@ -139,7 +139,7 @@ EditKit.Card {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: partSearch.text === "" && !partSearch.activeFocus
-                            content: "Search parts, widgets and tiles"
+                            content: I18n.t("bar.bar_edit_shelf.content_search_parts_widgets_and_tiles", "Search parts, widgets and tiles")
                             size: 13
                             customColor: Colors.outline
                         }
@@ -408,7 +408,7 @@ EditKit.Card {
 
         CustomText {
             Layout.alignment: Qt.AlignHCenter
-            content: "Release to remove " + (shelf.host.editor ? shelf.host.editor.label : "")
+            content: I18n.t("bar.bar_edit_shelf.content_release_to_remove", "Release to remove ") + (shelf.host.editor ? shelf.host.editor.label : "")
             size: 15
             weight: 600
         }

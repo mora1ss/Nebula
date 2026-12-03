@@ -39,7 +39,7 @@ Scope {
 
     GlobalShortcut {
         name: "cheatsheet"
-        description: "Toggle the keybinding cheat sheet"
+        description: I18n.t("cheat_sheet.cheat_sheet.description_toggle_the_keybinding_cheat_sheet", "Toggle the keybinding cheat sheet")
         onPressed: GlobalStates.cheatSheetOpen = !GlobalStates.cheatSheetOpen
     }
 
@@ -133,7 +133,7 @@ Scope {
 
                         ColumnLayout {
                             spacing: -2
-                            CustomText { content: "Keybindings"; size: 19; weight: 700 }
+                            CustomText { content: I18n.t("cheat_sheet.cheat_sheet.content_keybindings", "Keybindings"); size: 19; weight: 700 }
                             CustomText {
                                 content: ServiceKeybinds.bindCount + " shortcuts"
                                 size: 12
@@ -143,7 +143,7 @@ Scope {
 
                         Item { Layout.fillWidth: true }
 
-                        KeyCap { text: "ESC" }
+                        KeyCap { text: I18n.t("cheat_sheet.cheat_sheet.text_esc", "ESC") }
                     }
 
                     Rectangle {
@@ -272,7 +272,7 @@ Scope {
                         }
                         CustomText {
                             Layout.alignment: Qt.AlignHCenter
-                            content: "No keybindings found"
+                            content: I18n.t("cheat_sheet.cheat_sheet.content_no_keybindings_found", "No keybindings found")
                             size: 14
                             customColor: Colors.outline
                         }

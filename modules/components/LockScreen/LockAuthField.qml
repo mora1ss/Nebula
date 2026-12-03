@@ -33,7 +33,7 @@ ColumnLayout {
     property color onAccent: Colors.primaryText
     property real submitRadius: -1
     property bool showLockIcon: true
-    property string placeholder: "Enter password"
+    property string placeholder: I18n.t("lock_screen.lock_auth_field.placeholder_enter_password", "Enter password")
     property color placeholderColor: Colors.outline
     property string placeholderFamily: ""
     property int placeholderSize: 20
@@ -186,7 +186,7 @@ ColumnLayout {
                                 customColor: Colors.tertiary
                             }
                             CustomText {
-                                content: "Caps"
+                                content: I18n.t("lock_screen.lock_auth_field.content_caps", "Caps")
                                 size: 11
                                 weight: 700
                                 customColor: Colors.tertiary
@@ -366,7 +366,7 @@ ColumnLayout {
                             customColor: Colors.tertiary
                         }
                         CustomText {
-                            content: "Caps"
+                            content: I18n.t("lock_screen.lock_auth_field.content_caps_2", "Caps")
                             size: 11; weight: 700
                             customColor: Colors.tertiary
                         }

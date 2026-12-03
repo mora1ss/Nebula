@@ -14,7 +14,7 @@ QtObject {
     readonly property var today: root.days[0] ?? null
 
     readonly property string temp: root.ok ? ServiceWeather.temperature : "--"
-    readonly property string desc: root.ok ? ServiceWeather.description : "No weather"
+    readonly property string desc: root.ok ? ServiceWeather.description: I18n.t("bar.dash_weather.description_no_weather", "No weather")
     readonly property string icon: root.on ? ServiceWeather.getWeatherIcon(ServiceWeather.weatherCode, root.night).icon : "cloud_off"
     readonly property string hi: root.today ? (root.metric ? root.today.maxtempC : root.today.maxtempF) + "°" : "--"
     readonly property string lo: root.today ? (root.metric ? root.today.mintempC : root.today.mintempF) + "°" : "--"

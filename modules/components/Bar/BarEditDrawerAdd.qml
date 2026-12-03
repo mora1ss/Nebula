@@ -118,7 +118,7 @@ ColumnLayout {
     CustomText {
         Layout.fillWidth: true
         visible: BarLayout.hiddenItems.length === 0
-        content: "Every item is already on the bar or dock."
+        content: I18n.t("bar.bar_edit_drawer_add.content_every_item_is_already_on_the_bar_or_dock", "Every item is already on the bar or dock.")
         size: 13
         customColor: Colors.outline
     }
@@ -127,7 +127,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 2
         wrapMode: Text.WordWrap
-        content: "Drag an item onto the bar or dock. Click one that is already there to change its options."
+        content: I18n.t("bar.bar_edit_drawer_add.content_drag_an_item_onto_the_bar_or_dock_click", "Drag an item onto the bar or dock. Click one that is already there to change its options.")
         size: 12
         customColor: Colors.outline
     }

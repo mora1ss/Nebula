@@ -18,7 +18,7 @@ WidgetHost {
     ClockParts { id: t }
 
     optionsComponent: Component {
-        ClockOptions { rows: [{ key: "clockAlignLeft", label: "Align left", sub: "Hug the left edge instead of the right", def: false }] }
+        ClockOptions { rows: [{ key: "clockAlignLeft", label: I18n.t("widgets.clock_stack.label_align_left", "Align left"), sub: "Hug the left edge instead of the right", def: false }] }
     }
 
     component Row2: MotionEnter {

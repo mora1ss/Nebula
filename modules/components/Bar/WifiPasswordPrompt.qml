@@ -167,7 +167,7 @@ PanelWindow {
                         anchors.rightMargin: 16
                         background: null
                         padding: 0
-                        placeholderText: "Network name"
+                        placeholderText: I18n.t("bar.wifi_password_prompt.placeholderText_network_name", "Network name")
                         placeholderTextColor: Colors.outline
                         font.pixelSize: 15
                         font.weight: 600
@@ -248,7 +248,7 @@ PanelWindow {
                         CustomText {
                             id: cancelLabel
                             anchors.centerIn: parent
-                            content: "Cancel"
+                            content: I18n.t("bar.wifi_password_prompt.content_cancel", "Cancel")
                             size: 13
                             weight: 700
                             customColor: Colors.primary

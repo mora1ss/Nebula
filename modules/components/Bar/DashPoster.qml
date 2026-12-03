@@ -23,9 +23,9 @@ Item {
         { icon: ServiceUPower.isCharging ? "battery_charging_full" : "battery_full", tint: Colors.primary,
           text: ServiceUPower.isCharging ? "Charging, " + Math.round(root.battery * 100) + "%"
               : root.battery >= 0.99 ? "Battery full and plugged in" : "Battery at " + Math.round(root.battery * 100) + "%" },
-        { icon: "schedule", tint: Colors.primary, text: "Up for " + ServiceProfile.uptimeText },
+        { icon: "schedule", tint: Colors.primary, text: I18n.t("bar.dash_poster.text_up_for", "Up for ") + ServiceProfile.uptimeText },
         { icon: "memory", tint: Colors.primary,
-          text: "CPU at " + Math.round(ServiceSystemInfo.cpuUsage * 100) + "%, " + ServiceSystemInfo.memUsedGb.toFixed(1) + " of "
+          text: I18n.t("bar.dash_poster.text_cpu_at", "CPU at ") + Math.round(ServiceSystemInfo.cpuUsage * 100) + "%, " + ServiceSystemInfo.memUsedGb.toFixed(1) + " of "
               + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB memory in use" }
     ]
 
@@ -146,7 +146,7 @@ Item {
                     }
 
                     Repeater {
-                        model: [{ icon: "power_settings_new", label: "Power", act: "power" }]
+                        model: [{ icon: "power_settings_new", label: I18n.t("bar.dash_poster.label_power", "Power"), act: "power" }]
 
                         M3IconButton {
                             required property var modelData

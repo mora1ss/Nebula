@@ -149,7 +149,7 @@ Scope {
                         M3Button {
                             variant: "tonal"
                             icon: "open_in_new"
-                            label: "All settings"
+                            label: I18n.t("setting.quick_settings.label_all_settings", "All settings")
                             onClicked: win.openFull()
                         }
 

@@ -73,7 +73,7 @@ ShapeWidget {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 0
-                        CustomText { content: "Image"; size: 13; customColor: Colors.surfaceText }
+                        CustomText { content: I18n.t("widgets.photo_frame_widget.content_image", "Image"); size: 13; customColor: Colors.surfaceText }
                         CustomText {
                             Layout.fillWidth: true
                             content: root.picked !== "" ? root.picked : "Your profile photo"
@@ -107,7 +107,7 @@ ShapeWidget {
 
             Platform.FileDialog {
                 id: photoPicker
-                title: "Select a photo"
+                title: I18n.t("widgets.photo_frame_widget.title_select_a_photo", "Select a photo")
                 nameFilters: ["Image files (*.png *.jpg *.jpeg *.webp *.gif)"]
                 onAccepted: {
                     root.setWidgetKey({ photoFrameImage: photoPicker.file.toString().replace(/^file:\/\//, "") })

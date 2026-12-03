@@ -5,6 +5,7 @@ import QtQuick.Shapes
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -143,7 +144,7 @@ Item {
 
         CustomText {
             anchors.centerIn: parent
-            content: "Now"
+            content: I18n.t("bar.dash_day_ribbon.content_now", "Now")
             size: 11
             weight: 700
             customColor: Colors.tertiaryText

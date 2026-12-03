@@ -202,7 +202,7 @@ Scope {
                             anchors.centerIn: parent
                             spacing: 5
                             MaterialIconSymbol { content: "left_panel_open"; iconSize: 16; customColor: Colors.primaryText; anchors.verticalCenter: parent.verticalCenter }
-                            CustomText { content: "Bring back"; size: 12; weight: 600; customColor: Colors.primaryText; anchors.verticalCenter: parent.verticalCenter }
+                            CustomText { content: I18n.t("tuck.tuck_tabs.content_bring_back", "Bring back"); size: 12; weight: 600; customColor: Colors.primaryText; anchors.verticalCenter: parent.verticalCenter }
                         }
                         MouseArea {
                             id: backArea

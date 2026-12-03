@@ -28,15 +28,15 @@ Item {
             HyprTargetRow { area: "windows" }
 
             HyprChoiceRow {
-                title: "Tiling"
-                subtitle: "How new windows share the screen"
+                title: I18n.t("setting.windows_settings.title_tiling", "Tiling")
+                subtitle: I18n.t("setting.windows_settings.subtitle_how_new_windows_share_the_screen", "How new windows share the screen")
                 path: "general.layout"
                 fallback: "dwindle"
                 model: [
-                    { value: "dwindle", label: "Dwindle", icon: "splitscreen_right" },
-                    { value: "master", label: "Master", icon: "view_quilt" },
-                    { value: "scrolling", label: "Scrolling", icon: "view_carousel" },
-                    { value: "monocle", label: "Monocle", icon: "crop_square" }
+                    { value: "dwindle", label: I18n.t("setting.windows_settings.label_dwindle", "Dwindle"), icon: "splitscreen_right" },
+                    { value: "master", label: I18n.t("setting.windows_settings.label_master", "Master"), icon: "view_quilt" },
+                    { value: "scrolling", label: I18n.t("setting.windows_settings.label_scrolling", "Scrolling"), icon: "view_carousel" },
+                    { value: "monocle", label: I18n.t("setting.windows_settings.label_monocle", "Monocle"), icon: "crop_square" }
                 ]
             }
 
@@ -44,8 +44,8 @@ Item {
 
             StageNavRow {
                 icon: "space_bar"
-                title: "Gaps"
-                subtitle: "Between windows, floating windows and the screen edges"
+                title: I18n.t("setting.windows_settings.title_gaps", "Gaps")
+                subtitle: I18n.t("setting.windows_settings.subtitle_between_windows_floating_windows_and_the", "Between windows, floating windows and the screen edges")
                 value: ServiceHyprConfig.value("general.gaps_in", 5) + " px"
                 target: "gaps"
             }
@@ -53,28 +53,28 @@ Item {
             StageNavRow {
                 icon: "view_quilt"
                 title: root.layoutName + " details"
-                subtitle: "Split direction, columns, snapping and resizing"
+                subtitle: I18n.t("setting.windows_settings.subtitle_split_direction_columns_snapping_and_res", "Split direction, columns, snapping and resizing")
                 target: "layout"
             }
 
             StageNavRow {
                 icon: "rounded_corner"
-                title: "Borders and corners"
-                subtitle: "Border " + ServiceHyprConfig.value("general.border_size", 0) + " px · radius " + ServiceHyprConfig.value("decoration.rounding", 0) + " px"
+                title: I18n.t("setting.windows_settings.title_borders_and_corners", "Borders and corners")
+                subtitle: I18n.t("setting.windows_settings.subtitle_border", "Border ") + ServiceHyprConfig.value("general.border_size", 0) + " px · radius " + ServiceHyprConfig.value("decoration.rounding", 0) + " px"
                 target: "look"
             }
 
             StageNavRow {
                 icon: "blur_on"
-                title: "Effects"
-                subtitle: "Blur, shadows, glow, dimming and animations"
+                title: I18n.t("setting.windows_settings.title_effects", "Effects")
+                subtitle: I18n.t("setting.windows_settings.subtitle_blur_shadows_glow_dimming_and_animations", "Blur, shadows, glow, dimming and animations")
                 target: "effects"
             }
 
             StageNavRow {
                 icon: "ads_click"
-                title: "Focus"
-                subtitle: "Whether apps can pull focus to themselves"
+                title: I18n.t("setting.windows_settings.title_focus", "Focus")
+                subtitle: I18n.t("setting.windows_settings.subtitle_whether_apps_can_pull_focus_to_themselve", "Whether apps can pull focus to themselves")
                 target: "focus"
             }
         }
@@ -84,17 +84,17 @@ Item {
 
             StagePage {
                 stageId: "gaps"
-                title: "Gaps"
+                title: I18n.t("setting.windows_settings.title_gaps_2", "Gaps")
 
                 HyprSliderRow {
-                    title: "Between windows"
+                    title: I18n.t("setting.windows_settings.title_between_windows", "Between windows")
                     path: "general.gaps_in"
                     from: 0; to: 40; unit: " px"
                 }
 
                 HyprSliderRow {
-                    title: "Floating windows"
-                    subtitle: "Gap kept from the screen edge when a floating window is moved"
+                    title: I18n.t("setting.windows_settings.title_floating_windows", "Floating windows")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_gap_kept_from_the_screen_edge_when_a_flo", "Gap kept from the screen edge when a floating window is moved")
                     path: "general.float_gaps"
                     from: 0; to: 40; unit: " px"
                 }
@@ -114,7 +114,7 @@ Item {
                     }
                 }
 
-                StageNote { content: "Gap between windows and the bar, the dock and the screen border. Sides you haven't changed follow the border thickness." }
+                StageNote { content: I18n.t("setting.windows_settings.content_gap_between_windows_and_the_bar_the_dock", "Gap between windows and the bar, the dock and the screen border. Sides you haven't changed follow the border thickness.") }
             }
         }
 
@@ -123,40 +123,40 @@ Item {
 
             StagePage {
                 stageId: "layout"
-                title: "Layout details"
+                title: I18n.t("setting.windows_settings.title_layout_details", "Layout details")
 
                 HyprToggleRow {
                     visible: root.layout === "dwindle"
-                    title: "Keep the split direction"
-                    subtitle: "Splits stay put when windows close"
+                    title: I18n.t("setting.windows_settings.title_keep_the_split_direction", "Keep the split direction")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_splits_stay_put_when_windows_close", "Splits stay put when windows close")
                     path: "dwindle.preserve_split"
                 }
                 HyprToggleRow {
                     visible: root.layout === "master"
-                    title: "Focus the master on close"
-                    subtitle: "Closing a window moves focus to the master window"
+                    title: I18n.t("setting.windows_settings.title_focus_the_master_on_close", "Focus the master on close")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_closing_a_window_moves_focus_to_the_mast", "Closing a window moves focus to the master window")
                     path: "master.focus_master_on_close"
                     isNew: true
                 }
                 HyprSliderRow {
                     visible: root.layout === "scrolling"
-                    title: "Column width"
-                    subtitle: "Share of the screen a new column takes"
+                    title: I18n.t("setting.windows_settings.title_column_width", "Column width")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_share_of_the_screen_a_new_column_takes", "Share of the screen a new column takes")
                     path: "scrolling.column_width"
                     from: 0.1; to: 1; step: 0.05; displayScale: 100; unit: "%"
                 }
                 HyprToggleRow {
                     visible: root.layout === "scrolling"
-                    title: "Scroll to the focused window"
+                    title: I18n.t("setting.windows_settings.title_scroll_to_the_focused_window", "Scroll to the focused window")
                     path: "scrolling.follow_focus"
                 }
                 HyprToggleRow {
-                    title: "Snap floating windows"
-                    subtitle: "Floating windows snap to each other and to the screen edges"
+                    title: I18n.t("setting.windows_settings.title_snap_floating_windows", "Snap floating windows")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_floating_windows_snap_to_each_other_and", "Floating windows snap to each other and to the screen edges")
                     path: "general.snap.enabled"
                 }
                 HyprToggleRow {
-                    title: "Resize from borders and gaps"
+                    title: I18n.t("setting.windows_settings.title_resize_from_borders_and_gaps", "Resize from borders and gaps")
                     path: "general.resize_on_border"
                 }
 
@@ -168,21 +168,21 @@ Item {
 
             StagePage {
                 stageId: "look"
-                title: "Borders and corners"
+                title: I18n.t("setting.windows_settings.title_borders_and_corners_2", "Borders and corners")
 
                 HyprSliderRow {
-                    title: "Border width"
+                    title: I18n.t("setting.windows_settings.title_border_width", "Border width")
                     path: "general.border_size"
                     from: 0; to: 10; unit: " px"
                 }
                 HyprSliderRow {
-                    title: "Corner radius"
+                    title: I18n.t("setting.windows_settings.title_corner_radius", "Corner radius")
                     path: "decoration.rounding"
                     from: 0; to: 20; unit: " px"
                 }
                 HyprSliderRow {
-                    title: "Corner shape"
-                    subtitle: "2 is a circle; higher values give a softer squircle"
+                    title: I18n.t("setting.windows_settings.title_corner_shape", "Corner shape")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_2_is_a_circle_higher_values_give_a_softe", "2 is a circle; higher values give a softer squircle")
                     path: "decoration.rounding_power"
                     from: 2; to: 10; step: 0.5; decimals: 1
                 }
@@ -195,58 +195,58 @@ Item {
 
             StagePage {
                 stageId: "effects"
-                title: "Effects"
+                title: I18n.t("setting.windows_settings.title_effects_2", "Effects")
 
                 HyprToggleRow {
-                    title: "Blur behind see-through windows"
+                    title: I18n.t("setting.windows_settings.title_blur_behind_see_through_windows", "Blur behind see-through windows")
                     path: "decoration.blur.enabled"
                 }
                 HyprSliderRow {
                     visible: !!ServiceHyprConfig.value("decoration.blur.enabled", true)
-                    title: "Blur strength"
+                    title: I18n.t("setting.windows_settings.title_blur_strength", "Blur strength")
                     path: "decoration.blur.size"
                     from: 1; to: 20
                 }
                 HyprSliderRow {
                     visible: !!ServiceHyprConfig.value("decoration.blur.enabled", true)
-                    title: "Blur passes"
-                    subtitle: "More passes look smoother and cost more GPU time"
+                    title: I18n.t("setting.windows_settings.title_blur_passes", "Blur passes")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_more_passes_look_smoother_and_cost_more", "More passes look smoother and cost more GPU time")
                     path: "decoration.blur.passes"
                     from: 1; to: 4
                 }
                 HyprToggleRow {
-                    title: "Shadows"
+                    title: I18n.t("setting.windows_settings.title_shadows", "Shadows")
                     path: "decoration.shadow.enabled"
                 }
                 HyprToggleRow {
-                    title: "Inner glow"
-                    subtitle: "A soft glow along the inside edge of each window"
+                    title: I18n.t("setting.windows_settings.title_inner_glow", "Inner glow")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_a_soft_glow_along_the_inside_edge_of_eac", "A soft glow along the inside edge of each window")
                     path: "decoration.glow.enabled"
                     isNew: true
                 }
                 HyprToggleRow {
-                    title: "Motion blur"
-                    subtitle: "Blurs windows while they move or resize"
+                    title: I18n.t("setting.windows_settings.title_motion_blur", "Motion blur")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_blurs_windows_while_they_move_or_resize", "Blurs windows while they move or resize")
                     path: "decoration.motion_blur.enabled"
                     isNew: true
                 }
                 HyprSliderRow {
-                    title: "Inactive window opacity"
+                    title: I18n.t("setting.windows_settings.title_inactive_window_opacity", "Inactive window opacity")
                     path: "decoration.inactive_opacity"
                     from: 0.3; to: 1; step: 0.05; displayScale: 100; unit: "%"
                 }
                 HyprToggleRow {
-                    title: "Dim inactive windows"
+                    title: I18n.t("setting.windows_settings.title_dim_inactive_windows", "Dim inactive windows")
                     path: "decoration.dim_inactive"
                 }
                 HyprSliderRow {
                     visible: !!ServiceHyprConfig.value("decoration.dim_inactive", false)
-                    title: "Dim strength"
+                    title: I18n.t("setting.windows_settings.title_dim_strength", "Dim strength")
                     path: "decoration.dim_strength"
                     from: 0; to: 1; step: 0.05; displayScale: 100; unit: "%"
                 }
                 HyprToggleRow {
-                    title: "Animations"
+                    title: I18n.t("setting.windows_settings.title_animations", "Animations")
                     path: "animations.enabled"
                 }
 
@@ -258,11 +258,11 @@ Item {
 
             StagePage {
                 stageId: "focus"
-                title: "Focus"
+                title: I18n.t("setting.windows_settings.title_focus_2", "Focus")
 
                 HyprToggleRow {
-                    title: "Let apps take focus"
-                    subtitle: "Focus a window when its app asks for attention"
+                    title: I18n.t("setting.windows_settings.title_let_apps_take_focus", "Let apps take focus")
+                    subtitle: I18n.t("setting.windows_settings.subtitle_focus_a_window_when_its_app_asks_for_att", "Focus a window when its app asks for attention")
                     path: "misc.focus_on_activate"
                 }
 

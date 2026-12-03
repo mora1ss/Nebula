@@ -168,7 +168,7 @@ ColumnLayout {
             size: "xsmall"
             variant: "tonal"
             icon: "folder_open"
-            label: "Folder"
+            label: I18n.t("welcome.question_wallpaper.label_folder", "Folder")
             onClicked: page.folderRequested()
         }
 

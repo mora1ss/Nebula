@@ -111,7 +111,7 @@ Item {
             spacing: 4 * root.u
 
             CustomText {
-                content: "Where you left off"
+                content: I18n.t("lock_screen.lock_layout_snapshot.content_where_you_left_off", "Where you left off")
                 size: Math.round(26 * root.u)
                 weight: 600
                 renderType: root.preview ? Text.CurveRendering : Text.NativeRendering

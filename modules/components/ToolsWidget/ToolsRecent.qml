@@ -19,7 +19,7 @@ ColumnLayout {
         spacing: 8
 
         CustomText {
-            content: "RECENT"
+            content: I18n.t("tools_widget.tools_recent.content_recent", "RECENT")
             size: 10; weight: 700
             color: Colors.outline
         }
@@ -27,7 +27,7 @@ ColumnLayout {
         Item { Layout.fillWidth: true }
 
         CustomText {
-            content: "Open folder"
+            content: I18n.t("tools_widget.tools_recent.content_open_folder", "Open folder")
             size: 11; weight: 500
             color: folderMa.containsMouse ? Colors.primary : Colors.surfaceVariantText
 

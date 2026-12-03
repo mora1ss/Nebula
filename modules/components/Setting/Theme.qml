@@ -179,7 +179,7 @@ Item {
 
     FolderDialog {
         id: folderPicker
-        title: "Select wallpaper directory"
+        title: I18n.t("setting.theme.title_select_wallpaper_directory", "Select wallpaper directory")
         onAccepted: {
             root.patchGeneral({ wallpaperDir: folderPicker.folder.toString().replace(/^file:\/\//, "") })
             GlobalStates.fileDialogOpen = false
@@ -196,12 +196,12 @@ Item {
     readonly property var general: SettingsConfig.general ?? ({})
     readonly property string primary: root.general.primaryMonitor ?? ""
     readonly property var scales: [
-        { value: "compact", label: "Compact" }, { value: "normal", label: "Normal" },
-        { value: "large", label: "Large" }, { value: "xlarge", label: "X-Large" }
+        { value: "compact", label: I18n.t("setting.theme.label_compact", "Compact") }, { value: "normal", label: I18n.t("setting.theme.label_normal", "Normal") },
+        { value: "large", label: I18n.t("setting.theme.label_large", "Large") }, { value: "xlarge", label: I18n.t("setting.theme.label_x_large", "X-Large") }
     ]
     readonly property var weights: [
-        { value: "thin", label: "Thin" }, { value: "regular", label: "Regular" }, { value: "medium", label: "Medium" },
-        { value: "semibold", label: "Semibold" }, { value: "bold", label: "Bold" }, { value: "extrabold", label: "Extrabold" }
+        { value: "thin", label: I18n.t("setting.theme.label_thin", "Thin") }, { value: "regular", label: I18n.t("setting.theme.label_regular", "Regular") }, { value: "medium", label: I18n.t("setting.theme.label_medium", "Medium") },
+        { value: "semibold", label: I18n.t("setting.theme.label_semibold", "Semibold") }, { value: "bold", label: I18n.t("setting.theme.label_bold", "Bold") }, { value: "extrabold", label: I18n.t("setting.theme.label_extrabold", "Extrabold") }
     ]
     readonly property string fontWeight: root.general.fontWeight ?? "extrabold"
 
@@ -337,10 +337,10 @@ Item {
                         }
                     }
 
-                    Pin { x: Math.round(parent.width * 0.55); y: 150; number: "1"; label: "Wallpaper"; target: "wallpaper" }
-                    Pin { x: parent.width - width - 22; y: 50; number: "2"; label: "Bar"; target: "bar" }
-                    Pin { x: 40; y: 50; number: "3"; label: "Workspaces"; target: "workspaces" }
-                    Pin { x: deskPanel.x + deskPanel.width - 30; y: deskPanel.y - height / 2; number: "4"; label: "Fonts"; target: "fonts" }
+                    Pin { x: Math.round(parent.width * 0.55); y: 150; number: "1"; label: I18n.t("setting.theme.label_wallpaper", "Wallpaper"); target: "wallpaper" }
+                    Pin { x: parent.width - width - 22; y: 50; number: "2"; label: I18n.t("setting.theme.label_bar", "Bar"); target: "bar" }
+                    Pin { x: 40; y: 50; number: "3"; label: I18n.t("setting.theme.label_workspaces", "Workspaces"); target: "workspaces" }
+                    Pin { x: deskPanel.x + deskPanel.width - 30; y: deskPanel.y - height / 2; number: "4"; label: I18n.t("setting.theme.label_fonts", "Fonts"); target: "fonts" }
                 }
 
                 RowLayout {
@@ -419,7 +419,7 @@ Item {
                         height: 36
                         textSize: 13
                         iconSize: 16
-                        model: [{ value: "light", label: "Light", icon: "light_mode" }, { value: "dark", label: "Dark", icon: "dark_mode" }]
+                        model: [{ value: "light", label: I18n.t("setting.theme.label_light", "Light"), icon: "light_mode" }, { value: "dark", label: I18n.t("setting.theme.label_dark", "Dark"), icon: "dark_mode" }]
                         activeCheck: v => (root.theme.matugenTheme ?? "dark") === v
                         onSegmentClicked: v => ServiceWallpaper.flipMode(v)
                     }
@@ -427,44 +427,44 @@ Item {
                     M3Button {
                         variant: "tonal"
                         icon: "edit"
-                        label: "Edit the bar"
+                        label: I18n.t("setting.theme.label_edit_the_bar", "Edit the bar")
                         onClicked: root.editBar()
                     }
                 }
             }
 
-            StageHeading { text: "Picture" }
+            StageHeading { text: I18n.t("setting.theme.text_picture", "Picture") }
 
             StageNavRow {
                 icon: "wallpaper"
                 badge: "1"
-                title: "Wallpaper"
+                title: I18n.t("setting.theme.title_wallpaper", "Wallpaper")
                 subtitle: preview.wpName + " · " + root.fill + " · " + Settings.transitionOrDefault(root.theme.transitionType)
                 target: "wallpaper"
             }
 
             StageNavRow {
                 icon: "travel_explore"
-                title: "Wallhaven"
-                subtitle: "Search and download wallpapers online"
+                title: I18n.t("setting.theme.title_wallhaven", "Wallhaven")
+                subtitle: I18n.t("setting.theme.subtitle_search_and_download_wallpapers_online", "Search and download wallpapers online")
                 value: (SettingsConfig.wallhaven.apiKey ?? "") !== "" ? "Key set" : "No key"
                 target: "wallhaven"
             }
 
             StageNavRow {
                 icon: "format_paint"
-                title: "Gowall"
-                subtitle: "Repaint the wallpaper and icons with a fixed palette"
+                title: I18n.t("setting.theme.title_gowall", "Gowall")
+                subtitle: I18n.t("setting.theme.subtitle_repaint_the_wallpaper_and_icons_with_a_f", "Repaint the wallpaper and icons with a fixed palette")
                 value: root.gowallOn ? root.palette : "Off"
                 target: "gowall"
             }
 
-            StageHeading { text: "Colour" }
+            StageHeading { text: I18n.t("setting.theme.text_colour", "Colour") }
 
             StageNavRow {
                 icon: "palette"
                 badge: "5"
-                title: "Colours"
+                title: I18n.t("setting.theme.title_colours", "Colours")
                 subtitle: KindleMode.active ? "Kindle greys"
                     : root.schemeLabel + " scheme · " + (Array.isArray(root.theme.themeApps) ? root.followers.length + " apps follow it" : "every app follows it")
                 target: "colours"
@@ -472,8 +472,8 @@ Item {
 
             StageRow {
                 icon: "menu_book"
-                title: "Kindle mode"
-                subtitle: "Fixed e-ink greys for the shell and your apps"
+                title: I18n.t("setting.theme.title_kindle_mode", "Kindle mode")
+                subtitle: I18n.t("setting.theme.subtitle_fixed_e_ink_greys_for_the_shell_and_your", "Fixed e-ink greys for the shell and your apps")
                 target: "kindle"
 
                 CustomToogle {
@@ -482,12 +482,12 @@ Item {
                 }
             }
 
-            StageHeading { text: "Text and bar" }
+            StageHeading { text: I18n.t("setting.theme.text_text_and_bar", "Text and bar") }
 
             StageNavRow {
                 icon: "text_fields"
                 badge: "4"
-                title: "Fonts"
+                title: I18n.t("setting.theme.title_fonts", "Fonts")
                 subtitle: (root.general.defaultFont ?? "Rubik") + " · " + (root.general.displayFont ?? "Titan One")
                 target: "fonts"
             }
@@ -495,7 +495,7 @@ Item {
             StageNavRow {
                 icon: "toolbar"
                 badge: "2"
-                title: "Bar"
+                title: I18n.t("setting.theme.title_bar", "Bar")
                 subtitle: root.primary === "" ? "Full bar on every screen" : "Full bar on " + root.primary
                 target: "bar"
             }
@@ -503,7 +503,7 @@ Item {
             StageNavRow {
                 icon: "view_week"
                 badge: "3"
-                title: "Workspaces"
+                title: I18n.t("setting.theme.title_workspaces", "Workspaces")
                 subtitle: (root.general.workspaceCount ?? 10) + ((root.general.perMonitorWorkspaces ?? false) ? " · each screen has its own" : " · shared by every screen")
                 target: "workspaces"
             }
@@ -514,12 +514,12 @@ Item {
 
             StagePage {
                 stageId: "wallpaper"
-                title: "Wallpaper"
+                title: I18n.t("setting.theme.title_wallpaper_2", "Wallpaper")
 
                 StageNavRow {
                     icon: "folder"
-                    title: "Folder"
-                    subtitle: "New wallpapers are picked at random from here"
+                    title: I18n.t("setting.theme.title_folder", "Folder")
+                    subtitle: I18n.t("setting.theme.subtitle_new_wallpapers_are_picked_at_random_from", "New wallpapers are picked at random from here")
                     value: root.wallpaperDir
                     onClicked: {
                         GlobalStates.fileDialogOpen = true
@@ -529,8 +529,8 @@ Item {
 
                 StageDropdownRow {
                     icon: "animation"
-                    title: "Transition"
-                    subtitle: "Animation when the wallpaper changes"
+                    title: I18n.t("setting.theme.title_transition", "Transition")
+                    subtitle: I18n.t("setting.theme.subtitle_animation_when_the_wallpaper_changes", "Animation when the wallpaper changes")
                     options: Settings.transitionTypes
                     current: Settings.transitionOrDefault(root.theme.transitionType)
                     onPicked: name => root.patchTheme({ transitionType: name })
@@ -539,7 +539,7 @@ Item {
                 StageGap {}
 
                 StageChoiceRow {
-                    title: "Fit"
+                    title: I18n.t("setting.theme.title_fit", "Fit")
                     subtitle: root.fill === "fill" ? "Stretched to the screen edges"
                         : root.fill === "full" ? "The whole image, with bars where it doesn't reach"
                         : "Covers the screen, trimming what doesn't fit"
@@ -549,15 +549,15 @@ Item {
                 }
 
                 StageSwitchRow {
-                    title: "Workspace glide"
+                    title: I18n.t("setting.theme.title_workspace_glide", "Workspace glide")
                     subtitle: root.fill === "full" ? "Off while the whole wallpaper is shown" : "The wallpaper slides a little when you switch workspace"
                     checked: SettingsConfig.general.wallpaperGlide ?? false
                     onToggled: on => root.patchGeneral({ wallpaperGlide: on })
                 }
 
                 StageSwitchRow {
-                    title: "Performance mode"
-                    subtitle: "Reduces visual effects and background work to lower CPU and RAM usage"
+                    title: I18n.t("setting.theme.title_performance_mode", "Performance mode")
+                    subtitle: I18n.t("setting.theme.subtitle_reduces_visual_effects_and_background_wo", "Reduces visual effects and background work to lower CPU and RAM usage")
                     checked: SettingsConfig.general.performanceMode ?? false
                     onToggled: on => root.patchGeneral({ performanceMode: on })
                 }
@@ -569,7 +569,7 @@ Item {
 
             StagePage {
                 stageId: "colours"
-                title: "Colours"
+                title: I18n.t("setting.theme.title_colours_2", "Colours")
 
                 CustomCard {
                     autoRadius: false; topRadius: 20; bottomRadius: 5
@@ -580,7 +580,7 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 2
-                            CustomText { content: "Wallpaper colours"; size: 14 }
+                            CustomText { content: I18n.t("setting.theme.content_wallpaper_colours", "Wallpaper colours"); size: 14 }
                             CustomText {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
@@ -605,7 +605,7 @@ Item {
 
                     ColumnLayout {
                         spacing: 2
-                        CustomText { content: "Colour scheme"; size: 14 }
+                        CustomText { content: I18n.t("setting.theme.content_colour_scheme", "Colour scheme"); size: 14 }
                         CustomText {
                             content: KindleMode.active ? "Kindle ignores the wallpaper and uses fixed greys" : "How colours are pulled from your wallpaper"
                             size: 12; customColor: Colors.outline
@@ -632,12 +632,12 @@ Item {
 
             StagePage {
                 stageId: "kindle"
-                title: "Kindle mode"
+                title: I18n.t("setting.theme.title_kindle_mode_2", "Kindle mode")
 
                 StageSwitchRow {
                     icon: "menu_book"
-                    title: "Kindle mode"
-                    subtitle: "Fixed e-ink greys for the shell and your apps"
+                    title: I18n.t("setting.theme.title_kindle_mode_3", "Kindle mode")
+                    subtitle: I18n.t("setting.theme.subtitle_fixed_e_ink_greys_for_the_shell_and_your_2", "Fixed e-ink greys for the shell and your apps")
                     checked: KindleMode.active
                     onToggled: on => root.setKindle(on)
                 }
@@ -646,15 +646,15 @@ Item {
 
                 StageSwitchRow {
                     enabled: KindleMode.active
-                    title: "Outlines instead of shadows"
-                    subtitle: "The bar, dock and panels get a 2 px edge and panel shadows switch off"
+                    title: I18n.t("setting.theme.title_outlines_instead_of_shadows", "Outlines instead of shadows")
+                    subtitle: I18n.t("setting.theme.subtitle_the_bar_dock_and_panels_get_a_2_px_edge", "The bar, dock and panels get a 2 px edge and panel shadows switch off")
                     checked: root.theme.kindleOutlines ?? true
                     onToggled: on => root.patchTheme({ kindleOutlines: on })
                 }
 
                 StageChoiceRow {
                     enabled: KindleMode.active
-                    title: "Wallpaper"
+                    title: I18n.t("setting.theme.title_wallpaper_3", "Wallpaper")
                     subtitle: {
                         const w = root.theme.kindleWallpaper ?? "blank"
                         if (w === "eink")
@@ -667,10 +667,10 @@ Item {
                         return "A plain page behind the windows"
                     }
                     options: [
-                        { value: "blank", label: "Blank page", icon: "description" },
-                        { value: "eink", label: "E-ink", icon: "gradient" },
-                        { value: "grey", label: "Greyscale", icon: "filter_b_and_w" },
-                        { value: "keep", label: "Keep mine", icon: "wallpaper" }
+                        { value: "blank", label: I18n.t("setting.theme.label_blank_page", "Blank page"), icon: "description" },
+                        { value: "eink", label: I18n.t("setting.theme.label_e_ink", "E-ink"), icon: "gradient" },
+                        { value: "grey", label: I18n.t("setting.theme.label_greyscale", "Greyscale"), icon: "filter_b_and_w" },
+                        { value: "keep", label: I18n.t("setting.theme.label_keep_mine", "Keep mine"), icon: "wallpaper" }
                     ]
                     current: root.theme.kindleWallpaper ?? "blank"
                     onPicked: v => root.patchTheme({ kindleWallpaper: v })
@@ -678,15 +678,15 @@ Item {
 
                 StageSwitchRow {
                     enabled: KindleMode.active
-                    title: "Grey app icons"
-                    subtitle: "Dock, launcher, tray, window title and notification icons lose their colour"
+                    title: I18n.t("setting.theme.title_grey_app_icons", "Grey app icons")
+                    subtitle: I18n.t("setting.theme.subtitle_dock_launcher_tray_window_title_and_noti", "Dock, launcher, tray, window title and notification icons lose their colour")
                     checked: root.theme.kindleGreyIcons ?? true
                     onToggled: on => root.patchTheme({ kindleGreyIcons: on })
                 }
 
                 StageSwitchRow {
                     enabled: KindleMode.active
-                    title: "Grey terminal colours"
+                    title: I18n.t("setting.theme.title_grey_terminal_colours", "Grey terminal colours")
                     subtitle: (root.theme.kindleGreyAnsi ?? false) ? "Terminal colours become grey tones" : "Terminals keep their normal colours"
                     checked: root.theme.kindleGreyAnsi ?? false
                     onToggled: on => {
@@ -695,7 +695,7 @@ Item {
                     }
                 }
 
-                StageHeading { text: "Apps that follow" }
+                StageHeading { text: I18n.t("setting.theme.text_apps_that_follow", "Apps that follow") }
 
                 CustomCard {
                     autoRadius: false; topRadius: 20; bottomRadius: 20
@@ -730,11 +730,11 @@ Item {
 
             StagePage {
                 stageId: "gowall"
-                title: "Gowall"
+                title: I18n.t("setting.theme.title_gowall_2", "Gowall")
 
                 StageDropdownRow {
                     icon: "format_paint"
-                    title: "Palette"
+                    title: I18n.t("setting.theme.title_palette", "Palette")
                     subtitle: {
                         if (!ServiceWallpaper.gowallChecked)
                             return "Checking for gowall…"
@@ -756,7 +756,7 @@ Item {
                 }
 
                 StageSwitchRow {
-                    title: "Invert colours"
+                    title: I18n.t("setting.theme.title_invert_colours", "Invert colours")
                     subtitle: root.inverted ? (root.gowallOn ? "Wallpaper is flipped, then repainted" : "Wallpaper is flipped, so daylight reads as night")
                                             : "Flip the wallpaper's colours; a day scene becomes night"
                     checked: root.inverted
@@ -768,7 +768,7 @@ Item {
 
                 StageSwitchRow {
                     visible: root.gowallOn
-                    title: "Use the palette for the shell"
+                    title: I18n.t("setting.theme.title_use_the_palette_for_the_shell", "Use the palette for the shell")
                     subtitle: root.palette === "match" ? "match already is the shell's palette"
                         : root.shellOn ? "Interface colours come from " + root.palette + ", not the wallpaper"
                         : "Colour the interface from the palette instead of the wallpaper"
@@ -781,7 +781,7 @@ Item {
 
                 StageSwitchRow {
                     visible: root.gowallOn
-                    title: "Recolour icons"
+                    title: I18n.t("setting.theme.title_recolour_icons", "Recolour icons")
                     subtitle: ServiceWallpaper.iconBusy ? ServiceWallpaper.iconStatus
                         : !root.iconsOn ? "Rebuild your icon theme in this palette (takes about 10 s)"
                         : ServiceWallpaper.iconThemeName.length > 0 ? "Using " + ServiceWallpaper.iconThemeName
@@ -802,7 +802,7 @@ Item {
                             visible: ServiceWallpaper.iconPreview.length > 0
 
                             Repeater {
-                                model: [{ label: "Original", key: "before" }, { label: root.palette, key: "after" }]
+                                model: [{ label: I18n.t("setting.theme.label_original", "Original"), key: "before" }, { label: root.palette, key: "after" }]
 
                                 RowLayout {
                                     id: previewRow
@@ -854,17 +854,17 @@ Item {
 
             StagePage {
                 stageId: "wallhaven"
-                title: "Wallhaven"
+                title: I18n.t("setting.theme.title_wallhaven_2", "Wallhaven")
 
                 StageFieldRow {
                     icon: "key"
-                    title: "API key"
-                    subtitle: "Optional. Needed for adult content and faster searches"
+                    title: I18n.t("setting.theme.title_api_key", "API key")
+                    subtitle: I18n.t("setting.theme.subtitle_optional_needed_for_adult_content_and_fa", "Optional. Needed for adult content and faster searches")
                     fieldIcon: "key"
                     secret: true
                     allowEmpty: true
                     text: SettingsConfig.wallhaven.apiKey ?? ""
-                    placeholder: "Paste your key"
+                    placeholder: I18n.t("setting.theme.placeholder_paste_your_key", "Paste your key")
                     onSubmitted: t => SettingsConfig.wallhaven = Object.assign({}, SettingsConfig.wallhaven, { apiKey: t })
                 }
             }
@@ -875,12 +875,12 @@ Item {
 
             StagePage {
                 stageId: "fonts"
-                title: "Fonts"
+                title: I18n.t("setting.theme.title_fonts_2", "Fonts")
 
                 StageDropdownRow {
                     icon: "text_fields"
-                    title: "Body font"
-                    subtitle: "Applied to all UI text"
+                    title: I18n.t("setting.theme.title_body_font", "Body font")
+                    subtitle: I18n.t("setting.theme.subtitle_applied_to_all_ui_text", "Applied to all UI text")
                     options: Settings.fonts
                     current: root.general.defaultFont ?? "Rubik"
                     onPicked: name => root.patch({ defaultFont: name })
@@ -888,8 +888,8 @@ Item {
 
                 StageDropdownRow {
                     icon: "format_size"
-                    title: "Display font"
-                    subtitle: "Clocks, dates and headings"
+                    title: I18n.t("setting.theme.title_display_font", "Display font")
+                    subtitle: I18n.t("setting.theme.subtitle_clocks_dates_and_headings", "Clocks, dates and headings")
                     options: Settings.displayFonts
                     current: root.general.displayFont ?? "Titan One"
                     onPicked: name => root.patch({ displayFont: name })
@@ -898,16 +898,16 @@ Item {
                 StageGap {}
 
                 StageChoiceRow {
-                    title: "Font size"
-                    subtitle: "Scale applied to all text"
+                    title: I18n.t("setting.theme.title_font_size", "Font size")
+                    subtitle: I18n.t("setting.theme.subtitle_scale_applied_to_all_text", "Scale applied to all text")
                     options: root.scales
                     current: root.general.fontScale ?? "normal"
                     onPicked: v => root.patch({ fontScale: v })
                 }
 
                 StageDropdownRow {
-                    title: "Font weight"
-                    subtitle: "Default weight for body text"
+                    title: I18n.t("setting.theme.title_font_weight", "Font weight")
+                    subtitle: I18n.t("setting.theme.subtitle_default_weight_for_body_text", "Default weight for body text")
                     options: root.weights.map(w => w.label)
                     current: root.weights.find(w => w.value === root.fontWeight)?.label ?? ""
                     onPicked: name => root.patch({ fontWeight: root.weights.find(w => w.label === name).value })
@@ -920,19 +920,19 @@ Item {
 
             StagePage {
                 stageId: "bar"
-                title: "Bar"
+                title: I18n.t("setting.theme.title_bar_2", "Bar")
 
                 StageNavRow {
                     icon: "edit"
-                    title: "Bar layout"
-                    subtitle: "Move, add and style bar items in edit mode"
+                    title: I18n.t("setting.theme.title_bar_layout", "Bar layout")
+                    subtitle: I18n.t("setting.theme.subtitle_move_add_and_style_bar_items_in_edit_mod", "Move, add and style bar items in edit mode")
                     onClicked: root.editBar()
                 }
 
                 StageSwitchRow {
                     icon: "partly_cloudy_day"
-                    title: "Weather panel"
-                    subtitle: "Clicking the temperature opens the weather panel"
+                    title: I18n.t("setting.theme.title_weather_panel", "Weather panel")
+                    subtitle: I18n.t("setting.theme.subtitle_clicking_the_temperature_opens_the_weath", "Clicking the temperature opens the weather panel")
                     checked: root.general.barWeatherPanel ?? true
                     onToggled: on => root.patch({ barWeatherPanel: on })
                 }
@@ -940,9 +940,9 @@ Item {
                 StageGap {}
 
                 StageChoiceRow {
-                    title: "Main screen"
+                    title: I18n.t("setting.theme.title_main_screen", "Main screen")
                     subtitle: root.primary === "" ? "Every screen shows the full bar" : root.primary + " shows the full bar; the others show a minimal one"
-                    options: [{ value: "", label: "All", icon: "devices" }].concat(ServiceDisplay.monitorList.map(m => ({ value: m.name, label: m.name })))
+                    options: [{ value: "", label: I18n.t("setting.theme.label_all", "All"), icon: "devices" }].concat(ServiceDisplay.monitorList.map(m => ({ value: m.name, label: m.name })))
                     current: root.primary
                     onPicked: v => root.patch({ primaryMonitor: v })
                 }
@@ -954,11 +954,11 @@ Item {
 
             StagePage {
                 stageId: "workspaces"
-                title: "Workspaces"
+                title: I18n.t("setting.theme.title_workspaces_2", "Workspaces")
 
                 StageSliderRow {
-                    title: "Workspace count"
-                    subtitle: "How many the bar shows"
+                    title: I18n.t("setting.theme.title_workspace_count", "Workspace count")
+                    subtitle: I18n.t("setting.theme.subtitle_how_many_the_bar_shows", "How many the bar shows")
                     from: 1
                     to: 20
                     step: 1
@@ -967,8 +967,8 @@ Item {
                 }
 
                 StageSwitchRow {
-                    title: "Each screen has its own"
-                    subtitle: "A monitor shows only its own workspaces"
+                    title: I18n.t("setting.theme.title_each_screen_has_its_own", "Each screen has its own")
+                    subtitle: I18n.t("setting.theme.subtitle_a_monitor_shows_only_its_own_workspaces", "A monitor shows only its own workspaces")
                     checked: root.general.perMonitorWorkspaces ?? false
                     onToggled: on => root.patch({ perMonitorWorkspaces: on })
                 }

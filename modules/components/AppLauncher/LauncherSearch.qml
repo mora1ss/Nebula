@@ -54,7 +54,7 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 content: root.placeholder !== "" ? root.placeholder
-                    : hintProbe.implicitWidth <= parent.width ? ServiceLauncher.hint : "Search apps"
+                    : hintProbe.implicitWidth <= parent.width ? ServiceLauncher.hint: I18n.t("app_launcher.launcher_search.hint_search_apps", "Search apps")
                 size: root.fontSize
                 customColor: Colors.outline
                 elide: Text.ElideRight

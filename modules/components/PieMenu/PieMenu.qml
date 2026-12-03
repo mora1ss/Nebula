@@ -25,13 +25,13 @@ Scope {
     readonly property real deadzone: 34
 
     readonly property var actions: [
-        { icon: "screenshot_region", label: "Screenshot", hint: "drag a region" },
-        { icon: "colorize", label: "Colour picker", hint: "copies hex" },
-        { icon: "content_paste", label: "Clipboard", hint: "history" },
+        { icon: "screenshot_region", label: I18n.t("pie_menu.pie_menu.label_screenshot", "Screenshot"), hint: I18n.t("pie_menu.pie_menu.hint_drag_a_region", "drag a region") },
+        { icon: "colorize", label: I18n.t("pie_menu.pie_menu.label_colour_picker", "Colour picker"), hint: I18n.t("pie_menu.pie_menu.hint_copies_hex", "copies hex") },
+        { icon: "content_paste", label: I18n.t("pie_menu.pie_menu.label_clipboard", "Clipboard"), hint: "history" },
         { icon: ServiceTools.isRecording ? "stop_circle" : "screen_record",
           label: ServiceTools.isRecording ? "Stop recording" : "Record", hint: ServiceTools.isRecording ? "save the clip" : "drag a region" },
-        { icon: "document_scanner", label: "Live Text", hint: "copy text on screen" },
-        { icon: "lock", label: "Lock", hint: "lock the screen" }
+        { icon: "document_scanner", label: I18n.t("pie_menu.pie_menu.label_live_text", "Live Text"), hint: I18n.t("pie_menu.pie_menu.hint_copy_text_on_screen", "copy text on screen") },
+        { icon: "lock", label: I18n.t("pie_menu.pie_menu.label_lock", "Lock"), hint: I18n.t("pie_menu.pie_menu.hint_lock_the_screen", "lock the screen") }
     ]
 
     function show() {
@@ -151,7 +151,7 @@ Scope {
 
     GlobalShortcut {
         name: "pie"
-        description: "Pie menu of quick actions at the pointer (hold, flick, release)"
+        description: I18n.t("pie_menu.pie_menu.description_pie_menu_of_quick_actions_at_the_pointer", "Pie menu of quick actions at the pointer (hold, flick, release)")
         onPressed: {
             if (pie.open) {
                 pie.close()
@@ -297,7 +297,7 @@ Scope {
                         CustomText {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
-                            content: pie.hot >= 0 ? pie.actions[pie.hot].label : "Pick one"
+                            content: pie.hot >= 0 ? pie.actions[pie.hot].label: I18n.t("pie_menu.pie_menu.label_pick_one", "Pick one")
                             size: 12
                             weight: 600
                             wrapMode: Text.WordWrap

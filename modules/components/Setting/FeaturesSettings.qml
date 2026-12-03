@@ -101,13 +101,13 @@ Item {
 
             StagePage {
                 stageId: "genie"
-                title: "Dock genie"
+                title: I18n.t("setting.features_settings.title_dock_genie", "Dock genie")
 
                 StageHero {
                     tone: Features.genie ? "primary" : "plain"
                     icon: "auto_awesome"
                     title: Features.genie ? "Dock genie is on" : "Dock genie is off"
-                    subtitle: "Apps pour out of their dock icon when they open and back into it when they close"
+                    subtitle: I18n.t("setting.features_settings.subtitle_apps_pour_out_of_their_dock_icon_when_th", "Apps pour out of their dock icon when they open and back into it when they close")
 
                     M3Button {
                         icon: Features.genie ? "stop" : "play_arrow"
@@ -118,24 +118,24 @@ Item {
 
                 StageNote {
                     visible: root.geniePluginMissing
-                    content: "The genie Hyprland plugin is not installed. Build it with plugins/HyprGenie/build.sh, then turn Dock genie off and on again."
+                    content: I18n.t("setting.features_settings.content_the_genie_hyprland_plugin_is_not_install", "The genie Hyprland plugin is not installed. Build it with plugins/HyprGenie/build.sh, then turn Dock genie off and on again.")
                 }
 
                 StageChoiceRow {
                     enabled: Features.genie
-                    title: "Style"
-                    options: [{ value: "genie", label: "Genie", icon: "water_drop" }, { value: "shape", label: "Shape morph", icon: "interests" }]
+                    title: I18n.t("setting.features_settings.title_style", "Style")
+                    options: [{ value: "genie", label: I18n.t("setting.features_settings.label_genie", "Genie"), icon: "water_drop" }, { value: "shape", label: I18n.t("setting.features_settings.label_shape_morph", "Shape morph"), icon: "interests" }]
                     current: root.general.genieStyle ?? "genie"
                     onPicked: v => root.patchGeneral({ genieStyle: v })
                 }
 
-                StageHeading { text: "Opening" }
+                StageHeading { text: I18n.t("setting.features_settings.text_opening", "Opening") }
 
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "open_in_new"
-                    title: "Open from the dock"
-                    subtitle: "Apps you start from the dock pour out of their icon"
+                    title: I18n.t("setting.features_settings.title_open_from_the_dock", "Open from the dock")
+                    subtitle: I18n.t("setting.features_settings.subtitle_apps_you_start_from_the_dock_pour_out_of", "Apps you start from the dock pour out of their icon")
                     checked: root.genieOpenOn
                     onToggled: on => root.patchGeneral({ genieOpen: on })
                 }
@@ -143,16 +143,16 @@ Item {
                 StageSwitchRow {
                     enabled: Features.genie && root.genieOpenOn
                     icon: "dashboard"
-                    title: "Tiled windows rise from the dock"
-                    subtitle: "New tiled windows opened any other way come out of their dock icon"
+                    title: I18n.t("setting.features_settings.title_tiled_windows_rise_from_the_dock", "Tiled windows rise from the dock")
+                    subtitle: I18n.t("setting.features_settings.subtitle_new_tiled_windows_opened_any_other_way_c", "New tiled windows opened any other way come out of their dock icon")
                     checked: root.general.genieTiled ?? true
                     onToggled: on => root.patchGeneral({ genieTiled: on })
                 }
 
                 StageSliderRow {
                     enabled: Features.genie && root.genieOpenOn
-                    title: "Opening time"
-                    subtitle: "How long the pour out of the icon takes"
+                    title: I18n.t("setting.features_settings.title_opening_time", "Opening time")
+                    subtitle: I18n.t("setting.features_settings.subtitle_how_long_the_pour_out_of_the_icon_takes", "How long the pour out of the icon takes")
                     from: 200
                     to: 1500
                     step: 50
@@ -161,43 +161,43 @@ Item {
                     onCommitted: v => root.patchGeneral({ genieOpenMs: Math.round(v) })
                 }
 
-                StageHeading { text: "Workspaces and moves" }
+                StageHeading { text: I18n.t("setting.features_settings.text_workspaces_and_moves", "Workspaces and moves") }
 
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "view_carousel"
-                    title: "Workspace switch"
-                    subtitle: "Animate changing workspace in the style below"
+                    title: I18n.t("setting.features_settings.title_workspace_switch", "Workspace switch")
+                    subtitle: I18n.t("setting.features_settings.subtitle_animate_changing_workspace_in_the_style", "Animate changing workspace in the style below")
                     checked: root.genieWsOn
                     onToggled: on => root.patchGeneral({ genieWorkspace: on })
                 }
 
                 StageChoiceRow {
                     enabled: Features.genie && root.genieWsOn
-                    title: "Workspace style"
-                    options: [{ value: "dot", label: "Into the bar", icon: "trip_origin" }, { value: "glide", label: "Glide", icon: "swipe" }, { value: "carousel", label: "Carousel hop", icon: "view_carousel" }]
+                    title: I18n.t("setting.features_settings.title_workspace_style", "Workspace style")
+                    options: [{ value: "dot", label: I18n.t("setting.features_settings.label_into_the_bar", "Into the bar"), icon: "trip_origin" }, { value: "glide", label: I18n.t("setting.features_settings.label_glide", "Glide"), icon: "swipe" }, { value: "carousel", label: I18n.t("setting.features_settings.label_carousel_hop", "Carousel hop"), icon: "view_carousel" }]
                     current: root.genieWsStyle
                     onPicked: v => root.patchGeneral({ genieWorkspaceStyle: v })
                 }
 
                 StageNote {
                     visible: root.genieWsStyle === "dot"
-                    content: "Windows pour into the old workspace dot and out of the new one in your genie style. This needs a workspaces item in the bar."
+                    content: I18n.t("setting.features_settings.content_windows_pour_into_the_old_workspace_dot", "Windows pour into the old workspace dot and out of the new one in your genie style. This needs a workspaces item in the bar.")
                 }
 
                 StageNote {
                     visible: root.genieWsStyle === "glide"
-                    content: "Each window slides on its own spring, the leading window first, then settles."
+                    content: I18n.t("setting.features_settings.content_each_window_slides_on_its_own_spring_the", "Each window slides on its own spring, the leading window first, then settles.")
                 }
 
                 StageNote {
                     visible: root.genieWsStyle === "carousel"
-                    content: "The desktop zooms out to show workspaces side by side, glides to the next one and zooms back in."
+                    content: I18n.t("setting.features_settings.content_the_desktop_zooms_out_to_show_workspaces", "The desktop zooms out to show workspaces side by side, glides to the next one and zooms back in.")
                 }
 
                 StageSliderRow {
                     enabled: Features.genie && root.genieWsOn
-                    title: "Workspace switch time"
+                    title: I18n.t("setting.features_settings.title_workspace_switch_time", "Workspace switch time")
                     subtitle: root.genieWsStyle === "dot" ? "How long each window takes; new windows start a third of the way in" : "How long the whole switch takes"
                     from: 200
                     to: 1500
@@ -211,8 +211,8 @@ Item {
                     visible: root.genieWsStyle === "glide"
                     enabled: Features.genie && root.genieWsOn
                     icon: "rotate_right"
-                    title: "Lean in flight"
-                    subtitle: "Windows tilt away and shrink a little while they travel"
+                    title: I18n.t("setting.features_settings.title_lean_in_flight", "Lean in flight")
+                    subtitle: I18n.t("setting.features_settings.subtitle_windows_tilt_away_and_shrink_a_little_wh", "Windows tilt away and shrink a little while they travel")
                     checked: root.general.genieGlideLean ?? true
                     onToggled: on => root.patchGeneral({ genieGlideLean: on })
                 }
@@ -220,8 +220,8 @@ Item {
                 StageSliderRow {
                     visible: root.genieWsStyle === "carousel"
                     enabled: Features.genie && root.genieWsOn
-                    title: "Zoom out"
-                    subtitle: "How far the desktop pulls back mid-switch"
+                    title: I18n.t("setting.features_settings.title_zoom_out", "Zoom out")
+                    subtitle: I18n.t("setting.features_settings.subtitle_how_far_the_desktop_pulls_back_mid_switc", "How far the desktop pulls back mid-switch")
                     from: 10
                     to: 45
                     step: 1
@@ -234,8 +234,8 @@ Item {
                     visible: root.genieWsStyle === "carousel"
                     enabled: Features.genie && root.genieWsOn
                     icon: "label"
-                    title: "Workspace cards"
-                    subtitle: "Show a card and the workspace name behind each workspace while zoomed out"
+                    title: I18n.t("setting.features_settings.title_workspace_cards", "Workspace cards")
+                    subtitle: I18n.t("setting.features_settings.subtitle_show_a_card_and_the_workspace_name_behin", "Show a card and the workspace name behind each workspace while zoomed out")
                     checked: root.general.genieCarouselCards ?? true
                     onToggled: on => root.patchGeneral({ genieCarouselCards: on })
                 }
@@ -243,16 +243,16 @@ Item {
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "swap_horiz"
-                    title: "Window moves"
-                    subtitle: "Tiled windows that swap or move travel in your style"
+                    title: I18n.t("setting.features_settings.title_window_moves", "Window moves")
+                    subtitle: I18n.t("setting.features_settings.subtitle_tiled_windows_that_swap_or_move_travel_i", "Tiled windows that swap or move travel in your style")
                     checked: root.general.genieMove ?? true
                     onToggled: on => root.patchGeneral({ genieMove: on })
                 }
 
                 StageSliderRow {
                     enabled: Features.genie && (root.general.genieMove ?? true)
-                    title: "Move time"
-                    subtitle: "How long a window takes to reach its new tile"
+                    title: I18n.t("setting.features_settings.title_move_time", "Move time")
+                    subtitle: I18n.t("setting.features_settings.subtitle_how_long_a_window_takes_to_reach_its_new", "How long a window takes to reach its new tile")
                     from: 150
                     to: 1500
                     step: 50
@@ -261,13 +261,13 @@ Item {
                     onCommitted: v => root.patchGeneral({ genieMoveMs: Math.round(v) })
                 }
 
-                StageHeading { text: "Minimize" }
+                StageHeading { text: I18n.t("setting.features_settings.text_minimize", "Minimize") }
 
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "minimize"
-                    title: "Minimize into the dock"
-                    subtitle: "Minimized windows pour into their dock icon and back out when you click it"
+                    title: I18n.t("setting.features_settings.title_minimize_into_the_dock", "Minimize into the dock")
+                    subtitle: I18n.t("setting.features_settings.subtitle_minimized_windows_pour_into_their_dock_i", "Minimized windows pour into their dock icon and back out when you click it")
                     checked: root.general.genieMinimize ?? true
                     onToggled: on => root.patchGeneral({ genieMinimize: on })
                 }
@@ -275,23 +275,23 @@ Item {
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "ads_click"
-                    title: "Click a focused app to minimize it"
-                    subtitle: "Clicking the dock icon of the window you're using hides it, like a taskbar"
+                    title: I18n.t("setting.features_settings.title_click_a_focused_app_to_minimize_it", "Click a focused app to minimize it")
+                    subtitle: I18n.t("setting.features_settings.subtitle_clicking_the_dock_icon_of_the_window_you", "Clicking the dock icon of the window you're using hides it, like a taskbar")
                     checked: root.general.genieClickMinimize ?? true
                     onToggled: on => root.patchGeneral({ genieClickMinimize: on })
                 }
 
                 StageNote {
-                    content: "For a shortcut, bind a key to quickshell:minimize, for example hl.bind(\"SUPER + M\", hl.dsp.global(\"quickshell:minimize\"))."
+                    content: I18n.t("setting.features_settings.content_for_a_shortcut_bind_a_key_to_quickshell", "For a shortcut, bind a key to quickshell:minimize, for example hl.bind(\"SUPER + M\", hl.dsp.global(\"quickshell:minimize\")).")
                 }
 
-                StageHeading { text: "Overview and edit mode" }
+                StageHeading { text: I18n.t("setting.features_settings.text_overview_and_edit_mode", "Overview and edit mode") }
 
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "overview"
-                    title: "Fly windows into the overview"
-                    subtitle: "Your windows shrink into the overview's preview when it opens and fly back out when it closes"
+                    title: I18n.t("setting.features_settings.title_fly_windows_into_the_overview", "Fly windows into the overview")
+                    subtitle: I18n.t("setting.features_settings.subtitle_your_windows_shrink_into_the_overviews_p", "Your windows shrink into the overview's preview when it opens and fly back out when it closes")
                     checked: root.general.genieOverview ?? true
                     onToggled: on => root.patchGeneral({ genieOverview: on })
                 }
@@ -299,27 +299,27 @@ Item {
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "edit"
-                    title: "Step windows back in edit mode"
-                    subtitle: "Windows shrink toward the middle and dim while you edit the bar, dock and widgets"
+                    title: I18n.t("setting.features_settings.title_step_windows_back_in_edit_mode", "Step windows back in edit mode")
+                    subtitle: I18n.t("setting.features_settings.subtitle_windows_shrink_toward_the_middle_and_dim", "Windows shrink toward the middle and dim while you edit the bar, dock and widgets")
                     checked: root.general.genieRecede ?? true
                     onToggled: on => root.patchGeneral({ genieRecede: on })
                 }
 
-                StageHeading { text: "Closing" }
+                StageHeading { text: I18n.t("setting.features_settings.text_closing", "Closing") }
 
                 StageSwitchRow {
                     enabled: Features.genie
                     icon: "move_to_inbox"
-                    title: "Close into the dock"
-                    subtitle: "Closing an app's window pours it back into its dock icon"
+                    title: I18n.t("setting.features_settings.title_close_into_the_dock", "Close into the dock")
+                    subtitle: I18n.t("setting.features_settings.subtitle_closing_an_apps_window_pours_it_back_int", "Closing an app's window pours it back into its dock icon")
                     checked: root.genieCloseOn
                     onToggled: on => root.patchGeneral({ genieClose: on })
                 }
 
                 StageSliderRow {
                     enabled: Features.genie && root.genieCloseOn
-                    title: "Closing time"
-                    subtitle: "How long the pour back into the icon takes"
+                    title: I18n.t("setting.features_settings.title_closing_time", "Closing time")
+                    subtitle: I18n.t("setting.features_settings.subtitle_how_long_the_pour_back_into_the_icon_tak", "How long the pour back into the icon takes")
                     from: 200
                     to: 1500
                     step: 50

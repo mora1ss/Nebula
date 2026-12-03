@@ -20,10 +20,10 @@ Item {
     readonly property var next: root.ev.upcoming(1)[0] ?? null
 
     readonly property var bars: [
-                            { label: "CPU", note: Math.round(ServiceSystemInfo.cpuUsage * 100) + "%, " + Math.round(ServiceSystemInfo.cpuTemp) + " °C", value: ServiceSystemInfo.cpuUsage },
-                            { label: "Memory", note: ServiceSystemInfo.memUsedGb.toFixed(1) + " of " + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB", value: ServiceSystemInfo.memUsage },
-                            { label: "Disk", note: Math.round(ServiceSystemInfo.diskUsage * 100) + "% used", value: ServiceSystemInfo.diskUsage },
-                            { label: "Battery", note: Math.round(root.battery * 100) + "%" + (ServiceUPower.isCharging ? ", charging" : root.battery >= 0.99 ? ", on AC" : ""), value: root.battery }
+                            { label: I18n.t("bar.dash_ribbon.label_cpu", "CPU"), note: Math.round(ServiceSystemInfo.cpuUsage * 100) + "%, " + Math.round(ServiceSystemInfo.cpuTemp) + " °C", value: ServiceSystemInfo.cpuUsage },
+                            { label: I18n.t("bar.dash_ribbon.label_memory", "Memory"), note: ServiceSystemInfo.memUsedGb.toFixed(1) + " of " + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB", value: ServiceSystemInfo.memUsage },
+                            { label: I18n.t("bar.dash_ribbon.label_disk", "Disk"), note: Math.round(ServiceSystemInfo.diskUsage * 100) + "% used", value: ServiceSystemInfo.diskUsage },
+                            { label: I18n.t("bar.dash_ribbon.label_battery", "Battery"), note: Math.round(root.battery * 100) + "%" + (ServiceUPower.isCharging ? ", charging" : root.battery >= 0.99 ? ", on AC" : ""), value: root.battery }
                         ]
 
     implicitWidth: 980
@@ -76,7 +76,7 @@ Item {
                         ColumnLayout {
                             spacing: 0
                             CustomText { content: root.wx.desc + ", " + root.wx.temp; size: 15; weight: 700 }
-                            CustomText { content: "High " + root.wx.hi + ", low " + root.wx.lo; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
+                            CustomText { content: I18n.t("bar.dash_ribbon.content_high", "High ") + root.wx.hi + ", low " + root.wx.lo; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
                         }
                     }
                 }
@@ -237,7 +237,7 @@ Item {
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
                                 spacing: 0
-                                CustomText { Layout.fillWidth: true; content: root.next ? root.next.title : "Nothing coming up"; size: 13; weight: 700 }
+                                CustomText { Layout.fillWidth: true; content: root.next ? root.next.title: I18n.t("bar.dash_ribbon.title_nothing_coming_up", "Nothing coming up"); size: 13; weight: 700 }
                                 CustomText {
                                     Layout.fillWidth: true
                                     content: root.next ? root.next.when : "Your next 60 days are clear"

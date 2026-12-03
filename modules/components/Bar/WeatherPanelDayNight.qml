@@ -315,7 +315,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "DAY · " + (ServiceWeather.cityName !== "Unknown" ? ServiceWeather.cityName : ServiceWeather.location).toUpperCase()
+                    content: I18n.t("bar.weather_panel_day_night.content_day", "DAY · ") + (ServiceWeather.cityName !== "Unknown" ? ServiceWeather.cityName : ServiceWeather.location).toUpperCase()
                     size: 12
                     weight: 600
                     font.letterSpacing: 0.8
@@ -463,7 +463,7 @@ Item {
             spacing: 8
 
             CustomText {
-                content: "NIGHT"
+                content: I18n.t("bar.weather_panel_day_night.content_night", "NIGHT")
                 size: 12
                 weight: 600
                 font.letterSpacing: 0.8
@@ -576,9 +576,9 @@ Item {
 
             Repeater {
                 model: [
-                    { label: "Low tonight", value: root.lowTonight ? root.lowTonight.temp + "°" : "--",
+                    { label: I18n.t("bar.weather_panel_day_night.label_low_tonight", "Low tonight"), value: root.lowTonight ? root.lowTonight.temp + "°" : "--",
                       sub: root.lowTonight ? "by " + root.shortHour(root.lowTonight.hour) : "" },
-                    { label: "Darkest sky", value: root.darkest ? root.darkest.date : "--",
+                    { label: I18n.t("bar.weather_panel_day_night.label_darkest_sky", "Darkest sky"), value: root.darkest ? root.darkest.date : "--",
                       sub: root.darkest ? root.darkest.phase.toLowerCase() + (root.darkest.sky ? ", " + root.darkest.sky : "") : "" }
                 ]
 

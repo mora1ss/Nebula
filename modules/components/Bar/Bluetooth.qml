@@ -371,7 +371,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Connect automatically"
+                    content: I18n.t("bar.bluetooth.content_connect_automatically", "Connect automatically")
                     size: 13
                     weight: 600
                 }
@@ -408,7 +408,7 @@ Item {
                     CustomText {
                         id: forgetText
                         anchors.centerIn: parent
-                        content: "Forget device"
+                        content: I18n.t("bar.bluetooth.content_forget_device", "Forget device")
                         size: 13
                         weight: 700
                         customColor: Colors.error
@@ -468,7 +468,7 @@ Item {
             CustomText {
                 visible: !nr.busy
                 Layout.rightMargin: 10
-                content: "Pair"
+                content: I18n.t("bar.bluetooth.content_pair", "Pair")
                 size: 13
                 weight: 800
                 customColor: Colors.primary
@@ -522,7 +522,7 @@ Item {
 
             CustomText {
                 Layout.fillWidth: true
-                content: "Bluetooth"
+                content: I18n.t("bar.bluetooth.content_bluetooth", "Bluetooth")
                 family: root.displayFamily
                 size: 30
                 weight: 400
@@ -648,7 +648,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 2
-                                CustomText { Layout.fillWidth: true; content: "Device name"; size: 14; weight: 700 }
+                                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bluetooth.content_device_name", "Device name"); size: 14; weight: 700 }
                                 CustomText { Layout.fillWidth: true; content: root.adapterName; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
                             }
 
@@ -679,7 +679,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 2
-                                CustomText { Layout.fillWidth: true; content: "Visible to nearby devices"; size: 14; weight: 700 }
+                                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bluetooth.content_visible_to_nearby_devices", "Visible to nearby devices"); size: 14; weight: 700 }
                                 CustomText {
                                     Layout.fillWidth: true
                                     content: root.adapter?.discoverable ? "On, others can find " + root.adapterName
@@ -736,7 +736,7 @@ Item {
 
                     SectionLabel {
                         visible: root.bluetoothOn && root.mine.length > 0
-                        text: "Your devices"
+                        text: I18n.t("bar.bluetooth.text_your_devices", "Your devices")
                         note: root.mine.length === 1 ? "1 paired" : root.mine.length + " paired"
                     }
 
@@ -754,7 +754,7 @@ Item {
 
                     SectionLabel {
                         visible: root.bluetoothOn
-                        text: "Nearby"
+                        text: I18n.t("bar.bluetooth.text_nearby", "Nearby")
                         busy: root.scanning
                         note: root.scanning ? "Searching" : ""
                     }

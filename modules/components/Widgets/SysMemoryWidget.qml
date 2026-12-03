@@ -45,7 +45,7 @@ WidgetHost {
                 spacing: 0
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: "RAM"
+                    content: I18n.t("widgets.sys_memory_widget.content_ram", "RAM")
                     size: 10
                     weight: 600
                     font.letterSpacing: 0.6
@@ -60,7 +60,7 @@ WidgetHost {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: "of " + root.si.memTotalGb.toFixed(0) + " GB"
+                    content: I18n.t("widgets.sys_memory_widget.content_of", "of ") + root.si.memTotalGb.toFixed(0) + " GB"
                     size: 10
                     customColor: Colors.outline
                 }
@@ -116,7 +116,7 @@ WidgetHost {
                 spacing: 6
                 CustomText {
                     Layout.alignment: Qt.AlignBaseline
-                    content: "Memory"
+                    content: I18n.t("widgets.sys_memory_widget.content_memory", "Memory")
                     size: 13
                     weight: 600
                 }

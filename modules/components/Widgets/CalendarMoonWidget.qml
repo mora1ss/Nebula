@@ -58,7 +58,7 @@ WidgetHost {
 
     optionsComponent: Component {
         CalendarOptionList {
-            model: [{ key: "calendarMoonMonday", label: "Start on Monday", sub: "Off starts the week on Sunday", def: true }]
+            model: [{ key: "calendarMoonMonday", label: I18n.t("widgets.calendar_moon_widget.label_start_on_monday", "Start on Monday"), sub: "Off starts the week on Sunday", def: true }]
         }
     }
 

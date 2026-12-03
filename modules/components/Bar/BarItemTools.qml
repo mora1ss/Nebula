@@ -4,7 +4,7 @@ import qs.modules.settings
 BarButtonItem {
     icon: "screenshot_monitor"
     active: GlobalStates.toolsWidgetOpen
-    label: "Tools"
+    label: I18n.t("bar.bar_item_tools.label_tools", "Tools")
     tip: "Screenshot and recording tools"
     onActivated: GlobalStates.toolsWidgetOpen = !GlobalStates.toolsWidgetOpen
 }

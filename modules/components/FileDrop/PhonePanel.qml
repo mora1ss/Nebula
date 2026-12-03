@@ -81,7 +81,7 @@ Item {
 
     FileDialog {
         id: picker
-        title: "Send to " + ServicePhone.label
+        title: I18n.t("file_drop.phone_panel.title_send_to", "Send to ") + ServicePhone.label
         fileMode: FileDialog.OpenFiles
         onAccepted: {
             GlobalStates.fileDialogOpen = false
@@ -328,7 +328,7 @@ Item {
         }
 
         Field {
-            hint: "Text " + replies.who
+            hint: I18n.t("file_drop.phone_panel.hint_text", "Text ") + replies.who
             doneHint: "Sent"
             done: root.sentTo === replies.number
             onSubmitted: text => root.textBack(replies.number, text)
@@ -428,7 +428,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: ServicePhone.found ? ServicePhone.label : "No phone yet"
+                    content: ServicePhone.found ? ServicePhone.label: I18n.t("file_drop.phone_panel.label_no_phone_yet", "No phone yet")
                     size: 26
                     weight: 400
                     family: SettingsConfig.general.displayFont ?? "Titan One"
@@ -552,9 +552,9 @@ Item {
                 anchors.margins: 4
                 spacing: 4
 
-                TabButton { key: "activity"; label: "Activity"; badge: root.activityCount }
-                TabButton { key: "send"; label: "Send" }
-                TabButton { key: "files"; label: "Files"; badge: 0 }
+                TabButton { key: "activity"; label: I18n.t("file_drop.phone_panel.label_activity", "Activity"); badge: root.activityCount }
+                TabButton { key: "send"; label: I18n.t("file_drop.phone_panel.label_send", "Send") }
+                TabButton { key: "files"; label: I18n.t("file_drop.phone_panel.label_files", "Files"); badge: 0 }
             }
         }
 
@@ -658,7 +658,7 @@ Item {
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 icon: "sms"
-                                label: "Text back"
+                                label: I18n.t("file_drop.phone_panel.label_text_back", "Text back")
                                 fill: root.callReply ? Colors.primaryText : Qt.alpha(Colors.primaryText, 0)
                                 ink: root.callReply ? Colors.primary : Colors.primaryText
                                 line: Colors.primaryText
@@ -719,7 +719,7 @@ Item {
                                     spacing: 1
                                     CustomText {
                                         Layout.fillWidth: true
-                                        content: "Missed call from " + miss.modelData.name
+                                        content: I18n.t("file_drop.phone_panel.content_missed_call_from", "Missed call from ") + miss.modelData.name
                                         size: 14
                                         weight: 600
                                         customColor: Colors.errorContainerText
@@ -877,7 +877,7 @@ Item {
 
                                             Field {
                                                 visible: note.expanded && note.modelData.replyId !== ""
-                                                hint: "Reply to " + (note.modelData.title || note.modelData.app)
+                                                hint: I18n.t("file_drop.phone_panel.hint_reply_to", "Reply to ") + (note.modelData.title || note.modelData.app)
                                                 doneHint: "Sent"
                                                 done: root.sentTo === note.modelData.id
                                                 onSubmitted: text => {
@@ -915,7 +915,7 @@ Item {
                     CustomText {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
-                        content: "Calls and notifications from " + ServicePhone.label + " show up here."
+                        content: I18n.t("file_drop.phone_panel.content_calls_and_notifications_from", "Calls and notifications from ") + ServicePhone.label + " show up here."
                         size: 12
                         weight: 400
                         customColor: Colors.surfaceVariantText
@@ -944,7 +944,7 @@ Item {
                 visible: root.notifs.length > 0 || root.missed.length > 0
                 size: "xsmall"
                 variant: "text"
-                label: "Clear all"
+                label: I18n.t("file_drop.phone_panel.label_clear_all", "Clear all")
                 onClicked: {
                     ServicePhone.dismissAll()
                     ServicePhone.clearMissed()
@@ -1014,7 +1014,7 @@ Item {
                     CustomText {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
-                        content: "or click to choose · they land in the phone's Downloads"
+                        content: I18n.t("file_drop.phone_panel.content_or_click_to_choose_they_land_in_the_phon", "or click to choose · they land in the phone's Downloads")
                         size: 12
                         weight: 400
                         customColor: Colors.outline
@@ -1031,7 +1031,7 @@ Item {
 
             Field {
                 h: 44
-                hint: "Send a link or text"
+                hint: I18n.t("file_drop.phone_panel.hint_send_a_link_or_text", "Send a link or text")
                 onSubmitted: text => ServicePhone.shareText(text)
             }
 
@@ -1039,7 +1039,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.topMargin: -4
                 Layout.leftMargin: 16
-                content: "Links open in the phone's browser"
+                content: I18n.t("file_drop.phone_panel.content_links_open_in_the_phones_browser", "Links open in the phone's browser")
                 size: 11
                 weight: 400
                 customColor: Colors.outline
@@ -1051,7 +1051,7 @@ Item {
                 size: "small"
                 variant: "tonal"
                 icon: "content_paste"
-                label: "Send this PC's clipboard"
+                label: I18n.t("file_drop.phone_panel.label_send_this_pcs_clipboard", "Send this PC's clipboard")
                 onClicked: ServicePhone.sendClipboard()
             }
         }
@@ -1072,7 +1072,7 @@ Item {
                     size: "small"
                     variant: "tonal"
                     icon: "folder_open"
-                    label: "Browse phone"
+                    label: I18n.t("file_drop.phone_panel.label_browse_phone", "Browse phone")
                     onClicked: {
                         GlobalStates.phoneOpen = false
                         GlobalStates.phoneBrowserOpen = true
@@ -1085,13 +1085,13 @@ Item {
                     size: "small"
                     variant: "tonal"
                     icon: "download"
-                    label: "Downloads"
+                    label: I18n.t("file_drop.phone_panel.label_downloads", "Downloads")
                     onClicked: root.launch(["xdg-open", ServicePhone.downloads])
                 }
             }
 
             CustomText {
-                content: "Recent"
+                content: I18n.t("file_drop.phone_panel.content_recent", "Recent")
                 size: 13
                 weight: 600
                 customColor: Colors.primary
@@ -1177,14 +1177,14 @@ Item {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: "Nothing sent yet"
+                    content: I18n.t("file_drop.phone_panel.content_nothing_sent_yet", "Nothing sent yet")
                     size: 14
                     weight: 600
                 }
                 CustomText {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    content: "Files from the phone land in your Downloads folder"
+                    content: I18n.t("file_drop.phone_panel.content_files_from_the_phone_land_in_your_downlo", "Files from the phone land in your Downloads folder")
                     size: 12
                     weight: 400
                     customColor: Colors.surfaceVariantText
@@ -1287,7 +1287,7 @@ Item {
 
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: "Paired"
+                    content: I18n.t("file_drop.phone_panel.content_paired", "Paired")
                     size: 22
                     weight: 400
                     family: SettingsConfig.general.displayFont ?? "Titan One"
@@ -1315,7 +1315,7 @@ Item {
                     visible: root.mode === "found"
                     variant: "filled"
                     icon: "link"
-                    label: "Pair"
+                    label: I18n.t("file_drop.phone_panel.label_pair", "Pair")
                     onClicked: ServicePhone.requestPair()
                 }
 
@@ -1324,7 +1324,7 @@ Item {
                     Layout.preferredWidth: 1
                     visible: root.mode === "asked"
                     variant: "tonal"
-                    label: "Reject"
+                    label: I18n.t("file_drop.phone_panel.label_reject", "Reject")
                     onClicked: ServicePhone.cancelPair()
                 }
 
@@ -1334,7 +1334,7 @@ Item {
                     visible: root.mode === "asked"
                     variant: "filled"
                     icon: "check"
-                    label: "Accept"
+                    label: I18n.t("file_drop.phone_panel.label_accept", "Accept")
                     onClicked: ServicePhone.acceptPair()
                 }
 
@@ -1342,7 +1342,7 @@ Item {
                     Layout.fillWidth: true
                     visible: root.mode === "waiting"
                     variant: "outlined"
-                    label: "Cancel"
+                    label: I18n.t("file_drop.phone_panel.label_cancel", "Cancel")
                     onClicked: ServicePhone.cancelPair()
                 }
 
@@ -1350,7 +1350,7 @@ Item {
                     Layout.fillWidth: true
                     visible: root.mode === "paired"
                     variant: "filled"
-                    label: "Send something"
+                    label: I18n.t("file_drop.phone_panel.label_send_something", "Send something")
                     onClicked: {
                         ServicePhone.justPaired = false
                         root.tab = "send"
@@ -1373,7 +1373,7 @@ Item {
                     visible: root.mode === "away" || root.mode === "none"
                     variant: "tonal"
                     icon: "settings"
-                    label: "KDE Connect"
+                    label: I18n.t("file_drop.phone_panel.label_kde_connect", "KDE Connect")
                     onClicked: {
                         GlobalStates.panelHold = true
                         ServicePhone.openKdeConnect()
@@ -1391,14 +1391,14 @@ Item {
                     spacing: 6
 
                     CustomText {
-                        content: "Old phone: " + oldRow.modelData.name + " ·"
+                        content: I18n.t("file_drop.phone_panel.content_old_phone", "Old phone: ") + oldRow.modelData.name + " ·"
                         size: 11
                         weight: 400
                         customColor: Colors.outline
                     }
 
                     CustomText {
-                        content: "Forget"
+                        content: I18n.t("file_drop.phone_panel.content_forget", "Forget")
                         size: 11
                         weight: 600
                         customColor: Colors.surfaceVariantText
@@ -1440,7 +1440,7 @@ Item {
             }
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: "Drop to send to " + ServicePhone.label
+                content: I18n.t("file_drop.phone_panel.content_drop_to_send_to", "Drop to send to ") + ServicePhone.label
                 size: 15
                 weight: 600
             }

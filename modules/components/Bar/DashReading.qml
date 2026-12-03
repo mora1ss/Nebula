@@ -40,7 +40,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Reading"
+                    content: I18n.t("bar.dash_reading.content_reading", "Reading")
                     family: root.displayFamily
                     renderType: Text.QtRendering
                     size: 22
@@ -109,7 +109,7 @@ Item {
                                 CustomText {
                                     anchors.centerIn: parent
                                     anchors.verticalCenterOffset: -2
-                                    content: "Aa"
+                                    content: I18n.t("bar.dash_reading.content_aa", "Aa")
                                     size: 15
                                     weight: 700
                                     customColor: card.modelData.swatch[1]

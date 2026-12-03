@@ -106,7 +106,7 @@ Item {
 
     FolderDialog {
         id: folderPicker
-        title: "Select wallpaper directory"
+        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_select_wallpaper_directory", "Select wallpaper directory")
         onAccepted: {
             const path = folder.toString().replace(/^file:\/\//, "")
             SettingsConfig.general = Object.assign({}, SettingsConfig.general, { wallpaperDir: path })
@@ -126,9 +126,9 @@ Item {
             iconSize: 15
             textSize: 11
             model: [
-                { value: "colour",   label: "Colour",   icon: "palette" },
-                { value: "gowall",   label: "Gowall",   icon: "format_paint" },
-                { value: "source",   label: "Source",   icon: "folder" }
+                { value: "colour",   label: I18n.t("wallpaper_selector.wallpaper_settings_rail.label_colour", "Colour"),   icon: "palette" },
+                { value: "gowall",   label: I18n.t("wallpaper_selector.wallpaper_settings_rail.label_gowall", "Gowall"),   icon: "format_paint" },
+                { value: "source",   label: I18n.t("wallpaper_selector.wallpaper_settings_rail.label_source", "Source"),   icon: "folder" }
             ]
             activeCheck: v => root.tab === v
             onSegmentClicked: v => root.tab = v
@@ -163,7 +163,7 @@ Item {
 
                     SettingCard {
                         topRadius: 20
-                        title: "Current palette"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_current_palette", "Current palette")
                         sub: (SettingsConfig.theme.matugenScheme ?? "scheme-content") + " · "
                              + (SettingsConfig.theme.matugenTheme ?? "dark")
 
@@ -193,7 +193,7 @@ Item {
                     }
 
                     SettingCard {
-                        title: "Theme mode"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_theme_mode", "Theme mode")
                         trailing: M3ButtonGroup {
                             model: Settings.themeModes.map(m => ({ value: m.name.toLowerCase(), label: m.name, icon: m.icon }))
                             activeCheck: v => SettingsConfig.theme.matugenTheme === v
@@ -202,7 +202,7 @@ Item {
                     }
 
                     SettingCard {
-                        title: "Colour scheme"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_colour_scheme", "Colour scheme")
                         sub: "How colours are pulled from the wallpaper"
 
                         CustomListNew {
@@ -223,7 +223,7 @@ Item {
 
                     SettingCard {
                         bottomRadius: 5
-                        title: "Transition"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_transition", "Transition")
                         sub: "Animation when the wallpaper changes"
 
                         CustomListNew {
@@ -242,7 +242,7 @@ Item {
 
                     SettingCard {
                         bottomRadius: 5
-                        title: "Workspace glide"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_workspace_glide", "Workspace glide")
                         sub: SettingsConfig.general.wallpaperFill === "full"
                             ? "Off while the whole wallpaper is shown"
                             : "The wallpaper slides a little when you switch workspace"
@@ -256,7 +256,7 @@ Item {
 
                     SettingCard {
                         bottomRadius: 20
-                        title: "Fit"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_fit", "Fit")
                         sub: "Crop covers, Fill stretches, Full shows the whole image"
                         trailing: M3ButtonGroup {
                             model: Settings.wallpaperFills
@@ -276,7 +276,7 @@ Item {
 
                     SettingCard {
                         topRadius: 20
-                        title: "Palette"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_palette", "Palette")
                         sub: {
                             if (!ServiceWallpaper.gowallChecked) return "Checking for gowall…"
                             if (!ServiceWallpaper.gowallAvailable) return "gowall is not installed"
@@ -312,7 +312,7 @@ Item {
 
                     SettingCard {
                         bottomRadius: root.gowallOn ? 5 : 20
-                        title: "Invert colours"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_invert_colours", "Invert colours")
                         sub: (SettingsConfig.theme.gowallInvert ?? false)
                              ? "Wallpaper is flipped, day reads as night"
                              : "Flip the wallpaper's colours"
@@ -327,7 +327,7 @@ Item {
 
                     SettingCard {
                         visible: root.gowallOn
-                        title: "Use palette for the shell"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_use_palette_for_the_shell", "Use palette for the shell")
                         sub: root.gowallPalette === "match" ? "match already is the shell's palette"
                              : "Interface colours come from the palette"
                         trailing: CustomToogle {
@@ -342,7 +342,7 @@ Item {
                     SettingCard {
                         visible: root.gowallOn
                         bottomRadius: 20
-                        title: "Recolor icons"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_recolor_icons", "Recolor icons")
                         sub: {
                             if (ServiceWallpaper.iconBusy) return ServiceWallpaper.iconStatus
                             if (!(SettingsConfig.theme.gowallIcons ?? false)) return "Rebuild the icon theme in this palette (~10 s)"
@@ -364,7 +364,7 @@ Item {
                             visible: ServiceWallpaper.iconPreview.length > 0
 
                             Repeater {
-                                model: [{ label: "Original", key: "before" }, { label: root.gowallPalette, key: "after" }]
+                                model: [{ label: I18n.t("wallpaper_selector.wallpaper_settings_rail.label_original", "Original"), key: "before" }, { label: root.gowallPalette, key: "after" }]
 
                                 RowLayout {
                                     id: previewRow
@@ -417,7 +417,7 @@ Item {
 
                     SettingCard {
                         topRadius: 20
-                        title: "Folder"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_folder", "Folder")
                         sub: ServiceWallpaper.cacheModel.count + " wallpapers"
 
                         RowLayout {
@@ -464,7 +464,7 @@ Item {
                     }
 
                     SettingCard {
-                        title: "Rescan folder"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_rescan_folder", "Rescan folder")
                         sub: "Pick up wallpapers added outside the shell"
                         trailing: M3IconButton {
                             implicitHeight: 32
@@ -477,7 +477,7 @@ Item {
 
                     SettingCard {
                         bottomRadius: 20
-                        title: "Wallhaven API key"
+                        title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_wallhaven_api_key", "Wallhaven API key")
                         sub: "Optional. Needed for adult content and faster searches"
 
                         Rectangle {

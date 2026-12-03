@@ -81,7 +81,7 @@ Singleton {
 
     GlobalShortcut {
         name: "gameModeToggle"
-        description: "Toggle game mode"
+        description: I18n.t("services.service_game_mode.description_toggle_game_mode", "Toggle game mode")
         onPressed: root.toggle()
     }
 

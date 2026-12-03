@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 import "../../MatrialShapes/" as MaterialShapes
 import "../../MatrialShapes/material-shapes.js" as MaterialShapeFn
 
@@ -86,7 +87,7 @@ WeatherTileHost {
         y: root.gridY
         width: root.cellW
         height: root.cellH
-        label: "Feels"
+        label: I18n.t("widgets.weather_tile_stats.label_feels", "Feels")
         value: root.wx.feels + "°"
 
         MaterialIconSymbol {
@@ -103,7 +104,7 @@ WeatherTileHost {
         y: root.gridY
         width: root.cellW
         height: root.cellH
-        label: "Humidity"
+        label: I18n.t("widgets.weather_tile_stats.label_humidity", "Humidity")
         value: root.wx.humidity + "%"
 
         WeatherTileArc {
@@ -120,7 +121,7 @@ WeatherTileHost {
         y: root.gridY + root.cellH + root.gap
         width: root.cellW
         height: root.cellH
-        label: "Wind"
+        label: I18n.t("widgets.weather_tile_stats.label_wind", "Wind")
         value: String(root.wx.wind)
         unit: root.wx.windUnit
 
@@ -140,7 +141,7 @@ WeatherTileHost {
         y: root.gridY + root.cellH + root.gap
         width: root.cellW
         height: root.cellH
-        label: "UV"
+        label: I18n.t("widgets.weather_tile_stats.label_uv", "UV")
         value: String(root.wx.uv)
         unit: root.wx.uvLabel
 

@@ -59,7 +59,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 0
-                    CustomText { content: "Scenes"; size: 16; weight: 600 }
+                    CustomText { content: I18n.t("bar.bar_scenes_panel.content_scenes", "Scenes"); size: 16; weight: 600 }
                     CustomText {
                         Layout.fillWidth: true
                         content: ServiceScenes.status !== "" ? ServiceScenes.status
@@ -71,7 +71,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Saved"; visible: ServiceScenes.scenes.length > 0 }
+            SectionTitle { content: I18n.t("bar.bar_scenes_panel.content_saved", "Saved"); visible: ServiceScenes.scenes.length > 0 }
 
             Repeater {
                 model: ServiceScenes.scenes
@@ -139,7 +139,7 @@ Item {
                                     anchors.centerIn: parent
                                     spacing: 4
                                     MaterialIconSymbol { content: "play_arrow"; iconSize: 16; fill: 1; customColor: Colors.primaryText; anchors.verticalCenter: parent.verticalCenter }
-                                    CustomText { content: "Restore"; size: 12; weight: 600; customColor: Colors.primaryText; anchors.verticalCenter: parent.verticalCenter }
+                                    CustomText { content: I18n.t("bar.bar_scenes_panel.content_restore", "Restore"); size: 12; weight: 600; customColor: Colors.primaryText; anchors.verticalCenter: parent.verticalCenter }
                                 }
                                 MouseArea {
                                     id: restoreArea
@@ -188,7 +188,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Save this desk" }
+            SectionTitle { content: I18n.t("bar.bar_scenes_panel.content_save_this_desk", "Save this desk") }
 
             CustomCard {
                 ColumnLayout {
@@ -239,7 +239,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 x: 12
                                 visible: nameIn.text === "" && !nameIn.activeFocus
-                                content: "Name it, like Work or Evening"
+                                content: I18n.t("bar.bar_scenes_panel.content_name_it_like_work_or_evening", "Name it, like Work or Evening")
                                 size: 12
                                 customColor: Colors.outline
                             }
@@ -269,7 +269,7 @@ Item {
                                 anchors.centerIn: parent
                                 spacing: 4
                                 MaterialIconSymbol { content: "bookmark_add"; iconSize: 16; customColor: Colors.secondaryContainerText; anchors.verticalCenter: parent.verticalCenter }
-                                CustomText { content: "Save current"; size: 12; weight: 600; customColor: Colors.secondaryContainerText; anchors.verticalCenter: parent.verticalCenter }
+                                CustomText { content: I18n.t("bar.bar_scenes_panel.content_save_current", "Save current"); size: 12; weight: 600; customColor: Colors.secondaryContainerText; anchors.verticalCenter: parent.verticalCenter }
                             }
                             MouseArea {
                                 id: saveArea

@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import QtQuick
+import qs.modules.settings
 
 Singleton {
     id: root
@@ -106,13 +107,13 @@ Singleton {
 
     GlobalShortcut {
         name: "tuck"
-        description: "Tuck the focused window onto the screen edge"
+        description: I18n.t("services.service_tuck.description_tuck_the_focused_window_onto_the_screen", "Tuck the focused window onto the screen edge")
         onPressed: root.tuckFocused()
     }
 
     GlobalShortcut {
         name: "untuck"
-        description: "Bring back the last tucked window"
+        description: I18n.t("services.service_tuck.description_bring_back_the_last_tucked_window", "Bring back the last tucked window")
         onPressed: root.restoreLast()
     }
 

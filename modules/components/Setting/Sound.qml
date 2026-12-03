@@ -73,7 +73,7 @@ Item {
 
             StageSliderRow {
                 icon: "volume_up"
-                title: "Volume"
+                title: I18n.t("setting.sound.title_volume", "Volume")
                 subtitle: ServicePipewire.sink?.description ?? "No output"
                 from: 0
                 to: 1
@@ -84,7 +84,7 @@ Item {
 
             StageSliderRow {
                 icon: "mic"
-                title: "Microphone"
+                title: I18n.t("setting.sound.title_microphone", "Microphone")
                 subtitle: ServicePipewire.source?.description ?? "No input"
                 from: 0
                 to: 1
@@ -99,7 +99,7 @@ Item {
 
             StageNavRow {
                 icon: "speaker"
-                title: "Output"
+                title: I18n.t("setting.sound.title_output", "Output")
                 subtitle: ServicePipewire.sink?.description ?? "No output"
                 value: ServicePipewire.sinks.length + (ServicePipewire.sinks.length === 1 ? " device" : " devices")
                 target: "output"
@@ -107,7 +107,7 @@ Item {
 
             StageNavRow {
                 icon: "mic"
-                title: "Input"
+                title: I18n.t("setting.sound.title_input", "Input")
                 subtitle: ServicePipewire.source?.description ?? "No input"
                 value: ServicePipewire.sources.length + (ServicePipewire.sources.length === 1 ? " device" : " devices")
                 target: "input"
@@ -119,7 +119,7 @@ Item {
                 visible: Features.soundFx
                 icon: "equalizer"
                 tonal: Features.soundFx && ServiceSoundFx.enabled
-                title: "Sound effects"
+                title: I18n.t("setting.sound.title_sound_effects", "Sound effects")
                 subtitle: !(Features.soundFx && ServiceSoundFx.enabled) ? "Off" : ServiceSoundFx.styleLabel
                     + (ServiceSoundFx.bass !== 0 ? " · bass " + (ServiceSoundFx.bass > 0 ? "+" : "") + ServiceSoundFx.bass + " dB" : "")
                 value: Features.soundFx && ServiceSoundFx.enabled ? "On" : ""
@@ -129,7 +129,7 @@ Item {
             StageNavRow {
                 icon: "music_note"
                 tonal: ServicePipewire.playbacks.length > 0
-                title: "Playing now"
+                title: I18n.t("setting.sound.title_playing_now", "Playing now")
                 subtitle: root.playingSummary
                 value: ServicePipewire.playbacks.length > 0 ? String(ServicePipewire.playbacks.length) : ""
                 target: "apps"
@@ -138,7 +138,7 @@ Item {
 
         DevicePage {
             stageId: "output"
-            title: "Output"
+            title: I18n.t("setting.sound.title_output_2", "Output")
             devices: ServicePipewire.sinks
             selected: ServicePipewire.sink
             icon: "speaker"
@@ -147,7 +147,7 @@ Item {
 
         DevicePage {
             stageId: "input"
-            title: "Input"
+            title: I18n.t("setting.sound.title_input_2", "Input")
             devices: ServicePipewire.sources
             selected: ServicePipewire.source
             icon: "mic"
@@ -159,11 +159,11 @@ Item {
 
             StagePage {
                 stageId: "effects"
-                title: "Sound effects"
+                title: I18n.t("setting.sound.title_sound_effects_2", "Sound effects")
 
                 StageSwitchRow {
                     icon: "equalizer"
-                    title: "Sound effects"
+                    title: I18n.t("setting.sound.title_sound_effects_3", "Sound effects")
                     subtitle: ServiceSoundFx.error !== "" ? ServiceSoundFx.error : "Bass, warmth and clarity for everything you play"
                     checked: ServiceSoundFx.enabled
                     onToggled: on => ServiceSoundFx.set({ soundFxOn: on })
@@ -173,8 +173,8 @@ Item {
 
                 StageChoiceRow {
                     enabled: ServiceSoundFx.enabled
-                    title: "Style"
-                    subtitle: "Bass boost adds weight, Warm softens, Clear vocals lifts voices, Late night evens out loud and quiet parts"
+                    title: I18n.t("setting.sound.title_style", "Style")
+                    subtitle: I18n.t("setting.sound.subtitle_bass_boost_adds_weight_warm_softens_clea", "Bass boost adds weight, Warm softens, Clear vocals lifts voices, Late night evens out loud and quiet parts")
                     options: ServiceSoundFx.styles
                     current: ServiceSoundFx.style
                     onPicked: v => ServiceSoundFx.set({ soundFxStyle: v })
@@ -183,8 +183,8 @@ Item {
                 StageSliderRow {
                     enabled: ServiceSoundFx.enabled
                     icon: "speaker"
-                    title: "Bass"
-                    subtitle: "Added on top of the style"
+                    title: I18n.t("setting.sound.title_bass", "Bass")
+                    subtitle: I18n.t("setting.sound.subtitle_added_on_top_of_the_style", "Added on top of the style")
                     from: -6
                     to: 12
                     step: 1
@@ -196,8 +196,8 @@ Item {
                 StageSliderRow {
                     enabled: ServiceSoundFx.enabled
                     icon: "graphic_eq"
-                    title: "Treble"
-                    subtitle: "Added on top of the style"
+                    title: I18n.t("setting.sound.title_treble", "Treble")
+                    subtitle: I18n.t("setting.sound.subtitle_added_on_top_of_the_style_2", "Added on top of the style")
                     from: -6
                     to: 9
                     step: 1
@@ -210,21 +210,21 @@ Item {
 
                 StageChoiceRow {
                     enabled: ServiceSoundFx.enabled
-                    title: "Listening on"
+                    title: I18n.t("setting.sound.title_listening_on", "Listening on")
                     subtitle: ServiceSoundFx.target === "auto" && ServiceSoundFx.detected !== ""
                         ? "Detected: " + ServiceSoundFx.detected + ". Speakers get harmonic bass instead of a deep boost they can't play."
                         : "Speakers get harmonic bass instead of a deep boost they can't play"
                     options: [
-                        { value: "auto", label: "Auto", icon: "auto_mode" },
-                        { value: "speakers", label: "Speakers", icon: "laptop" },
-                        { value: "headphones", label: "Headphones", icon: "headphones" }
+                        { value: "auto", label: I18n.t("setting.sound.label_auto", "Auto"), icon: "auto_mode" },
+                        { value: "speakers", label: I18n.t("setting.sound.label_speakers", "Speakers"), icon: "laptop" },
+                        { value: "headphones", label: I18n.t("setting.sound.label_headphones", "Headphones"), icon: "headphones" }
                     ]
                     current: ServiceSoundFx.target
                     onPicked: v => ServiceSoundFx.set({ soundFxTarget: v })
                 }
 
                 StageNote {
-                    content: "Runs through EasyEffects in the background. A limiter at the end keeps boosts from distorting."
+                    content: I18n.t("setting.sound.content_runs_through_easyeffects_in_the_backgrou", "Runs through EasyEffects in the background. A limiter at the end keeps boosts from distorting.")
                 }
             }
         }
@@ -234,11 +234,11 @@ Item {
 
             StagePage {
                 stageId: "apps"
-                title: "Playing now"
+                title: I18n.t("setting.sound.title_playing_now_2", "Playing now")
 
                 StageNote {
                     visible: ServicePipewire.playbacks.length === 0
-                    content: "Nothing is playing. Apps show up here with their own volume while they play sound."
+                    content: I18n.t("setting.sound.content_nothing_is_playing_apps_show_up_here_wit", "Nothing is playing. Apps show up here with their own volume while they play sound.")
                 }
 
                 Repeater {

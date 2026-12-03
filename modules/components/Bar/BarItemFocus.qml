@@ -2,6 +2,7 @@ import QtQuick
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Rectangle {
     id: root
@@ -93,7 +94,7 @@ Rectangle {
             TextMetrics {
                 id: probe
                 font: timeText.font
-                text: "88:88"
+                text: I18n.t("bar.bar_item_focus.text_88_88", "88:88")
             }
         }
 

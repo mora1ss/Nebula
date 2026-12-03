@@ -162,7 +162,7 @@ Item {
             Layout.fillWidth: true
             Layout.leftMargin: 4
             spacing: 2
-            CustomText { Layout.fillWidth: true; content: "Battery"; size: 20; weight: 600 }
+            CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_battery_panel.content_battery", "Battery"); size: 20; weight: 600 }
             CustomText {
                 Layout.fillWidth: true
                 readonly property int count: root.devices.length + 1
@@ -205,7 +205,7 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     spacing: 4
 
-                    CustomText { Layout.fillWidth: true; content: "This laptop"; size: 17; weight: 600 }
+                    CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_battery_panel.content_this_laptop", "This laptop"); size: 17; weight: 600 }
                     CustomText {
                         Layout.fillWidth: true
                         content: root.status
@@ -423,7 +423,7 @@ Item {
                     }
                     CustomText {
                         Layout.fillWidth: true
-                        content: "Charge it soon to keep using it"
+                        content: I18n.t("bar.bar_battery_panel.content_charge_it_soon_to_keep_using_it", "Charge it soon to keep using it")
                         size: 12
                         weight: 400
                         customColor: Colors.errorContainerText

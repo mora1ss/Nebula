@@ -49,8 +49,8 @@ WidgetHost {
 
     optionsComponent: Component {
         CalendarOptionList {
-            model: [{ key: "calendarWindowsMonday", label: "Start on Monday", sub: "Off starts the week on Sunday", def: true },
-                    { key: "calendarWindowsFooter", label: "Show next holiday", sub: "A line under the building", def: true }]
+            model: [{ key: "calendarWindowsMonday", label: I18n.t("widgets.calendar_windows_widget.label_start_on_monday", "Start on Monday"), sub: "Off starts the week on Sunday", def: true },
+                    { key: "calendarWindowsFooter", label: I18n.t("widgets.calendar_windows_widget.label_show_next_holiday", "Show next holiday"), sub: "A line under the building", def: true }]
         }
     }
 

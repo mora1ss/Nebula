@@ -3,6 +3,7 @@ import QtQuick.Shapes
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -124,7 +125,7 @@ Item {
     }
 
     CustomToolTip {
-        content: "Sunrise " + (ServiceWeather.astronomy?.sunrise ?? "") + " · Sunset " + (ServiceWeather.astronomy?.sunset ?? "")
+        content: I18n.t("bar.bar_item_sun.content_sunrise", "Sunrise ") + (ServiceWeather.astronomy?.sunrise ?? "") + " · Sunset " + (ServiceWeather.astronomy?.sunset ?? "")
         visible: hov.containsMouse
     }
     Component.onCompleted: ServiceWeather.retain()

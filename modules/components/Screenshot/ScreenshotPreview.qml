@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Scope {
     id: scope
@@ -120,22 +121,22 @@ Scope {
 
                         PreviewAction {
                             Layout.fillWidth: true
-                            icon: "content_copy"; label: "Copy"
+                            icon: "content_copy"; label: I18n.t("screenshot.screenshot_preview.label_copy", "Copy")
                             onTriggered: { ServiceTools.copyScreenshot(scope.path); scope.shown = false }
                         }
                         PreviewAction {
                             Layout.fillWidth: true
-                            icon: "edit"; label: "Edit"
+                            icon: "edit"; label: I18n.t("screenshot.screenshot_preview.label_edit", "Edit")
                             onTriggered: { ServiceTools.editScreenshot(scope.path); scope.shown = false }
                         }
                         PreviewAction {
                             Layout.fillWidth: true
-                            icon: "folder_open"; label: "Open"
+                            icon: "folder_open"; label: I18n.t("screenshot.screenshot_preview.label_open", "Open")
                             onTriggered: { Quickshell.execDetached(["xdg-open", scope.path]); scope.shown = false }
                         }
                         PreviewAction {
                             Layout.fillWidth: true
-                            icon: "delete"; label: "Delete"; danger: true
+                            icon: "delete"; label: I18n.t("screenshot.screenshot_preview.label_delete", "Delete"); danger: true
                             onTriggered: { ServiceTools.deleteScreenshot(scope.path); scope.shown = false }
                         }
                     }

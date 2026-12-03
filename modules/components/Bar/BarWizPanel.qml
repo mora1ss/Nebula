@@ -22,11 +22,11 @@ Item {
     property bool allScenes: false
 
     readonly property var modes: [
-        { key: "white", icon: "wb_incandescent", label: "White" },
-        { key: "colour", icon: "palette", label: "Colour" },
-        { key: "scenes", icon: "auto_awesome", label: "Scenes" },
-        { key: "theme", icon: "format_paint", label: "Theme" },
-        { key: "music", icon: "music_note", label: "Music" }
+        { key: "white", icon: "wb_incandescent", label: I18n.t("bar.bar_wiz_panel.label_white", "White") },
+        { key: "colour", icon: "palette", label: I18n.t("bar.bar_wiz_panel.label_colour", "Colour") },
+        { key: "scenes", icon: "auto_awesome", label: I18n.t("bar.bar_wiz_panel.label_scenes", "Scenes") },
+        { key: "theme", icon: "format_paint", label: I18n.t("bar.bar_wiz_panel.label_theme", "Theme") },
+        { key: "music", icon: "music_note", label: I18n.t("bar.bar_wiz_panel.label_music", "Music") }
     ]
 
     readonly property var sceneList: root.allScenes ? ServiceWiz.scenes
@@ -41,18 +41,18 @@ Item {
             return { label: ServiceWiz.status === "notfound" ? "No light found" : "Searching",
                      sub: ServiceWiz.status === "notfound" ? "Check that it is powered and on Wi-Fi" : "Looking on your network", icon: "search" }
         if (!ServiceWiz.on)
-            return { label: "Off", sub: "Use the switch to turn it on", icon: "light_off" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_off", "Off"), sub: "Use the switch to turn it on", icon: "light_off" }
         switch (root.mode) {
         case "colour":
-            return { label: "Colour", sub: "Hue " + Math.round(root.hue * 360) + "°, saturation " + Math.round(root.sat * 100) + "%", icon: "palette" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_colour_2", "Colour"), sub: "Hue " + Math.round(root.hue * 360) + "°, saturation " + Math.round(root.sat * 100) + "%", icon: "palette" }
         case "scenes": {
             const s = ServiceWiz.scene
             return { label: s ? s.name : "Scene", sub: s && s.moving ? "Moving scene, speed " + ServiceWiz.speed + "%" : "Still scene", icon: "auto_awesome" }
         }
         case "theme":
-            return { label: "Theme " + ServiceWiz.liveRole, sub: Qt.color(Colors[ServiceWiz.liveRole]).toString() + (ServiceWiz.boost ? ", boosted for the bulb" : ""), icon: "format_paint" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_theme_2", "Theme ") + ServiceWiz.liveRole, sub: Qt.color(Colors[ServiceWiz.liveRole]).toString() + (ServiceWiz.boost ? ", boosted for the bulb" : ""), icon: "format_paint" }
         case "music":
-            return { label: "Music sync", sub: root.styleName(ServiceWiz.musicStyle) + ", follows what's playing", icon: "graphic_eq" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_music_sync", "Music sync"), sub: root.styleName(ServiceWiz.musicStyle) + ", follows what's playing", icon: "graphic_eq" }
         }
         const k = ServiceWiz.temp
         return { label: k < 3200 ? "Warm white" : k < 4500 ? "Neutral white" : k < 6000 ? "Daylight" : "Cool white",
@@ -87,7 +87,7 @@ Item {
 
                 StageSwitchRow {
                     icon: "lightbulb"
-                    title: "WiZ light"
+                    title: I18n.t("bar.bar_wiz_panel.title_wiz_light", "WiZ light")
                     subtitle: root.live ? ServiceWiz.ip + ", " + root.signalWord + " signal"
                         : ServiceWiz.status === "lost" ? "Lost the light, looking again"
                         : ServiceWiz.status === "notfound" ? "Not found on your network" : "Searching your network"
@@ -101,15 +101,15 @@ Item {
                     visible: ServiceWiz.locked
                     icon: "lock"
                     danger: true
-                    title: "The light is refusing changes"
-                    subtitle: "In the WiZ app open Settings, Security, Allow local, and pick Allow all controls."
+                    title: I18n.t("bar.bar_wiz_panel.title_the_light_is_refusing_changes", "The light is refusing changes")
+                    subtitle: I18n.t("bar.bar_wiz_panel.subtitle_in_the_wiz_app_open_settings_security_al", "In the WiZ app open Settings, Security, Allow local, and pick Allow all controls.")
                 }
 
                 StageRow {
                     visible: !root.live && ServiceWiz.status !== "scanning"
                     icon: "search"
-                    title: "Search again"
-                    subtitle: "Looks at every address on your network"
+                    title: I18n.t("bar.bar_wiz_panel.title_search_again", "Search again")
+                    subtitle: I18n.t("bar.bar_wiz_panel.subtitle_looks_at_every_address_on_your_network", "Looks at every address on your network")
                     clickable: true
                     onClicked: ServiceWiz.rescan()
                 }
@@ -256,8 +256,8 @@ Item {
                     iconSize: 16
                     textSize: 12
                     enabled: root.live
-                    model: [{ value: 11, icon: "wb_incandescent", label: "Warm white" },
-                            { value: 12, icon: "light_mode", label: "Daylight" },
+                    model: [{ value: 11, icon: "wb_incandescent", label: I18n.t("bar.bar_wiz_panel.label_warm_white", "Warm white") },
+                            { value: 12, icon: "light_mode", label: I18n.t("bar.bar_wiz_panel.label_daylight", "Daylight") },
                             { value: 0, icon: "bedtime", label: ServiceWiz.sleepLeft > 0 ? ServiceWiz.sleepLeft + " min" : "Sleep" }]
                     activeCheck: v => v === 0 ? ServiceWiz.sleepEnd > 0
                         : root.mode === "scenes" && ServiceWiz.sceneId === v && ServiceWiz.on
@@ -283,7 +283,7 @@ Item {
             spacing: 3
             StageSliderRow {
                 icon: "thermostat"
-                title: "Colour temperature"
+                title: I18n.t("bar.bar_wiz_panel.title_colour_temperature", "Colour temperature")
                 from: ServiceWiz.cctMin
                 to: ServiceWiz.cctMax
                 step: 50
@@ -297,8 +297,8 @@ Item {
                     Layout.preferredHeight: 36
                     fillWidth: true
                     textSize: 12
-                    model: [{ value: 2200, label: "Candle" }, { value: 2700, label: "Warm" },
-                            { value: 4000, label: "Neutral" }, { value: 6500, label: "Daylight" }]
+                    model: [{ value: 2200, label: I18n.t("bar.bar_wiz_panel.label_candle", "Candle") }, { value: 2700, label: I18n.t("bar.bar_wiz_panel.label_warm", "Warm") },
+                            { value: 4000, label: I18n.t("bar.bar_wiz_panel.label_neutral", "Neutral") }, { value: 6500, label: I18n.t("bar.bar_wiz_panel.label_daylight_2", "Daylight") }]
                     activeCheck: v => root.mode === "white" && Math.abs(ServiceWiz.temp - v) < 150
                     onSegmentClicked: v => ServiceWiz.setTemp(v)
                 }
@@ -312,7 +312,7 @@ Item {
             spacing: 3
             StageSliderRow {
                 icon: "palette"
-                title: "Hue"
+                title: I18n.t("bar.bar_wiz_panel.title_hue", "Hue")
                 from: 0
                 to: 359
                 current: root.hue * 360
@@ -322,7 +322,7 @@ Item {
             }
             StageSliderRow {
                 icon: "opacity"
-                title: "Saturation"
+                title: I18n.t("bar.bar_wiz_panel.title_saturation", "Saturation")
                 from: 5
                 to: 100
                 current: root.sat * 100
@@ -332,7 +332,7 @@ Item {
             }
             StageRow {
                 icon: "history"
-                title: "Recent"
+                title: I18n.t("bar.bar_wiz_panel.title_recent", "Recent")
                 Repeater {
                     model: ServiceWiz.recent
                     delegate: Rectangle {
@@ -437,7 +437,7 @@ Item {
             StageSliderRow {
                 visible: !!ServiceWiz.scene && ServiceWiz.scene.moving
                 icon: "speed"
-                title: "Speed"
+                title: I18n.t("bar.bar_wiz_panel.title_speed", "Speed")
                 from: 10
                 to: 200
                 step: 10
@@ -457,7 +457,7 @@ Item {
             spacing: 3
             StageRow {
                 icon: "format_paint"
-                title: "Light follows"
+                title: I18n.t("bar.bar_wiz_panel.title_light_follows", "Light follows")
                 subtitle: Qt.color(Colors[ServiceWiz.liveRole]).toString() + " becomes " + ServiceWiz.themeColor.toString()
                 Rectangle {
                     implicitWidth: 26
@@ -477,23 +477,23 @@ Item {
                     Layout.preferredHeight: 36
                     fillWidth: true
                     textSize: 12
-                    model: [{ value: "primary", label: "Primary" }, { value: "secondary", label: "Secondary" },
-                            { value: "tertiary", label: "Tertiary" }, { value: "cycle", label: "Cycle", icon: "autorenew" }]
+                    model: [{ value: "primary", label: I18n.t("bar.bar_wiz_panel.label_primary", "Primary") }, { value: "secondary", label: I18n.t("bar.bar_wiz_panel.label_secondary", "Secondary") },
+                            { value: "tertiary", label: I18n.t("bar.bar_wiz_panel.label_tertiary", "Tertiary") }, { value: "cycle", label: I18n.t("bar.bar_wiz_panel.label_cycle", "Cycle"), icon: "autorenew" }]
                     activeCheck: v => root.mode === "theme" && ServiceWiz.themeRole === v
                     onSegmentClicked: v => ServiceWiz.setThemeRole(v)
                 }
             }
             StageSwitchRow {
                 icon: "auto_fix_high"
-                title: "Boost colour"
-                subtitle: "Theme colours are soft and look almost white on a bulb"
+                title: I18n.t("bar.bar_wiz_panel.title_boost_colour", "Boost colour")
+                subtitle: I18n.t("bar.bar_wiz_panel.subtitle_theme_colours_are_soft_and_look_almost_w", "Theme colours are soft and look almost white on a bulb")
                 checked: ServiceWiz.boost
                 onToggled: v => ServiceWiz.saveWiz({ boost: v })
             }
             StageSwitchRow {
                 icon: "wallpaper"
-                title: "Change with the wallpaper"
-                subtitle: "Sends the new colour when the palette changes"
+                title: I18n.t("bar.bar_wiz_panel.title_change_with_the_wallpaper", "Change with the wallpaper")
+                subtitle: I18n.t("bar.bar_wiz_panel.subtitle_sends_the_new_colour_when_the_palette_ch", "Sends the new colour when the palette changes")
                 checked: ServiceWiz.follow
                 onToggled: v => ServiceWiz.saveWiz({ follow: v })
             }
@@ -541,20 +541,20 @@ Item {
                     Layout.preferredHeight: 36
                     fillWidth: true
                     textSize: 12
-                    model: [{ value: "pulse", label: "Pulse" }, { value: "spectrum", label: "Spectrum" }, { value: "theme", label: "Theme beat" }]
+                    model: [{ value: "pulse", label: I18n.t("bar.bar_wiz_panel.label_pulse", "Pulse") }, { value: "spectrum", label: I18n.t("bar.bar_wiz_panel.label_spectrum", "Spectrum") }, { value: "theme", label: I18n.t("bar.bar_wiz_panel.label_theme_beat", "Theme beat") }]
                     activeCheck: v => v === ServiceWiz.musicStyle
                     onSegmentClicked: v => ServiceWiz.saveWiz({ musicStyle: v })
                 }
             }
             StageSliderRow {
                 icon: "tune"
-                title: "Sensitivity"
+                title: I18n.t("bar.bar_wiz_panel.title_sensitivity", "Sensitivity")
                 current: ServiceWiz.sensitivity
                 format: v => Math.round(v * 100) + "%"
                 onCommitted: v => ServiceWiz.saveWiz({ sensitivity: v })
             }
             StageInfoRow {
-                title: "Listening to"
+                title: I18n.t("bar.bar_wiz_panel.title_listening_to", "Listening to")
                 value: ServicePipewire.sink?.description || "Default output"
             }
         }
@@ -564,15 +564,15 @@ Item {
         id: infoComp
         ColumnLayout {
             spacing: 3
-            StageInfoRow { title: "Address"; value: ServiceWiz.ip || "—" }
-            StageInfoRow { title: "Signal"; value: ServiceWiz.rssi !== 0 ? ServiceWiz.rssi + " dBm, " + root.signalWord : "—" }
-            StageInfoRow { title: "MAC"; value: ServiceWiz.mac ? ServiceWiz.mac.match(/../g).join(":") : "—" }
-            StageInfoRow { title: "Firmware"; value: ServiceWiz.firmware || "—" }
-            StageInfoRow { title: "Module"; value: ServiceWiz.moduleName || "—" }
-            StageInfoRow { title: "White range"; value: ServiceWiz.cctMin + "–" + ServiceWiz.cctMax + " K" }
+            StageInfoRow { title: I18n.t("bar.bar_wiz_panel.title_address", "Address"); value: ServiceWiz.ip || "—" }
+            StageInfoRow { title: I18n.t("bar.bar_wiz_panel.title_signal", "Signal"); value: ServiceWiz.rssi !== 0 ? ServiceWiz.rssi + " dBm, " + root.signalWord : "—" }
+            StageInfoRow { title: I18n.t("bar.bar_wiz_panel.title_mac", "MAC"); value: ServiceWiz.mac ? ServiceWiz.mac.match(/../g).join(":") : "—" }
+            StageInfoRow { title: I18n.t("bar.bar_wiz_panel.title_firmware", "Firmware"); value: ServiceWiz.firmware || "—" }
+            StageInfoRow { title: I18n.t("bar.bar_wiz_panel.title_module", "Module"); value: ServiceWiz.moduleName || "—" }
+            StageInfoRow { title: I18n.t("bar.bar_wiz_panel.title_white_range", "White range"); value: ServiceWiz.cctMin + "–" + ServiceWiz.cctMax + " K" }
             StageRow {
                 icon: "search"
-                title: "Search the network again"
+                title: I18n.t("bar.bar_wiz_panel.title_search_the_network_again", "Search the network again")
                 clickable: true
                 onClicked: ServiceWiz.rescan()
             }

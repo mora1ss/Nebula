@@ -21,11 +21,11 @@ Item {
     readonly property bool sunsetPast: { ServiceClock.minute; return root.wx.sunsetH >= 0 && new Date().getHours() + new Date().getMinutes() / 60 >= root.wx.sunsetH }
 
     readonly property var stats: [
-                        { label: "CPU", icon: "memory", value: ServiceSystemInfo.cpuUsage, big: Math.round(ServiceSystemInfo.cpuUsage * 100) + "%",
+                        { label: I18n.t("bar.dash_rail.label_cpu", "CPU"), icon: "memory", value: ServiceSystemInfo.cpuUsage, big: Math.round(ServiceSystemInfo.cpuUsage * 100) + "%",
                           ctx: Math.round(ServiceSystemInfo.cpuTemp) + " °C", hist: ServiceDashData.cpuHist },
-                        { label: "Memory", icon: "memory_alt", value: ServiceSystemInfo.memUsage, big: ServiceSystemInfo.memUsedGb.toFixed(1) + " GB",
+                        { label: I18n.t("bar.dash_rail.label_memory", "Memory"), icon: "memory_alt", value: ServiceSystemInfo.memUsage, big: ServiceSystemInfo.memUsedGb.toFixed(1) + " GB",
                           ctx: Math.round(ServiceSystemInfo.memUsage * 100) + "% of " + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB", hist: ServiceDashData.memHist },
-                        { label: "Disk", icon: "hard_drive", value: ServiceSystemInfo.diskUsage, big: Math.round(ServiceSystemInfo.diskUsage * 100) + "%",
+                        { label: I18n.t("bar.dash_rail.label_disk", "Disk"), icon: "hard_drive", value: ServiceSystemInfo.diskUsage, big: Math.round(ServiceSystemInfo.diskUsage * 100) + "%",
                           ctx: Math.max(0, ServiceSystemInfo.diskTotalGb - ServiceSystemInfo.diskUsedGb).toFixed(0) + " GB free", hist: null }
                     ]
 
@@ -80,7 +80,7 @@ Item {
                         CustomText {
                             id: upText
                             anchors.centerIn: parent
-                            content: "Up " + ServiceProfile.uptimeText
+                            content: I18n.t("bar.dash_rail.content_up", "Up ") + ServiceProfile.uptimeText
                             size: 12
                             weight: 700
                             customColor: Colors.tertiaryContainerText
@@ -129,7 +129,7 @@ Item {
                         CustomText { Layout.fillWidth: true; content: root.wx.desc; size: 18; weight: 700 }
                         CustomText {
                             Layout.fillWidth: true
-                            content: "High " + root.wx.hi + ", low " + root.wx.lo
+                            content: I18n.t("bar.dash_rail.content_high", "High ") + root.wx.hi + ", low " + root.wx.lo
                             size: 13
                             weight: 500
                             customColor: Colors.surfaceVariantText

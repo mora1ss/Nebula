@@ -18,7 +18,7 @@ WidgetHost {
     ClockParts { id: t }
 
     optionsComponent: Component {
-        ClockOptions { rows: [{ key: "clockLabel", label: "Label", sub: "\"Local time\" above the numerals", def: true }] }
+        ClockOptions { rows: [{ key: "clockLabel", label: I18n.t("widgets.clock_condensed.label_label", "Label"), sub: "\"Local time\" above the numerals", def: true }] }
     }
 
     ClockLift {

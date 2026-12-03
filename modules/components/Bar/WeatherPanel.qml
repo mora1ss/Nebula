@@ -197,7 +197,7 @@ Item {
 
     readonly property var hourly: {
         if (!root.cur) return []
-        const out = [{ label: "Now", temp: root.curTemp, shape: root.kindShape(root.curKind, root.night), now: true }]
+        const out = [{ label: I18n.t("bar.weather_panel.label_now", "Now"), temp: root.curTemp, shape: root.kindShape(root.curKind, root.night), now: true }]
         for (let i = 0; i < root.upcoming.length && out.length < 8; i++) {
             const e = root.upcoming[i]
             out.push({ label: root.shortHour(e.hour), temp: e.temp, now: false,
@@ -218,7 +218,7 @@ Item {
         const c = root.cur
         if (c) {
             const hum = root.num(c.humidity)
-            out.push({ shape: "cookie4", label: "Feels like",
+            out.push({ shape: "cookie4", label: I18n.t("bar.weather_panel.label_feels_like", "Feels like"),
                        value: root.feels + "°, " + (hum < 40 ? "dry air" : hum < 65 ? "comfortable" : "humid") })
         }
         if (root.upcoming.length > 0 && root.riseMin >= 0) {
@@ -239,13 +239,13 @@ Item {
         for (let i = 0; i < root.upcoming.length; i++)
             if (root.upcoming[i].rain >= 30) { wet = root.upcoming[i]; break }
         if (wet)
-            out.push({ shape: "drop", label: "Rain", value: wet.rain + "% " + root.whenOf(wet) })
+            out.push({ shape: "drop", label: I18n.t("bar.weather_panel.label_rain", "Rain"), value: wet.rain + "% " + root.whenOf(wet) })
         const t = root.days[1]
         if (t) {
             const hs = t.hourly ?? []
             const mid = hs.length > 4 ? hs[4] : hs[hs.length - 1]
             const sky = mid ? root.kindWord(root.kind(mid.weatherCode), false).toLowerCase() : ""
-            out.push({ shape: "squircle", label: "Tomorrow",
+            out.push({ shape: "squircle", label: I18n.t("bar.weather_panel.label_tomorrow", "Tomorrow"),
                        value: root.dayLo(t) + "–" + root.dayHi(t) + "°" + (sky ? ", " + sky : "") })
         }
         return out
@@ -505,7 +505,7 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             visible: root.days.length > 0
-                            content: "High " + root.dayHi(root.days[0]) + "°"
+                            content: I18n.t("bar.weather_panel.content_high", "High ") + root.dayHi(root.days[0]) + "°"
                             size: 14
                             weight: 800
                             customColor: root.ink
@@ -514,7 +514,7 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             visible: root.days.length > 0
-                            content: "Low " + root.dayLo(root.days[0]) + "°"
+                            content: I18n.t("bar.weather_panel.content_low", "Low ") + root.dayLo(root.days[0]) + "°"
                             size: 14
                             weight: 600
                             customColor: root.subInk

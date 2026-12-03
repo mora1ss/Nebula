@@ -141,7 +141,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                CustomText { Layout.fillWidth: true; content: "Memory"; size: 20; weight: 600 }
+                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_memory_panel.content_memory", "Memory"); size: 20; weight: 600 }
                 CustomText {
                     Layout.fillWidth: true
                     content: root.usedGb.toFixed(1) + " of " + root.totalGb.toFixed(1) + " GB in use, " + root.readyGb.toFixed(1) + " GB ready"

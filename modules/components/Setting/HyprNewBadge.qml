@@ -1,6 +1,7 @@
 import QtQuick
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 
 Rectangle {
     implicitWidth: badgeText.implicitWidth + 12
@@ -11,7 +12,7 @@ Rectangle {
     CustomText {
         id: badgeText
         anchors.centerIn: parent
-        content: "New"
+        content: I18n.t("setting.hypr_new_badge.content_new", "New")
         size: 10
         weight: 600
         customColor: Colors.tertiaryContainerText

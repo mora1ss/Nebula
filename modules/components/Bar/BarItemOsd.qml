@@ -13,7 +13,7 @@ BarButtonItem {
         : ServicePipewire.volume > 0.2 ? "volume_down"
         : "volume_mute"
     active: GlobalStates.osdOpen
-    label: "Volume " + Math.round(ServicePipewire.volume * 100) + "%"
+    label: I18n.t("bar.bar_item_osd.label_volume", "Volume ") + Math.round(ServicePipewire.volume * 100) + "%"
     clickable: false
 
     WheelHandler {

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 import "../../MatrialShapes/" as MaterialShapes
 import "../../MatrialShapes/material-shapes.js" as MaterialShapeFn
 
@@ -102,10 +103,10 @@ WeatherTileHost {
 
     Repeater {
         model: [
-            { icon: "wb_twilight", label: "Sunrise", value: root.wx.clock(root.wx.riseMin) },
-            { icon: "bedtime", label: "Sunset", value: root.wx.clock(root.wx.setMin) },
-            { icon: "umbrella", label: "Rain", value: root.wx.rainPeak + "%" },
-            { icon: "water_drop", label: "Humid", value: root.wx.humidity + "%" }
+            { icon: "wb_twilight", label: I18n.t("widgets.weather_tile_sky.label_sunrise", "Sunrise"), value: root.wx.clock(root.wx.riseMin) },
+            { icon: "bedtime", label: I18n.t("widgets.weather_tile_sky.label_sunset", "Sunset"), value: root.wx.clock(root.wx.setMin) },
+            { icon: "umbrella", label: I18n.t("widgets.weather_tile_sky.label_rain", "Rain"), value: root.wx.rainPeak + "%" },
+            { icon: "water_drop", label: I18n.t("widgets.weather_tile_sky.label_humid", "Humid"), value: root.wx.humidity + "%" }
         ]
 
         Rectangle {

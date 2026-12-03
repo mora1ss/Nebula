@@ -258,18 +258,18 @@ Item {
                     }
                 }
                 Text {
-                    text: "Reading"
+                    text: I18n.t("books.books_library.text_reading", "Reading")
                     font.family: "Titan One"
                     font.pixelSize: 22
                     color: Colors.surfaceText
                 }
             }
 
-            NavItem { icon: "home"; label: "Home"; key: "home" }
-            NavItem { icon: "shelves"; label: "My shelf"; key: "shelf"; count: ServiceBooks.shelf.length > 0 ? String(ServiceBooks.shelf.length) : "" }
-            NavItem { icon: "explore"; label: "Project Gutenberg"; key: "discover" }
-            NavItem { icon: "auto_stories"; label: "Fantasy Novels"; key: "asura" }
-            NavItem { icon: "folder_open"; label: "On this computer"; key: "local"; count: ServiceBooks.local.length > 0 ? String(ServiceBooks.local.length) : "" }
+            NavItem { icon: "home"; label: I18n.t("books.books_library.label_home", "Home"); key: "home" }
+            NavItem { icon: "shelves"; label: I18n.t("books.books_library.label_my_shelf", "My shelf"); key: "shelf"; count: ServiceBooks.shelf.length > 0 ? String(ServiceBooks.shelf.length) : "" }
+            NavItem { icon: "explore"; label: I18n.t("books.books_library.label_project_gutenberg", "Project Gutenberg"); key: "discover" }
+            NavItem { icon: "auto_stories"; label: I18n.t("books.books_library.label_fantasy_novels", "Fantasy Novels"); key: "asura" }
+            NavItem { icon: "folder_open"; label: I18n.t("books.books_library.label_on_this_computer", "On this computer"); key: "local"; count: ServiceBooks.local.length > 0 ? String(ServiceBooks.local.length) : "" }
 
             Item { Layout.fillHeight: true }
 
@@ -295,7 +295,7 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 2
-                            CustomText { content: "Eye comfort"; size: 13; weight: 600 }
+                            CustomText { content: I18n.t("books.books_library.content_eye_comfort", "Eye comfort"); size: 13; weight: 600 }
                             CustomText {
                                 Layout.fillWidth: true
                                 content: Features.reading && (ServiceBooks.cfg.eyeComfort ?? true) ? ServiceReading.filterName + " while reading" : "Off while reading"
@@ -315,7 +315,7 @@ Item {
                         height: 30
                         fillWidth: true
                         textSize: 11
-                        model: [{ value: "warm", label: "Warm" }, { value: "sepia", label: "Sepia" }, { value: "eink", label: "E-ink" }]
+                        model: [{ value: "warm", label: I18n.t("books.books_library.label_warm", "Warm") }, { value: "sepia", label: I18n.t("books.books_library.label_sepia", "Sepia") }, { value: "eink", label: I18n.t("books.books_library.label_e_ink", "E-ink") }]
                         activeCheck: v => Features.reading && (ServiceBooks.cfg.eyeComfort ?? true) && ServiceReading.filter === v
                         onSegmentClicked: v => {
                             ServiceBooks.setCfg({ eyeComfort: true })
@@ -420,13 +420,13 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Heading {
-                        title: "Results"
+                        title: I18n.t("books.books_library.title_results", "Results")
                         sub: ServiceBooks.searching ? "Searching " + (ServiceBooks.searchSource === "asura" ? "Fantasy Novels" : "Project Gutenberg") + "…" : ServiceBooks.results.length + " books for “" + ServiceBooks.query + "”"
                     }
                     Grid7 { items: ServiceBooks.results }
                     CustomText {
                         visible: !ServiceBooks.searching && ServiceBooks.results.length === 0
-                        content: "Nothing found. Try an author's surname or a shorter title."
+                        content: I18n.t("books.books_library.content_nothing_found_try_an_authors_surname_or", "Nothing found. Try an author's surname or a shorter title.")
                         size: 14
                         customColor: Colors.surfaceVariantText
                     }
@@ -456,7 +456,7 @@ Item {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             spacing: 10
-                            CustomText { content: "Continue reading"; size: 13; weight: 500; customColor: Colors.primary }
+                            CustomText { content: I18n.t("books.books_library.content_continue_reading", "Continue reading"); size: 13; weight: 500; customColor: Colors.primary }
                             Text {
                                 Layout.fillWidth: true
                                 text: lib.lead ? lib.lead.title : ""
@@ -497,14 +497,14 @@ Item {
                                 M3Button {
                                     size: "medium"
                                     icon: "auto_stories"
-                                    label: "Continue"
+                                    label: I18n.t("books.books_library.label_continue", "Continue")
                                     onClicked: if (lib.lead) ServiceBooks.open(lib.lead)
                                 }
                                 M3Button {
                                     size: "medium"
                                     variant: "tonal"
                                     icon: "shelves"
-                                    label: "My shelf"
+                                    label: I18n.t("books.books_library.label_my_shelf_2", "My shelf")
                                     onClicked: lib.page = "shelf"
                                 }
                             }
@@ -515,7 +515,7 @@ Item {
                             Layout.preferredWidth: 290
                             Layout.fillHeight: true
                             spacing: 12
-                            CustomText { content: "Also in progress"; size: 13; customColor: Colors.surfaceVariantText }
+                            CustomText { content: I18n.t("books.books_library.content_also_in_progress", "Also in progress"); size: 13; customColor: Colors.surfaceVariantText }
                             Repeater {
                                 model: lib.others
                                 delegate: Item {
@@ -585,11 +585,11 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 6
-                            CustomText { content: "Pick a book to start"; size: 20; weight: 600 }
+                            CustomText { content: I18n.t("books.books_library.content_pick_a_book_to_start", "Pick a book to start"); size: 20; weight: 600 }
                             CustomText {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                content: "Every book below is free and in the public domain. It downloads the first time you open it, then stays on your shelf for offline reading."
+                                content: I18n.t("books.books_library.content_every_book_below_is_free_and_in_the_publ", "Every book below is free and in the public domain. It downloads the first time you open it, then stays on your shelf for offline reading.")
                                 size: 13
                                 customColor: Colors.surfaceVariantText
                             }
@@ -602,7 +602,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Heading {
-                        title: "Popular on Project Gutenberg"
+                        title: I18n.t("books.books_library.title_popular_on_project_gutenberg", "Popular on Project Gutenberg")
                         sub: "Free, public domain · downloads when you open one"
                         link: lib.page === "home" ? "See all" : ""
                         onLinkClicked: lib.page = "discover"
@@ -625,7 +625,7 @@ Item {
                             variant: "tonal"
                             size: "medium"
                             icon: "expand_more"
-                            label: "Load more"
+                            label: I18n.t("books.books_library.label_load_more", "Load more")
                             onClicked: ServiceBooks.loadMorePopular()
                         }
                     }
@@ -636,7 +636,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Heading {
-                        title: "Popular fantasy novels"
+                        title: I18n.t("books.books_library.title_popular_fantasy_novels", "Popular fantasy novels")
                         sub: "Web novels · free chapters only, downloads when you open one"
                         link: lib.page === "home" ? "See all" : ""
                         onLinkClicked: lib.page = "asura"
@@ -659,7 +659,7 @@ Item {
                             variant: "tonal"
                             size: "medium"
                             icon: "expand_more"
-                            label: "Load more"
+                            label: I18n.t("books.books_library.label_load_more_2", "Load more")
                             onClicked: ServiceBooks.loadMoreAsura()
                         }
                     }
@@ -670,7 +670,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Heading {
-                        title: "My shelf"
+                        title: I18n.t("books.books_library.title_my_shelf", "My shelf")
                         sub: ServiceBooks.shelf.length + (ServiceBooks.shelf.length === 1 ? " book" : " books") + " · kept for offline reading"
                         link: lib.page === "home" ? "Open shelf" : ""
                         onLinkClicked: lib.page = "shelf"
@@ -683,7 +683,7 @@ Item {
                     }
                     CustomText {
                         visible: ServiceBooks.shelf.length === 0
-                        content: "Books you open land here."
+                        content: I18n.t("books.books_library.content_books_you_open_land_here", "Books you open land here.")
                         size: 14
                         customColor: Colors.surfaceVariantText
                     }
@@ -694,7 +694,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Heading {
-                        title: "On this computer"
+                        title: I18n.t("books.books_library.title_on_this_computer", "On this computer")
                         sub: "EPUB files in ~/Books"
                         link: "Scan again"
                         onLinkClicked: ServiceBooks.scanLocal()
@@ -714,11 +714,11 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 4
-                                CustomText { content: "No EPUB files yet"; size: 16; weight: 600 }
+                                CustomText { content: I18n.t("books.books_library.content_no_epub_files_yet", "No EPUB files yet"); size: 16; weight: 600 }
                                 CustomText {
                                     Layout.fillWidth: true
                                     wrapMode: Text.WordWrap
-                                    content: "Put .epub files in ~/Books, then scan again."
+                                    content: I18n.t("books.books_library.content_put_epub_files_in_books_then_scan_again", "Put .epub files in ~/Books, then scan again.")
                                     size: 13
                                     customColor: Colors.surfaceVariantText
                                 }
@@ -726,7 +726,7 @@ Item {
                             M3Button {
                                 variant: "tonal"
                                 icon: "create_new_folder"
-                                label: "Open ~/Books"
+                                label: I18n.t("books.books_library.label_open_books", "Open ~/Books")
                                 onClicked: Quickshell.execDetached(["sh", "-c", "mkdir -p \"$HOME/Books\" && xdg-open \"$HOME/Books\""])
                             }
                         }
@@ -761,7 +761,7 @@ Item {
                     spacing: 4
                     CustomText {
                         Layout.fillWidth: true
-                        content: "Opening " + (ServiceBooks.openItem ? ServiceBooks.openItem.title : "")
+                        content: I18n.t("books.books_library.content_opening", "Opening ") + (ServiceBooks.openItem ? ServiceBooks.openItem.title : "")
                         elide: Text.ElideRight
                         size: 15
                         weight: 600

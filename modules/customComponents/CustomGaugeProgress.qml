@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -134,7 +135,7 @@ Item {
 
             CustomText{
                 Layout.alignment: Qt.AlignCenter
-                content: "Used"
+                content: I18n.t("custom.custom_gauge_progress.content_used", "Used")
                 size: 14
             }
         }

@@ -26,25 +26,25 @@ Item {
 
     readonly property var steps: [
         { shape: MaterialShapeFn.getCookie9Sided(), icon: "wallpaper",
-          title: "Which wallpaper feels like home?",
+          title: I18n.t("welcome.welcome_content.title_which_wallpaper_feels_like_home", "Which wallpaper feels like home?"),
           sub: "Every colour in Nebula comes from it, and you can swap it any time." },
         { shape: MaterialShapeFn.getSunny(), icon: "contrast",
-          title: "Light or dark?",
+          title: I18n.t("welcome.welcome_content.title_light_or_dark", "Light or dark?"),
           sub: "The shell and the apps you pick next switch together." },
         { shape: MaterialShapeFn.getFlower(), icon: "palette",
-          title: "How much colour?",
+          title: I18n.t("welcome.welcome_content.title_how_much_colour", "How much colour?"),
           sub: "Calm keeps things mostly grey. Vivid lets the wallpaper's colour run through everything." },
         { shape: MaterialShapeFn.getClover4Leaf(), icon: "apps",
-          title: "Which apps should match?",
+          title: I18n.t("welcome.welcome_content.title_which_apps_should_match", "Which apps should match?"),
           sub: "Picked apps get new colours every time the wallpaper changes." },
         { shape: MaterialShapeFn.getBurst(), icon: "interests",
-          title: "What do you do here most?",
+          title: I18n.t("welcome.welcome_content.title_what_do_you_do_here_most", "What do you do here most?"),
           sub: "Pick any. Each one turns on the parts of Nebula that help with it." },
         { shape: MaterialShapeFn.getPuffy(), icon: "person",
-          title: "Who's this desktop for?",
+          title: I18n.t("welcome.welcome_content.title_whos_this_desktop_for", "Who's this desktop for?"),
           sub: "A picture and name for the lock screen, and a city for the weather. All optional." },
         { shape: MaterialShapeFn.getCookie6Sided(), icon: "keyboard",
-          title: "Last one: your shortcuts",
+          title: I18n.t("welcome.welcome_content.title_last_one_your_shortcuts", "Last one: your shortcuts"),
           sub: "These four open the parts of Nebula you'll reach for every day." },
         { shape: MaterialShapeFn.getCookie12Sided(), icon: "check",
           title: "", sub: "" }
@@ -92,7 +92,7 @@ Item {
             { icon: "wallpaper", text: root.fileName(Colors.sourceWallpaper || Colors.wallpaper) },
             { icon: "contrast",  text: (mode === "light" ? "Light" : "Dark") + ", " + root.colourName.toLowerCase() + " colour" },
             !root.appsVisited
-                ? { icon: "apps", text: "Apps left as they were", ok: false }
+                ? { icon: "apps", text: I18n.t("welcome.welcome_content.text_apps_left_as_they_were", "Apps left as they were"), ok: false }
                 : themeApps.applied && themeApps.failed.length > 0
                     ? { icon: "apps", text: themeApps.okCount + " of " + themeApps.resultList.length + " apps follow your colours", ok: false }
                     : { icon: "apps", text: themeApps.pickedApps.length === 1 ? "1 app follows your colours" : themeApps.pickedApps.length + " apps follow your colours" },
@@ -100,8 +100,8 @@ Item {
             keybindStore.active || keybindStore.coveredByUser
                 ? { icon: "keyboard", text: keybindStore.active ? "Nebula's shortcuts are on" : "Shortcuts come from your config" }
                 : keybindStore.adding
-                    ? { icon: "keyboard", text: "Adding Nebula's shortcuts", ok: false }
-                    : { icon: "keyboard", text: "Shortcuts left to your config", ok: false }
+                    ? { icon: "keyboard", text: I18n.t("welcome.welcome_content.text_adding_nebulas_shortcuts", "Adding Nebula's shortcuts"), ok: false }
+                    : { icon: "keyboard", text: I18n.t("welcome.welcome_content.text_shortcuts_left_to_your_config", "Shortcuts left to your config"), ok: false }
         ]
     }
 
@@ -191,7 +191,7 @@ Item {
 
     FolderDialog {
         id: folderPicker
-        title: "Select wallpaper directory"
+        title: I18n.t("welcome.welcome_content.title_select_wallpaper_directory", "Select wallpaper directory")
         onAccepted: {
             SettingsConfig.general = Object.assign({}, SettingsConfig.general, {
                 wallpaperDir: folder.toString().replace(/^file:\/\//, "")
@@ -238,7 +238,7 @@ Item {
                     }
 
                     CustomText {
-                        content: "Nebula"
+                        content: I18n.t("welcome.welcome_content.content_nebula", "Nebula")
                         size: 19
                         weight: Font.Normal
                         family: SettingsConfig.general.displayFont ?? "Titan One"
@@ -281,7 +281,7 @@ Item {
                     CustomText {
                         visible: (root.page?.keyTo ?? 0) > 0
                         anchors.verticalCenter: parent.verticalCenter
-                        content: "pick   "
+                        content: I18n.t("welcome.welcome_content.content_pick", "pick   ")
                         size: 12
                         customColor: Colors.outline
                     }
@@ -290,7 +290,7 @@ Item {
 
                     CustomText {
                         anchors.verticalCenter: parent.verticalCenter
-                        content: "next   "
+                        content: I18n.t("welcome.welcome_content.content_next", "next   ")
                         size: 12
                         customColor: Colors.outline
                     }
@@ -339,7 +339,7 @@ Item {
                         visible: !root.done
                         size: "small"
                         variant: "text"
-                        label: "Skip setup"
+                        label: I18n.t("welcome.welcome_content.label_skip_setup", "Skip setup")
                         onClicked: root.closed()
                     }
                 }
@@ -429,7 +429,7 @@ Item {
                         visible: root.step > 0 && !root.done
                         size: "small"
                         variant: "outlined"
-                        label: "Back"
+                        label: I18n.t("welcome.welcome_content.label_back", "Back")
                         onClicked: root.go(root.step - 1)
                     }
 
@@ -437,7 +437,7 @@ Item {
                         visible: root.done
                         size: "small"
                         variant: "outlined"
-                        label: "Start over"
+                        label: I18n.t("welcome.welcome_content.label_start_over", "Start over")
                         onClicked: root.go(0)
                     }
 

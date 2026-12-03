@@ -153,7 +153,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
-                    CustomText { Layout.fillWidth: true; content: "Network"; size: 20; weight: 600 }
+                    CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_network_panel.content_network", "Network"); size: 20; weight: 600 }
                     CustomText {
                         Layout.fillWidth: true
                         content: root.status
@@ -187,7 +187,7 @@ Item {
                     RowLayout {
                         spacing: 4
                         MaterialIconSymbol { content: "arrow_downward"; iconSize: 16; customColor: Colors.primary }
-                        CustomText { content: "Download"; size: 12; weight: 400; customColor: Colors.surfaceVariantText }
+                        CustomText { content: I18n.t("bar.bar_network_panel.content_download", "Download"); size: 12; weight: 400; customColor: Colors.surfaceVariantText }
                     }
                     RowLayout {
                         spacing: 6
@@ -218,7 +218,7 @@ Item {
                         Layout.alignment: Qt.AlignRight
                         spacing: 4
                         MaterialIconSymbol { content: "arrow_upward"; iconSize: 16; customColor: Colors.tertiary }
-                        CustomText { content: "Upload"; size: 12; weight: 400; customColor: Colors.surfaceVariantText }
+                        CustomText { content: I18n.t("bar.bar_network_panel.content_upload", "Upload"); size: 12; weight: 400; customColor: Colors.surfaceVariantText }
                     }
                     RowLayout {
                         Layout.alignment: Qt.AlignRight
@@ -260,9 +260,9 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        CustomText { Layout.fillWidth: true; content: "Last minute"; size: 13; weight: 600 }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_network_panel.content_last_minute", "Last minute"); size: 13; weight: 600 }
                         CustomText {
-                            content: "Peak ↓ " + ServiceSystemInfo.formatNetSpeed(root.peakDown) + "  ↑ " + ServiceSystemInfo.formatNetSpeed(root.peakUp)
+                            content: I18n.t("bar.bar_network_panel.content_peak", "Peak ↓ ") + ServiceSystemInfo.formatNetSpeed(root.peakDown) + "  ↑ " + ServiceSystemInfo.formatNetSpeed(root.peakUp)
                             size: 12
                             weight: 400
                             customColor: Colors.surfaceVariantText
@@ -327,8 +327,8 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        CustomText { Layout.fillWidth: true; content: "60 s ago"; size: 11; weight: 400; customColor: Colors.surfaceVariantText }
-                        CustomText { content: "Now"; size: 11; weight: 400; customColor: Colors.surfaceVariantText }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_network_panel.content_60_s_ago", "60 s ago"); size: 11; weight: 400; customColor: Colors.surfaceVariantText }
+                        CustomText { content: I18n.t("bar.bar_network_panel.content_now", "Now"); size: 11; weight: 400; customColor: Colors.surfaceVariantText }
                     }
                 }
             }
@@ -349,7 +349,7 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        CustomText { Layout.fillWidth: true; content: "Since startup"; size: 13; weight: 600 }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_network_panel.content_since_startup", "Since startup"); size: 13; weight: 600 }
                         CustomText {
                             content: "↓ " + ServiceSystemInfo.formatBytes(root.splitTotal) + "  ↑ " + ServiceSystemInfo.formatBytes(root.upTotal)
                             size: 12

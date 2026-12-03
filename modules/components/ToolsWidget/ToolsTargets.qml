@@ -14,15 +14,15 @@ ColumnLayout {
 
     readonly property var targets: {
         if (root.mode === "text")
-            return [ { icon: "text_select_start", label: "Whole screen", act: "livetext" },
-                     { icon: "select",            label: "Region",       act: "ocrarea"  } ]
+            return [ { icon: "text_select_start", label: I18n.t("tools_widget.tools_targets.label_whole_screen", "Whole screen"), act: "livetext" },
+                     { icon: "select",            label: I18n.t("tools_widget.tools_targets.label_region", "Region"),       act: "ocrarea"  } ]
         if (root.mode === "recording")
-            return [ { icon: "screenshot_monitor", label: "Screen", act: "screen" },
-                     { icon: "window",             label: "Window", act: "window" },
-                     { icon: "select",             label: "Area",   act: "area"   } ]
-        return [ { icon: "screenshot_monitor", label: "Screen", act: "screen" },
-                 { icon: "window",             label: "Window", act: "window" },
-                 { icon: "select",             label: "Area",   act: "area"   } ]
+            return [ { icon: "screenshot_monitor", label: I18n.t("tools_widget.tools_targets.label_screen", "Screen"), act: "screen" },
+                     { icon: "window",             label: I18n.t("tools_widget.tools_targets.label_window", "Window"), act: "window" },
+                     { icon: "select",             label: I18n.t("tools_widget.tools_targets.label_area", "Area"),   act: "area"   } ]
+        return [ { icon: "screenshot_monitor", label: I18n.t("tools_widget.tools_targets.label_screen_2", "Screen"), act: "screen" },
+                 { icon: "window",             label: I18n.t("tools_widget.tools_targets.label_window_2", "Window"), act: "window" },
+                 { icon: "select",             label: I18n.t("tools_widget.tools_targets.label_area_2", "Area"),   act: "area"   } ]
     }
 
     RowLayout {
@@ -51,7 +51,7 @@ ColumnLayout {
         spacing: 6
 
         CustomText {
-            content: "Delay"
+            content: I18n.t("tools_widget.tools_targets.content_delay", "Delay")
             size: 10; weight: 600
             color: Colors.surfaceVariantText
             Layout.rightMargin: 2
@@ -76,7 +76,7 @@ ColumnLayout {
         spacing: 6
 
         CustomText {
-            content: "Select on"
+            content: I18n.t("tools_widget.tools_targets.content_select_on", "Select on")
             size: 10; weight: 600
             color: Colors.surfaceVariantText
             Layout.rightMargin: 2
@@ -101,7 +101,7 @@ ColumnLayout {
         spacing: 6
 
         CustomText {
-            content: "Audio"
+            content: I18n.t("tools_widget.tools_targets.content_audio", "Audio")
             size: 10; weight: 600
             color: Colors.surfaceVariantText
             Layout.rightMargin: 2

@@ -9,11 +9,11 @@ Singleton {
     id: root
 
     readonly property var styles: [
-        { value: "boost", label: "Bass boost", icon: "speaker" },
-        { value: "warm", label: "Warm", icon: "local_fire_department" },
-        { value: "clear", label: "Clear vocals", icon: "record_voice_over" },
-        { value: "night", label: "Late night", icon: "bedtime" },
-        { value: "flat", label: "Flat", icon: "horizontal_rule" }
+        { value: "boost", label: I18n.t("services.service_sound_fx.label_bass_boost", "Bass boost"), icon: "speaker" },
+        { value: "warm", label: I18n.t("services.service_sound_fx.label_warm", "Warm"), icon: "local_fire_department" },
+        { value: "clear", label: I18n.t("services.service_sound_fx.label_clear_vocals", "Clear vocals"), icon: "record_voice_over" },
+        { value: "night", label: I18n.t("services.service_sound_fx.label_late_night", "Late night"), icon: "bedtime" },
+        { value: "flat", label: I18n.t("services.service_sound_fx.label_flat", "Flat"), icon: "horizontal_rule" }
     ]
 
     readonly property bool enabled: SettingsConfig.general.soundFxOn === true

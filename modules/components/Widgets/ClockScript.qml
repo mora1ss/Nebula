@@ -18,7 +18,7 @@ WidgetHost {
     ClockParts { id: t }
 
     optionsComponent: Component {
-        ClockOptions { rows: [{ key: "clockTilt", label: "Tilt", sub: "Lean the writing a few degrees", def: true }] }
+        ClockOptions { rows: [{ key: "clockTilt", label: I18n.t("widgets.clock_script.label_tilt", "Tilt"), sub: "Lean the writing a few degrees", def: true }] }
     }
 
     property real ink: root.preview ? 1 : 0

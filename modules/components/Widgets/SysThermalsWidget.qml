@@ -73,14 +73,14 @@ WidgetHost {
                     Layout.alignment: Qt.AlignHCenter
                     spacing: 0
                     CustomText {
-                        content: "CPU"
+                        content: I18n.t("widgets.sys_thermals_widget.content_cpu", "CPU")
                         size: 11
                         weight: 600
                         customColor: Colors.surfaceVariantText
                     }
                     CustomText {
                         visible: root.hasGpu
-                        content: " · GPU " + Math.round(root.si.gpuTemp) + "°"
+                        content: I18n.t("widgets.sys_thermals_widget.content_gpu", " · GPU ") + Math.round(root.si.gpuTemp) + "°"
                         size: 11
                         weight: 600
                         customColor: Colors.tertiary

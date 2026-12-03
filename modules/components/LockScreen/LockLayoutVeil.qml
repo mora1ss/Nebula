@@ -303,7 +303,7 @@ Item {
                 fieldHeight: 76 * root.u
                 fieldColor: Qt.alpha(Colors.surfaceText, 0.12)
                 idleBorder: Qt.alpha(Colors.surfaceText, 0.2)
-                placeholder: "Password"
+                placeholder: I18n.t("lock_screen.lock_layout_veil.placeholder_password", "Password")
                 placeholderColor: Qt.alpha(Colors.surfaceText, 0.6)
                 placeholderSize: Math.round(24 * root.u)
                 showLockIcon: false

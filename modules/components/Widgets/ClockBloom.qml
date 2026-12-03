@@ -45,7 +45,7 @@ WidgetHost {
             }
             ClockOptions {
                 Layout.fillWidth: true
-                rows: [{ key: "clockSpin", label: "Slow rotation", sub: "The shapes turn gently while idle", def: true }]
+                rows: [{ key: "clockSpin", label: I18n.t("widgets.clock_bloom.label_slow_rotation", "Slow rotation"), sub: "The shapes turn gently while idle", def: true }]
             }
         }
     }

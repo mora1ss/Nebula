@@ -36,7 +36,7 @@ Scope {
         component: FloatingWindow {
             implicitWidth: 1000
             implicitHeight: 700
-            title: "Settings"
+            title: I18n.t("settings.window.title", "Settings")
             color: "transparent"
 
             readonly property real animT: settingsContent.t

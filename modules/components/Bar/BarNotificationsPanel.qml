@@ -238,7 +238,7 @@ Item {
         transform: Translate { y: root.headLift }
 
         CustomText {
-            content: "Notifications"
+            content: I18n.t("bar.bar_notifications_panel.content_notifications", "Notifications")
             size: 17
             weight: 700
         }
@@ -295,7 +295,7 @@ Item {
             CustomText {
                 id: clearText
                 anchors.centerIn: parent
-                content: "Clear all"
+                content: I18n.t("bar.bar_notifications_panel.content_clear_all", "Clear all")
                 size: 13
                 weight: 600
                 customColor: Colors.primary
@@ -342,10 +342,10 @@ Item {
                 textSize: 12
                 inactiveColor: Colors.surfaceContainerHigh
                 model: [
-                    { value: "off",     label: "Off" },
-                    { value: "hour",    label: "1 hour" },
-                    { value: "morning", label: "Until " + root.hhmm(root.morning) },
-                    { value: "on",      label: "Until off" }
+                    { value: "off",     label: I18n.t("bar.bar_notifications_panel.label_off", "Off") },
+                    { value: "hour",    label: I18n.t("bar.bar_notifications_panel.label_1_hour", "1 hour") },
+                    { value: "morning", label: I18n.t("bar.bar_notifications_panel.label_until", "Until ") + root.hhmm(root.morning) },
+                    { value: "on",      label: I18n.t("bar.bar_notifications_panel.label_until_off", "Until off") }
                 ]
                 activeCheck: value => value === (root.mode === "" ? "off" : root.mode)
                 onSegmentClicked: value => root.pick(value)
@@ -371,7 +371,7 @@ Item {
 
             SectionLabel {
                 visible: root.fresh.length > 0
-                content: "New"
+                content: I18n.t("bar.bar_notifications_panel.content_new", "New")
             }
 
             Repeater {
@@ -385,7 +385,7 @@ Item {
             SectionLabel {
                 visible: root.older.length > 0
                 Layout.topMargin: root.fresh.length > 0 ? 10 : 0
-                content: "Earlier"
+                content: I18n.t("bar.bar_notifications_panel.content_earlier", "Earlier")
             }
 
             Repeater {
@@ -456,7 +456,7 @@ Item {
 
         CustomText {
             Layout.alignment: Qt.AlignHCenter
-            content: "You're all caught up"
+            content: I18n.t("bar.bar_notifications_panel.content_youre_all_caught_up", "You're all caught up")
             size: 13
             weight: 600
         }

@@ -87,7 +87,7 @@ WidgetHost {
             CustomText {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                content: m.hasTrack ? m.title : "Nothing playing"
+                content: m.hasTrack ? m.title: I18n.t("widgets.music_disc_widget.title_nothing_playing", "Nothing playing")
                 size: 13
                 weight: 600
                 customColor: m.playing ? Colors.surfaceText : Colors.surfaceVariantText

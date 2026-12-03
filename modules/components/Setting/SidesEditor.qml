@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 
 ColumnLayout {
     id: root
@@ -65,10 +66,10 @@ ColumnLayout {
             columnSpacing: 12
 
             Item { Layout.preferredWidth: 150; Layout.preferredHeight: 1 }
-            Stepper { side: "top"; label: "Top"; Layout.alignment: Qt.AlignHCenter }
+            Stepper { side: "top"; label: I18n.t("setting.sides_editor.label_top", "Top"); Layout.alignment: Qt.AlignHCenter }
             Item { Layout.preferredWidth: 150; Layout.preferredHeight: 1 }
 
-            Stepper { side: "left"; label: "Left"; Layout.alignment: Qt.AlignCenter }
+            Stepper { side: "left"; label: I18n.t("setting.sides_editor.label_left", "Left"); Layout.alignment: Qt.AlignCenter }
 
             Rectangle {
                 id: preview
@@ -131,16 +132,16 @@ ColumnLayout {
                     anchors.centerIn: root.mode === "pill" ? undefined : area
                     anchors.horizontalCenter: root.mode === "pill" ? parent.horizontalCenter : undefined
                     y: root.mode === "pill" ? area.y + area.height + 10 + (parent.height - area.y - area.height - 18) / 2 - height / 2 : 0
-                    content: "Windows"
+                    content: I18n.t("setting.sides_editor.content_windows", "Windows")
                     size: 12
                     customColor: Colors.outline
                 }
             }
 
-            Stepper { side: "right"; label: "Right"; Layout.alignment: Qt.AlignCenter }
+            Stepper { side: "right"; label: I18n.t("setting.sides_editor.label_right", "Right"); Layout.alignment: Qt.AlignCenter }
 
             Item { Layout.preferredWidth: 150; Layout.preferredHeight: 1 }
-            Stepper { side: "bottom"; label: "Bottom"; Layout.alignment: Qt.AlignHCenter }
+            Stepper { side: "bottom"; label: I18n.t("setting.sides_editor.label_bottom", "Bottom"); Layout.alignment: Qt.AlignHCenter }
             Item { Layout.preferredWidth: 150; Layout.preferredHeight: 1 }
         }
     }
@@ -163,7 +164,7 @@ ColumnLayout {
             ColumnLayout {
                 spacing: 2
                 CustomText { content: root.linkLabel; size: 14 }
-                CustomText { content: "One value for every edge"; size: 12; customColor: Colors.outline }
+                CustomText { content: I18n.t("setting.sides_editor.content_one_value_for_every_edge", "One value for every edge"); size: 12; customColor: Colors.outline }
             }
 
             Item { Layout.fillWidth: true }

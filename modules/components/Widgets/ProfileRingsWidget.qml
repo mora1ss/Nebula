@@ -16,14 +16,14 @@ WidgetHost {
     readonly property int commitGoal: 5
 
     readonly property var rings: [
-        { label: "screen time", color: Colors.primary, r: 74,
+        { label: I18n.t("widgets.profile_rings_widget.label_screen_time", "screen time"), color: Colors.primary, r: 74,
           frac: ServiceProfile.screenMs / root.screenGoal,
           value: ServiceProfile.span(ServiceProfile.screenMs), goal: " / 4 h" },
         { label: "commits", color: Colors.tertiary, r: 58,
           frac: ServiceProfile.commitsToday / root.commitGoal,
           value: String(ServiceProfile.commitsToday),
           goal: " / " + root.commitGoal + (ServiceProfile.commitsToday >= root.commitGoal ? " · done" : "") },
-        { label: "focus sessions", color: Colors.secondary, r: 42,
+        { label: I18n.t("widgets.profile_rings_widget.label_focus_sessions", "focus sessions"), color: Colors.secondary, r: 42,
           frac: ServiceFocus.done / ServiceFocus.rounds,
           value: String(ServiceFocus.done), goal: " / " + ServiceFocus.rounds }
     ]

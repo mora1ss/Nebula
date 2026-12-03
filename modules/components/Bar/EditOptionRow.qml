@@ -369,7 +369,7 @@ ColumnLayout {
 
         CustomText {
             visible: list.pool.length > 0
-            content: "Add"
+            content: I18n.t("bar.edit_option_row.content_add", "Add")
             size: 11
             weight: 600
             customColor: Colors.outline

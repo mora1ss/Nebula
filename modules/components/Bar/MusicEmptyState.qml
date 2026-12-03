@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 import "../../MatrialShapes/" as MaterialShapes
 import "../../MatrialShapes/material-shapes.js" as MaterialShapeFn
 
@@ -11,8 +12,8 @@ import "../../MatrialShapes/material-shapes.js" as MaterialShapeFn
 Item {
     id: root
 
-    property string message: "Nothing playing"
-    property string hint: "Start something and it'll show up here"
+    property string message: I18n.t("bar.music_empty_state.message_nothing_playing", "Nothing playing")
+    property string hint: I18n.t("bar.music_empty_state.hint_start_something_and_itll_show_up_here", "Start something and it'll show up here")
 
     ColumnLayout {
         anchors.centerIn: parent

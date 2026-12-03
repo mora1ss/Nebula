@@ -55,8 +55,8 @@ WidgetHost {
             spacing: 3
 
             Repeater {
-                model: [{ key: "calendarAlmanacMonday", label: "Start on Monday", sub: "Off starts the week on Sunday", def: true },
-                        { key: "calendarAlmanacDimOther", label: "Dim other months", sub: "Leading and trailing days", def: true }]
+                model: [{ key: "calendarAlmanacMonday", label: I18n.t("widgets.calendar_almanac_widget.label_start_on_monday", "Start on Monday"), sub: "Off starts the week on Sunday", def: true },
+                        { key: "calendarAlmanacDimOther", label: I18n.t("widgets.calendar_almanac_widget.label_dim_other_months", "Dim other months"), sub: "Leading and trailing days", def: true }]
 
                 delegate: CustomCard {
                     id: optRow

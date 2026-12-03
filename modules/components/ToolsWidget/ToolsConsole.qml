@@ -62,7 +62,7 @@ ColumnLayout {
         }
 
         CustomText {
-            content: "REC"
+            content: I18n.t("tools_widget.tools_console.content_rec", "REC")
             size: 10; weight: 700
             color: Colors.error
         }
@@ -188,7 +188,7 @@ ColumnLayout {
         spacing: 7
 
         MaterialIconSymbol { content: "volume_off"; iconSize: 15; color: Colors.outline }
-        CustomText { content: "Recording without audio"; size: 11; weight: 500; color: Colors.outline }
+        CustomText { content: I18n.t("tools_widget.tools_console.content_recording_without_audio", "Recording without audio"); size: 11; weight: 500; color: Colors.outline }
     }
 
     Rectangle {
@@ -223,7 +223,7 @@ ColumnLayout {
             CustomText {
                 id: changeText
                 anchors.centerIn: parent
-                content: "Change"
+                content: I18n.t("tools_widget.tools_console.content_change", "Change")
                 size: 10; weight: 600
                 color: Colors.surfaceVariantText
             }

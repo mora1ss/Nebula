@@ -29,10 +29,10 @@ Item {
     }
 
     readonly property var actions: [
-        { key: "ring",  icon: "vibration",     label: "Ring",      done: "Ringing" },
-        { key: "clip",  icon: "content_paste", label: "Clipboard", done: "Sent" },
-        { key: "browse", icon: "folder_open",  label: "Browse",    done: "Opening" },
-        { key: "send",  icon: "upload_file",   label: "Send files", done: "" }
+        { key: "ring",  icon: "vibration",     label: I18n.t("bar.bar_phone_status_panel.label_ring", "Ring"),      done: "Ringing" },
+        { key: "clip",  icon: "content_paste", label: I18n.t("bar.bar_phone_status_panel.label_clipboard", "Clipboard"), done: "Sent" },
+        { key: "browse", icon: "folder_open",  label: I18n.t("bar.bar_phone_status_panel.label_browse", "Browse"),    done: "Opening" },
+        { key: "send",  icon: "upload_file",   label: I18n.t("bar.bar_phone_status_panel.label_send_files", "Send files"), done: "" }
     ]
 
     function act(key) {
@@ -250,7 +250,7 @@ Item {
 
             CustomText {
                 Layout.leftMargin: 2
-                content: "Recent"
+                content: I18n.t("bar.bar_phone_status_panel.content_recent", "Recent")
                 size: 12
                 weight: 600
                 customColor: Colors.primary

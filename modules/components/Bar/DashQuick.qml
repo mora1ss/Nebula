@@ -17,12 +17,12 @@ Item {
     readonly property real battery: Math.max(0, Math.min(1, ServiceUPower.powerLevel ?? 0))
 
     readonly property var small: [
-        { key: "caffeine", icon: "coffee", label: "Stay awake", on: ServiceIdleInhibit.active },
-        { key: "game", icon: "sports_esports", label: "Game mode", on: ServiceGameMode.active },
+        { key: "caffeine", icon: "coffee", label: I18n.t("bar.dash_quick.label_stay_awake", "Stay awake"), on: ServiceIdleInhibit.active },
+        { key: "game", icon: "sports_esports", label: I18n.t("bar.dash_quick.label_game_mode", "Game mode"), on: ServiceGameMode.active },
         { key: "mic", icon: ServicePipewire.micMuted ? "mic_off" : "mic", label: ServicePipewire.micMuted ? "Microphone muted" : "Microphone on", on: !ServicePipewire.micMuted },
-        { key: "capture", icon: "screenshot_region", label: "Screenshot", on: false },
-        { key: "lock", icon: "lock", label: "Lock", on: false },
-        { key: "power", icon: "power_settings_new", label: "Power menu", on: false }
+        { key: "capture", icon: "screenshot_region", label: I18n.t("bar.dash_quick.label_screenshot", "Screenshot"), on: false },
+        { key: "lock", icon: "lock", label: I18n.t("bar.dash_quick.label_lock", "Lock"), on: false },
+        { key: "power", icon: "power_settings_new", label: I18n.t("bar.dash_quick.label_power_menu", "Power menu"), on: false }
     ]
 
     function press(key) {

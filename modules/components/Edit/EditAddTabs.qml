@@ -11,8 +11,8 @@ Rectangle {
     property string current: "parts"
 
     readonly property var kinds: [
-        { value: "parts",   label: "Bar parts",       icon: "dock_to_left", layer: "edges" },
-        { value: "widgets", label: "Widgets",         icon: "widgets",      layer: "desktop" }
+        { value: "parts",   label: I18n.t("edit.edit_add_tabs.label_bar_parts", "Bar parts"),       icon: "dock_to_left", layer: "edges" },
+        { value: "widgets", label: I18n.t("edit.edit_add_tabs.label_widgets", "Widgets"),         icon: "widgets",      layer: "desktop" }
     ]
     readonly property string query: GlobalStates.editAddQuery.trim().toLowerCase()
 

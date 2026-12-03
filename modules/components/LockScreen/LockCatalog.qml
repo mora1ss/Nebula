@@ -1,18 +1,19 @@
 pragma Singleton
 
 import QtQuick
+import qs.modules.settings
 
 QtObject {
     id: root
 
     readonly property var variants: [
-        { value: "veil",     label: "Veil",     role: "Default",    blurb: "Sharp wallpaper, clock and sign-in on a bottom scrim", backdrop: "veil", clear: true, bareWall: true, handoff: true, flight: "arc", flyDelay: 260, flyIn: 950, flyOut: 760, shadeDelay: 640, handBack: 40, clearBack: 500 },
-        { value: "bloom",    label: "Bloom",    role: "Shapes",     blurb: "The time set in morphing Material shapes",              backdrop: "bloom" },
-        { value: "deck",     label: "Deck",     role: "Music",      blurb: "Album art in a cookie with the progress on its edge",  backdrop: "deck" },
-        { value: "tessera",  label: "Tessera",  role: "Tiles",      blurb: "A mosaic of Material tone tiles",                      backdrop: "tessera" },
-        { value: "window",   label: "Window",   role: "Shape",      blurb: "Your wallpaper gathers into a Material cookie",        backdrop: "window", deskBlur: false, clear: true, handoff: true, flight: "glide", flyDelay: 100, flyIn: 900, flyOut: 700, handBack: 0, clearBack: 440, deskFade: 700, deskBack: 0 },
-        { value: "ring",     label: "Day ring", role: "Time",       blurb: "Your whole day on a 24-hour ring that closes in from the border", backdrop: "ring", deskBlur: false, clear: true, handoff: true, flight: "glide", flyDelay: 240, flyIn: 900, flyOut: 700, handBack: 0, clearBack: 440, deskFade: 900, deskBack: 0 },
-        { value: "snapshot", label: "Snapshot", role: "Desktop",    blurb: "Your desktop shrinks into a card of where you left off", backdrop: "carry", carry: true, deskBlur: false, deskFade: 360, deskBack: 560 }
+        { value: "veil",     label: I18n.t("lock_screen.lock_catalog.label_veil", "Veil"),     role: "Default",    blurb: "Sharp wallpaper, clock and sign-in on a bottom scrim", backdrop: "veil", clear: true, bareWall: true, handoff: true, flight: "arc", flyDelay: 260, flyIn: 950, flyOut: 760, shadeDelay: 640, handBack: 40, clearBack: 500 },
+        { value: "bloom",    label: I18n.t("lock_screen.lock_catalog.label_bloom", "Bloom"),    role: "Shapes",     blurb: "The time set in morphing Material shapes",              backdrop: "bloom" },
+        { value: "deck",     label: I18n.t("lock_screen.lock_catalog.label_deck", "Deck"),     role: "Music",      blurb: "Album art in a cookie with the progress on its edge",  backdrop: "deck" },
+        { value: "tessera",  label: I18n.t("lock_screen.lock_catalog.label_tessera", "Tessera"),  role: "Tiles",      blurb: "A mosaic of Material tone tiles",                      backdrop: "tessera" },
+        { value: "window",   label: I18n.t("lock_screen.lock_catalog.label_window", "Window"),   role: "Shape",      blurb: "Your wallpaper gathers into a Material cookie",        backdrop: "window", deskBlur: false, clear: true, handoff: true, flight: "glide", flyDelay: 100, flyIn: 900, flyOut: 700, handBack: 0, clearBack: 440, deskFade: 700, deskBack: 0 },
+        { value: "ring",     label: I18n.t("lock_screen.lock_catalog.label_day_ring", "Day ring"), role: "Time",       blurb: "Your whole day on a 24-hour ring that closes in from the border", backdrop: "ring", deskBlur: false, clear: true, handoff: true, flight: "glide", flyDelay: 240, flyIn: 900, flyOut: 700, handBack: 0, clearBack: 440, deskFade: 900, deskBack: 0 },
+        { value: "snapshot", label: I18n.t("lock_screen.lock_catalog.label_snapshot", "Snapshot"), role: "Desktop",    blurb: "Your desktop shrinks into a card of where you left off", backdrop: "carry", carry: true, deskBlur: false, deskFade: 360, deskBack: 560 }
     ]
 
     readonly property string fallback: "veil"

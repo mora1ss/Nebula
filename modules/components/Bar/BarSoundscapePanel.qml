@@ -57,7 +57,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 0
                         CustomText {
-                            content: "Soundscape"
+                            content: I18n.t("bar.bar_soundscape_panel.content_soundscape", "Soundscape")
                             size: 16
                             weight: 600
                         }
@@ -88,7 +88,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Mixes" }
+            SectionTitle { content: I18n.t("bar.bar_soundscape_panel.content_mixes", "Mixes") }
 
             GridLayout {
                 Layout.fillWidth: true
@@ -138,7 +138,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Sounds" }
+            SectionTitle { content: I18n.t("bar.bar_soundscape_panel.content_sounds", "Sounds") }
 
             CustomCard {
                 ColumnLayout {
@@ -190,7 +190,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Overall" }
+            SectionTitle { content: I18n.t("bar.bar_soundscape_panel.content_overall", "Overall") }
 
             CustomCard {
                 ColumnLayout {
@@ -218,8 +218,8 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 1
-                            CustomText { content: "Quieter while music plays"; size: 13 }
-                            CustomText { content: "Drops to a third when a song starts"; size: 11; customColor: Colors.outline }
+                            CustomText { content: I18n.t("bar.bar_soundscape_panel.content_quieter_while_music_plays", "Quieter while music plays"); size: 13 }
+                            CustomText { content: I18n.t("bar.bar_soundscape_panel.content_drops_to_a_third_when_a_song_starts", "Drops to a third when a song starts"); size: 11; customColor: Colors.outline }
                         }
                         CustomToogle {
                             isToggleOn: ServiceSoundscape.duckWithMusic
@@ -233,7 +233,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.topMargin: 6
                 Layout.leftMargin: 4
-                content: "Recordings from Wikimedia Commons, credits in assets/soundscape"
+                content: I18n.t("bar.bar_soundscape_panel.content_recordings_from_wikimedia_commons_credit", "Recordings from Wikimedia Commons, credits in assets/soundscape")
                 size: 10
                 customColor: Colors.outline
                 wrapMode: Text.WordWrap

@@ -8,6 +8,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -190,7 +191,7 @@ Item {
 
             StageSwitchRow {
                 icon: root.powered ? "bluetooth" : "bluetooth_disabled"
-                title: "Bluetooth"
+                title: I18n.t("setting.bluetooth.title_bluetooth", "Bluetooth")
                 subtitle: !root.adapter ? "No adapter found"
                     : root.powered ? "On · seen as " + root.computerName : "Off"
                 checked: root.powered
@@ -204,14 +205,14 @@ Item {
                 visible: root.powered
                 tonal: true
                 icon: "add"
-                title: "Pair new device"
+                title: I18n.t("setting.bluetooth.title_pair_new_device", "Pair new device")
                 subtitle: root.fresh.length > 0 ? root.fresh.length + " nearby right now" : "Headphones, keyboards, phones and more"
                 target: "pair"
             }
 
             StageHeading {
                 visible: root.connected.length > 0
-                text: "Connected"
+                text: I18n.t("setting.bluetooth.text_connected", "Connected")
                 aside: String(root.connected.length)
             }
 
@@ -222,7 +223,7 @@ Item {
 
             StageHeading {
                 visible: root.paired.length > 0
-                text: "Paired"
+                text: I18n.t("setting.bluetooth.text_paired", "Paired")
                 aside: String(root.paired.length)
             }
 
@@ -243,24 +244,24 @@ Item {
             StageRow {
                 visible: root.powered && root.connected.length === 0 && root.paired.length === 0
                 icon: "bluetooth_searching"
-                title: "No devices yet"
-                subtitle: "Pair one to see it here"
+                title: I18n.t("setting.bluetooth.title_no_devices_yet", "No devices yet")
+                subtitle: I18n.t("setting.bluetooth.subtitle_pair_one_to_see_it_here", "Pair one to see it here")
             }
 
-            StageHeading { text: "This computer" }
+            StageHeading { text: I18n.t("setting.bluetooth.text_this_computer", "This computer") }
 
             StageNavRow {
                 icon: "computer"
-                title: "Name"
-                subtitle: "What other devices see"
+                title: I18n.t("setting.bluetooth.title_name", "Name")
+                subtitle: I18n.t("setting.bluetooth.subtitle_what_other_devices_see", "What other devices see")
                 value: root.computerName
                 target: "name"
             }
 
             StageSwitchRow {
                 visible: root.powered
-                title: "Visible to nearby devices"
-                subtitle: "Turns itself off after a few minutes"
+                title: I18n.t("setting.bluetooth.title_visible_to_nearby_devices", "Visible to nearby devices")
+                subtitle: I18n.t("setting.bluetooth.subtitle_turns_itself_off_after_a_few_minutes", "Turns itself off after a few minutes")
                 checked: root.adapter?.discoverable ?? false
                 onToggled: on => {
                     if (root.adapter)
@@ -295,8 +296,8 @@ Item {
 
                 StageFieldRow {
                     icon: "edit"
-                    title: "Name"
-                    subtitle: "Only on this computer"
+                    title: I18n.t("setting.bluetooth.title_name_2", "Name")
+                    subtitle: I18n.t("setting.bluetooth.subtitle_only_on_this_computer", "Only on this computer")
                     text: root.device?.name ?? ""
                     onSubmitted: t => {
                         if (root.device)
@@ -304,17 +305,17 @@ Item {
                     }
                 }
 
-                StageHeading { text: "About" }
-                StageInfoRow { title: "Type"; value: root.kindOf(root.device) }
-                StageInfoRow { title: "Address"; value: root.device?.address ?? "" }
-                StageInfoRow { visible: root.device?.batteryAvailable ?? false; title: "Battery"; value: root.batteryText(root.device) }
-                StageInfoRow { visible: ServiceBluetooth.isOutput(root.device); title: "Audio"; value: "Current output" }
+                StageHeading { text: I18n.t("setting.bluetooth.text_about", "About") }
+                StageInfoRow { title: I18n.t("setting.bluetooth.title_type", "Type"); value: root.kindOf(root.device) }
+                StageInfoRow { title: I18n.t("setting.bluetooth.title_address", "Address"); value: root.device?.address ?? "" }
+                StageInfoRow { visible: root.device?.batteryAvailable ?? false; title: I18n.t("setting.bluetooth.title_battery", "Battery"); value: root.batteryText(root.device) }
+                StageInfoRow { visible: ServiceBluetooth.isOutput(root.device); title: I18n.t("setting.bluetooth.title_audio", "Audio"); value: "Current output" }
 
-                StageHeading { text: "Behaviour" }
+                StageHeading { text: I18n.t("setting.bluetooth.text_behaviour", "Behaviour") }
 
                 StageSwitchRow {
-                    title: "Trust this device"
-                    subtitle: "It can reconnect on its own without asking"
+                    title: I18n.t("setting.bluetooth.title_trust_this_device", "Trust this device")
+                    subtitle: I18n.t("setting.bluetooth.subtitle_it_can_reconnect_on_its_own_without_aski", "It can reconnect on its own without asking")
                     checked: root.device?.trusted ?? false
                     onToggled: on => {
                         if (root.device)
@@ -323,8 +324,8 @@ Item {
                 }
 
                 StageSwitchRow {
-                    title: "Block this device"
-                    subtitle: "Refuse every connection from it"
+                    title: I18n.t("setting.bluetooth.title_block_this_device", "Block this device")
+                    subtitle: I18n.t("setting.bluetooth.subtitle_refuse_every_connection_from_it", "Refuse every connection from it")
                     checked: root.device?.blocked ?? false
                     onToggled: on => {
                         if (root.device)
@@ -339,7 +340,7 @@ Item {
                     danger: true
                     icon: "delete"
                     title: root.forgetArmed ? "Press again to forget" : "Forget this device"
-                    subtitle: "You will need to pair it again"
+                    subtitle: I18n.t("setting.bluetooth.subtitle_you_will_need_to_pair_it_again", "You will need to pair it again")
                     onClicked: root.forget()
                 }
             }
@@ -350,25 +351,25 @@ Item {
 
             StagePage {
                 stageId: "pair"
-                title: "Pair new device"
+                title: I18n.t("setting.bluetooth.title_pair_new_device_2", "Pair new device")
 
                 StageHero {
                     tone: "primary"
                     icon: "bluetooth_searching"
                     title: root.scanning ? "Looking for devices" : "Search paused"
-                    subtitle: "Put your device in pairing mode. " + root.computerName + " is visible to others while this is open."
+                    subtitle: I18n.t("setting.bluetooth.subtitle_put_your_device_in_pairing_mode", "Put your device in pairing mode. ") + root.computerName + " is visible to others while this is open."
 
                     M3Button {
                         visible: !root.scanning
                         variant: "tonal"
                         icon: "refresh"
-                        label: "Search again"
+                        label: I18n.t("setting.bluetooth.label_search_again", "Search again")
                         onClicked: root.startScan()
                     }
                 }
 
                 StageHeading {
-                    text: "Found"
+                    text: I18n.t("setting.bluetooth.text_found", "Found")
                     aside: String(root.fresh.length)
                 }
 
@@ -399,7 +400,7 @@ Item {
                 }
 
                 StageNote {
-                    content: "Keyboards may ask you to type a code on them, then press Enter."
+                    content: I18n.t("setting.bluetooth.content_keyboards_may_ask_you_to_type_a_code_on", "Keyboards may ask you to type a code on them, then press Enter.")
                 }
             }
         }
@@ -409,21 +410,21 @@ Item {
 
             StagePage {
                 stageId: "name"
-                title: "Name"
+                title: I18n.t("setting.bluetooth.title_name_3", "Name")
 
                 StageNote {
-                    content: "This is the name your phone, headphones and other devices see when they look for this computer."
+                    content: I18n.t("setting.bluetooth.content_this_is_the_name_your_phone_headphones_a", "This is the name your phone, headphones and other devices see when they look for this computer.")
                 }
 
                 StageFieldRow {
-                    title: "Device name"
+                    title: I18n.t("setting.bluetooth.title_device_name", "Device name")
                     text: root.computerName
                     fieldWidth: 260
                     onSubmitted: t => root.rename(t)
                 }
 
-                StageInfoRow { visible: root.address !== ""; title: "Address"; value: root.address }
-                StageInfoRow { title: "Adapter"; value: root.adapter?.adapterId ?? "" }
+                StageInfoRow { visible: root.address !== ""; title: I18n.t("setting.bluetooth.title_address_2", "Address"); value: root.address }
+                StageInfoRow { title: I18n.t("setting.bluetooth.title_adapter", "Adapter"); value: root.adapter?.adapterId ?? "" }
             }
         }
     }

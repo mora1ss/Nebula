@@ -22,10 +22,10 @@ Singleton {
 
     // ── Mode table ────────────────────────────────────────────────────────────
     readonly property var modes: [
-        { id: "calc", key: "launcherCalc",    prefix: "=", label: "Calc",    icon: "calculate",     hint: "1920*0.15 · 100 usd to inr" },
-        { id: "run", key: "launcherRun",     prefix: ">", label: "Run",     icon: "terminal",      hint: "shell command" },
-        { id: "emoji", key: "launcherEmoji",   prefix: ":", label: "Emoji",   icon: "mood",          hint: "fire · rocket · thumbsup" },
-        { id: "windows", key: "launcherWindows", prefix: "w", label: "Windows", icon: "select_window", hint: "open windows" }
+        { id: "calc", key: "launcherCalc",    prefix: "=", label: I18n.t("services.service_launcher.label_calc", "Calc"),    icon: "calculate",     hint: I18n.t("services.service_launcher.hint_1920_0_15_100_usd_to_inr", "1920*0.15 · 100 usd to inr") },
+        { id: "run", key: "launcherRun",     prefix: ">", label: I18n.t("services.service_launcher.label_run", "Run"),     icon: "terminal",      hint: I18n.t("services.service_launcher.hint_shell_command", "shell command") },
+        { id: "emoji", key: "launcherEmoji",   prefix: ":", label: I18n.t("services.service_launcher.label_emoji", "Emoji"),   icon: "mood",          hint: I18n.t("services.service_launcher.hint_fire_rocket_thumbsup", "fire · rocket · thumbsup") },
+        { id: "windows", key: "launcherWindows", prefix: "w", label: I18n.t("services.service_launcher.label_windows", "Windows"), icon: "select_window", hint: I18n.t("services.service_launcher.hint_open_windows", "open windows") }
     ]
 
     readonly property var _g: SettingsConfig.general ?? ({})
@@ -34,8 +34,8 @@ Singleton {
         return p === "center" || p === "block" ? p : "item"
     }
     readonly property var styles: [
-        { value: "palette",    label: "Palette",    icon: "bolt",              w: 560, h: 560 },
-        { value: "hearth",     label: "Hearth",     icon: "fireplace",         w: 660, h: 720 }
+        { value: "palette",    label: I18n.t("services.service_launcher.label_palette", "Palette"),    icon: "bolt",              w: 560, h: 560 },
+        { value: "hearth",     label: I18n.t("services.service_launcher.label_hearth", "Hearth"),     icon: "fireplace",         w: 660, h: 720 }
     ]
 
     readonly property string style: {
@@ -157,7 +157,7 @@ Singleton {
     }
     readonly property string sortMode: root._g.launcherSort ?? "az"
     readonly property var enabledModes: root.modes.filter(m => root._g[m.key] ?? true)
-    readonly property string hint: "Search apps" + root.enabledModes.map(m => "   " + m.prefix + "\u2009" + m.label.toLowerCase()).join("")
+    readonly property string hint: I18n.t("services.service_launcher.hint_search_apps", "Search apps") + root.enabledModes.map(m => "   " + m.prefix + "\u2009" + m.label.toLowerCase()).join("")
 
     // `w` is a bare letter, so it only counts as a prefix when followed by a
     // space — otherwise "wezterm" would never reach app search.
@@ -251,7 +251,7 @@ Singleton {
             {
                 key: "run",
                 title: root.term,
-                subtitle: "Run command",
+                subtitle: I18n.t("services.service_launcher.subtitle_run_command", "Run command"),
                 glyph: "", symbol: "terminal", iconName: "",
                 payload: root.term,
                 action: "run"
@@ -259,7 +259,7 @@ Singleton {
             {
                 key: "run-term",
                 title: root.term,
-                subtitle: "Run in " + root.terminal + ", keep output open",
+                subtitle: I18n.t("services.service_launcher.subtitle_run_in", "Run in ") + root.terminal + ", keep output open",
                 glyph: "", symbol: "dock_to_bottom", iconName: "",
                 payload: root.term,
                 action: "run-term"

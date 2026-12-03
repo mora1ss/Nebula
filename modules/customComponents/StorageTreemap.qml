@@ -7,7 +7,7 @@ Item {
 
     property var items: []
     property bool busy: false
-    property string emptyText: "Empty folder"
+    property string emptyText: I18n.t("custom.storage_treemap.emptyText_empty_folder", "Empty folder")
     property string scanKey: ""
     property string itemsKey: ""
 

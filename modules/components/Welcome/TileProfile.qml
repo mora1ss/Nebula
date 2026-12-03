@@ -10,7 +10,7 @@ WelcomeTile {
     id: tile
 
     icon: "person"
-    title: "YOU"
+    title: I18n.t("welcome.tile_profile.title_you", "YOU")
 
     readonly property string avatar: SettingsConfig.general.profile ?? ""
 
@@ -96,7 +96,7 @@ WelcomeTile {
 
             CustomText {
                 Layout.fillWidth: true
-                content: "Overview and lock screen"
+                content: I18n.t("welcome.tile_profile.content_overview_and_lock_screen", "Overview and lock screen")
                 size: 12
                 customColor: Colors.outline
                 wrapMode: Text.WordWrap
@@ -107,7 +107,7 @@ WelcomeTile {
             visible: tile.avatar !== ""
             size: "xsmall"
             variant: "text"
-            label: "Remove"
+            label: I18n.t("welcome.tile_profile.label_remove", "Remove")
             onClicked: SettingsConfig.general = Object.assign({}, SettingsConfig.general, { profile: "" })
         }
     }
@@ -117,7 +117,7 @@ WelcomeTile {
         Layout.topMargin: 2
         spacing: 10
 
-        CustomText { content: "Font"; size: 12; customColor: Colors.outline }
+        CustomText { content: I18n.t("welcome.tile_profile.content_font", "Font"); size: 12; customColor: Colors.outline }
 
         CustomListNew {
             Layout.preferredWidth: 170
@@ -139,16 +139,16 @@ WelcomeTile {
         Layout.fillWidth: true
         spacing: 10
 
-        CustomText { content: "Size"; size: 12; customColor: Colors.outline }
+        CustomText { content: I18n.t("welcome.tile_profile.content_size", "Size"); size: 12; customColor: Colors.outline }
 
         M3ButtonGroup {
             Layout.preferredWidth: 240
             Layout.preferredHeight: 30
             fillWidth: true
             model: [
-                { value: "compact", label: "Compact" },
-                { value: "normal",  label: "Normal"  },
-                { value: "large",   label: "Large"   }
+                { value: "compact", label: I18n.t("welcome.tile_profile.label_compact", "Compact") },
+                { value: "normal",  label: I18n.t("welcome.tile_profile.label_normal", "Normal")  },
+                { value: "large",   label: I18n.t("welcome.tile_profile.label_large", "Large")   }
             ]
             activeCheck: v => (SettingsConfig.general.fontScale ?? "normal") === v
             onSegmentClicked: v => SettingsConfig.general = Object.assign({}, SettingsConfig.general, { fontScale: v })

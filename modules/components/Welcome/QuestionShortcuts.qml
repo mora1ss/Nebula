@@ -169,7 +169,7 @@ ColumnLayout {
 
                         CustomText {
                             visible: row.modelData.unset
-                            content: "Not bound"
+                            content: I18n.t("welcome.question_shortcuts.content_not_bound", "Not bound")
                             size: 13
                             weight: 400
                             customColor: Colors.outline
@@ -259,7 +259,7 @@ ColumnLayout {
 
         CustomText {
             Layout.fillWidth: true
-            content: "No key needed for edit mode: right-click an empty part of the bar, or double-click a widget."
+            content: I18n.t("welcome.question_shortcuts.content_no_key_needed_for_edit_mode_right_click", "No key needed for edit mode: right-click an empty part of the bar, or double-click a widget.")
             size: 13
             weight: 400
             customColor: Colors.outline

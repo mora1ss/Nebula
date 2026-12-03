@@ -93,7 +93,7 @@ WidgetHost {
                 }
                 CustomText {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    content: "km/h " + root.fromDir
+                    content: I18n.t("widgets.weather_wind_widget.content_km_h", "km/h ") + root.fromDir
                     size: 11
                     weight: 700
                     customColor: Colors.surfaceVariantText

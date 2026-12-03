@@ -42,7 +42,7 @@ Flickable {
         CustomText {
             Layout.fillWidth: true
             Layout.bottomMargin: 4
-            content: "Modes"
+            content: I18n.t("bar.modes_panel.content_modes", "Modes")
             size: 17
             weight: 700
             horizontalAlignment: Text.AlignHCenter
@@ -142,7 +142,7 @@ Flickable {
                 CustomText {
                     id: doneLabel
                     anchors.centerIn: parent
-                    content: "Done"
+                    content: I18n.t("bar.modes_panel.content_done", "Done")
                     size: 13
                     weight: 700
                     customColor: Colors.primaryText

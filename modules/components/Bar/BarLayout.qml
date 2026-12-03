@@ -198,16 +198,16 @@ Singleton {
     })
 
     readonly property var gapPresetInfo: [
-        { value: "pill",    label: "Pill",    desc: "Each block floats on its own" },
-        { value: "stepped", label: "Stepped", desc: "Blocks hang from the screen edge" },
-        { value: "merged",  label: "Merged",  desc: "Blocks in a group join into one piece" },
-        { value: "full",    label: "Full",    desc: "One strip from side to side" }
+        { value: "pill",    label: I18n.t("bar.bar_layout.label_pill", "Pill"),    desc: "Each block floats on its own" },
+        { value: "stepped", label: I18n.t("bar.bar_layout.label_stepped", "Stepped"), desc: "Blocks hang from the screen edge" },
+        { value: "merged",  label: I18n.t("bar.bar_layout.label_merged", "Merged"),  desc: "Blocks in a group join into one piece" },
+        { value: "full",    label: I18n.t("bar.bar_layout.label_full", "Full"),    desc: "One strip from side to side" }
     ]
 
     readonly property var panelStyleInfo: [
-        { value: "attached", label: "Attached", desc: "Grows out of the bar" },
-        { value: "merged",   label: "Joined",   desc: "Joined to its block by a short neck" },
-        { value: "floating", label: "Floating", desc: "Hangs free with a gap" }
+        { value: "attached", label: I18n.t("bar.bar_layout.label_attached", "Attached"), desc: "Grows out of the bar" },
+        { value: "merged",   label: I18n.t("bar.bar_layout.label_joined", "Joined"),   desc: "Joined to its block by a short neck" },
+        { value: "floating", label: I18n.t("bar.bar_layout.label_floating", "Floating"), desc: "Hangs free with a gap" }
     ]
 
     function applyGapPreset(side, name) {
@@ -1219,9 +1219,9 @@ Singleton {
             return []
         const mid = (a, b) => Math.round((a + b) / 2)
         return [
-            { value: "snug", label: "Snug", w: s.minW, h: s.defH < 0 ? -1 : s.minH },
-            { value: "roomy", label: "Roomy", w: s.defW, h: s.defH, reset: true },
-            { value: "wide", label: "Wide", w: s.fitOnly ? s.maxW : mid(s.defW, s.maxW), h: s.defH < 0 ? -1 : mid(s.defH, s.maxH) }
+            { value: "snug", label: I18n.t("bar.bar_layout.label_snug", "Snug"), w: s.minW, h: s.defH < 0 ? -1 : s.minH },
+            { value: "roomy", label: I18n.t("bar.bar_layout.label_roomy", "Roomy"), w: s.defW, h: s.defH, reset: true },
+            { value: "wide", label: I18n.t("bar.bar_layout.label_wide", "Wide"), w: s.fitOnly ? s.maxW : mid(s.defW, s.maxW), h: s.defH < 0 ? -1 : mid(s.defH, s.maxH) }
         ]
     }
 
@@ -1343,11 +1343,11 @@ Singleton {
         ? Qt.rgba(Colors.primary.r * 0.32, Colors.primary.g * 0.32, Colors.primary.b * 0.32, 1)
         : Colors.shadow
     readonly property var shadowPresets: [
-        { value: "soft",  label: "Soft",  size: 8,  strength: 20, offset: 0, contact: 0 },
-        { value: "lift",  label: "Lifted", size: 10, strength: 30, offset: 3, contact: 50 },
-        { value: "float", label: "Float", size: 20, strength: 40, offset: 8, contact: 0 },
-        { value: "crisp", label: "Crisp", size: 14, strength: 15, offset: 0, contact: 80 },
-        { value: "halo",  label: "Halo",  size: 9,  strength: 50, offset: 0, contact: 0 }
+        { value: "soft",  label: I18n.t("bar.bar_layout.label_soft", "Soft"),  size: 8,  strength: 20, offset: 0, contact: 0 },
+        { value: "lift",  label: I18n.t("bar.bar_layout.label_lifted", "Lifted"), size: 10, strength: 30, offset: 3, contact: 50 },
+        { value: "float", label: I18n.t("bar.bar_layout.label_float", "Float"), size: 20, strength: 40, offset: 8, contact: 0 },
+        { value: "crisp", label: I18n.t("bar.bar_layout.label_crisp", "Crisp"), size: 14, strength: 15, offset: 0, contact: 80 },
+        { value: "halo",  label: I18n.t("bar.bar_layout.label_halo", "Halo"),  size: 9,  strength: 50, offset: 0, contact: 0 }
     ]
     readonly property string shadowPreset: {
         const s = root.barShadow

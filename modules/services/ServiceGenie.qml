@@ -177,7 +177,7 @@ Singleton {
 
     GlobalShortcut {
         name: "minimize"
-        description: "Minimize the focused window into the dock"
+        description: I18n.t("services.service_genie.description_minimize_the_focused_window_into_the_doc", "Minimize the focused window into the dock")
         onPressed: root.minimizeFocused()
     }
 

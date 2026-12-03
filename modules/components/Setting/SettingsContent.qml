@@ -68,11 +68,11 @@ Item {
     }
 
     readonly property var navSections: [
-        { label: "Look",    indices: [0, 3, 14] },
-        { label: "System",  indices: [1, 2, 12, 20] },
-        { label: "Desktop", indices: [15, 16, 17].filter(p => root.hyprPageOn(p)) },
-        { label: "Connect", indices: [4, 5] },
-        { label: "More",    indices: [6, 8] }
+        { label: I18n.t("setting.settings_content.label_look", "Look"),    indices: [0, 3, 14] },
+        { label: I18n.t("setting.settings_content.label_system", "System"),  indices: [1, 2, 12, 20] },
+        { label: I18n.t("setting.settings_content.label_desktop", "Desktop"), indices: [15, 16, 17].filter(p => root.hyprPageOn(p)) },
+        { label: I18n.t("setting.settings_content.label_connect", "Connect"), indices: [4, 5] },
+        { label: I18n.t("setting.settings_content.label_more", "More"),    indices: [6, 8] }
     ].filter(g => g.indices.length > 0)
 
     readonly property var merges: [
@@ -132,9 +132,9 @@ Item {
     readonly property bool focusing: ServiceFocus.phase === "focus" || ServiceFocus.phase === "break"
     readonly property string mode: root.focusing ? "focus" : ServiceNotification.dnd ? "quiet" : "available"
     readonly property var modes: [
-        { value: "available", label: "Available", icon: "check_circle", hint: "Everything works as usual", tone: Colors.primary },
-        { value: "focus", label: "Focus", icon: "timer", hint: "Starts a focus session", tone: Colors.tertiary },
-        { value: "quiet", label: "Quiet", icon: "do_not_disturb_on", hint: "Turns on Do not disturb", tone: Colors.error }
+        { value: "available", label: I18n.t("setting.settings_content.label_available", "Available"), icon: "check_circle", hint: I18n.t("setting.settings_content.hint_everything_works_as_usual", "Everything works as usual"), tone: Colors.primary },
+        { value: "focus", label: I18n.t("setting.settings_content.label_focus", "Focus"), icon: "timer", hint: I18n.t("setting.settings_content.hint_starts_a_focus_session", "Starts a focus session"), tone: Colors.tertiary },
+        { value: "quiet", label: I18n.t("setting.settings_content.label_quiet", "Quiet"), icon: "do_not_disturb_on", hint: I18n.t("setting.settings_content.hint_turns_on_do_not_disturb", "Turns on Do not disturb"), tone: Colors.error }
     ]
     readonly property var currentMode: root.modes.find(m => m.value === root.mode) ?? root.modes[0]
 
@@ -1003,7 +1003,7 @@ Item {
                                 CustomText {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: searchInput.text === ""
-                                    content: "Search settings"
+                                    content: I18n.t("setting.settings_content.content_search_settings", "Search settings")
                                     size: 13
                                     weight: 500
                                     customColor: Colors.outline
@@ -1022,7 +1022,7 @@ Item {
                                 CustomText {
                                     id: hintText
                                     anchors.centerIn: parent
-                                    content: "Ctrl K"
+                                    content: I18n.t("setting.settings_content.content_ctrl_k", "Ctrl K")
                                     size: 11
                                     weight: 500
                                     customColor: Colors.outline
@@ -1185,7 +1185,7 @@ Item {
                         CustomText {
                             Layout.leftMargin: 12
                             Layout.bottomMargin: 6
-                            content: "ON THIS PAGE"
+                            content: I18n.t("setting.settings_content.content_on_this_page", "ON THIS PAGE")
                             size: 11
                             weight: 700
                             customColor: Colors.outline
@@ -1370,7 +1370,7 @@ Item {
                         visible: root.results.length === 0
                         Layout.fillWidth: true
                         Layout.margins: 10
-                        content: "No settings match “" + root.query.trim() + "”"
+                        content: I18n.t("setting.settings_content.content_no_settings_match", "No settings match “") + root.query.trim() + "”"
                         size: 13
                         weight: 500
                         customColor: Colors.outline

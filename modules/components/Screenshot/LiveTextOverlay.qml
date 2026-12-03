@@ -14,7 +14,7 @@ Scope {
 
     GlobalShortcut {
         name: "ocr"
-        description: "Live Text — highlight text on screen and click to copy"
+        description: I18n.t("screenshot.live_text_overlay.description_live_text_highlight_text_on_screen_and_c", "Live Text — highlight text on screen and click to copy")
         onPressed: {
             if (GlobalStates.liveTextOpen) return
             var mon = Hyprland.focusedMonitor
@@ -190,7 +190,7 @@ Scope {
                         }
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
-                            content: "Looking for text…"
+                            content: I18n.t("screenshot.live_text_overlay.content_looking_for_text", "Looking for text…")
                             size: 12; weight: 600; color: Colors.surfaceText
                         }
                     }

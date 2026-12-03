@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 // Right-click context menu for wallpaper tiles (local and online).
 // Instantiate with anchors.fill on the grid container Item so position
@@ -150,7 +151,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "wallpaper"; iconSize: 16; customColor: Colors.primary }
-                            CustomText { Layout.fillWidth: true; content: "Set as Wallpaper"; size: 12 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_set_as_wallpaper", "Set as Wallpaper"); size: 12 }
                         }
                         RippleEffect {
                             anchors.fill: parent; radius: 6
@@ -193,7 +194,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "content_copy"; iconSize: 16; customColor: Colors.outline }
-                            CustomText { Layout.fillWidth: true; content: "Copy Path"; size: 12 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_copy_path", "Copy Path"); size: 12 }
                         }
                         RippleEffect {
                             anchors.fill: parent; radius: 6
@@ -213,7 +214,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "delete"; iconSize: 16; customColor: Colors.error }
-                            CustomText { Layout.fillWidth: true; content: "Delete File"; size: 12; customColor: Colors.error }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_delete_file", "Delete File"); size: 12; customColor: Colors.error }
                         }
                         RippleEffect { anchors.fill: parent; radius: 6; onClicked: root.deleteConfirm = true }
                     }
@@ -224,7 +225,7 @@ Item {
                         Layout.fillWidth: true; implicitHeight: 34; color: "transparent"
                         CustomText {
                             anchors.centerIn: parent
-                            content: "Permanently delete this file?"; size: 11; customColor: Colors.outline
+                            content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_permanently_delete_this_file", "Permanently delete this file?"); size: 11; customColor: Colors.outline
                         }
                     }
                     Rectangle {
@@ -233,7 +234,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "delete_forever"; iconSize: 16; customColor: Colors.error }
-                            CustomText { Layout.fillWidth: true; content: "Yes, delete permanently"; size: 12; customColor: Colors.error }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_yes_delete_permanently", "Yes, delete permanently"); size: 12; customColor: Colors.error }
                         }
                         RippleEffect {
                             anchors.fill: parent; radius: 6
@@ -247,7 +248,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "close"; iconSize: 16; customColor: Colors.outline }
-                            CustomText { Layout.fillWidth: true; content: "Cancel"; size: 12 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_cancel", "Cancel"); size: 12 }
                         }
                         RippleEffect { anchors.fill: parent; radius: 6; onClicked: root.deleteConfirm = false }
                     }
@@ -302,7 +303,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "content_copy"; iconSize: 16; customColor: Colors.outline }
-                            CustomText { Layout.fillWidth: true; content: "Copy Image URL"; size: 12 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_copy_image_url", "Copy Image URL"); size: 12 }
                         }
                         RippleEffect {
                             anchors.fill: parent; radius: 6
@@ -321,7 +322,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: 10
                             MaterialIconSymbol { content: "open_in_new"; iconSize: 16; customColor: Colors.outline }
-                            CustomText { Layout.fillWidth: true; content: "Open in Browser"; size: 12 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("wallpaper_selector.wallpaper_context_menu.content_open_in_browser", "Open in Browser"); size: 12 }
                         }
                         RippleEffect {
                             anchors.fill: parent; radius: 6

@@ -255,7 +255,7 @@ Scope {
                     spacing: 22 * root.u
 
                     MaterialIconSymbol { content: "lock"; iconSize: Math.round(30 * root.u); customColor: Colors.primary }
-                    CustomText { content: "Lock screen style"; size: Math.round(24 * root.u); weight: 600 }
+                    CustomText { content: I18n.t("lock_screen.lock_selector.content_lock_screen_style", "Lock screen style"); size: Math.round(24 * root.u); weight: 600 }
 
                     Item { Layout.fillWidth: true }
 
@@ -313,7 +313,7 @@ Scope {
                             anchors.centerIn: parent
                             spacing: 10 * root.u
                             MaterialIconSymbol { content: "check"; iconSize: Math.round(24 * root.u); customColor: Colors.primaryText }
-                            CustomText { content: "Apply"; size: Math.round(19 * root.u); weight: 600; customColor: Colors.primaryText }
+                            CustomText { content: I18n.t("lock_screen.lock_selector.content_apply", "Apply"); size: Math.round(19 * root.u); weight: 600; customColor: Colors.primaryText }
                         }
 
                         MouseArea {
@@ -439,7 +439,7 @@ Scope {
                             anchors.centerIn: parent
                             spacing: 8 * root.u
                             MaterialIconSymbol { content: "check_circle"; iconSize: Math.round(20 * root.u); customColor: Colors.primary }
-                            CustomText { content: "In use"; size: Math.round(17 * root.u); weight: 600 }
+                            CustomText { content: I18n.t("lock_screen.lock_selector.content_in_use", "In use"); size: Math.round(17 * root.u); weight: 600 }
                         }
                     }
 
@@ -684,7 +684,7 @@ Scope {
                                             CustomText {
                                                 id: inUse
                                                 anchors.centerIn: parent
-                                                content: "In use"
+                                                content: I18n.t("lock_screen.lock_selector.content_in_use_2", "In use")
                                                 size: Math.round(14 * root.u)
                                                 weight: 600
                                                 customColor: Colors.secondaryContainerText

@@ -40,9 +40,9 @@ RowLayout {
     spacing: root._text ? 16 : 10
 
     readonly property var actions: [
-        { icon: "bedtime",            label: "Sleep",     cmd: ["systemctl", "suspend"]  },
-        { icon: "restart_alt",        label: "Restart",   cmd: ["systemctl", "reboot"]   },
-        { icon: "power_settings_new", label: "Shut Down", cmd: ["systemctl", "poweroff"] }
+        { icon: "bedtime",            label: I18n.t("lock_screen.lock_power_actions.label_sleep", "Sleep"),     cmd: ["systemctl", "suspend"]  },
+        { icon: "restart_alt",        label: I18n.t("lock_screen.lock_power_actions.label_restart", "Restart"),   cmd: ["systemctl", "reboot"]   },
+        { icon: "power_settings_new", label: I18n.t("lock_screen.lock_power_actions.label_shut_down", "Shut Down"), cmd: ["systemctl", "poweroff"] }
     ]
 
     Timer {

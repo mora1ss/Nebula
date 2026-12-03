@@ -110,7 +110,7 @@ Item {
                             CustomText {
                                 id: ddcText
                                 anchors.centerIn: parent
-                                content: "DDC"
+                                content: I18n.t("bar.bar_brightness_panel.content_ddc", "DDC")
                                 size: 10
                                 weight: 700
                                 customColor: Colors.outline
@@ -181,7 +181,7 @@ Item {
 
                         CustomText {
                             Layout.leftMargin: 4
-                            content: "Color preset"
+                            content: I18n.t("bar.bar_brightness_panel.content_color_preset", "Color preset")
                             size: 10
                             weight: 600
                             customColor: Colors.outline

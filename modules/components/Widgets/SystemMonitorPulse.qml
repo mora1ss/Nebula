@@ -60,7 +60,7 @@ WidgetHost {
             spacing: 8
 
             MaterialIconSymbol { content: "monitoring"; iconSize: 16; customColor: Colors.primary }
-            CustomText { content: "Load"; size: 13; customColor: Colors.primary }
+            CustomText { content: I18n.t("widgets.system_monitor_pulse.content_load", "Load"); size: 13; customColor: Colors.primary }
 
             Item { Layout.fillWidth: true }
 
@@ -106,7 +106,7 @@ WidgetHost {
             CustomText {
                 Layout.alignment: Qt.AlignBottom
                 Layout.bottomMargin: 7
-                content: "CPU"
+                content: I18n.t("widgets.system_monitor_pulse.content_cpu", "CPU")
                 size: 12
                 customColor: Colors.outline
             }
@@ -142,9 +142,9 @@ WidgetHost {
 
             Repeater {
                 model: [
-                    { icon: "memory_alt", label: "RAM",  value: Math.round(root.si.memUsage  * 100) + "%" },
-                    { icon: "auto_awesome_mosaic", label: "GPU", value: Math.round(root.si.gpuUsage * 100) + "%" },
-                    { icon: "hard_drive", label: "DISK", value: Math.round(root.si.diskUsage * 100) + "%" }
+                    { icon: "memory_alt", label: I18n.t("widgets.system_monitor_pulse.label_ram", "RAM"),  value: Math.round(root.si.memUsage  * 100) + "%" },
+                    { icon: "auto_awesome_mosaic", label: I18n.t("widgets.system_monitor_pulse.label_gpu", "GPU"), value: Math.round(root.si.gpuUsage * 100) + "%" },
+                    { icon: "hard_drive", label: I18n.t("widgets.system_monitor_pulse.label_disk", "DISK"), value: Math.round(root.si.diskUsage * 100) + "%" }
                 ]
 
                 delegate: RowLayout {

@@ -34,16 +34,16 @@ EditKit.Card {
     readonly property var placeChoices: {
         switch (stageCard.kind) {
         case "launcher":
-            return [{ value: "item", label: "Apps item", icon: "apps" }, { value: "block", label: "Apps widget", icon: "view_column" },
-                    { value: "center", label: "Centre", icon: "center_focus_strong" }]
+            return [{ value: "item", label: I18n.t("bar.bar_edit_stage.label_apps_item", "Apps item"), icon: "apps" }, { value: "block", label: I18n.t("bar.bar_edit_stage.label_apps_widget", "Apps widget"), icon: "view_column" },
+                    { value: "center", label: I18n.t("bar.bar_edit_stage.label_centre", "Centre"), icon: "center_focus_strong" }]
         case "wallpaper":
         case "clipboard":
-            return [{ value: "dock", label: "Item or edge", icon: "dock_to_bottom" }, { value: "center", label: "Centre panel", icon: "center_focus_strong" }]
+            return [{ value: "dock", label: I18n.t("bar.bar_edit_stage.label_item_or_edge", "Item or edge"), icon: "dock_to_bottom" }, { value: "center", label: I18n.t("bar.bar_edit_stage.label_centre_panel", "Centre panel"), icon: "center_focus_strong" }]
         case "notifPopup":
-            return [{ value: "item", label: "Popups item", icon: "notifications_active" }, { value: "bell", label: "The bell", icon: "notifications" },
-                    { value: "icons", label: "Dock icons", icon: "apps" }]
+            return [{ value: "item", label: I18n.t("bar.bar_edit_stage.label_popups_item", "Popups item"), icon: "notifications_active" }, { value: "bell", label: I18n.t("bar.bar_edit_stage.label_the_bell", "The bell"), icon: "notifications" },
+                    { value: "icons", label: I18n.t("bar.bar_edit_stage.label_dock_icons", "Dock icons"), icon: "apps" }]
         case "osd":
-            return [{ value: "item", label: "OSD item", icon: "volume_up" }, { value: "sys", label: "Edge centre", icon: "dock_to_bottom" }]
+            return [{ value: "item", label: I18n.t("bar.bar_edit_stage.label_osd_item", "OSD item"), icon: "volume_up" }, { value: "sys", label: I18n.t("bar.bar_edit_stage.label_edge_centre", "Edge centre"), icon: "dock_to_bottom" }]
         }
         return []
     }
@@ -247,7 +247,7 @@ EditKit.Card {
             spacing: 8
             visible: stageCard.styleOpt !== null
 
-            EditKit.SectionLabel { content: "Style" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_stage.content_style", "Style") }
 
             EditChoice {
                 Layout.fillWidth: true
@@ -290,7 +290,7 @@ EditKit.Card {
             spacing: 10
             visible: stageCard.panelOpts !== null
 
-            EditKit.SectionLabel { content: "Options" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_stage.content_options", "Options") }
 
             Repeater {
                 model: stageCard.panelOpts ? stageCard.panelOpts.specs : []
@@ -313,7 +313,7 @@ EditKit.Card {
             spacing: 8
             visible: stageCard.sectionOpts.length > 0
 
-            EditKit.SectionLabel { content: "Sections" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_stage.content_sections", "Sections") }
 
             Flow {
                 Layout.fillWidth: true
@@ -338,7 +338,7 @@ EditKit.Card {
             spacing: 8
             visible: stageCard.placeChoices.length > 0
 
-            EditKit.SectionLabel { content: "Opens from" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_stage.content_opens_from", "Opens from") }
 
             EditChoice {
                 Layout.fillWidth: true
@@ -383,7 +383,7 @@ EditKit.Card {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
-                CustomText { content: "Opens from"; size: 13; weight: 500; Layout.fillWidth: true }
+                CustomText { content: I18n.t("bar.bar_edit_stage.content_opens_from_2", "Opens from"); size: 13; weight: 500; Layout.fillWidth: true }
                 CustomText {
                     Layout.fillWidth: true
                     content: stageCard.hostMissing ? "Drag the handle onto a block to place it" : stageCard.opener
@@ -460,7 +460,7 @@ EditKit.Card {
                     }
                 }
 
-                CustomToolTip { content: "Drag onto any block to open this panel from there"; visible: grabArea.containsMouse && !grabArea.pressed }
+                CustomToolTip { content: I18n.t("bar.bar_edit_stage.content_drag_onto_any_block_to_open_this_panel_f", "Drag onto any block to open this panel from there"); visible: grabArea.containsMouse && !grabArea.pressed }
             }
 
         }

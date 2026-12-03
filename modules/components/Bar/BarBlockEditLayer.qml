@@ -256,7 +256,7 @@ Item {
                         }
                     }
 
-                    CustomToolTip { content: "Click to select · drag to move"; visible: gripArea.containsMouse && !gripArea.pressed }
+                    CustomToolTip { content: I18n.t("bar.bar_block_edit_layer.content_click_to_select_drag_to_move", "Click to select · drag to move"); visible: gripArea.containsMouse && !gripArea.pressed }
                 }
             }
         }

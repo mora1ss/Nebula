@@ -86,7 +86,7 @@ Item {
 
             CustomText {
                 anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-                content: "Search apps"
+                content: I18n.t("bar.bar_item_dock_search.content_search_apps", "Search apps")
                 size: 13
                 weight: 400
                 customColor: Colors.outline

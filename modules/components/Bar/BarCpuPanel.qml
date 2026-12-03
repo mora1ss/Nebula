@@ -197,7 +197,7 @@ Item {
                 Repeater {
                     model: [
                         { icon: "thermostat", text: Math.round(ServiceSystemInfo.cpuTemp) + " °C", tonal: true, show: ServiceSystemInfo.cpuTemp > 0 },
-                        { icon: "stacks", text: "Load " + root.loadAvg[0].toFixed(2), tonal: false, show: root.loadAvg[0] > 0 }
+                        { icon: "stacks", text: I18n.t("bar.bar_cpu_panel.text_load", "Load ") + root.loadAvg[0].toFixed(2), tonal: false, show: root.loadAvg[0] > 0 }
                     ]
                     delegate: Rectangle {
                         id: chip
@@ -295,7 +295,7 @@ Item {
 
                         CustomText {
                             Layout.alignment: Qt.AlignHCenter
-                            content: "Core " + (core.index + 1)
+                            content: I18n.t("bar.bar_cpu_panel.content_core", "Core ") + (core.index + 1)
                             size: 11
                             weight: 600
                             customColor: Colors.surfaceText
@@ -313,7 +313,7 @@ Item {
             CustomText {
                 Layout.leftMargin: 4
                 Layout.bottomMargin: 6
-                content: "Busiest right now"
+                content: I18n.t("bar.bar_cpu_panel.content_busiest_right_now", "Busiest right now")
                 size: 13
                 weight: 600
                 customColor: Colors.primary

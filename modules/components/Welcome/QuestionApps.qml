@@ -10,9 +10,9 @@ ColumnLayout {
     required property var store
 
     readonly property var groups: [
-        { id: "terminal", label: "Terminal" },
-        { id: "desktop",  label: "Desktop" },
-        { id: "apps",     label: "Apps" }
+        { id: "terminal", label: I18n.t("welcome.question_apps.label_terminal", "Terminal") },
+        { id: "desktop",  label: I18n.t("welcome.question_apps.label_desktop", "Desktop") },
+        { id: "apps",     label: I18n.t("welcome.question_apps.label_apps", "Apps") }
     ]
     readonly property bool allPicked: page.store.installedApps.length > 0
         && page.store.pickedApps.length === page.store.installedApps.length
@@ -35,7 +35,7 @@ ColumnLayout {
         }
 
         CustomText {
-            content: "Looking for apps on this computer"
+            content: I18n.t("welcome.question_apps.content_looking_for_apps_on_this_computer", "Looking for apps on this computer")
             size: 14
             weight: 500
             customColor: Colors.surfaceVariantText
@@ -90,7 +90,7 @@ ColumnLayout {
     CustomText {
         Layout.fillWidth: true
         visible: page.store.scanned && page.store.missingApps.length > 0
-        content: "Not installed, so left out: " + page.store.missingApps.map(a => a.name).join(", ")
+        content: I18n.t("welcome.question_apps.content_not_installed_so_left_out", "Not installed, so left out: ") + page.store.missingApps.map(a => a.name).join(", ")
         size: 13
         weight: 400
         customColor: Colors.outline
@@ -131,7 +131,7 @@ ColumnLayout {
     CustomText {
         Layout.fillWidth: true
         visible: page.store.scanned && page.store.apps.length === 0
-        content: "Couldn't read the app list. Run nebula apps detect in a terminal to see why, then open setup again."
+        content: I18n.t("welcome.question_apps.content_couldnt_read_the_app_list_run_nebula_app", "Couldn't read the app list. Run nebula apps detect in a terminal to see why, then open setup again.")
         size: 14
         weight: 400
         customColor: Colors.error

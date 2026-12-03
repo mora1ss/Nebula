@@ -16,15 +16,15 @@ Rectangle {
     readonly property bool shown: tip.allowed && !tip.seen && GlobalStates.editMode && !GlobalStates.editKeysOpen
 
     readonly property var lines: tip.desktop ? [
-        { icon: "ads_click", text: "Click a widget to change its style, size and options" },
-        { icon: "drag_pan", text: "Drag to move it, pull its corner to resize" },
-        { icon: "add", text: "Add puts a new widget in the next free spot" },
-        { icon: "keyboard", text: "Press ? any time for every key" }
+        { icon: "ads_click", text: I18n.t("edit.edit_first_tip.text_click_a_widget_to_change_its_style_size", "Click a widget to change its style, size and options") },
+        { icon: "drag_pan", text: I18n.t("edit.edit_first_tip.text_drag_to_move_it_pull_its_corner_to_resiz", "Drag to move it, pull its corner to resize") },
+        { icon: "add", text: I18n.t("edit.edit_first_tip.text_add_puts_a_new_widget_in_the_next_free_s", "Add puts a new widget in the next free spot") },
+        { icon: "keyboard", text: I18n.t("edit.edit_first_tip.text_press_any_time_for_every_key", "Press ? any time for every key") }
     ] : [
-        { icon: "ads_click", text: "Click an item or a block to change it" },
-        { icon: "drag_pan", text: "Drag to move it, even onto another edge" },
-        { icon: "pan_tool_alt", text: "Select a block to drag its gap and corner handles" },
-        { icon: "keyboard", text: "Press ? any time for every key" }
+        { icon: "ads_click", text: I18n.t("edit.edit_first_tip.text_click_an_item_or_a_block_to_change_it", "Click an item or a block to change it") },
+        { icon: "drag_pan", text: I18n.t("edit.edit_first_tip.text_drag_to_move_it_even_onto_another_edge", "Drag to move it, even onto another edge") },
+        { icon: "pan_tool_alt", text: I18n.t("edit.edit_first_tip.text_select_a_block_to_drag_its_gap_and_corne", "Select a block to drag its gap and corner handles") },
+        { icon: "keyboard", text: I18n.t("edit.edit_first_tip.text_press_any_time_for_every_key_2", "Press ? any time for every key") }
     ]
 
     function dismiss() {
@@ -75,13 +75,13 @@ Rectangle {
                 spacing: 1
 
                 CustomText {
-                    content: "You're editing the real thing"
+                    content: I18n.t("edit.edit_first_tip.content_youre_editing_the_real_thing", "You're editing the real thing")
                     size: 16
                     weight: 600
                 }
 
                 CustomText {
-                    content: "Every change shows up live. Undo and Discard put things back."
+                    content: I18n.t("edit.edit_first_tip.content_every_change_shows_up_live_undo_and_disc", "Every change shows up live. Undo and Discard put things back.")
                     size: 12
                     customColor: Colors.surfaceVariantText
                 }
@@ -125,14 +125,14 @@ Rectangle {
                 size: "xsmall"
                 variant: "tonal"
                 icon: "keyboard"
-                label: "Show keys"
+                label: I18n.t("edit.edit_first_tip.label_show_keys", "Show keys")
                 onClicked: GlobalStates.editKeysOpen = true
             }
 
             M3Button {
                 size: "xsmall"
                 icon: "check"
-                label: "Got it"
+                label: I18n.t("edit.edit_first_tip.label_got_it", "Got it")
                 onClicked: tip.dismiss()
             }
         }

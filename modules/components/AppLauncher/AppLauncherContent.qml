@@ -72,7 +72,7 @@ Item {
 
     readonly property var availableCategories: {
         var seen = new Set()
-        var result = [{ value: "All", label: "All" }]
+        var result = [{ value: "All", label: I18n.t("app_launcher.app_launcher_content.label_all", "All") }]
         for (var app of ServiceApps.list) {
             for (var cat of (app.categories ?? [])) {
                 var label = _categoryMap[cat]
@@ -88,7 +88,7 @@ Item {
 
     readonly property string selectedLabel: {
         const c = appLauncher.availableCategories.find(x => x.value === appLauncher.selectedCategory)
-        return c ? c.label : "All"
+        return c ? c.label: I18n.t("app_launcher.app_launcher_content.label_all_2", "All")
     }
 
     property var filteredApps: {
@@ -471,7 +471,7 @@ Item {
                             anchors.rightMargin: 12
                             spacing: 10
                             MaterialIconSymbol { content: "rocket_launch"; iconSize: 16; customColor: Colors.primary }
-                            CustomText { Layout.fillWidth: true; content: "Launch"; size: 13 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("app_launcher.app_launcher_content.content_launch", "Launch"); size: 13 }
                         }
 
                         RippleEffect {
@@ -537,7 +537,7 @@ Item {
                             anchors.rightMargin: 12
                             spacing: 10
                             MaterialIconSymbol { content: "content_copy"; iconSize: 16; customColor: Colors.outline }
-                            CustomText { Layout.fillWidth: true; content: "Copy Name"; size: 13 }
+                            CustomText { Layout.fillWidth: true; content: I18n.t("app_launcher.app_launcher_content.content_copy_name", "Copy Name"); size: 13 }
                         }
 
                         RippleEffect {

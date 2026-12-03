@@ -94,7 +94,7 @@ Rectangle {
 
                 CustomText {
                     anchors.verticalCenter: parent.verticalCenter
-                    content: "Replaces file"
+                    content: I18n.t("welcome.setup_app_row.content_replaces_file", "Replaces file")
                     size: 11
                     weight: 500
                     customColor: Colors.tertiaryContainerText

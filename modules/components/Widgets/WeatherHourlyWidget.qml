@@ -280,7 +280,7 @@ WidgetHost {
             }
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: "No hourly forecast"
+                content: I18n.t("widgets.weather_hourly_widget.content_no_hourly_forecast", "No hourly forecast")
                 size: 12
                 customColor: Colors.outline
             }

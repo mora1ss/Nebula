@@ -22,9 +22,9 @@ Item {
     readonly property string revision: root.info.revision ?? ""
     readonly property bool dirty: root.revision.endsWith("*")
     readonly property var links: [
-        { icon: "code", title: "GitHub", subtitle: "Source and releases", url: "https://github.com/mora1ss/Nebula" },
-        { icon: "bug_report", title: "Report an issue", subtitle: "Opens a new issue on GitHub", url: "https://github.com/mora1ss/Nebula/issues/new" },
-        { icon: "star", title: "Star the project", subtitle: "", url: "https://github.com/mora1ss/Nebula" }
+        { icon: "code", title: I18n.t("setting.about.title_github", "GitHub"), subtitle: I18n.t("setting.about.subtitle_source_and_releases", "Source and releases"), url: "https://github.com/mora1ss/Nebula" },
+        { icon: "bug_report", title: I18n.t("setting.about.title_report_an_issue", "Report an issue"), subtitle: I18n.t("setting.about.subtitle_opens_a_new_issue_on_github", "Opens a new issue on GitHub"), url: "https://github.com/mora1ss/Nebula/issues/new" },
+        { icon: "star", title: I18n.t("setting.about.title_star_the_project", "Star the project"), subtitle: "", url: "https://github.com/mora1ss/Nebula" }
     ]
 
     function shown(v) {
@@ -85,12 +85,12 @@ Item {
         const home = Math.min(root.homeBytes, used)
         const out = []
         if (home > 0) {
-            out.push({ label: "Home", bytes: home, color: Colors.primary })
-            out.push({ label: "System and other", bytes: Math.max(0, used - home), color: Colors.secondary })
+            out.push({ label: I18n.t("setting.about.label_home", "Home"), bytes: home, color: Colors.primary })
+            out.push({ label: I18n.t("setting.about.label_system_and_other", "System and other"), bytes: Math.max(0, used - home), color: Colors.secondary })
         } else {
-            out.push({ label: "Used", bytes: used, color: Colors.primary })
+            out.push({ label: I18n.t("setting.about.label_used", "Used"), bytes: used, color: Colors.primary })
         }
-        out.push({ label: "Free", bytes: free, color: Colors.surfaceContainerHighest })
+        out.push({ label: I18n.t("setting.about.label_free", "Free"), bytes: free, color: Colors.surfaceContainerHighest })
         return out.filter(s => s.bytes > 0)
     }
 
@@ -234,19 +234,19 @@ Item {
                         onTriggered: logo.play()
                     }
                 }
-                title: "Nebula 1.0.0"
-                subtitle: "A modern desktop shell for Wayland" + (root.revision !== "" ? " · " + root.revision.replace("*", "") + (root.dirty ? " with local changes" : "") : "")
+                title: I18n.t("setting.about.title_nebula_1_0_0", "Nebula 1.0.0")
+                subtitle: I18n.t("setting.about.subtitle_a_modern_desktop_shell_for_wayland", "A modern desktop shell for Wayland") + (root.revision !== "" ? " · " + root.revision.replace("*", "") + (root.dirty ? " with local changes" : "") : "")
 
                 M3Button {
                     icon: "refresh"
-                    label: "Restart shell"
+                    label: I18n.t("setting.about.label_restart_shell", "Restart shell")
                     onClicked: Quickshell.reload(true)
                 }
 
                 M3Button {
                     variant: "tonal"
                     icon: "rocket_launch"
-                    label: "Run setup again"
+                    label: I18n.t("setting.about.label_run_setup_again", "Run setup again")
                     onClicked: {
                         GlobalStates.settingsOpen = false
                         Quickshell.execDetached([Quickshell.shellDir + "/bin/nebula", "setup"])
@@ -263,24 +263,24 @@ Item {
 
                 SpecTile {
                     icon: "laptop"
-                    title: "This computer"
+                    title: I18n.t("setting.about.title_this_computer", "This computer")
                     target: "system"
 
-                    SpecRow { first: true; label: "Name"; value: root.shown(root.hostname) }
-                    SpecRow { label: "Processor"; value: root.shown(ServiceSystemInfo.cpuName) }
-                    SpecRow { label: "Memory"; value: ServiceSystemInfo.memTotalGb > 0 ? ServiceSystemInfo.memTotalGb.toFixed(1) + " GB" : "—" }
-                    SpecRow { label: "Up for"; value: root.shown(ServiceSystemInfo.uptime) }
+                    SpecRow { first: true; label: I18n.t("setting.about.label_name", "Name"); value: root.shown(root.hostname) }
+                    SpecRow { label: I18n.t("setting.about.label_processor", "Processor"); value: root.shown(ServiceSystemInfo.cpuName) }
+                    SpecRow { label: I18n.t("setting.about.label_memory", "Memory"); value: ServiceSystemInfo.memTotalGb > 0 ? ServiceSystemInfo.memTotalGb.toFixed(1) + " GB" : "—" }
+                    SpecRow { label: I18n.t("setting.about.label_up_for", "Up for"); value: root.shown(ServiceSystemInfo.uptime) }
                 }
 
                 SpecTile {
                     icon: "deployed_code"
-                    title: "Software"
+                    title: I18n.t("setting.about.title_software", "Software")
                     target: "system"
 
-                    SpecRow { first: true; label: "System"; value: root.shown(root.info.distro) }
-                    SpecRow { label: "Kernel"; value: root.shown(root.info.kernel) }
-                    SpecRow { label: "Compositor"; value: root.shown(root.info.compositor) }
-                    SpecRow { label: "Runtime"; value: root.info.quickshell ? "Quickshell " + root.info.quickshell : "—" }
+                    SpecRow { first: true; label: I18n.t("setting.about.label_system", "System"); value: root.shown(root.info.distro) }
+                    SpecRow { label: I18n.t("setting.about.label_kernel", "Kernel"); value: root.shown(root.info.kernel) }
+                    SpecRow { label: I18n.t("setting.about.label_compositor", "Compositor"); value: root.shown(root.info.compositor) }
+                    SpecRow { label: I18n.t("setting.about.label_runtime", "Runtime"); value: root.info.quickshell ? "Quickshell " + root.info.quickshell : "—" }
                 }
 
                 Rectangle {
@@ -305,7 +305,7 @@ Item {
 
                             CustomText {
                                 Layout.fillWidth: true
-                                content: "Storage"
+                                content: I18n.t("setting.about.content_storage", "Storage")
                                 size: 14
                                 weight: 500
                             }
@@ -331,7 +331,7 @@ Item {
                             CustomText {
                                 Layout.alignment: Qt.AlignBottom
                                 Layout.bottomMargin: 6
-                                content: "used of " + ServiceStorage.formatBytes(root.driveSize) + " · " + ServiceStorage.formatBytes(root.availBytes) + " free"
+                                content: I18n.t("setting.about.content_used_of", "used of ") + ServiceStorage.formatBytes(root.driveSize) + " · " + ServiceStorage.formatBytes(root.availBytes) + " free"
                                 size: 13
                                 customColor: Colors.outline
                             }
@@ -417,7 +417,7 @@ Item {
                                 visible: ServiceStorage.drives.length > 1
                                 variant: "outlined"
                                 icon: "sd_card"
-                                label: "Other drives"
+                                label: I18n.t("setting.about.label_other_drives", "Other drives")
                                 onClicked: aboutStages.push("drives")
                             }
                         }
@@ -426,20 +426,20 @@ Item {
 
                 SpecTile {
                     icon: "folder_managed"
-                    title: "Config"
+                    title: I18n.t("setting.about.title_config", "Config")
                     target: "config"
 
-                    SpecRow { first: true; label: "Shell"; value: root.prettyDir }
-                    SpecRow { label: "Folder"; value: "Open in files"; url: "file://" + root.shellDir }
+                    SpecRow { first: true; label: I18n.t("setting.about.label_shell", "Shell"); value: root.prettyDir }
+                    SpecRow { label: I18n.t("setting.about.label_folder", "Folder"); value: "Open in files"; url: "file://" + root.shellDir }
                 }
 
                 SpecTile {
                     icon: "help"
-                    title: "Help"
+                    title: I18n.t("setting.about.title_help", "Help")
                     target: "help"
 
-                    SpecRow { first: true; label: "GitHub"; value: "Source and releases"; url: root.links[0].url }
-                    SpecRow { label: "Issues"; value: "Report a problem"; url: root.links[1].url }
+                    SpecRow { first: true; label: I18n.t("setting.about.label_github", "GitHub"); value: "Source and releases"; url: root.links[0].url }
+                    SpecRow { label: I18n.t("setting.about.label_issues", "Issues"); value: "Report a problem"; url: root.links[1].url }
                 }
             }
         }
@@ -449,7 +449,7 @@ Item {
 
             StagePage {
                 stageId: "drives"
-                title: "Drives"
+                title: I18n.t("setting.about.title_drives", "Drives")
                 aside: ServiceStorage.drives.length > 0 ? String(ServiceStorage.drives.length) : ""
 
                 Repeater {
@@ -483,19 +483,19 @@ Item {
 
             StagePage {
                 stageId: "system"
-                title: "This computer"
+                title: I18n.t("setting.about.title_this_computer_2", "This computer")
 
-                StageHeading { text: "Software" }
-                StageInfoRow { title: "Nebula"; value: "1.0.0" + (root.revision !== "" ? " (" + root.revision + ")" : "") }
-                StageInfoRow { title: "Quickshell"; value: root.shown(root.info.quickshell) }
-                StageInfoRow { title: "Compositor"; value: root.shown(root.info.compositor) }
-                StageInfoRow { title: "Kernel"; value: root.shown(root.info.kernel) }
-                StageInfoRow { title: "Distro"; value: root.shown(root.info.distro) }
+                StageHeading { text: I18n.t("setting.about.text_software", "Software") }
+                StageInfoRow { title: I18n.t("setting.about.title_nebula", "Nebula"); value: "1.0.0" + (root.revision !== "" ? " (" + root.revision + ")" : "") }
+                StageInfoRow { title: I18n.t("setting.about.title_quickshell", "Quickshell"); value: root.shown(root.info.quickshell) }
+                StageInfoRow { title: I18n.t("setting.about.title_compositor", "Compositor"); value: root.shown(root.info.compositor) }
+                StageInfoRow { title: I18n.t("setting.about.title_kernel", "Kernel"); value: root.shown(root.info.kernel) }
+                StageInfoRow { title: I18n.t("setting.about.title_distro", "Distro"); value: root.shown(root.info.distro) }
 
-                StageHeading { text: "Hardware" }
-                StageInfoRow { title: "Processor"; value: root.shown(ServiceSystemInfo.cpuName) }
-                StageInfoRow { title: "Memory"; value: ServiceSystemInfo.memTotalGb > 0 ? ServiceSystemInfo.memTotalGb.toFixed(1) + " GB" : "—" }
-                StageInfoRow { title: "Up for"; value: root.shown(ServiceSystemInfo.uptime) }
+                StageHeading { text: I18n.t("setting.about.text_hardware", "Hardware") }
+                StageInfoRow { title: I18n.t("setting.about.title_processor", "Processor"); value: root.shown(ServiceSystemInfo.cpuName) }
+                StageInfoRow { title: I18n.t("setting.about.title_memory", "Memory"); value: ServiceSystemInfo.memTotalGb > 0 ? ServiceSystemInfo.memTotalGb.toFixed(1) + " GB" : "—" }
+                StageInfoRow { title: I18n.t("setting.about.title_up_for", "Up for"); value: root.shown(ServiceSystemInfo.uptime) }
             }
         }
 
@@ -504,11 +504,11 @@ Item {
 
             StagePage {
                 stageId: "config"
-                title: "Config"
+                title: I18n.t("setting.about.title_config_2", "Config")
 
                 StageRow {
                     icon: "folder"
-                    title: "Location"
+                    title: I18n.t("setting.about.title_location", "Location")
                     subtitle: root.prettyDir
                     value: root.copied ? "Copied" : ""
 
@@ -528,7 +528,7 @@ Item {
 
                 StageNavRow {
                     icon: "open_in_new"
-                    title: "Open the folder"
+                    title: I18n.t("setting.about.title_open_the_folder", "Open the folder")
                     onClicked: Quickshell.execDetached(["xdg-open", root.shellDir])
                 }
             }
@@ -539,7 +539,7 @@ Item {
 
             StagePage {
                 stageId: "help"
-                title: "Help and feedback"
+                title: I18n.t("setting.about.title_help_and_feedback", "Help and feedback")
 
                 Repeater {
                     model: root.links
@@ -557,8 +557,8 @@ Item {
 
                 StageNavRow {
                     icon: "keyboard"
-                    title: "Keyboard shortcuts"
-                    subtitle: "Every shortcut, grouped"
+                    title: I18n.t("setting.about.title_keyboard_shortcuts", "Keyboard shortcuts")
+                    subtitle: I18n.t("setting.about.subtitle_every_shortcut_grouped", "Every shortcut, grouped")
                     onClicked: GlobalStates.settingsPage = 18
                 }
             }
@@ -569,7 +569,7 @@ Item {
 
             StagePage {
                 stageId: "map"
-                title: "Usage map"
+                title: I18n.t("setting.about.title_usage_map", "Usage map")
 
                 CustomCard {
                     autoRadius: false; topRadius: 20; bottomRadius: 20
@@ -734,7 +734,7 @@ Item {
                                         customColor: Colors.primary
                                     }
                                     CustomText {
-                                        content: "Open"; size: 12
+                                        content: I18n.t("setting.about.content_open", "Open"); size: 12
                                         customColor: Colors.primary
                                     }
                                 }

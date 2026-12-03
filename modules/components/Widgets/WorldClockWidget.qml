@@ -17,9 +17,9 @@ WidgetHost {
     defaultPos: Qt.point(880, 440)
 
     readonly property var defaultZones: [
-        { label: "Local", tz: "" },
-        { label: "Tokyo", tz: "Asia/Tokyo" },
-        { label: "London", tz: "Europe/London" }
+        { label: I18n.t("widgets.world_clock_widget.label_local", "Local"), tz: "" },
+        { label: I18n.t("widgets.world_clock_widget.label_tokyo", "Tokyo"), tz: "Asia/Tokyo" },
+        { label: I18n.t("widgets.world_clock_widget.label_london", "London"), tz: "Europe/London" }
     ]
     readonly property var zones: {
         const z = SettingsConfig.widgets.worldClockZones
@@ -77,7 +77,7 @@ WidgetHost {
 
                     OptionField {
                         Layout.preferredWidth: 96
-                        placeholder: "Label"
+                        placeholder: I18n.t("widgets.world_clock_widget.placeholder_label", "Label")
                         text: zoneRow.zone.label ?? ""
                         onCommitted: value => root.setZone(zoneRow.index, { label: value })
                     }
@@ -95,7 +95,7 @@ WidgetHost {
                 Layout.fillWidth: true
                 Layout.topMargin: 2
                 wrapMode: Text.WordWrap
-                content: "Zones use IANA names such as Asia/Tokyo or Europe/London. Leave one empty for your local time."
+                content: I18n.t("widgets.world_clock_widget.content_zones_use_iana_names_such_as_asia_tokyo", "Zones use IANA names such as Asia/Tokyo or Europe/London. Leave one empty for your local time.")
                 size: 11
                 customColor: Colors.outline
             }

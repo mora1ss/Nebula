@@ -157,7 +157,7 @@ Item {
                 }
             }
             CustomText {
-                content: "Nothing playing"
+                content: I18n.t("bar.bar_item_music.content_nothing_playing", "Nothing playing")
                 size: 12
                 weight: 500
                 customColor: Colors.outline

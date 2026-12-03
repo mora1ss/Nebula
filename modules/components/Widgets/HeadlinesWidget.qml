@@ -22,12 +22,12 @@ WidgetHost {
     readonly property int pageSize: 1 + root.follows
 
     readonly property var sampleHeadlines: [
-        { title: "Markets close higher as inflation eases for a third month" },
-        { title: "Researchers map an ocean current that had gone unrecorded" },
-        { title: "City transit plan adds two lines and a night service" },
-        { title: "Long-running telescope survey releases its final catalogue" },
-        { title: "New standard promises faster charging across devices" },
-        { title: "Archive of early radio broadcasts goes online this week" }
+        { title: I18n.t("widgets.headlines_widget.title_markets_close_higher_as_inflation_eases", "Markets close higher as inflation eases for a third month") },
+        { title: I18n.t("widgets.headlines_widget.title_researchers_map_an_ocean_current_that_ha", "Researchers map an ocean current that had gone unrecorded") },
+        { title: I18n.t("widgets.headlines_widget.title_city_transit_plan_adds_two_lines_and_a_n", "City transit plan adds two lines and a night service") },
+        { title: I18n.t("widgets.headlines_widget.title_long_running_telescope_survey_releases_i", "Long-running telescope survey releases its final catalogue") },
+        { title: I18n.t("widgets.headlines_widget.title_new_standard_promises_faster_charging_ac", "New standard promises faster charging across devices") },
+        { title: I18n.t("widgets.headlines_widget.title_archive_of_early_radio_broadcasts_goes_o", "Archive of early radio broadcasts goes online this week") }
     ]
 
     readonly property var items: root.preview ? root.sampleHeadlines : ServiceNews.headlines

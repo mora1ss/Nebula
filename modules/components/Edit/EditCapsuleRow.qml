@@ -20,8 +20,8 @@ RowLayout {
     signal action(string key)
 
     readonly property var layers: [
-        { value: "edges",     label: "Edges",     icon: "dock_to_left" },
-        { value: "desktop",   label: "Desktop",   icon: "widgets" }
+        { value: "edges",     label: I18n.t("edit.edit_capsule_row.label_edges", "Edges"),     icon: "dock_to_left" },
+        { value: "desktop",   label: I18n.t("edit.edit_capsule_row.label_desktop", "Desktop"),   icon: "widgets" }
     ]
 
     function closeAll() {
@@ -206,7 +206,7 @@ RowLayout {
 
     EditPill {
         icon: "check"
-        label: "Done"
+        label: I18n.t("edit.edit_capsule_row.label_done", "Done")
         filled: true
         tip: "Ctrl+S"
         onClicked: GlobalStates.closeEdit()

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 ColumnLayout {
     id: root
@@ -61,7 +62,7 @@ ColumnLayout {
             }
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: "No results"
+                content: I18n.t("app_launcher.launcher_mode_area.content_no_results", "No results")
                 size: 13
                 customColor: Colors.outline
             }

@@ -52,7 +52,7 @@ Singleton {
         const n = {
             id: root.uid(),
             c: root.colorKeys[root.notes.length % root.colorKeys.length],
-            title: "New note",
+            title: I18n.t("services.service_notes.title_new_note", "New note"),
             body: "",
             todo: [],
             at: Date.now(),
@@ -164,7 +164,7 @@ Singleton {
 
     GlobalShortcut {
         name: "note"
-        description: "Add a sticky note on the screen edge"
+        description: I18n.t("services.service_notes.description_add_a_sticky_note_on_the_screen_edge", "Add a sticky note on the screen edge")
         onPressed: root.requestOpen(root.add())
     }
 }

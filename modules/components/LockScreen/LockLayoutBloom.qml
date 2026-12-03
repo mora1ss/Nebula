@@ -236,7 +236,7 @@ Item {
                 fieldHeight: 80 * root.u
                 fieldColor: Colors.surfaceContainerHigh
                 submitRadius: 18 * root.u
-                placeholder: "Password"
+                placeholder: I18n.t("lock_screen.lock_layout_bloom.placeholder_password", "Password")
                 placeholderSize: Math.round(24 * root.u)
                 showLockIcon: false
                 submitAlways: true

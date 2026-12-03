@@ -67,7 +67,7 @@ Item {
         }
 
         CustomToolTip {
-            content: "All edges"
+            content: I18n.t("bar.bar_edge_compass.content_all_edges", "All edges")
             detail: "Border, shadow, panels and pinned apps"
             visible: hubArea.containsMouse
         }
@@ -75,10 +75,10 @@ Item {
 
     Repeater {
         model: [
-            { side: "top", icon: "arrow_upward", label: "Top" },
-            { side: "right", icon: "arrow_forward", label: "Right" },
-            { side: "bottom", icon: "arrow_downward", label: "Bottom" },
-            { side: "left", icon: "arrow_back", label: "Left" }
+            { side: "top", icon: "arrow_upward", label: I18n.t("bar.bar_edge_compass.label_top", "Top") },
+            { side: "right", icon: "arrow_forward", label: I18n.t("bar.bar_edge_compass.label_right", "Right") },
+            { side: "bottom", icon: "arrow_downward", label: I18n.t("bar.bar_edge_compass.label_bottom", "Bottom") },
+            { side: "left", icon: "arrow_back", label: I18n.t("bar.bar_edge_compass.label_left", "Left") }
         ]
 
         Rectangle {

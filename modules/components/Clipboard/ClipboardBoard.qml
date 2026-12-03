@@ -145,7 +145,7 @@ Rectangle {
             const info = ServiceCliphist.imageInfo(e)
             return info.width > 0 ? info.width + " × " + info.height + " · " + info.format.toUpperCase() : "Image"
         }
-        return { text: "Text", code: "Code", path: "File", color: "Colour" }[k] ?? "Text"
+        return { text: I18n.t("clipboard.clipboard_board.text_text", "Text"), code: "Code", path: "File", color: "Colour" }[k] ?? "Text"
     }
 
     function iconOf(k) {
@@ -228,7 +228,7 @@ Rectangle {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: searchInput.text.length === 0
-                            content: "Search " + ServiceCliphist.entries.length + " clips"
+                            content: I18n.t("clipboard.clipboard_board.content_search", "Search ") + ServiceCliphist.entries.length + " clips"
                             size: 14
                             customColor: Colors.outline
                         }
@@ -285,10 +285,10 @@ Rectangle {
             M3ButtonGroup {
                 Layout.preferredHeight: 44
                 model: [
-                    { value: "all", label: "All " + container.counts.all },
-                    { value: "text", label: "Text " + container.counts.text },
-                    { value: "image", label: "Images " + container.counts.image },
-                    { value: "link", label: "Links " + container.counts.link }
+                    { value: "all", label: I18n.t("clipboard.clipboard_board.label_all", "All ") + container.counts.all },
+                    { value: "text", label: I18n.t("clipboard.clipboard_board.label_text", "Text ") + container.counts.text },
+                    { value: "image", label: I18n.t("clipboard.clipboard_board.label_images", "Images ") + container.counts.image },
+                    { value: "link", label: I18n.t("clipboard.clipboard_board.label_links", "Links ") + container.counts.link }
                 ]
                 activeCheck: v => container.filter === v
                 onSegmentClicked: v => {
@@ -643,7 +643,7 @@ Rectangle {
 
             CustomText {
                 visible: ServiceCliphist.filteredEntries.length > container.limit
-                content: "Showing the newest " + container.limit + " — search to find older clips"
+                content: I18n.t("clipboard.clipboard_board.content_showing_the_newest", "Showing the newest ") + container.limit + " — search to find older clips"
                 size: 11
                 customColor: Colors.outline
             }

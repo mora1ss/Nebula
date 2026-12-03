@@ -142,7 +142,7 @@ PopupWindow{
 
                             CustomText{
                                 Layout.fillWidth: true
-                                content: "Back"
+                                content: I18n.t("bar.system_tray_menu.content_back", "Back")
                                 size: 12
                             }
                         }

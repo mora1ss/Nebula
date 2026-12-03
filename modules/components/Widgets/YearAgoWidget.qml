@@ -92,7 +92,7 @@ WidgetHost {
                 spacing: 2
 
                 CustomText {
-                    content: "A year ago"
+                    content: I18n.t("widgets.year_ago_widget.content_a_year_ago", "A year ago")
                     family: root.display
                     size: 22
                     weight: 400

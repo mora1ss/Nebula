@@ -16,7 +16,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Screen border"
+        content: I18n.t("bar.bar_edit_drawer_general.content_screen_border", "Screen border")
         size: 13
         customColor: Colors.primary
     }
@@ -36,9 +36,9 @@ ColumnLayout {
                     Layout.maximumWidth: 100000
                     spacing: 1
 
-                    CustomText { content: "Border around the screen"; size: 13 }
+                    CustomText { content: I18n.t("bar.bar_edit_drawer_general.content_border_around_the_screen", "Border around the screen"); size: 13 }
                     CustomText {
-                        content: "A frame in the bar colour; the bar and panels curve into it"
+                        content: I18n.t("bar.bar_edit_drawer_general.content_a_frame_in_the_bar_colour_the_bar_and_pa", "A frame in the bar colour; the bar and panels curve into it")
                         size: 11
                         customColor: Colors.outline
                     }
@@ -54,8 +54,8 @@ ColumnLayout {
             visible: BarLayout.screenBorder.on === true
             Repeater {
                 model: [
-                    { key: "size",   label: "Thickness",     min: 2, max: 32, step: 2 },
-                    { key: "radius", label: "Corner radius", min: 0, max: 40, step: 2 }
+                    { key: "size",   label: I18n.t("bar.bar_edit_drawer_general.label_thickness", "Thickness"),     min: 2, max: 32, step: 2 },
+                    { key: "radius", label: I18n.t("bar.bar_edit_drawer_general.label_corner_radius", "Corner radius"), min: 0, max: 40, step: 2 }
                 ]
 
                 delegate: RowLayout {
@@ -92,7 +92,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
 
-                CustomText { Layout.fillWidth: true; content: "Sides"; size: 13; weight: 600; customColor: Colors.surfaceVariantText }
+                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_edit_drawer_general.content_sides", "Sides"); size: 13; weight: 600; customColor: Colors.surfaceVariantText }
                 M3ButtonGroup {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 38
@@ -102,10 +102,10 @@ ColumnLayout {
                     activeColor: Colors.secondaryContainer
                     activeTextColor: Colors.secondaryContainerText
                     model: [
-                        { value: "top",    label: "Top",    icon: "border_top" },
-                        { value: "bottom", label: "Bottom", icon: "border_bottom" },
-                        { value: "left",   label: "Left",   icon: "border_left" },
-                        { value: "right",  label: "Right",  icon: "border_right" }
+                        { value: "top",    label: I18n.t("bar.bar_edit_drawer_general.label_top", "Top"),    icon: "border_top" },
+                        { value: "bottom", label: I18n.t("bar.bar_edit_drawer_general.label_bottom", "Bottom"), icon: "border_bottom" },
+                        { value: "left",   label: I18n.t("bar.bar_edit_drawer_general.label_left", "Left"),   icon: "border_left" },
+                        { value: "right",  label: I18n.t("bar.bar_edit_drawer_general.label_right", "Right"),  icon: "border_right" }
                     ]
                     activeCheck: function(value) { return BarLayout.screenBorder[value] !== false }
                     onSegmentClicked: function(value) {
@@ -122,7 +122,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Shadow"
+        content: I18n.t("bar.bar_edit_drawer_general.content_shadow", "Shadow")
         size: 13
         customColor: Colors.primary
     }
@@ -142,9 +142,9 @@ ColumnLayout {
                     Layout.maximumWidth: 100000
                     spacing: 1
 
-                    CustomText { content: "Shadow under the bar"; size: 13 }
+                    CustomText { content: I18n.t("bar.bar_edit_drawer_general.content_shadow_under_the_bar", "Shadow under the bar"); size: 13 }
                     CustomText {
-                        content: "A soft shadow around every edge, its panels and the border"
+                        content: I18n.t("bar.bar_edit_drawer_general.content_a_soft_shadow_around_every_edge_its_pane", "A soft shadow around every edge, its panels and the border")
                         size: 11
                         customColor: Colors.outline
                     }
@@ -163,7 +163,7 @@ ColumnLayout {
                 visible: BarLayout.barShadow.on === true
                 spacing: 8
 
-                CustomText { Layout.fillWidth: true; content: "Style"; size: 12 }
+                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_edit_drawer_general.content_style", "Style"); size: 12 }
 
                 EditChoice {
                     Layout.fillWidth: true
@@ -174,15 +174,15 @@ ColumnLayout {
                     onPicked: v => BarLayout.applyShadowPreset(v)
                 }
 
-                CustomText { Layout.fillWidth: true; content: "Colour"; size: 12 }
+                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_edit_drawer_general.content_colour", "Colour"); size: 12 }
 
                 EditChoice {
                     Layout.fillWidth: true
                     maxPerRow: 2
                     minCell: 64
                     choices: [
-                        { value: false, label: "Black" },
-                        { value: true,  label: "Theme tint" }
+                        { value: false, label: I18n.t("bar.bar_edit_drawer_general.label_black", "Black") },
+                        { value: true,  label: I18n.t("bar.bar_edit_drawer_general.label_theme_tint", "Theme tint") }
                     ]
                     value: BarLayout.barShadow.tint === true
                     onPicked: v => BarLayout.setShadow({ tint: v })
@@ -193,10 +193,10 @@ ColumnLayout {
             visible: BarLayout.barShadow.on === true
             Repeater {
                 model: [
-                    { key: "size",     label: "Size",     min: 4, max: 48,  step: 2 },
-                    { key: "strength", label: "Strength", min: 0, max: 100, step: 5 },
-                    { key: "offset",   label: "Offset",   min: 0, max: 16,  step: 1 },
-                    { key: "contact",  label: "Contact",  min: 0, max: 100, step: 5 }
+                    { key: "size",     label: I18n.t("bar.bar_edit_drawer_general.label_size", "Size"),     min: 4, max: 48,  step: 2 },
+                    { key: "strength", label: I18n.t("bar.bar_edit_drawer_general.label_strength", "Strength"), min: 0, max: 100, step: 5 },
+                    { key: "offset",   label: I18n.t("bar.bar_edit_drawer_general.label_offset", "Offset"),   min: 0, max: 16,  step: 1 },
+                    { key: "contact",  label: I18n.t("bar.bar_edit_drawer_general.label_contact", "Contact"),  min: 0, max: 100, step: 5 }
                 ]
 
                 delegate: RowLayout {
@@ -233,7 +233,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Panels"
+        content: I18n.t("bar.bar_edit_drawer_general.content_panels", "Panels")
         size: 13
         customColor: Colors.primary
     }
@@ -258,7 +258,7 @@ ColumnLayout {
 
                     CustomText {
                         Layout.preferredWidth: 110
-                        content: "Panel gap"
+                        content: I18n.t("bar.bar_edit_drawer_general.content_panel_gap", "Panel gap")
                         size: 12
                     }
                     EditStepper {
@@ -276,7 +276,7 @@ ColumnLayout {
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Space between floating or merged panels and their bar, and beside blocks on the side edges. Changing it resets every edge and block to this gap."
+                    content: I18n.t("bar.bar_edit_drawer_general.content_space_between_floating_or_merged_panels", "Space between floating or merged panels and their bar, and beside blocks on the side edges. Changing it resets every edge and block to this gap.")
                     size: 11
                     wrapMode: Text.WordWrap
                     customColor: Colors.outline

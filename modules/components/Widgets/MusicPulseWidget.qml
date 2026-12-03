@@ -65,7 +65,7 @@ WidgetHost {
                     horizontalAlignment: root.turned ? Text.AlignHCenter : Text.AlignLeft
                     wrapMode: root.turned ? Text.WordWrap : Text.NoWrap
                     maximumLineCount: root.turned ? 2 : 1
-                    content: m.hasTrack ? m.title : "Nothing playing"
+                    content: m.hasTrack ? m.title: I18n.t("widgets.music_pulse_widget.title_nothing_playing", "Nothing playing")
                     size: 14
                     weight: 600
                     customColor: m.playing ? Colors.surfaceText : Colors.surfaceVariantText

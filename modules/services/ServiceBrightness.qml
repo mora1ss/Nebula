@@ -8,6 +8,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import QtQuick
+import qs.modules.settings
 
 /**
  * For managing brightness of monitors. Supports both brightnessctl and ddcutil.
@@ -239,13 +240,13 @@ Singleton {
 
     GlobalShortcut {
         name: "brightnessIncrease"
-        description: "Increase brightness"
+        description: I18n.t("services.service_brightness.description_increase_brightness", "Increase brightness")
         onPressed: root.increaseBrightness()
     }
 
     GlobalShortcut {
         name: "brightnessDecrease"
-        description: "Decrease brightness"
+        description: I18n.t("services.service_brightness.description_decrease_brightness", "Decrease brightness")
         onPressed: root.decreaseBrightness()
     }
 }

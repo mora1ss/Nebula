@@ -62,7 +62,7 @@ PopupWindow {
                 spacing: 6
 
                 CustomText {
-                    content: "OUTPUT"
+                    content: I18n.t("bar.sound_panel.content_output", "OUTPUT")
                     size: 10; weight: 700
                     customColor: Colors.primary
                     font.letterSpacing: 2
@@ -127,7 +127,7 @@ PopupWindow {
                 spacing: 6
 
                 CustomText {
-                    content: "INPUT"
+                    content: I18n.t("bar.sound_panel.content_input", "INPUT")
                     size: 10; weight: 700
                     customColor: Colors.primary
                     font.letterSpacing: 2

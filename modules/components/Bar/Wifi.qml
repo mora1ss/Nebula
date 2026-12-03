@@ -442,7 +442,7 @@ Item {
 
             CustomText {
                 Layout.fillWidth: true
-                content: "Wi-Fi"
+                content: I18n.t("bar.wifi.content_wi_fi", "Wi-Fi")
                 family: root.displayFamily
                 size: 30
                 weight: 400
@@ -467,7 +467,7 @@ Item {
                     }
 
                     CustomText {
-                        content: "Add"
+                        content: I18n.t("bar.wifi.content_add", "Add")
                         size: 13
                         weight: 800
                         customColor: Colors.tertiaryContainerText
@@ -483,7 +483,7 @@ Item {
                 }
 
                 CustomToolTip {
-                    content: "Add a hidden network"
+                    content: I18n.t("bar.wifi.content_add_a_hidden_network", "Add a hidden network")
                     visible: addTip.hovered
                 }
 
@@ -535,7 +535,7 @@ Item {
 
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: "Use Wi-Fi"
+                                    content: I18n.t("bar.wifi.content_use_wi_fi", "Use Wi-Fi")
                                     size: 15
                                     weight: 800
                                     customColor: root.wifiOn ? Colors.primaryContainerText : Colors.surfaceText
@@ -544,7 +544,7 @@ Item {
                                 CustomText {
                                     Layout.fillWidth: true
                                     visible: !root.hardwareOn
-                                    content: "Blocked by the hardware switch or airplane mode"
+                                    content: I18n.t("bar.wifi.content_blocked_by_the_hardware_switch_or_airpla", "Blocked by the hardware switch or airplane mode")
                                     size: 12
                                     weight: 500
                                     customColor: Colors.surfaceVariantText
@@ -623,7 +623,7 @@ Item {
                             }
 
                             SplitButton {
-                                label: "Disconnect"
+                                label: I18n.t("bar.wifi.label_disconnect", "Disconnect")
                                 open: root.detailsOpen
                                 onPressed: root.current?.disconnect()
                                 onToggled: root.detailsOpen = !root.detailsOpen
@@ -640,7 +640,7 @@ Item {
                             Behavior on opacity { EffectsAnim {} }
 
                             DetailLine {
-                                label: "IP address"
+                                label: I18n.t("bar.wifi.label_ip_address", "IP address")
                                 value: root.ipAddress !== "" ? root.ipAddress : "—"
                             }
 
@@ -651,7 +651,7 @@ Item {
 
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: "Connect automatically"
+                                    content: I18n.t("bar.wifi.content_connect_automatically", "Connect automatically")
                                     size: 12
                                     weight: 500
                                     customColor: Colors.surfaceVariantText
@@ -690,7 +690,7 @@ Item {
                                         }
 
                                         CustomText {
-                                            content: "Share"
+                                            content: I18n.t("bar.wifi.content_share", "Share")
                                             size: 13
                                             weight: 700
                                             customColor: Colors.secondaryContainerText
@@ -723,7 +723,7 @@ Item {
 
                                     CustomText {
                                         anchors.centerIn: parent
-                                        content: "Forget"
+                                        content: I18n.t("bar.wifi.content_forget", "Forget")
                                         size: 13
                                         weight: 700
                                         customColor: Colors.error
@@ -827,7 +827,7 @@ Item {
                         spacing: 0
 
                         SectionLabel {
-                            text: "Available"
+                            text: I18n.t("bar.wifi.text_available", "Available")
                             busy: root.scanning
                             note: root.scanning ? "Searching" : ""
                         }
@@ -926,7 +926,7 @@ Item {
                                 CustomText {
                                     visible: !net.busy
                                     Layout.rightMargin: 10
-                                    content: "Connect"
+                                    content: I18n.t("bar.wifi.content_connect", "Connect")
                                     size: 13
                                     weight: 800
                                     customColor: Colors.primary
@@ -992,7 +992,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 1
-                                CustomText { Layout.fillWidth: true; content: "Saved networks"; size: 14; weight: 700 }
+                                CustomText { Layout.fillWidth: true; content: I18n.t("bar.wifi.content_saved_networks", "Saved networks"); size: 14; weight: 700 }
                                 CustomText {
                                     Layout.fillWidth: true
                                     content: root.savedCount === 1 ? "1 network" : root.savedCount + " networks"
@@ -1077,7 +1077,7 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 20
                     visible: root.qrFailed
-                    content: "Couldn't make a code. Check that qrencode is installed and the password is saved."
+                    content: I18n.t("bar.wifi.content_couldnt_make_a_code_check_that_qrencode", "Couldn't make a code. Check that qrencode is installed and the password is saved.")
                     wrapMode: Text.WordWrap
                     horizontalAlignment: Text.AlignHCenter
                     size: 12
@@ -1097,7 +1097,7 @@ Item {
 
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: "Scan with a phone camera to join"
+                content: I18n.t("bar.wifi.content_scan_with_a_phone_camera_to_join", "Scan with a phone camera to join")
                 size: 12
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -1114,7 +1114,7 @@ Item {
                 CustomText {
                     id: doneText
                     anchors.centerIn: parent
-                    content: "Done"
+                    content: I18n.t("bar.wifi.content_done", "Done")
                     size: 14
                     weight: 600
                     customColor: Colors.primaryText

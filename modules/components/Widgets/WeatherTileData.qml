@@ -130,13 +130,13 @@ Item {
 
     readonly property var days: {
         if (root.preview) return [
-            { label: "Today", icon: "clear_day", hi: 30, lo: 14 },
-            { label: "Wed", icon: "partly_cloudy_day", hi: 29, lo: 15 },
-            { label: "Thu", icon: "cloud", hi: 26, lo: 13 },
-            { label: "Fri", icon: "rainy", hi: 23, lo: 12 },
-            { label: "Sat", icon: "partly_cloudy_day", hi: 25, lo: 12 },
-            { label: "Sun", icon: "clear_day", hi: 28, lo: 13 },
-            { label: "Mon", icon: "clear_day", hi: 29, lo: 14 }
+            { label: I18n.t("widgets.weather_tile_data.label_today", "Today"), icon: "clear_day", hi: 30, lo: 14 },
+            { label: I18n.t("widgets.weather_tile_data.label_wed", "Wed"), icon: "partly_cloudy_day", hi: 29, lo: 15 },
+            { label: I18n.t("widgets.weather_tile_data.label_thu", "Thu"), icon: "cloud", hi: 26, lo: 13 },
+            { label: I18n.t("widgets.weather_tile_data.label_fri", "Fri"), icon: "rainy", hi: 23, lo: 12 },
+            { label: I18n.t("widgets.weather_tile_data.label_sat", "Sat"), icon: "partly_cloudy_day", hi: 25, lo: 12 },
+            { label: I18n.t("widgets.weather_tile_data.label_sun", "Sun"), icon: "clear_day", hi: 28, lo: 13 },
+            { label: I18n.t("widgets.weather_tile_data.label_mon", "Mon"), icon: "clear_day", hi: 29, lo: 14 }
         ]
         const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
         return (ServiceWeather.forecastDays ?? []).map((d, i) => {

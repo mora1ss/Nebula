@@ -6,6 +6,7 @@ import QtQuick
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Scope {
     id: scope
@@ -57,7 +58,7 @@ Scope {
 
                     CustomText {
                         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 12 }
-                        content: "Esc to cancel"
+                        content: I18n.t("screenshot.capture_countdown.content_esc_to_cancel", "Esc to cancel")
                         size: 9
                         color: Colors.outline
                     }

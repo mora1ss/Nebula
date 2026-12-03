@@ -172,7 +172,7 @@ Popup {
                     size: "small"
                     variant: "tonal"
                     icon: "arrow_upward"
-                    label: "Up"
+                    label: I18n.t("custom.image_file_picker.label_up", "Up")
                     enabled: root.cleanPath(folderModel.folder) !== "/"
                     onClicked: folderModel.folder = "file://" + root.parentFolder(folderModel.folder)
                 }
@@ -181,7 +181,7 @@ Popup {
                     size: "small"
                     variant: "text"
                     icon: "home"
-                    label: "Home"
+                    label: I18n.t("custom.image_file_picker.label_home", "Home")
                     onClicked: folderModel.folder = "file://" + (Quickshell.env("HOME") ?? "/")
                 }
 
@@ -189,7 +189,7 @@ Popup {
                     size: "small"
                     variant: "text"
                     icon: "image"
-                    label: "Pictures"
+                    label: I18n.t("custom.image_file_picker.label_pictures", "Pictures")
                     onClicked: folderModel.folder = "file://" + (Quickshell.env("HOME") ?? "") + "/Pictures"
                 }
 
@@ -197,7 +197,7 @@ Popup {
                     size: "small"
                     variant: "text"
                     icon: "wallpaper"
-                    label: "Wallpapers"
+                    label: I18n.t("custom.image_file_picker.label_wallpapers", "Wallpapers")
                     onClicked: folderModel.folder = "file://" + (Quickshell.env("HOME") ?? "") + "/Pictures/Wallpapers"
                 }
 
@@ -325,7 +325,7 @@ Popup {
                     Text {
                         anchors.centerIn: parent
                         visible: folderModel.count === 0
-                        text: "No images or folders here"
+                        text: I18n.t("custom.image_file_picker.text_no_images_or_folders_here", "No images or folders here")
                         color: Colors.outline
                         font.pixelSize: 14
                     }
@@ -347,7 +347,7 @@ Popup {
                 M3Button {
                     size: "small"
                     variant: "text"
-                    label: "Cancel"
+                    label: I18n.t("custom.image_file_picker.label_cancel", "Cancel")
                     onClicked: {
                         root.rejected()
                         root.close()
@@ -358,7 +358,7 @@ Popup {
                     size: "small"
                     variant: "filled"
                     icon: "check"
-                    label: "Select"
+                    label: I18n.t("custom.image_file_picker.label_select", "Select")
                     enabled: root.selectedUrl !== ""
                     onClicked: {
                         root.accepted(root.cleanPath(root.selectedUrl))

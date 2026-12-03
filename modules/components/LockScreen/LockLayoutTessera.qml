@@ -126,7 +126,7 @@ Item {
         CustomText {
             x: 38 * root.u
             y: 34 * root.u
-            content: "LOCAL TIME · " + LockSession.ampm
+            content: I18n.t("lock_screen.lock_layout_tessera.content_local_time", "LOCAL TIME · ") + LockSession.ampm
             size: Math.round(24 * root.u)
             weight: 600
             font.letterSpacing: 3 * root.u
@@ -364,7 +364,7 @@ Item {
                     fieldHeight: 76 * root.u
                     fieldColor: Colors.surfaceContainerHighest
                     submitRadius: 18 * root.u
-                    placeholder: "Password"
+                    placeholder: I18n.t("lock_screen.lock_layout_tessera.placeholder_password", "Password")
                     placeholderSize: Math.round(23 * root.u)
                     showLockIcon: false
                     submitAlways: true

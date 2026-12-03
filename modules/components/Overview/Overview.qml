@@ -23,7 +23,7 @@ Scope {
 
     GlobalShortcut {
         name: "overview"
-        description: "Toggle the workspace manager"
+        description: I18n.t("overview.overview.description_toggle_the_workspace_manager", "Toggle the workspace manager")
         onPressed: GlobalStates.overviewOpen = !GlobalStates.overviewOpen
     }
 
@@ -324,7 +324,7 @@ Scope {
 
                                     CustomText {
                                         anchors { left: parent.left; verticalCenter: parent.verticalCenter }
-                                        content: "Search windows"
+                                        content: I18n.t("overview.overview.content_search_windows", "Search windows")
                                         size: 14
                                         weight: 400
                                         customColor: Colors.outline
@@ -382,9 +382,9 @@ Scope {
                                 customColor: Colors.outline
                             }
 
-                            KeyCap { text: "↑↓" }
+                            KeyCap { text: I18n.t("overview.overview.text_text", "↑↓") }
                             KeyCap { text: "⏎" }
-                            KeyCap { text: "ESC" }
+                            KeyCap { text: I18n.t("overview.overview.text_esc", "ESC") }
                         }
                     }
 

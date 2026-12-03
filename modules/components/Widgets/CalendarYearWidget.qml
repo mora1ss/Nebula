@@ -47,7 +47,7 @@ WidgetHost {
 
     optionsComponent: Component {
         CalendarOptionList {
-            model: [{ key: "calendarYearHolidays", label: "Show holidays", sub: "The next one by name under the count", def: true }]
+            model: [{ key: "calendarYearHolidays", label: I18n.t("widgets.calendar_year_widget.label_show_holidays", "Show holidays"), sub: "The next one by name under the count", def: true }]
         }
     }
 
@@ -141,7 +141,7 @@ WidgetHost {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: "of " + root.year + " · " + (root.yearDays - root.dayNum) + " to go"
+                    content: I18n.t("widgets.calendar_year_widget.content_of", "of ") + root.year + " · " + (root.yearDays - root.dayNum) + " to go"
                     size: 13
                     weight: 600
                     customColor: Colors.surfaceVariantText

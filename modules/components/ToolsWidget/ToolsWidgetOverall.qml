@@ -111,11 +111,11 @@ Item {
                     anchors { fill: parent; topMargin: 8; bottomMargin: 8 }
                     spacing: 6
 
-                    RailBtn { icon: "photo_camera";      label: "Screenshot"; mode: "camera" }
-                    RailBtn { icon: "screen_record";     label: "Record";     mode: "recording" }
-                    RailBtn { icon: "text_select_start"; label: "Live Text";  mode: "text" }
+                    RailBtn { icon: "photo_camera";      label: I18n.t("tools_widget.tools_widget_overall.label_screenshot", "Screenshot"); mode: "camera" }
+                    RailBtn { icon: "screen_record";     label: I18n.t("tools_widget.tools_widget_overall.label_record", "Record");     mode: "recording" }
+                    RailBtn { icon: "text_select_start"; label: I18n.t("tools_widget.tools_widget_overall.label_live_text", "Live Text");  mode: "text" }
                     RailBtn {
-                        icon: "colorize"; label: "Pick a colour"
+                        icon: "colorize"; label: I18n.t("tools_widget.tools_widget_overall.label_pick_a_colour", "Pick a colour")
                         onActivated: {
                             GlobalStates.toolsWidgetOpen = false
                             ServiceTools.pickColor()
@@ -125,7 +125,7 @@ Item {
                     Item { Layout.fillHeight: true }
 
                     RailBtn {
-                        icon: "settings"; label: "Settings"; dim: true
+                        icon: "settings"; label: I18n.t("tools_widget.tools_widget_overall.label_settings", "Settings"); dim: true
                         onActivated: {
                             GlobalStates.toolsWidgetOpen = false
                             GlobalStates.settingsPage = 7

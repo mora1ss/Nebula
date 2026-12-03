@@ -39,17 +39,17 @@ Item {
     readonly property var chips: [
                     { icon: root.wx.icon, text: root.wx.temp + ", " + root.wx.desc.toLowerCase() },
                     { icon: ServiceUPower.isCharging ? "battery_charging_full" : "battery_full", text: Math.round(root.battery * 100) + "%" },
-                    { icon: "schedule", text: "Up " + ServiceProfile.uptimeText },
+                    { icon: "schedule", text: I18n.t("bar.dash_instruments.text_up", "Up ") + ServiceProfile.uptimeText },
                     { icon: ServiceNetwork.activeInterface && ServiceNetwork.activeInterface.startsWith("e") ? "lan" : "wifi", text: ServiceNetwork.connectionLabel || "Offline" }
                 ]
     readonly property var gauges: [
-                    { label: "CPU", icon: "memory", value: ServiceSystemInfo.cpuUsage, v: Math.round(ServiceSystemInfo.cpuUsage * 100), unit: "percent", tint: Colors.primary,
+                    { label: I18n.t("bar.dash_instruments.label_cpu", "CPU"), icon: "memory", value: ServiceSystemInfo.cpuUsage, v: Math.round(ServiceSystemInfo.cpuUsage * 100), unit: "percent", tint: Colors.primary,
                       rows: [{ k: "Threads", v: String(root.cores.length || ServiceDashData.cores) }, { k: "Recent peak", v: Math.round(root.cpuPeak * 100) + "%" }, { k: "Busiest thread", v: Math.round(Math.max(0, ...root.cores) * 100) + "%" }] },
-                    { label: "Memory", icon: "memory_alt", value: ServiceSystemInfo.memUsage, v: Math.round(ServiceSystemInfo.memUsage * 100), unit: "percent", tint: Colors.primary,
+                    { label: I18n.t("bar.dash_instruments.label_memory", "Memory"), icon: "memory_alt", value: ServiceSystemInfo.memUsage, v: Math.round(ServiceSystemInfo.memUsage * 100), unit: "percent", tint: Colors.primary,
                       rows: [{ k: "Used", v: ServiceSystemInfo.memUsedGb.toFixed(1) + " / " + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB" }, { k: "Cached", v: (ServiceSystemInfo.memCacheFrac * ServiceSystemInfo.memTotalGb).toFixed(1) + " GB" }, { k: "Free", v: Math.max(0, ServiceSystemInfo.memTotalGb - ServiceSystemInfo.memUsedGb).toFixed(1) + " GB" }] },
-                    { label: "Disk", icon: "hard_drive", value: ServiceSystemInfo.diskUsage, v: Math.round(ServiceSystemInfo.diskUsage * 100), unit: "percent", tint: Colors.primary,
+                    { label: I18n.t("bar.dash_instruments.label_disk", "Disk"), icon: "hard_drive", value: ServiceSystemInfo.diskUsage, v: Math.round(ServiceSystemInfo.diskUsage * 100), unit: "percent", tint: Colors.primary,
                       rows: [{ k: "Used", v: ServiceSystemInfo.diskUsedGb.toFixed(0) + " GB" }, { k: "Free", v: Math.max(0, ServiceSystemInfo.diskTotalGb - ServiceSystemInfo.diskUsedGb).toFixed(0) + " GB" }, { k: "Size", v: ServiceSystemInfo.diskTotalGb.toFixed(0) + " GB" }] },
-                    { label: "Temperature", icon: "thermostat", value: ServiceSystemInfo.cpuTemp / 100, v: Math.round(ServiceSystemInfo.cpuTemp), unit: "°C", tint: Colors.tertiary,
+                    { label: I18n.t("bar.dash_instruments.label_temperature", "Temperature"), icon: "thermostat", value: ServiceSystemInfo.cpuTemp / 100, v: Math.round(ServiceSystemInfo.cpuTemp), unit: "°C", tint: Colors.tertiary,
                       rows: [{ k: "CPU", v: Math.round(ServiceSystemInfo.cpuTemp) + " °C" }, { k: "GPU", v: ServiceSystemInfo.gpuTemp > 0 ? Math.round(ServiceSystemInfo.gpuTemp) + " °C" : "—" }, { k: "Recent peak", v: ServiceDashData.tempHist.length ? Math.round(Math.max(...ServiceDashData.tempHist)) + " °C" : "—" }] }
                 ]
 
@@ -211,8 +211,8 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        CustomText { Layout.fillWidth: true; content: "CPU, last few minutes"; size: 14; weight: 700 }
-                        CustomText { content: "Peak " + Math.round(root.cpuPeak * 100) + "%"; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.dash_instruments.content_cpu_last_few_minutes", "CPU, last few minutes"); size: 14; weight: 700 }
+                        CustomText { content: I18n.t("bar.dash_instruments.content_peak", "Peak ") + Math.round(root.cpuPeak * 100) + "%"; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
                     }
 
                     RowLayout {
@@ -256,7 +256,7 @@ Item {
                             Layout.fillHeight: true
                             spacing: 6
 
-                            CustomText { content: "Per thread"; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
+                            CustomText { content: I18n.t("bar.dash_instruments.content_per_thread", "Per thread"); size: 12; weight: 500; customColor: Colors.surfaceVariantText }
 
                             RowLayout {
                                 Layout.fillWidth: true
@@ -325,8 +325,8 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        CustomText { Layout.fillWidth: true; content: "Top processes"; size: 14; weight: 700 }
-                        CustomText { content: "by memory"; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.dash_instruments.content_top_processes", "Top processes"); size: 14; weight: 700 }
+                        CustomText { content: I18n.t("bar.dash_instruments.content_by_memory", "by memory"); size: 12; weight: 500; customColor: Colors.surfaceVariantText }
                     }
 
                     Repeater {

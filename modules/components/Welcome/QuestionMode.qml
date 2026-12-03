@@ -13,8 +13,8 @@ ColumnLayout {
     readonly property string scheme: SettingsConfig.theme.matugenScheme ?? "scheme-content"
     readonly property string mode: SettingsConfig.theme.matugenTheme ?? "dark"
     readonly property var options: [
-        { value: "dark",  title: "Dark",  detail: "Easier on the eyes at night", icon: "dark_mode" },
-        { value: "light", title: "Light", detail: "Crisp in a bright room",      icon: "light_mode" }
+        { value: "dark",  title: I18n.t("welcome.question_mode.title_dark", "Dark"),  detail: "Easier on the eyes at night", icon: "dark_mode" },
+        { value: "light", title: I18n.t("welcome.question_mode.title_light", "Light"), detail: "Crisp in a bright room",      icon: "light_mode" }
     ]
     readonly property int keyFrom: 1
     readonly property int keyTo: 2
@@ -69,7 +69,7 @@ ColumnLayout {
     CustomText {
         Layout.fillWidth: true
         Layout.topMargin: 4
-        content: "GTK, Qt and Firefox switch along with the shell when they're picked on the apps question."
+        content: I18n.t("welcome.question_mode.content_gtk_qt_and_firefox_switch_along_with_the", "GTK, Qt and Firefox switch along with the shell when they're picked on the apps question.")
         size: 13
         weight: 400
         customColor: Colors.outline

@@ -1,10 +1,11 @@
 import QtQuick
 import QtQuick.Window
 import "material-shapes.js" as MaterialShapes
+import qs.modules.settings
 
 Window {
     id: root
-    title: "Shape Morph Demo"
+    title: I18n.t("matrial_shapes.example.title_shape_morph_demo", "Shape Morph Demo")
     color: "#211F21"
     width: radius * 2 + padding * 2
     height: radius * 2 + padding * 2
@@ -59,7 +60,7 @@ Window {
             topMargin: 8
         }
         color: "#E6E1E3"
-        text: "Shape %1/%2".arg(root.shapeIndex+1).arg(root.shapeGetters.length)
+        text: I18n.t("matrial_shapes.example.text_shape_1_2", "Shape %1/%2").arg(root.shapeIndex+1).arg(root.shapeGetters.length)
         font.pixelSize: 16
     }
 

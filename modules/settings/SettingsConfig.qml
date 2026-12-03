@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs.modules.settings
 
 Singleton {
     id: root
@@ -140,6 +141,7 @@ Singleton {
                 musicVisOn: true,
                 profile: "",
                 displayName: "",
+                language: "",
                 greetingStyle: "time",
                 greetingText: "",
                 settingsSections: true,
@@ -201,6 +203,7 @@ Singleton {
                 musicVisOn: true,
                 profile: "",
                 displayName: "",
+                language: "",
                 greetingStyle: "time",
                 greetingText: "",
                 settingsSections: true,
@@ -525,9 +528,9 @@ Singleton {
                 worldClockX: 880,
                 worldClockY: 440,
                 worldClockZones: [
-                    { label: "Local", tz: "" },
-                    { label: "Tokyo", tz: "Asia/Tokyo" },
-                    { label: "London", tz: "Europe/London" }
+                    { label: I18n.t("settings_core.settings_config.label_local", "Local"), tz: "" },
+                    { label: I18n.t("settings_core.settings_config.label_tokyo", "Tokyo"), tz: "Asia/Tokyo" },
+                    { label: I18n.t("settings_core.settings_config.label_london", "London"), tz: "Europe/London" }
                 ],
                 showPhotoFrame: false,
                 photoFrameX: 440,

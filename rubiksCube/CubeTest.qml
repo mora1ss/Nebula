@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick3D
 import QtQuick3D.AssetUtils
 import QtQuick3D.Helpers
+import qs.modules.settings
 
 FloatingWindow {
     id: root
@@ -546,12 +547,12 @@ FloatingWindow {
         anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 8; spacing: 5
         Rectangle {
             width: 65; height: 28; radius: 5; color: "#444"
-            Text { text: "Scramble"; anchors.centerIn: parent; color: "white"; font.pixelSize: 11 }
+            Text { text: I18n.t("rubiks_cube.cube_test.text_scramble", "Scramble"); anchors.centerIn: parent; color: "white"; font.pixelSize: 11 }
             MouseArea { anchors.fill: parent; onClicked: root.scramble() }
         }
         Rectangle {
             width: 50; height: 28; radius: 5; color: "#666"
-            Text { text: "Reset"; anchors.centerIn: parent; color: "white"; font.pixelSize: 11 }
+            Text { text: I18n.t("rubiks_cube.cube_test.text_reset", "Reset"); anchors.centerIn: parent; color: "white"; font.pixelSize: 11 }
             MouseArea { anchors.fill: parent; onClicked: root.resetCube() }
         }
     }

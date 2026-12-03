@@ -111,7 +111,7 @@ WidgetHost {
                     anchors.margins: 16
                     spacing: 0
                     CustomText {
-                        content: "Now"
+                        content: I18n.t("widgets.weather_hours_widget.content_now", "Now")
                         size: 12
                         weight: 800
                         customColor: Colors.tertiaryContainerText

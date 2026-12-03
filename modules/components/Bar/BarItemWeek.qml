@@ -2,6 +2,7 @@ import QtQuick
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Rectangle {
     id: root
@@ -30,7 +31,7 @@ Rectangle {
     CustomText {
         id: label
         anchors.centerIn: parent
-        content: "W" + root.week
+        content: I18n.t("bar.bar_item_week.content_w", "W") + root.week
         size: 11
         weight: 700
         font.features: { "tnum": 1 }
@@ -44,7 +45,7 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: "Week " + root.week + " of " + ServiceClock.year
+        content: I18n.t("bar.bar_item_week.content_week", "Week ") + root.week + " of " + ServiceClock.year
         visible: hov.containsMouse
     }
 }

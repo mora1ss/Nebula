@@ -22,7 +22,7 @@ ColumnLayout {
 
             CustomText {
                 Layout.preferredWidth: 60
-                content: "Size"
+                content: I18n.t("bar.bar_edit_drawer_look.content_size", "Size")
                 size: 12
             }
             EditStepper {
@@ -46,7 +46,7 @@ ColumnLayout {
             visible: !host.chromeless
             spacing: 8
 
-            CustomText { Layout.fillWidth: true; content: "Tint"; size: 13; weight: 600; customColor: Colors.surfaceVariantText }
+            CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_edit_drawer_look.content_tint", "Tint"); size: 13; weight: 600; customColor: Colors.surfaceVariantText }
 
             EditChoice {
                 Layout.fillWidth: true
@@ -68,7 +68,7 @@ ColumnLayout {
 
             CustomText {
                 Layout.fillWidth: true
-                content: "Shape"
+                content: I18n.t("bar.bar_edit_drawer_look.content_shape", "Shape")
                 size: 12
             }
 
@@ -76,7 +76,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: !host.iconItem
                 wrapMode: Text.WordWrap
-                content: "Single-icon items only."
+                content: I18n.t("bar.bar_edit_drawer_look.content_single_icon_items_only", "Single-icon items only.")
                 size: 12
                 customColor: Colors.outline
             }
@@ -127,7 +127,7 @@ ColumnLayout {
 
                 EditPill {
                     icon: "interests"
-                    label: "Choose"
+                    label: I18n.t("bar.bar_edit_drawer_look.label_choose", "Choose")
                     tonal: true
                     lit: false
                     box: 36
@@ -143,7 +143,7 @@ ColumnLayout {
             spacing: 12
             CustomText {
                 Layout.preferredWidth: 60
-                content: "Rotate"
+                content: I18n.t("bar.bar_edit_drawer_look.content_rotate", "Rotate")
                 size: 12
             }
             EditStepper {
@@ -165,11 +165,11 @@ ColumnLayout {
         visible: !host.chromeless && (host.chipStyled || host.groupPage)
         Repeater {
             model: [
-                { key: "radius", label: "Radius",    min: 0, max: 24,  step: 1, def: -1, auto: "Pill", shapeLabel: "",        tintOnly: true,  groupOnly: false },
-                { key: "pad",    label: "Padding",   min: 0, max: 24,  step: 2, def: 10, auto: "",     shapeLabel: "Padding", tintOnly: true,  groupOnly: false },
-                { key: "gap",    label: "Spacing",   min: 0, max: 20,  step: 2, def: -1, auto: "Auto", shapeLabel: "Spacing", tintOnly: false, groupOnly: true },
-                { key: "minW",   label: "Min width", min: 0, max: 160, step: 8, def: 0,  auto: "",     shapeLabel: "",        tintOnly: true,  groupOnly: false },
-                { key: "minH",   label: "Height",    min: 0, max: 56,  step: 2, def: 0,  auto: "",     shapeLabel: "Size",    tintOnly: false, groupOnly: false }
+                { key: "radius", label: I18n.t("bar.bar_edit_drawer_look.label_radius", "Radius"),    min: 0, max: 24,  step: 1, def: -1, auto: "Pill", shapeLabel: "",        tintOnly: true,  groupOnly: false },
+                { key: "pad",    label: I18n.t("bar.bar_edit_drawer_look.label_padding", "Padding"),   min: 0, max: 24,  step: 2, def: 10, auto: "",     shapeLabel: "Padding", tintOnly: true,  groupOnly: false },
+                { key: "gap",    label: I18n.t("bar.bar_edit_drawer_look.label_spacing", "Spacing"),   min: 0, max: 20,  step: 2, def: -1, auto: "Auto", shapeLabel: "Spacing", tintOnly: false, groupOnly: true },
+                { key: "minW",   label: I18n.t("bar.bar_edit_drawer_look.label_min_width", "Min width"), min: 0, max: 160, step: 8, def: 0,  auto: "",     shapeLabel: "",        tintOnly: true,  groupOnly: false },
+                { key: "minH",   label: I18n.t("bar.bar_edit_drawer_look.label_height", "Height"),    min: 0, max: 56,  step: 2, def: 0,  auto: "",     shapeLabel: "Size",    tintOnly: false, groupOnly: false }
             ]
 
             delegate: RowLayout {
@@ -202,7 +202,7 @@ ColumnLayout {
                     from: chipRow.modelData.min
                     to: chipRow.modelData.max
                     stepSize: chipRow.modelData.step
-                    presets: chipRow.modelData.key === "minW" ? [{ label: "Hug", value: 0 }] : []
+                    presets: chipRow.modelData.key === "minW" ? [{ label: I18n.t("bar.bar_edit_drawer_look.label_hug", "Hug"), value: 0 }] : []
                     canAuto: chipRow.hasAuto
                     isAuto: chipRow.isAuto
                     autoLabel: chipRow.hasAuto ? chipRow.modelData.auto : "Auto"

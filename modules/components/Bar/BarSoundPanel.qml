@@ -76,7 +76,7 @@ Item {
             width: parent.width
             spacing: 3
 
-            SectionTitle { Layout.topMargin: 0; content: "Output" }
+            SectionTitle { Layout.topMargin: 0; content: I18n.t("bar.bar_sound_panel.content_output", "Output") }
 
             CustomCard {
                 ColumnLayout {
@@ -139,7 +139,7 @@ Item {
                 sourceComponent: ColumnLayout {
                     spacing: 3
 
-                    SectionTitle { content: "Sound effects" }
+                    SectionTitle { content: I18n.t("bar.bar_sound_panel.content_sound_effects", "Sound effects") }
 
                     CustomCard {
                         ColumnLayout {
@@ -223,7 +223,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Input" }
+            SectionTitle { content: I18n.t("bar.bar_sound_panel.content_input", "Input") }
 
             CustomCard {
                 ColumnLayout {
@@ -278,7 +278,7 @@ Item {
                 }
             }
 
-            SectionTitle { content: "Playbacks" }
+            SectionTitle { content: I18n.t("bar.bar_sound_panel.content_playbacks", "Playbacks") }
 
             CustomCard {
                 visible: root.streams.length === 0
@@ -286,7 +286,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 8
                     MaterialIconSymbol { content: "music_off"; iconSize: 18; customColor: Colors.outline }
-                    CustomText { content: "Nothing is playing"; size: 12; customColor: Colors.outline }
+                    CustomText { content: I18n.t("bar.bar_sound_panel.content_nothing_is_playing", "Nothing is playing"); size: 12; customColor: Colors.outline }
                 }
             }
 

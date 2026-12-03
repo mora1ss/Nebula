@@ -71,7 +71,7 @@ WidgetHost {
                 color: Colors.tertiaryContainerText
             }
             CustomText {
-                content: "NOTE"
+                content: I18n.t("widgets.sticky_note_widget.content_note", "NOTE")
                 size: 12
                 weight: 800
                 font.letterSpacing: 0.5
@@ -120,7 +120,7 @@ WidgetHost {
                 color: Colors.tertiaryContainerText
                 selectionColor: Qt.alpha(Colors.tertiaryContainerText, 0.25)
                 selectedTextColor: Colors.tertiaryContainerText
-                placeholderText: "Jot something down…"
+                placeholderText: I18n.t("widgets.sticky_note_widget.placeholderText_jot_something_down", "Jot something down…")
                 placeholderTextColor: Qt.alpha(Colors.tertiaryContainerText, 0.55)
 
                 onTextChanged: if (!root.preview) saveTimer.restart()

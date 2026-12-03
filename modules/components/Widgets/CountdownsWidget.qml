@@ -265,7 +265,7 @@ WidgetHost {
                         x: 10
                         spacing: 4
                         MaterialIconSymbol { anchors.verticalCenter: parent.verticalCenter; content: "add"; iconSize: 16; customColor: Colors.primary }
-                        CustomText { anchors.verticalCenter: parent.verticalCenter; content: "Add a date"; size: 12; weight: 700; customColor: Colors.primary }
+                        CustomText { anchors.verticalCenter: parent.verticalCenter; content: I18n.t("widgets.countdowns_widget.content_add_a_date", "Add a date"); size: 12; weight: 700; customColor: Colors.primary }
                     }
 
                     MouseArea {
@@ -293,7 +293,7 @@ WidgetHost {
                 Item { Layout.fillHeight: true }
                 Field {
                     id: nameField
-                    hint: "What’s coming?"
+                    hint: I18n.t("widgets.countdowns_widget.hint_what_s_coming", "What’s coming?")
                     input.onAccepted: dateIn.forceActiveFocus()
                 }
                 RowLayout {
@@ -301,7 +301,7 @@ WidgetHost {
                     spacing: 6
                     Field {
                         id: dateField
-                        hint: "12 Oct"
+                        hint: I18n.t("widgets.countdowns_widget.hint_12_oct", "12 Oct")
                         input.onAccepted: root.tryAdd()
                     }
                     Rectangle {

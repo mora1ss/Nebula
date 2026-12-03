@@ -108,13 +108,13 @@ Item {
 
             CustomText {
                 Layout.fillWidth: true
-                content: "Power"
+                content: I18n.t("bar.bar_power_panel.content_power", "Power")
                 size: 20
                 weight: 600
             }
             CustomText {
                 visible: (ServiceSystemInfo.uptime ?? "") !== ""
-                content: "Up " + (ServiceSystemInfo.uptime ?? "")
+                content: I18n.t("bar.bar_power_panel.content_up", "Up ") + (ServiceSystemInfo.uptime ?? "")
                 size: 13
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -128,7 +128,7 @@ Item {
             PowerTile {
                 action: "lock"
                 icon: "lock"
-                label: "Lock"
+                label: I18n.t("bar.bar_power_panel.label_lock", "Lock")
                 detail: "Keeps everything open"
                 key: "L"
                 tone: Colors.primaryContainer
@@ -137,7 +137,7 @@ Item {
             PowerTile {
                 action: "sleep"
                 icon: "bedtime"
-                label: "Sleep"
+                label: I18n.t("bar.bar_power_panel.label_sleep", "Sleep")
                 detail: "Suspend to RAM"
                 key: "S"
                 tone: Colors.secondaryContainer
@@ -148,7 +148,7 @@ Item {
         CustomText {
             Layout.leftMargin: 4
             Layout.topMargin: 6
-            content: "Slide to confirm"
+            content: I18n.t("bar.bar_power_panel.content_slide_to_confirm", "Slide to confirm")
             size: 13
             weight: 600
             customColor: Colors.primary

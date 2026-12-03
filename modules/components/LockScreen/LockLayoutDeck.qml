@@ -368,7 +368,7 @@ Item {
                 fieldWidth: 400 * root.u
                 fieldHeight: 70 * root.u
                 fieldColor: Qt.alpha(Colors.surfaceText, 0.1)
-                placeholder: "Password"
+                placeholder: I18n.t("lock_screen.lock_layout_deck.placeholder_password", "Password")
                 placeholderColor: Qt.alpha(Colors.surfaceText, 0.55)
                 placeholderSize: Math.round(22 * root.u)
                 showLockIcon: false

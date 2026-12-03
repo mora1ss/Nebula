@@ -93,7 +93,7 @@ Item {
             Text {
                 Layout.topMargin: 6
                 textFormat: Text.StyledText
-                text: "<font color=\"" + Colors.primary + "\">" + ServiceMusic.formatTime(root.elapsed)
+                text: I18n.t("bar.bar_music_panel_shape.text_font_color", "<font color=\"") + Colors.primary + "\">" + ServiceMusic.formatTime(root.elapsed)
                     + "</font> of " + ServiceMusic.formatTime(root.total)
                 font.family: SettingsConfig.general.defaultFont ?? "Rubik"
                 font.pixelSize: 12

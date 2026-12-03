@@ -4,6 +4,7 @@ import Quickshell.Hyprland
 import QtQuick
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -121,7 +122,7 @@ Item {
                 }
                 CustomText {
                     anchors.verticalCenter: parent.verticalCenter
-                    content: "CAPS"
+                    content: I18n.t("bar.bar_item_keyboard.content_caps", "CAPS")
                     size: 11
                     weight: 700
                     customColor: Colors.primaryText

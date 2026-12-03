@@ -50,17 +50,17 @@ Item {
     property string toast: ""
 
     readonly property var placeDefs: [
-        { rel: "DCIM/Camera", label: "Camera", icon: "photo_camera" },
-        { rel: "Pictures/Screenshots", label: "Screenshots", icon: "screenshot_monitor" },
-        { rel: "DCIM/Screenshots", label: "Screenshots", icon: "screenshot_monitor" },
-        { rel: "Download", label: "Downloads", icon: "download" },
-        { rel: "Documents", label: "Documents", icon: "description" },
-        { rel: "Pictures", label: "Pictures", icon: "image" },
-        { rel: "Movies", label: "Videos", icon: "movie" },
-        { rel: "Music", label: "Music", icon: "music_note" },
-        { rel: "Recordings", label: "Recordings", icon: "mic" },
-        { rel: "Android/media/com.whatsapp/WhatsApp/Media", label: "WhatsApp", icon: "chat" },
-        { rel: "Pictures/Telegram", label: "Telegram", icon: "send" }
+        { rel: "DCIM/Camera", label: I18n.t("file_drop.phone_browser.label_camera", "Camera"), icon: "photo_camera" },
+        { rel: "Pictures/Screenshots", label: I18n.t("file_drop.phone_browser.label_screenshots", "Screenshots"), icon: "screenshot_monitor" },
+        { rel: "DCIM/Screenshots", label: I18n.t("file_drop.phone_browser.label_screenshots_2", "Screenshots"), icon: "screenshot_monitor" },
+        { rel: "Download", label: I18n.t("file_drop.phone_browser.label_downloads", "Downloads"), icon: "download" },
+        { rel: "Documents", label: I18n.t("file_drop.phone_browser.label_documents", "Documents"), icon: "description" },
+        { rel: "Pictures", label: I18n.t("file_drop.phone_browser.label_pictures", "Pictures"), icon: "image" },
+        { rel: "Movies", label: I18n.t("file_drop.phone_browser.label_videos", "Videos"), icon: "movie" },
+        { rel: "Music", label: I18n.t("file_drop.phone_browser.label_music", "Music"), icon: "music_note" },
+        { rel: "Recordings", label: I18n.t("file_drop.phone_browser.label_recordings", "Recordings"), icon: "mic" },
+        { rel: "Android/media/com.whatsapp/WhatsApp/Media", label: I18n.t("file_drop.phone_browser.label_whatsapp", "WhatsApp"), icon: "chat" },
+        { rel: "Pictures/Telegram", label: I18n.t("file_drop.phone_browser.label_telegram", "Telegram"), icon: "send" }
     ]
 
     readonly property string activePlace: {
@@ -377,7 +377,7 @@ Item {
                 Item { implicitHeight: 10 }
 
                 Repeater {
-                    model: root.places.concat([{ rel: "", label: "All files", icon: "folder_open" }])
+                    model: root.places.concat([{ rel: "", label: I18n.t("file_drop.phone_browser.label_all_files", "All files"), icon: "folder_open" }])
 
                     delegate: Rectangle {
                         id: place
@@ -442,12 +442,12 @@ Item {
                         RowLayout {
                             spacing: 6
                             MaterialIconSymbol { content: "folder_off"; iconSize: 15; customColor: Colors.primary }
-                            CustomText { content: "Limited access"; size: 12; weight: 600 }
+                            CustomText { content: I18n.t("file_drop.phone_browser.content_limited_access", "Limited access"); size: 12; weight: 600 }
                         }
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "On the phone, allow KDE Connect “All files access” to see every folder."
+                            content: I18n.t("file_drop.phone_browser.content_on_the_phone_allow_kde_connect_all_files", "On the phone, allow KDE Connect “All files access” to see every folder.")
                             size: 11
                             weight: 400
                             customColor: Colors.outline
@@ -564,7 +564,7 @@ Item {
                             CustomText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: search.text === ""
-                                content: "Filter this folder"
+                                content: I18n.t("file_drop.phone_browser.content_filter_this_folder", "Filter this folder")
                                 size: 13
                                 weight: 400
                                 customColor: Colors.outline
@@ -665,7 +665,7 @@ Item {
                         size: "xsmall"
                         variant: "filled"
                         icon: "refresh"
-                        label: "Try again"
+                        label: I18n.t("file_drop.phone_browser.label_try_again", "Try again")
                         onClicked: ServicePhone.mount()
                     }
                 }
@@ -951,7 +951,7 @@ Item {
                             size: "xsmall"
                             variant: "filled"
                             icon: "download"
-                            label: "Copy to PC"
+                            label: I18n.t("file_drop.phone_browser.label_copy_to_pc", "Copy to PC")
                             onClicked: root.copyToPc(root.selectedPaths())
                         }
 
@@ -960,7 +960,7 @@ Item {
                             size: "xsmall"
                             variant: "tonal"
                             icon: "open_in_new"
-                            label: "Open"
+                            label: I18n.t("file_drop.phone_browser.label_open", "Open")
                             onClicked: {
                                 for (const p of root.selectedPaths().slice(0, 5))
                                     root.launch(["xdg-open", p])
@@ -972,7 +972,7 @@ Item {
                             size: "xsmall"
                             variant: "tonal"
                             icon: "folder_open"
-                            label: "Show"
+                            label: I18n.t("file_drop.phone_browser.label_show", "Show")
                             onClicked: root.launch(["xdg-open", ServicePhone.downloads])
                         }
 

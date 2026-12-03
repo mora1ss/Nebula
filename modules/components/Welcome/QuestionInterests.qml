@@ -10,13 +10,13 @@ ColumnLayout {
     property bool showAll: false
 
     readonly property var interests: [
-        { id: "info",  icon: "partly_cloudy_day", title: "Keep me up to date",          features: ["weather", "events", "headlines", "countdowns"] },
-        { id: "phone", icon: "smartphone",        title: "My phone is usually nearby",  features: ["phone", "clipboard"] },
-        { id: "music", icon: "music_note",        title: "Music is always playing",     features: ["visualiser", "soundscape", "soundFx", "wiz"] },
-        { id: "read",  icon: "menu_book",         title: "I read and write a lot",      features: ["reading", "books", "notes"] },
-        { id: "desk",  icon: "view_quilt",        title: "I keep a tidy desk",          features: ["tuck", "scenes"] },
-        { id: "hypr",  icon: "tune",              title: "I like to tweak Hyprland",    features: ["hyprDisplays", "hyprWindows", "hyprInput", "hyprBinds"] },
-        { id: "track", icon: "timer",             title: "Show me where my time goes",  features: ["screenTime", "claudeCode"] }
+        { id: "info",  icon: "partly_cloudy_day", title: I18n.t("welcome.question_interests.title_keep_me_up_to_date", "Keep me up to date"),          features: ["weather", "events", "headlines", "countdowns"] },
+        { id: "phone", icon: "smartphone",        title: I18n.t("welcome.question_interests.title_my_phone_is_usually_nearby", "My phone is usually nearby"),  features: ["phone", "clipboard"] },
+        { id: "music", icon: "music_note",        title: I18n.t("welcome.question_interests.title_music_is_always_playing", "Music is always playing"),     features: ["visualiser", "soundscape", "soundFx", "wiz"] },
+        { id: "read",  icon: "menu_book",         title: I18n.t("welcome.question_interests.title_i_read_and_write_a_lot", "I read and write a lot"),      features: ["reading", "books", "notes"] },
+        { id: "desk",  icon: "view_quilt",        title: I18n.t("welcome.question_interests.title_i_keep_a_tidy_desk", "I keep a tidy desk"),          features: ["tuck", "scenes"] },
+        { id: "hypr",  icon: "tune",              title: I18n.t("welcome.question_interests.title_i_like_to_tweak_hyprland", "I like to tweak Hyprland"),    features: ["hyprDisplays", "hyprWindows", "hyprInput", "hyprBinds"] },
+        { id: "track", icon: "timer",             title: I18n.t("welcome.question_interests.title_show_me_where_my_time_goes", "Show me where my time goes"),  features: ["screenTime", "claudeCode"] }
     ]
     readonly property int onCount: Features.list.filter(f => Features.on(f.id)).length
     readonly property int keyFrom: page.showAll ? 0 : 1

@@ -143,7 +143,7 @@ ColumnLayout {
 
                 MaterialIconSymbol { content: "arrow_back"; iconSize: 15; customColor: Colors.primary }
                 CustomText {
-                    content: "Pick a workspace on the left"
+                    content: I18n.t("overview.overview_detail.content_pick_a_workspace_on_the_left", "Pick a workspace on the left")
                     size: 12; weight: 600
                     customColor: Colors.primary
                 }
@@ -201,7 +201,7 @@ ColumnLayout {
 
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: "Nothing on this workspace"
+                content: I18n.t("overview.overview_detail.content_nothing_on_this_workspace", "Nothing on this workspace")
                 size: 12
                 weight: 600
                 customColor: Colors.outline
@@ -243,14 +243,14 @@ ColumnLayout {
 
         ActionBtn {
             icon: "arrow_forward"
-            label: "Go to"
+            label: I18n.t("overview.overview_detail.label_go_to", "Go to")
             filled: true
             onActivated: root.activateRequested()
         }
 
         ActionBtn {
             icon: "edit"
-            label: "Rename"
+            label: I18n.t("overview.overview_detail.label_rename", "Rename")
             onActivated: root.beginRename()
         }
 

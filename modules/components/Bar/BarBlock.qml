@@ -2407,7 +2407,7 @@ Item {
                             onClicked: barBlock.closePanel()
                         }
 
-                        CustomToolTip { content: "Close"; visible: closeArea.containsMouse }
+                        CustomToolTip { content: I18n.t("bar.bar_block.content_close", "Close"); visible: closeArea.containsMouse }
                     }
 
                     Rectangle {
@@ -2456,7 +2456,7 @@ Item {
             transform: barBlock.vertical ? [dropFlip] : []
 
             Matrix4x4 { id: dropFlip; matrix: barBlock.mirrorAbout(dropHint.width, dropHint.height) }
-            content: "Drop here"
+            content: I18n.t("bar.bar_block.content_drop_here", "Drop here")
             size: 11
             weight: 600
             customColor: Colors.outline

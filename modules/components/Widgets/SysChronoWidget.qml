@@ -101,7 +101,7 @@ WidgetHost {
             CustomText {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 42
-                content: "CPU"
+                content: I18n.t("widgets.sys_chrono_widget.content_cpu", "CPU")
                 size: 8
                 weight: 600
                 font.letterSpacing: 2.2

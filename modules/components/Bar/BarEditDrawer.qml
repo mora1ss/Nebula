@@ -137,11 +137,11 @@ Item {
     }
 
     readonly property var tintChoices: [
-        { value: "none",        label: "None" },
-        { value: "primary",     label: "Primary" },
-        { value: "secondary",   label: "Secondary" },
-        { value: "tertiary",    label: "Tertiary" },
-        { value: "surfaceText", label: "Neutral" }
+        { value: "none",        label: I18n.t("bar.bar_edit_drawer.label_none", "None") },
+        { value: "primary",     label: I18n.t("bar.bar_edit_drawer.label_primary", "Primary") },
+        { value: "secondary",   label: I18n.t("bar.bar_edit_drawer.label_secondary", "Secondary") },
+        { value: "tertiary",    label: I18n.t("bar.bar_edit_drawer.label_tertiary", "Tertiary") },
+        { value: "surfaceText", label: I18n.t("bar.bar_edit_drawer.label_neutral", "Neutral") }
     ]
 
     function optValue(key) {

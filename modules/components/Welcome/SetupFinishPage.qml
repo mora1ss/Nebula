@@ -93,7 +93,7 @@ SetupScroll {
             }
 
             CustomText {
-                content: "Writing colour files"
+                content: I18n.t("welcome.setup_finish_page.content_writing_colour_files", "Writing colour files")
                 size: 14
                 weight: 500
                 customColor: Colors.surfaceVariantText
@@ -180,7 +180,7 @@ SetupScroll {
 
                             CustomText {
                                 anchors.verticalCenter: parent.verticalCenter
-                                content: ".bak saved"
+                                content: I18n.t("welcome.setup_finish_page.content_bak_saved", ".bak saved")
                                 size: 12
                                 weight: 500
                                 customColor: Colors.tertiary
@@ -192,7 +192,7 @@ SetupScroll {
                             size: "xsmall"
                             variant: "tonal"
                             icon: "refresh"
-                            label: "Retry"
+                            label: I18n.t("welcome.setup_finish_page.label_retry", "Retry")
                             enabledButton: !scroll.store.applying
                             onClicked: scroll.store.apply()
                         }

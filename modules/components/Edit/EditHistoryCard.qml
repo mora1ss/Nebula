@@ -74,7 +74,7 @@ Rectangle {
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: "This session"
+                    content: I18n.t("edit.edit_history_card.content_this_session", "This session")
                     size: 13
                     weight: 600
                     customColor: Colors.primary

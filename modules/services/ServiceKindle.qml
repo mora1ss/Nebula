@@ -142,7 +142,7 @@ Singleton {
 
     Platform.FileDialog {
         id: picker
-        title: "Choose an image for the Kindle"
+        title: I18n.t("services.service_kindle.title_choose_an_image_for_the_kindle", "Choose an image for the Kindle")
         nameFilters: ["Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif)"]
         onAccepted: {
             GlobalStates.fileDialogOpen = false

@@ -20,7 +20,7 @@ WidgetHost {
     ClockParts { id: t }
 
     optionsComponent: Component {
-        ClockOptions { rows: [{ key: "clockStatus", label: "Status line", sub: "Battery, network and weather under the time", def: true }] }
+        ClockOptions { rows: [{ key: "clockStatus", label: I18n.t("widgets.clock_veil.label_status_line", "Status line"), sub: "Battery, network and weather under the time", def: true }] }
     }
 
     ClockLift {

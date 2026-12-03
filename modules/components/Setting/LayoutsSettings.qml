@@ -27,10 +27,10 @@ Item {
     readonly property string typedName: nameField.typed.trim()
     readonly property var clash: root.typedName === "" ? null : (root.layouts.find(l => l.id === root.slug(root.typedName)) ?? null)
     readonly property var sectionMeta: [
-        { id: "bar", label: "Bar and dock", icon: "toolbar", hint: "Edges, blocks, items and the dock" },
-        { id: "widgets", label: "Widgets", icon: "widgets", hint: "Which widgets and where" },
-        { id: "panels", label: "Panel styles", icon: "view_carousel", hint: "Launcher, clipboard, popups" },
-        { id: "lockscreen", label: "Lock screen", icon: "lock", hint: "Layout and clock" }
+        { id: "bar", label: I18n.t("setting.layouts_settings.label_bar_and_dock", "Bar and dock"), icon: "toolbar", hint: I18n.t("setting.layouts_settings.hint_edges_blocks_items_and_the_dock", "Edges, blocks, items and the dock") },
+        { id: "widgets", label: I18n.t("setting.layouts_settings.label_widgets", "Widgets"), icon: "widgets", hint: I18n.t("setting.layouts_settings.hint_which_widgets_and_where", "Which widgets and where") },
+        { id: "panels", label: I18n.t("setting.layouts_settings.label_panel_styles", "Panel styles"), icon: "view_carousel", hint: I18n.t("setting.layouts_settings.hint_launcher_clipboard_popups", "Launcher, clipboard, popups") },
+        { id: "lockscreen", label: I18n.t("setting.layouts_settings.label_lock_screen", "Lock screen"), icon: "lock", hint: I18n.t("setting.layouts_settings.hint_layout_and_clock", "Layout and clock") }
     ]
 
     function slug(name) {
@@ -105,18 +105,18 @@ Item {
         const out = []
         const has = id => (r.sections ?? []).indexOf(id) >= 0
         if (has("bar"))
-            out.push({ icon: "toolbar", label: "Bar edges", value: root.cap(r.barSide ?? "top") + " · " + (r.barItems ?? 0) + " items" })
+            out.push({ icon: "toolbar", label: I18n.t("setting.layouts_settings.label_bar_edges", "Bar edges"), value: root.cap(r.barSide ?? "top") + " · " + (r.barItems ?? 0) + " items" })
         if (has("widgets"))
-            out.push({ icon: "widgets", label: "Widgets", value: (r.widgets ?? 0) + " on the desktop" })
+            out.push({ icon: "widgets", label: I18n.t("setting.layouts_settings.label_widgets_2", "Widgets"), value: (r.widgets ?? 0) + " on the desktop" })
         if (has("panels")) {
             const bits = []
             if (r.launcherStyle) bits.push(root.cap(r.launcherStyle) + " launcher")
             if (r.clipboardStyle) bits.push(root.cap(r.clipboardStyle) + " clipboard")
             if (r.notifStyle) bits.push(root.cap(r.notifStyle) + " popups")
-            out.push({ icon: "view_carousel", label: "Panel styles", value: bits.length ? bits.join(" · ") : "Defaults" })
+            out.push({ icon: "view_carousel", label: I18n.t("setting.layouts_settings.label_panel_styles_2", "Panel styles"), value: bits.length ? bits.join(" · ") : "Defaults" })
         }
         if (has("lockscreen"))
-            out.push({ icon: "lock", label: "Lock screen", value: root.cap(r.lockLayout ?? "") || "Default" })
+            out.push({ icon: "lock", label: I18n.t("setting.layouts_settings.label_lock_screen_2", "Lock screen"), value: root.cap(r.lockLayout ?? "") || "Default" })
         return out
     }
 
@@ -202,7 +202,7 @@ Item {
 
     P.FileDialog {
         id: importPicker
-        title: "Import a Nebula layout"
+        title: I18n.t("setting.layouts_settings.title_import_a_nebula_layout", "Import a Nebula layout")
         nameFilters: ["Nebula layouts (*.json)"]
         onAccepted: {
             GlobalStates.fileDialogOpen = false
@@ -240,7 +240,7 @@ Item {
                 M3Button {
                     visible: !!root.current && !!root.current.modified
                     icon: "save"
-                    label: "Update"
+                    label: I18n.t("setting.layouts_settings.label_update", "Update")
                     onClicked: root.update(root.current)
                 }
 
@@ -248,14 +248,14 @@ Item {
                     visible: !!root.current && !!root.current.modified
                     variant: "tonal"
                     icon: "undo"
-                    label: "Revert"
+                    label: I18n.t("setting.layouts_settings.label_revert", "Revert")
                     onClicked: root.apply(root.current)
                 }
 
                 M3Button {
                     visible: !root.current
                     icon: "add"
-                    label: "Save as new"
+                    label: I18n.t("setting.layouts_settings.label_save_as_new", "Save as new")
                     onClicked: stages.push("save")
                 }
             }
@@ -265,24 +265,24 @@ Item {
                 Layout.topMargin: 8
                 tonal: true
                 icon: "history"
-                title: "Your previous layout was kept"
-                subtitle: "Go back to how things were before you loaded one"
+                title: I18n.t("setting.layouts_settings.title_your_previous_layout_was_kept", "Your previous layout was kept")
+                subtitle: I18n.t("setting.layouts_settings.subtitle_go_back_to_how_things_were_before_you_lo", "Go back to how things were before you loaded one")
 
                 M3Button {
                     icon: "undo"
-                    label: "Undo"
+                    label: I18n.t("setting.layouts_settings.label_undo", "Undo")
                     onClicked: root.runLayout(["undo"], "Previous layout restored")
                 }
             }
 
             StageHeading {
-                text: "Saved layouts"
+                text: I18n.t("setting.layouts_settings.text_saved_layouts", "Saved layouts")
                 aside: root.layouts.length > 0 ? String(root.layouts.length) : ""
             }
 
             StageNote {
                 visible: root.loaded && root.layouts.length === 0
-                content: "No layouts yet. Save the one you have now, then experiment freely."
+                content: I18n.t("setting.layouts_settings.content_no_layouts_yet_save_the_one_you_have_now", "No layouts yet. Save the one you have now, then experiment freely.")
             }
 
             Repeater {
@@ -305,38 +305,38 @@ Item {
 
             StageNavRow {
                 icon: "add"
-                title: "Save what I have now"
-                subtitle: "Name it, then experiment freely"
+                title: I18n.t("setting.layouts_settings.title_save_what_i_have_now", "Save what I have now")
+                subtitle: I18n.t("setting.layouts_settings.subtitle_name_it_then_experiment_freely", "Name it, then experiment freely")
                 target: "save"
             }
 
             StageNavRow {
                 icon: "upload_file"
-                title: "Import a Nebula layout"
-                subtitle: "A .json file someone shared"
+                title: I18n.t("setting.layouts_settings.title_import_a_nebula_layout_2", "Import a Nebula layout")
+                subtitle: I18n.t("setting.layouts_settings.subtitle_a_json_file_someone_shared", "A .json file someone shared")
                 onClicked: {
                     GlobalStates.fileDialogOpen = true
                     importPicker.open()
                 }
             }
 
-            StageHeading { text: "Switching" }
+            StageHeading { text: I18n.t("setting.layouts_settings.text_switching", "Switching") }
 
             StageSwitchRow {
                 icon: "animation"
-                title: "Animate layout changes"
+                title: I18n.t("setting.layouts_settings.title_animate_layout_changes", "Animate layout changes")
                 subtitle: ServiceLayouts.animate ? "Items fly to their new places" : "Layouts swap instantly"
                 checked: ServiceLayouts.animate
                 onToggled: on => root.setMotion(on)
             }
 
             StageNote {
-                content: "Super + Alt + ] and Super + Alt + [ step through your layouts."
+                content: I18n.t("setting.layouts_settings.content_super_alt_and_super_alt_step_through_you", "Super + Alt + ] and Super + Alt + [ step through your layouts.")
             }
 
             StageNavRow {
                 icon: "folder_open"
-                title: "Open the layouts folder"
+                title: I18n.t("setting.layouts_settings.title_open_the_layouts_folder", "Open the layouts folder")
                 subtitle: root.dir
                 onClicked: Quickshell.execDetached(["xdg-open", root.dir])
             }
@@ -368,17 +368,17 @@ Item {
                     M3Button {
                         visible: !!root.selected && !!root.selected.current && !!root.selected.modified
                         icon: "save"
-                        label: "Update"
+                        label: I18n.t("setting.layouts_settings.label_update_2", "Update")
                         onClicked: root.update(root.selected)
                     }
                 }
 
                 StageNote {
                     visible: !!root.selected && !root.selected.current
-                    content: "Switching keeps what you have now as the undo point, so you can come back in one click."
+                    content: I18n.t("setting.layouts_settings.content_switching_keeps_what_you_have_now_as_the", "Switching keeps what you have now as the undo point, so you can come back in one click.")
                 }
 
-                StageHeading { text: "What it restores" }
+                StageHeading { text: I18n.t("setting.layouts_settings.text_what_it_restores", "What it restores") }
 
                 Repeater {
                     model: root.details(root.selected)
@@ -395,8 +395,8 @@ Item {
 
                 StageNavRow {
                     icon: "ios_share"
-                    title: "Export"
-                    subtitle: "Copies the layout file to Downloads"
+                    title: I18n.t("setting.layouts_settings.title_export", "Export")
+                    subtitle: I18n.t("setting.layouts_settings.subtitle_copies_the_layout_file_to_downloads", "Copies the layout file to Downloads")
                     onClicked: root.run(["export", root.selectedId, Quickshell.env("HOME") + "/Downloads"], "Copied to Downloads")
                 }
 
@@ -405,7 +405,7 @@ Item {
                     clickable: true
                     icon: root.armedDelete === root.selectedId ? "delete_forever" : "delete"
                     title: root.armedDelete === root.selectedId ? "Click again to delete" : "Delete"
-                    subtitle: "Removes the saved file; what you have now stays"
+                    subtitle: I18n.t("setting.layouts_settings.subtitle_removes_the_saved_file_what_you_have_now", "Removes the saved file; what you have now stays")
                     onClicked: {
                         if (!root.selected)
                             return
@@ -425,18 +425,18 @@ Item {
 
         StagePage {
             stageId: "save"
-            title: "Save as new"
+            title: I18n.t("setting.layouts_settings.title_save_as_new", "Save as new")
 
             StageFieldRow {
                 id: nameField
                 icon: "edit"
-                title: "Name"
+                title: I18n.t("setting.layouts_settings.title_name", "Name")
                 subtitle: root.clash ? "“" + root.clash.name + "” already exists. Saving replaces it." : "e.g. Work, Gaming, Minimal"
                 fieldWidth: 240
-                placeholder: "Layout name"
+                placeholder: I18n.t("setting.layouts_settings.placeholder_layout_name", "Layout name")
             }
 
-            StageHeading { text: "Include" }
+            StageHeading { text: I18n.t("setting.layouts_settings.text_include", "Include") }
 
             Repeater {
                 model: root.sectionMeta
@@ -460,7 +460,7 @@ Item {
 
                 M3Button {
                     variant: "outlined"
-                    label: "Cancel"
+                    label: I18n.t("setting.layouts_settings.label_cancel", "Cancel")
                     onClicked: stages.back()
                 }
 

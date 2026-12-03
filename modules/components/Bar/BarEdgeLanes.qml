@@ -302,13 +302,13 @@ Item {
                     Layout.fillWidth: true
                     spacing: 0
                     CustomText {
-                        content: "New block · " + lanes.edgeName(pop.side) + " " + lanes.anchorName(lanes.popSurf, lanes.popAnchor)
+                        content: I18n.t("bar.bar_edge_lanes.content_new_block", "New block · ") + lanes.edgeName(pop.side) + " " + lanes.anchorName(lanes.popSurf, lanes.popAnchor)
                         size: 16
                         weight: 600
                     }
                     CustomText {
                         Layout.fillWidth: true
-                        content: "Pick its shape, then the parts to put in it"
+                        content: I18n.t("bar.bar_edge_lanes.content_pick_its_shape_then_the_parts_to_put_in", "Pick its shape, then the parts to put in it")
                         size: 12
                         customColor: Colors.surfaceVariantText
                         wrapMode: Text.WordWrap
@@ -323,12 +323,12 @@ Item {
                 }
             }
 
-            EditKit.SectionLabel { content: "Shape" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edge_lanes.content_shape", "Shape") }
 
             EditTextChoice {
                 Layout.fillWidth: true
                 model: (lanes.popSurf && BarLayout.gapPresetOf(lanes.popSurf.edge) === ""
-                    ? [{ value: "", label: "As it is", desc: "Keep this edge's own gaps" }] : []).concat(BarLayout.gapPresetInfo)
+                    ? [{ value: "", label: I18n.t("bar.bar_edge_lanes.label_as_it_is", "As it is"), desc: "Keep this edge's own gaps" }] : []).concat(BarLayout.gapPresetInfo)
                 current: lanes.popShape
                 onPicked: v => lanes.popShape = v
             }
@@ -336,7 +336,7 @@ Item {
             EditKit.Pill {
                 Layout.fillWidth: true
                 icon: "add"
-                label: "Add block and pick parts"
+                label: I18n.t("bar.bar_edge_lanes.label_add_block_and_pick_parts", "Add block and pick parts")
                 filled: true
                 box: 40
                 onClicked: lanes.confirmPop()

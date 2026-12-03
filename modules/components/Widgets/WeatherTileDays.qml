@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 
 WeatherTileHost {
     id: root
@@ -44,7 +45,7 @@ WeatherTileHost {
             }
             CustomText {
                 Layout.fillWidth: true
-                content: "Next " + root.list.length + " days"
+                content: I18n.t("widgets.weather_tile_days.content_next", "Next ") + root.list.length + " days"
                 size: 13
                 weight: 700
                 customColor: Colors.secondaryContainerText

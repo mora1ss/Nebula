@@ -40,7 +40,7 @@ WidgetHost {
 
             CustomText {
                 Layout.alignment: Qt.AlignBaseline
-                content: "CPU"
+                content: I18n.t("widgets.sys_cores_widget.content_cpu", "CPU")
                 size: 12
                 weight: 600
                 customColor: Colors.surfaceVariantText

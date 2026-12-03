@@ -83,7 +83,7 @@ WidgetHost {
             height: root.sh - y * 2
 
             CustomText {
-                content: "ADMIT ONE · " + (m.playing ? "NOW PLAYING" : "PAUSED")
+                content: I18n.t("widgets.music_ticket_widget.content_admit_one", "ADMIT ONE · ") + (m.playing ? "NOW PLAYING" : "PAUSED")
                 size: 10
                 weight: 700
                 font.letterSpacing: 2
@@ -128,7 +128,7 @@ WidgetHost {
 
             CustomText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                content: "TIME"
+                content: I18n.t("widgets.music_ticket_widget.content_time", "TIME")
                 size: 9
                 weight: 700
                 font.letterSpacing: 1.6

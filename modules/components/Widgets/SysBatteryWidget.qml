@@ -175,7 +175,7 @@ WidgetHost {
                     Layout.fillWidth: true
                     visible: root.health > 0 && !root.turned
                     horizontalAlignment: root.turned ? Text.AlignHCenter : Text.AlignLeft
-                    content: "Health " + Math.round(root.health * 100) + "%"
+                    content: I18n.t("widgets.sys_battery_widget.content_health", "Health ") + Math.round(root.health * 100) + "%"
                     size: 11
                     customColor: Colors.outline
                 }

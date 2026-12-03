@@ -17,21 +17,21 @@ Item {
     readonly property var cfg: SettingsConfig.lockscreen ?? ({})
     readonly property string activeLayout: L.LockCatalog.normalize(root.cfg.layout)
     readonly property var clockFaces: [
-        { value: "off", label: "Off", icon: "block" },
-        { value: "display", label: "Display", icon: "content_cut" },
-        { value: "stencil", label: "Stencil", icon: "texture" },
-        { value: "matrix", label: "Matrix", icon: "grid_on" }
+        { value: "off", label: I18n.t("setting.lockscreen.label_off", "Off"), icon: "block" },
+        { value: "display", label: I18n.t("setting.lockscreen.label_display", "Display"), icon: "content_cut" },
+        { value: "stencil", label: I18n.t("setting.lockscreen.label_stencil", "Stencil"), icon: "texture" },
+        { value: "matrix", label: I18n.t("setting.lockscreen.label_matrix", "Matrix"), icon: "grid_on" }
     ]
     readonly property string clockScreen: root.cfg.clockScreen ?? "display"
     readonly property var fieldStyles: [
-        { value: "split", label: "Split", icon: "splitscreen_right" },
-        { value: "classic", label: "Classic", icon: "password" }
+        { value: "split", label: I18n.t("setting.lockscreen.label_split", "Split"), icon: "splitscreen_right" },
+        { value: "classic", label: I18n.t("setting.lockscreen.label_classic", "Classic"), icon: "password" }
     ]
     readonly property var toggles: [
-        { key: "showDate", icon: "calendar_today", label: "Date", blurb: "Day and full date under the clock" },
-        { key: "showStatus", icon: "battery_full", label: "Status", blurb: "Weather, battery, network, notifications" },
-        { key: "showMusic", icon: "music_note", label: "Music", blurb: "Now playing and transport controls" },
-        { key: "showPower", icon: "power_settings_new", label: "Power", blurb: "Sleep, restart and shut down" }
+        { key: "showDate", icon: "calendar_today", label: I18n.t("setting.lockscreen.label_date", "Date"), blurb: "Day and full date under the clock" },
+        { key: "showStatus", icon: "battery_full", label: I18n.t("setting.lockscreen.label_status", "Status"), blurb: "Weather, battery, network, notifications" },
+        { key: "showMusic", icon: "music_note", label: I18n.t("setting.lockscreen.label_music", "Music"), blurb: "Now playing and transport controls" },
+        { key: "showPower", icon: "power_settings_new", label: I18n.t("setting.lockscreen.label_power", "Power"), blurb: "Sleep, restart and shut down" }
     ]
     readonly property int shownCount: root.toggles.filter(t => root.cfg[t.key] ?? true).length
 
@@ -98,10 +98,10 @@ Item {
 
     readonly property var sleep: SettingsConfig.sleep ?? ({})
     readonly property var stages: [
-        { key: "dim", icon: "brightness_low", title: "Dim the screen", subtitle: "Drops the backlight; restores on any input" },
-        { key: "lock", icon: "lock", title: "Lock", subtitle: "Shows the lock screen" },
-        { key: "screenOff", icon: "desktop_access_disabled", title: "Screen off", subtitle: "Powers the display down without suspending" },
-        { key: "suspend", icon: "bedtime", title: "Suspend", subtitle: "Sleeps the machine; locks first" }
+        { key: "dim", icon: "brightness_low", title: I18n.t("setting.lockscreen.title_dim_the_screen", "Dim the screen"), subtitle: I18n.t("setting.lockscreen.subtitle_drops_the_backlight_restores_on_any_inpu", "Drops the backlight; restores on any input") },
+        { key: "lock", icon: "lock", title: I18n.t("setting.lockscreen.title_lock", "Lock"), subtitle: I18n.t("setting.lockscreen.subtitle_shows_the_lock_screen", "Shows the lock screen") },
+        { key: "screenOff", icon: "desktop_access_disabled", title: I18n.t("setting.lockscreen.title_screen_off", "Screen off"), subtitle: I18n.t("setting.lockscreen.subtitle_powers_the_display_down_without_suspendi", "Powers the display down without suspending") },
+        { key: "suspend", icon: "bedtime", title: I18n.t("setting.lockscreen.title_suspend", "Suspend"), subtitle: I18n.t("setting.lockscreen.subtitle_sleeps_the_machine_locks_first", "Sleeps the machine; locks first") }
     ]
 
     function patchSleep(key, value) {
@@ -214,7 +214,7 @@ Item {
                         spacing: 4
 
                         CustomText {
-                            content: "WHEN YOU STEP AWAY"
+                            content: I18n.t("setting.lockscreen.content_when_you_step_away", "WHEN YOU STEP AWAY")
                             size: 11
                             weight: 500
                             customColor: Colors.outline
@@ -243,7 +243,7 @@ Item {
                     M3Button {
                         Layout.alignment: Qt.AlignTop
                         icon: "lock"
-                        label: "Lock now"
+                        label: I18n.t("setting.lockscreen.label_lock_now", "Lock now")
                         onClicked: {
                             GlobalStates.settingsOpen = false
                             GlobalStates.lockRequested()
@@ -313,7 +313,7 @@ Item {
                         visible: root.lastStage === null
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: timeline.trackY - 34
-                        content: "Switch on a step below to place it here"
+                        content: I18n.t("setting.lockscreen.content_switch_on_a_step_below_to_place_it_here", "Switch on a step below to place it here")
                         size: 12
                         customColor: Colors.outline
                     }
@@ -448,7 +448,7 @@ Item {
                         MaterialIconSymbol { content: "warning"; iconSize: 18; customColor: Colors.error }
                         CustomText {
                             Layout.fillWidth: true
-                            content: "A later step fires before an earlier one, so it will never run."
+                            content: I18n.t("setting.lockscreen.content_a_later_step_fires_before_an_earlier_one", "A later step fires before an earlier one, so it will never run.")
                             size: 12
                             customColor: Colors.error
                         }
@@ -514,7 +514,7 @@ Item {
                             CustomText {
                                 Layout.leftMargin: 8
                                 Layout.bottomMargin: 4
-                                content: "THE LOCK SCREEN"
+                                content: I18n.t("setting.lockscreen.content_the_lock_screen", "THE LOCK SCREEN")
                                 size: 11
                                 weight: 500
                                 customColor: Colors.outline
@@ -522,21 +522,21 @@ Item {
 
                             LockLine {
                                 icon: "style"
-                                title: "Style"
+                                title: I18n.t("setting.lockscreen.title_style", "Style")
                                 value: L.LockCatalog.entry(root.activeLayout).label
                                 onActivated: GlobalStates.lockSelectorOpen = true
                             }
 
                             LockLine {
                                 icon: "schedule"
-                                title: "Clock screen first"
+                                title: I18n.t("setting.lockscreen.title_clock_screen_first", "Clock screen first")
                                 value: root.clockFaces.find(f => f.value === root.clockScreen)?.label ?? ""
                                 target: "clock"
                             }
 
                             LockLine {
                                 icon: "checklist"
-                                title: "Shows"
+                                title: I18n.t("setting.lockscreen.title_shows", "Shows")
                                 value: root.toggles.filter(t => root.cfg[t.key] ?? true).map(t => t.label).join(", ") || "Just the clock"
                                 target: "elements"
                             }
@@ -545,7 +545,7 @@ Item {
                 }
             }
 
-            StageHeading { text: "Each step" }
+            StageHeading { text: I18n.t("setting.lockscreen.text_each_step", "Each step") }
 
             Repeater {
                 model: root.stages
@@ -557,8 +557,7 @@ Item {
                     icon: stepRow.modelData.icon
                     tonal: stepRow.key === "lock" && root.on("lock")
                     title: stepRow.modelData.title
-                    subtitle: !root.on(stepRow.key) ? stepRow.modelData.subtitle
-                        : "After " + root.minutes(stepRow.key) + " min"
+                    subtitle: !root.on(stepRow.key) ? stepRow.modelData.subtitle: I18n.t("setting.lockscreen.subtitle_after", "After ") + root.minutes(stepRow.key) + " min"
                             + (stepRow.key === "dim" ? " · down to " + (root.sleep.dimLevel ?? 10) + "% · any input restores it"
                             : stepRow.key === "suspend" ? " · locks first" : "")
                     target: stepRow.key
@@ -570,12 +569,12 @@ Item {
                 }
             }
 
-            StageHeading { text: "More" }
+            StageHeading { text: I18n.t("setting.lockscreen.text_more", "More") }
 
             StageNavRow {
                 icon: "build"
-                title: "Rewrite the idle config"
-                subtitle: "If the steps stop firing after a Hyprland update"
+                title: I18n.t("setting.lockscreen.title_rewrite_the_idle_config", "Rewrite the idle config")
+                subtitle: I18n.t("setting.lockscreen.subtitle_if_the_steps_stop_firing_after_a_hyprlan", "If the steps stop firing after a Hyprland update")
                 target: "advanced"
             }
         }
@@ -585,14 +584,14 @@ Item {
 
             StagePage {
                 stageId: "clock"
-                title: "Clock screen"
+                title: I18n.t("setting.lockscreen.title_clock_screen", "Clock screen")
 
                 StageNote {
-                    content: "A full-screen clock shows first. Any key, click or mouse movement brings up the lock screen; Esc on an empty password or 20 seconds idle goes back."
+                    content: I18n.t("setting.lockscreen.content_a_full_screen_clock_shows_first_any_key", "A full-screen clock shows first. Any key, click or mouse movement brings up the lock screen; Esc on an empty password or 20 seconds idle goes back.")
                 }
 
                 StageChoiceRow {
-                    title: "Clock"
+                    title: I18n.t("setting.lockscreen.title_clock", "Clock")
                     options: root.clockFaces
                     current: root.clockScreen
                     onPicked: v => root.patch({ clockScreen: v })
@@ -605,7 +604,7 @@ Item {
 
             StagePage {
                 stageId: "elements"
-                title: "On the lock screen"
+                title: I18n.t("setting.lockscreen.title_on_the_lock_screen", "On the lock screen")
 
                 Repeater {
                     model: root.toggles
@@ -625,7 +624,7 @@ Item {
                 }
 
                 StageChoiceRow {
-                    title: "Password field"
+                    title: I18n.t("setting.lockscreen.title_password_field", "Password field")
                     options: root.fieldStyles
                     current: root.cfg.field ?? "split"
                     onPicked: v => root.patch({ field: v })
@@ -653,8 +652,8 @@ Item {
                 StageSliderRow {
                     enabled: root.on(stagePage.modelData.key)
                     opacity: enabled ? 1 : 0.5
-                    title: "After"
-                    subtitle: "Minutes without any input"
+                    title: I18n.t("setting.lockscreen.title_after", "After")
+                    subtitle: I18n.t("setting.lockscreen.subtitle_minutes_without_any_input", "Minutes without any input")
                     from: 1
                     to: 120
                     step: 1
@@ -665,8 +664,8 @@ Item {
 
                 StageSliderRow {
                     visible: stagePage.modelData.key === "dim"
-                    title: "Dimmed brightness"
-                    subtitle: "Backlight while dimmed; avoid 0 on OLED screens"
+                    title: I18n.t("setting.lockscreen.title_dimmed_brightness", "Dimmed brightness")
+                    subtitle: I18n.t("setting.lockscreen.subtitle_backlight_while_dimmed_avoid_0_on_oled_s", "Backlight while dimmed; avoid 0 on OLED screens")
                     from: 5
                     to: 100
                     step: 5
@@ -682,16 +681,16 @@ Item {
 
             StagePage {
                 stageId: "advanced"
-                title: "Advanced"
+                title: I18n.t("setting.lockscreen.title_advanced", "Advanced")
 
                 StageNote {
-                    content: "Changes apply by themselves. Rewrite the config if the idle stages stopped working, for example after a Hyprland update."
+                    content: I18n.t("setting.lockscreen.content_changes_apply_by_themselves_rewrite_the", "Changes apply by themselves. Rewrite the config if the idle stages stopped working, for example after a Hyprland update.")
                 }
 
                 StageNavRow {
                     icon: "restart_alt"
-                    title: "Rewrite config now"
-                    subtitle: "Regenerates hypridle.conf and restarts it"
+                    title: I18n.t("setting.lockscreen.title_rewrite_config_now", "Rewrite config now")
+                    subtitle: I18n.t("setting.lockscreen.subtitle_regenerates_hypridle_conf_and_restarts_i", "Regenerates hypridle.conf and restarts it")
                     onClicked: ServiceIdle.apply()
                 }
             }

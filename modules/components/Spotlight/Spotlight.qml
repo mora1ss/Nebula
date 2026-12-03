@@ -36,7 +36,7 @@ Scope {
 
     GlobalShortcut {
         name: "spotlight"
-        description: "Dim everything except the focused window"
+        description: I18n.t("spotlight.spotlight.description_dim_everything_except_the_focused_window", "Dim everything except the focused window")
         onPressed: spot.toggle()
     }
 

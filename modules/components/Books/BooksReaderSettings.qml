@@ -13,9 +13,9 @@ Rectangle {
     required property Item host
     readonly property var cfg: ServiceBooks.cfg
     readonly property var pages: [
-        { value: "warm",  label: "Warm paper" },
-        { value: "sepia", label: "Sepia" },
-        { value: "eink",  label: "E-ink" }
+        { value: "warm",  label: I18n.t("books.books_reader_settings.label_warm_paper", "Warm paper") },
+        { value: "sepia", label: I18n.t("books.books_reader_settings.label_sepia", "Sepia") },
+        { value: "eink",  label: I18n.t("books.books_reader_settings.label_e_ink", "E-ink") }
     ]
     readonly property var fonts: [
         { value: "Literata", name: "Literata" },
@@ -58,7 +58,7 @@ Rectangle {
                 Layout.fillWidth: true
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Reading settings"
+                    content: I18n.t("books.books_reader_settings.content_reading_settings", "Reading settings")
                     size: 18
                     weight: 600
                 }
@@ -72,7 +72,7 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Label { content: "Layout" }
+                Label { content: I18n.t("books.books_reader_settings.content_layout", "Layout") }
                 M3ButtonGroup {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 38
@@ -80,7 +80,7 @@ Rectangle {
                     fillWidth: true
                     textSize: 13
                     iconSize: 16
-                    model: [{ value: "spread", label: "Two pages", icon: "menu_book" }, { value: "single", label: "One page", icon: "article" }]
+                    model: [{ value: "spread", label: I18n.t("books.books_reader_settings.label_two_pages", "Two pages"), icon: "menu_book" }, { value: "single", label: I18n.t("books.books_reader_settings.label_one_page", "One page"), icon: "article" }]
                     activeCheck: v => (panel.cfg.layout ?? "spread") === v
                     onSegmentClicked: v => ServiceBooks.setCfg({ layout: v })
                 }
@@ -89,7 +89,7 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Label { content: "Page colour" }
+                Label { content: I18n.t("books.books_reader_settings.content_page_colour", "Page colour") }
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 8
@@ -116,7 +116,7 @@ Rectangle {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: "Aa"
+                                    text: I18n.t("books.books_reader_settings.text_aa", "Aa")
                                     font.family: "Literata"
                                     font.pixelSize: 17
                                     color: sw.tone.ink
@@ -144,7 +144,7 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Label { content: "Dark pages" }
+                Label { content: I18n.t("books.books_reader_settings.content_dark_pages", "Dark pages") }
                 M3ButtonGroup {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 38
@@ -152,8 +152,8 @@ Rectangle {
                     fillWidth: true
                     textSize: 13
                     iconSize: 16
-                    model: [{ value: "off", label: "Off", icon: "light_mode" }, { value: "on", label: "On", icon: "dark_mode" },
-                            { value: "auto", label: "Match shell", icon: "contrast" }]
+                    model: [{ value: "off", label: I18n.t("books.books_reader_settings.label_off", "Off"), icon: "light_mode" }, { value: "on", label: I18n.t("books.books_reader_settings.label_on", "On"), icon: "dark_mode" },
+                            { value: "auto", label: I18n.t("books.books_reader_settings.label_match_shell", "Match shell"), icon: "contrast" }]
                     activeCheck: v => panel.host.darkPref === v
                     onSegmentClicked: v => ServiceBooks.setCfg(panel.cfg.page === "night" ? { dark: v, page: "warm" } : { dark: v })
                 }
@@ -162,11 +162,11 @@ Rectangle {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 4
-                Label { content: "Text" }
+                Label { content: I18n.t("books.books_reader_settings.content_text", "Text") }
 
                 Row2 {
                     MaterialIconSymbol { content: "font_download"; iconSize: 18; customColor: Colors.surfaceVariantText }
-                    CustomText { Layout.fillWidth: true; content: "Typeface"; size: 13 }
+                    CustomText { Layout.fillWidth: true; content: I18n.t("books.books_reader_settings.content_typeface", "Typeface"); size: 13 }
                     CustomListNew {
                         Layout.preferredWidth: 170
                         Layout.preferredHeight: 34
@@ -182,7 +182,7 @@ Rectangle {
 
                 Row2 {
                     MaterialIconSymbol { content: "format_size"; iconSize: 18; customColor: Colors.surfaceVariantText }
-                    CustomText { Layout.fillWidth: true; content: "Size"; size: 13 }
+                    CustomText { Layout.fillWidth: true; content: I18n.t("books.books_reader_settings.content_size", "Size"); size: 13 }
                     CustomSpinBox {
                         value: panel.cfg.size ?? 17
                         min: 13
@@ -194,12 +194,12 @@ Rectangle {
 
                 Row2 {
                     MaterialIconSymbol { content: "format_line_spacing"; iconSize: 18; customColor: Colors.surfaceVariantText }
-                    CustomText { Layout.fillWidth: true; content: "Line spacing"; size: 13 }
+                    CustomText { Layout.fillWidth: true; content: I18n.t("books.books_reader_settings.content_line_spacing", "Line spacing"); size: 13 }
                     M3ButtonGroup {
                         Layout.preferredHeight: 34
                         height: 34
                         textSize: 12
-                        model: [{ value: "tight", label: "Tight" }, { value: "normal", label: "Normal" }, { value: "loose", label: "Loose" }]
+                        model: [{ value: "tight", label: I18n.t("books.books_reader_settings.label_tight", "Tight") }, { value: "normal", label: I18n.t("books.books_reader_settings.label_normal", "Normal") }, { value: "loose", label: I18n.t("books.books_reader_settings.label_loose", "Loose") }]
                         activeCheck: v => (panel.cfg.spacing ?? "normal") === v
                         onSegmentClicked: v => ServiceBooks.setCfg({ spacing: v })
                     }
@@ -207,7 +207,7 @@ Rectangle {
 
                 Row2 {
                     MaterialIconSymbol { content: "format_align_justify"; iconSize: 18; customColor: Colors.surfaceVariantText }
-                    CustomText { Layout.fillWidth: true; content: "Justify text"; size: 13 }
+                    CustomText { Layout.fillWidth: true; content: I18n.t("books.books_reader_settings.content_justify_text", "Justify text"); size: 13 }
                     CustomToogle {
                         isToggleOn: panel.cfg.justify ?? true
                         onToggled: state => ServiceBooks.setCfg({ justify: state })
@@ -235,10 +235,10 @@ Rectangle {
                         ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 2
-                            CustomText { content: "Eye comfort filter"; size: 13; weight: 600 }
+                            CustomText { content: I18n.t("books.books_reader_settings.content_eye_comfort_filter", "Eye comfort filter"); size: 13; weight: 600 }
                             CustomText {
                                 Layout.fillWidth: true
-                                content: "Tints the whole screen while a book is open"
+                                content: I18n.t("books.books_reader_settings.content_tints_the_whole_screen_while_a_book_is_o", "Tints the whole screen while a book is open")
                                 wrapMode: Text.WordWrap
                                 size: 11
                                 customColor: Colors.surfaceVariantText
@@ -268,7 +268,7 @@ Rectangle {
                         Layout.fillWidth: true
                         visible: Features.reading && ServiceReading.filter === "warm"
                         spacing: 10
-                        CustomText { content: "Warmth"; size: 12; customColor: Colors.surfaceVariantText }
+                        CustomText { content: I18n.t("books.books_reader_settings.content_warmth", "Warmth"); size: 12; customColor: Colors.surfaceVariantText }
                         M3Slider {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 28
@@ -290,7 +290,7 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.topMargin: 6
                 wrapMode: Text.WordWrap
-                content: "← → or click a page to turn · T contents · Esc back to the library"
+                content: I18n.t("books.books_reader_settings.content_or_click_a_page_to_turn_t_contents_esc_b", "← → or click a page to turn · T contents · Esc back to the library")
                 size: 11
                 customColor: Colors.outline
             }

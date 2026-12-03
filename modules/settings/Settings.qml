@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick
 import Quickshell.Io
 import qs.modules.utils
+import qs.modules.settings
 
 Singleton{
     id: settings
@@ -52,113 +53,113 @@ Singleton{
     ]
     property var themeModes:[
         {
-            name: "Dark",
+            name: I18n.t("settings_core.settings.theme_modes.dark","Dark"),
             icon: "bedtime"
         },
         {
-            name: "Light",
+            name: I18n.t("settings_core.settings.theme_modes.light","Light"),
             icon: "sunny"
         }
     ]
 
     property var pages:[
         {
-            name: "Theme",
+            name: I18n.t("settings_core.settings.pages.theme","Theme"),
             icon: "palette",
         },
         {
-            name: "Sound",
+            name: I18n.t("settings_core.settings.pages.sound","Sound"),
             icon: "volume_up"
         },
         {
-            name: "Notifications",
+            name: I18n.t("settings_core.settings.pages.notifications","Notifications"),
             icon: "notifications"
         },
         {
-            name: "Widgets",
+            name: I18n.t("settings_core.settings.pages.widgets","Widgets"),
             icon: "widgets"
         },
         {
-            name: "Networking",
+            name: I18n.t("settings_core.settings.pages.networking","Networking"),
             icon: "android_wifi_4_bar"
         },
         {
-            name: "Bluetooth",
+            name: I18n.t("settings_core.settings.pages.bluetooth","Bluetooth"),
             icon: "bluetooth"
         },
         {
-            name: "Weather",
+            name: I18n.t("settings_core.settings.pages.weather","Weather"),
             icon: "partly_cloudy_day"
         },
         {
-            name: "Media",
+            name: I18n.t("settings_core.settings.pages.media","Media"),
             icon: "perm_media"
         },
         {
-            name: "About",
+            name: I18n.t("settings_core.settings.pages.about","About"),
             icon: 'info'
         },
         {
-            name: "Appearance",
+            name: I18n.t("settings_core.settings.pages.appearance","Appearance"),
             icon: "style"
         },
         {
-            name: "Sleep",
+            name: I18n.t("settings_core.settings.pages.sleep","Sleep"),
             icon: "bedtime"
         },
         {
-            name: "Storage",
+            name: I18n.t("settings_core.settings.pages.storage","Storage"),
             icon: "hard_drive"
         },
         {
-            name: "Lock Screen",
+            name: I18n.t("settings_core.settings.pages.lock_screen","Lock Screen"),
             icon: "lock"
         },
         {
-            name: "Sticky Notes",
+            name: I18n.t("settings_core.settings.pages.sticky_notes","Sticky Notes"),
             icon: "sticky_note_2"
         },
         {
-            name: "Layouts",
+            name: I18n.t("settings_core.settings.pages.layouts","Layouts"),
             icon: "dashboard_customize"
         },
         {
-            name: "Displays",
+            name: I18n.t("settings_core.settings.pages.displays","Displays"),
             icon: "monitor"
         },
         {
-            name: "Windows",
+            name: I18n.t("settings_core.settings.pages.windows","Windows"),
             icon: "select_window"
         },
         {
-            name: "Input",
+            name: I18n.t("settings_core.settings.pages.input","Input"),
             icon: "mouse"
         },
         {
-            name: "Keybinds",
+            name: I18n.t("settings_core.settings.pages.keybinds","Keybinds"),
             icon: "keyboard"
         },
         {
-            name: "Profile",
+            name: I18n.t("settings_core.settings.pages.profile","Profile"),
             icon: "account_circle"
         },
         {
-            name: "Features",
+            name: I18n.t("settings_core.settings.pages.features","Features"),
             icon: "toggle_on"
         }
     ]
 
     property var displayModes:[
         {
-            name: "Extended",
+            name: I18n.t("settings_core.settings.display_modes.extended","Extended"),
             icon: "pan_zoom"
         },
         {
-            name: "Mirror",
+            name: I18n.t("settings_core.settings.display_modes.mirror","Mirror"),
             icon: "tv_displays"
         },
         {
-            name: "Single",
+            name: I18n.t("settings_core.settings.display_modes.single","Single"),
             icon: "monitor"
         }
     ]
@@ -200,9 +201,9 @@ Singleton{
     ]
 
     property var wallpaperFills: [
-        { value: "crop", label: "Crop", icon: "crop" },
-        { value: "fill", label: "Fill", icon: "open_in_full" },
-        { value: "full", label: "Full", icon: "fit_screen" }
+        { value: "crop", label: I18n.t("settings_core.settings.label_crop", "Crop"), icon: "crop" },
+        { value: "fill", label: I18n.t("settings_core.settings.label_fill", "Fill"), icon: "open_in_full" },
+        { value: "full", label: I18n.t("settings_core.settings.label_full", "Full"), icon: "fit_screen" }
     ]
 
     function wallpaperFillOrDefault(f) {

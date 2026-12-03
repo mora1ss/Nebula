@@ -259,16 +259,16 @@ Item {
         const w = root.wh
         const out = []
         if (ServiceWallpaper.fitsScreen(w)) {
-            out.push({ key: "fit", label: "Fits my screen", dot: "" })
+            out.push({ key: "fit", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_fits_my_screen", "Fits my screen"), dot: "" })
         } else {
-            if ((w.atleast ?? "") !== "") out.push({ key: "atleast", label: "At least " + w.atleast.replace("x", "×"), dot: "" })
+            if ((w.atleast ?? "") !== "") out.push({ key: "atleast", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_at_least", "At least ") + w.atleast.replace("x", "×"), dot: "" })
             if ((w.ratios ?? "") !== "") out.push({ key: "ratios", label: w.ratios.replace("x", ":"), dot: "" })
         }
         if (ServiceWallpaper.onlineColor !== "")
             out.push({ key: "colour", label: "#" + ServiceWallpaper.onlineColor, dot: "#" + ServiceWallpaper.onlineColor })
-        if (w.categories !== "111") out.push({ key: "cats", label: "Only " + root.catsText(w.categories), dot: "" })
+        if (w.categories !== "111") out.push({ key: "cats", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_only", "Only ") + root.catsText(w.categories), dot: "" })
         if (w.sorting === "toplist" && ["1d", "3d", "1w"].indexOf(w.topRange) >= 0)
-            out.push({ key: "range", label: "Top of the past " + root.rangeNames[w.topRange], dot: "" })
+            out.push({ key: "range", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_top_of_the_past", "Top of the past ") + root.rangeNames[w.topRange], dot: "" })
         return out
     }
 
@@ -560,7 +560,7 @@ Item {
             CustomText {
                 Layout.leftMargin: 14
                 Layout.bottomMargin: 6
-                content: "Browse"
+                content: I18n.t("wallpaper_selector.wallpaper_gallery.content_browse", "Browse")
                 size: 12
                 weight: 600
                 customColor: pal.subtext
@@ -568,9 +568,9 @@ Item {
 
             Repeater {
                 model: [
-                    { key: "all", icon: "photo_library", label: "All" },
-                    { key: "favorites", icon: "favorite", label: "Favourites" },
-                    { key: "online", icon: "public", label: "Online" }
+                    { key: "all", icon: "photo_library", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_all", "All") },
+                    { key: "favorites", icon: "favorite", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_favourites", "Favourites") },
+                    { key: "online", icon: "public", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_online", "Online") }
                 ]
                 Rectangle {
                     id: railItem
@@ -623,7 +623,7 @@ Item {
                 Layout.leftMargin: 14
                 Layout.topMargin: 14
                 Layout.bottomMargin: 4
-                content: "Recent searches"
+                content: I18n.t("wallpaper_selector.wallpaper_gallery.content_recent_searches", "Recent searches")
                 size: 12
                 weight: 600
                 customColor: pal.subtext
@@ -689,7 +689,7 @@ Item {
 
             CustomText {
                 Layout.leftMargin: 14
-                content: "Folder"
+                content: I18n.t("wallpaper_selector.wallpaper_gallery.content_folder", "Folder")
                 size: 12
                 weight: 600
                 customColor: pal.subtext
@@ -824,7 +824,7 @@ Item {
                 M3ButtonGroup {
                     visible: !root.online
                     Layout.preferredHeight: 40
-                    model: [{ value: "name", label: "Name", icon: "sort_by_alpha" }, { value: "newest", label: "Newest", icon: "schedule" }]
+                    model: [{ value: "name", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_name", "Name"), icon: "sort_by_alpha" }, { value: "newest", label: I18n.t("wallpaper_selector.wallpaper_gallery.label_newest", "Newest"), icon: "schedule" }]
                     activeCheck: v => ServiceWallpaper.localSortBy === v
                     onSegmentClicked: v => ServiceWallpaper.localSortBy = v
                     activeColor: pal.primary
@@ -861,7 +861,7 @@ Item {
                 FChip {
                     tone: pal
                     icon: "aspect_ratio"
-                    label: "Fits my screen"
+                    label: I18n.t("wallpaper_selector.wallpaper_gallery.label_fits_my_screen_2", "Fits my screen")
                     lit: ServiceWallpaper.fitsScreen(root.wh)
                     onClicked: root.toggleFit()
                 }
@@ -1025,7 +1025,7 @@ Item {
                                     anchors.left: parent.left
                                     anchors.bottom: parent.bottom
                                     anchors.margins: 8
-                                    label: "In use"
+                                    label: I18n.t("wallpaper_selector.wallpaper_gallery.label_in_use", "In use")
                                 }
 
                                 MaterialIconSymbol {
@@ -1360,7 +1360,7 @@ Item {
                     }
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: "Looking on Wallhaven…"
+                        content: I18n.t("wallpaper_selector.wallpaper_gallery.content_looking_on_wallhaven", "Looking on Wallhaven…")
                         size: 13
                         customColor: pal.subtext
                     }
@@ -1402,7 +1402,7 @@ Item {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         visible: root.narrowing.length > 0
-                        content: "These filters are narrowing it down. Remove one to search again:"
+                        content: I18n.t("wallpaper_selector.wallpaper_gallery.content_these_filters_are_narrowing_it_down_remo", "These filters are narrowing it down. Remove one to search again:")
                         size: 13
                         wrapMode: Text.WordWrap
                         customColor: pal.subtext
@@ -1467,7 +1467,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: 6
                             MaterialIconSymbol { content: "filter_alt_off"; iconSize: 18; customColor: pal.primaryText }
-                            CustomText { content: "Search with no filters"; size: 13; weight: 600; customColor: pal.primaryText }
+                            CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_search_with_no_filters", "Search with no filters"); size: 13; weight: 600; customColor: pal.primaryText }
                         }
                         CustomMouseArea {
                             id: clearArea
@@ -1561,7 +1561,7 @@ Item {
                                 anchors.centerIn: parent
                                 spacing: 6
                                 MaterialIconSymbol { content: "shield"; iconSize: 18; customColor: pal.text }
-                                CustomText { content: "SFW only"; size: 13; weight: 600; customColor: pal.text }
+                                CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_sfw_only", "SFW only"); size: 13; weight: 600; customColor: pal.text }
                             }
                             CustomMouseArea {
                                 id: errBArea
@@ -1599,7 +1599,7 @@ Item {
                             }
                         }
                         CustomText {
-                            content: "Loading page " + ServiceWallpaper.requestPage + " of " + ServiceWallpaper.onlineLastPage
+                            content: I18n.t("wallpaper_selector.wallpaper_gallery.content_loading_page", "Loading page ") + ServiceWallpaper.requestPage + " of " + ServiceWallpaper.onlineLastPage
                             size: 12
                             weight: 500
                             customColor: pal.text
@@ -1702,7 +1702,7 @@ Item {
                             CustomText {
                                 id: retryLbl
                                 anchors.centerIn: parent
-                                content: "Retry now"
+                                content: I18n.t("wallpaper_selector.wallpaper_gallery.content_retry_now", "Retry now")
                                 size: 13
                                 weight: 600
                                 customColor: pal.primary
@@ -2033,7 +2033,7 @@ Item {
 
                 RowLayout {
                     Layout.fillWidth: true
-                    CustomText { content: "Up next"; size: 12; weight: 600; customColor: pal.subtext }
+                    CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_up_next", "Up next"); size: 12; weight: 600; customColor: pal.subtext }
                     Item { Layout.fillWidth: true }
                     CustomText { content: root.queueLen + " waiting"; size: 12; customColor: pal.subtext }
                 }
@@ -2072,7 +2072,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 2
-                                CustomText { content: "wallhaven-" + qrow.modelData.id; size: 13; weight: 600; customColor: pal.text }
+                                CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_wallhaven", "wallhaven-") + qrow.modelData.id; size: 13; weight: 600; customColor: pal.text }
                                 CustomText {
                                     content: ServiceWallpaper.formatBytes(qrow.modelData.fileSize || 0)
                                         + (qrow.applies ? " · applies when done" : " · saves to your folder")
@@ -2124,7 +2124,7 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "Transition"
+                            content: I18n.t("wallpaper_selector.wallpaper_gallery.content_transition", "Transition")
                             size: 13
                             weight: 500
                             customColor: pal.text
@@ -2162,7 +2162,7 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "Workspace glide"
+                            content: I18n.t("wallpaper_selector.wallpaper_gallery.content_workspace_glide", "Workspace glide")
                             size: 13
                             weight: 500
                             customColor: pal.text
@@ -2335,7 +2335,7 @@ Item {
 
                     SRow {
                         tone: pal
-                        label: "Sort"
+                        label: I18n.t("wallpaper_selector.wallpaper_gallery.label_sort", "Sort")
                         Repeater {
                             model: [["date_added", "Latest"], ["toplist", "Top"], ["views", "Views"], ["favorites", "Favs"], ["random", "Random"], ["relevance", "Relevant"]]
                             FChip {
@@ -2352,7 +2352,7 @@ Item {
 
                     SRow {
                         tone: pal
-                        label: "Top of the"
+                        label: I18n.t("wallpaper_selector.wallpaper_gallery.label_top_of_the", "Top of the")
                         visible: sheet.d.sorting === "toplist"
                         Repeater {
                             model: ["1d", "3d", "1w", "1M", "3M", "6M", "1y"]
@@ -2370,7 +2370,7 @@ Item {
 
                     SRow {
                         tone: pal
-                        label: "Categories"
+                        label: I18n.t("wallpaper_selector.wallpaper_gallery.label_categories", "Categories")
                         Repeater {
                             model: ["General", "Anime", "People"]
                             FChip {
@@ -2389,7 +2389,7 @@ Item {
 
                     SRow {
                         tone: pal
-                        label: "Content"
+                        label: I18n.t("wallpaper_selector.wallpaper_gallery.label_content", "Content")
                         Repeater {
                             model: ["SFW", "Sketchy", "NSFW"]
                             FChip {
@@ -2429,7 +2429,7 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 1
-                                    CustomText { content: "Fits my screen"; size: 14; weight: 600; customColor: pal.text }
+                                    CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_fits_my_screen", "Fits my screen"); size: 14; weight: 600; customColor: pal.text }
                                     CustomText {
                                         Layout.fillWidth: true
                                         content: ServiceWallpaper.fitAtleast.replace("x", "×") + " or larger, "
@@ -2450,7 +2450,7 @@ Item {
 
                             SRow {
                                 tone: pal
-                                label: "At least"
+                                label: I18n.t("wallpaper_selector.wallpaper_gallery.label_at_least_2", "At least")
                                 Repeater {
                                     model: sheet.atleastOpts
                                     FChip {
@@ -2467,7 +2467,7 @@ Item {
 
                             SRow {
                                 tone: pal
-                                label: "Ratio"
+                                label: I18n.t("wallpaper_selector.wallpaper_gallery.label_ratio", "Ratio")
                                 Repeater {
                                     model: sheet.ratioOpts
                                     FChip {
@@ -2486,7 +2486,7 @@ Item {
 
                     SRow {
                         tone: pal
-                        label: "Order"
+                        label: I18n.t("wallpaper_selector.wallpaper_gallery.label_order", "Order")
                         visible: sheet.d.sorting !== "random" && sheet.d.sorting !== "relevance"
                         FChip {
                             tone: pal
@@ -2526,7 +2526,7 @@ Item {
                                 anchors.centerIn: parent
                                 spacing: 6
                                 MaterialIconSymbol { content: "restart_alt"; iconSize: 18; customColor: pal.primary }
-                                CustomText { content: "Reset"; size: 13; weight: 600; customColor: pal.primary }
+                                CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_reset", "Reset"); size: 13; weight: 600; customColor: pal.primary }
                             }
                             CustomMouseArea {
                                 id: resetArea
@@ -2538,7 +2538,7 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "The count updates as you change filters"
+                            content: I18n.t("wallpaper_selector.wallpaper_gallery.content_the_count_updates_as_you_change_filters", "The count updates as you change filters")
                             size: 12
                             elide: Text.ElideRight
                             customColor: pal.subtext
@@ -2606,10 +2606,10 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        CustomText { content: "Colour"; size: 12; weight: 600; customColor: pal.subtext }
+                        CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_colour", "Colour"); size: 12; weight: 600; customColor: pal.subtext }
                         Item { Layout.fillWidth: true }
                         CustomText {
-                            content: "Any colour"
+                            content: I18n.t("wallpaper_selector.wallpaper_gallery.content_any_colour", "Any colour")
                             size: 12
                             weight: 600
                             customColor: pal.primary
@@ -2639,8 +2639,8 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 1
-                                CustomText { content: "Match my theme"; size: 13; weight: 600; customColor: pal.text }
-                                CustomText { content: "Closest Wallhaven colour to your primary"; size: 11; customColor: pal.subtext }
+                                CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_match_my_theme", "Match my theme"); size: 13; weight: 600; customColor: pal.text }
+                                CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_closest_wallhaven_colour_to_your_primary", "Closest Wallhaven colour to your primary"); size: 11; customColor: pal.subtext }
                             }
                         }
                         CustomMouseArea {
@@ -2695,7 +2695,7 @@ Item {
 
                     CustomText {
                         Layout.fillWidth: true
-                        content: "Wallhaven searches by its own 29 colours. Matching uses hue, so a pale primary still finds a colour."
+                        content: I18n.t("wallpaper_selector.wallpaper_gallery.content_wallhaven_searches_by_its_own_29_colours", "Wallhaven searches by its own 29 colours. Matching uses hue, so a pale primary still finds a colour.")
                         size: 11
                         wrapMode: Text.WordWrap
                         customColor: pal.subtext

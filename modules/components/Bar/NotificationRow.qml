@@ -26,11 +26,11 @@ Item {
     readonly property var acts: {
         const out = []
         if (row.defaultAction)
-            out.push({ label: "Open", act: row.defaultAction })
+            out.push({ label: I18n.t("bar.notification_row.label_open", "Open"), act: row.defaultAction })
         for (const a of (row.notifData?.actions ?? []))
             out.push({ label: a.text ?? "", act: a })
-        out.push({ label: "Copy", icon: "content_copy", kind: "copy" })
-        out.push({ label: "Dismiss", icon: "close", kind: "dismiss" })
+        out.push({ label: I18n.t("bar.notification_row.label_copy", "Copy"), icon: "content_copy", kind: "copy" })
+        out.push({ label: I18n.t("bar.notification_row.label_dismiss", "Dismiss"), icon: "close", kind: "dismiss" })
         return out
     }
     readonly property bool hasActions: row.acts.length > 2

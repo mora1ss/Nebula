@@ -147,7 +147,7 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "ADD HERE · COL " + (root.col + 1) + ", ROW " + (Math.floor(root.halfRow / 2) + 1)
+                            content: I18n.t("widgets.widget_quick_add.content_add_here_col", "ADD HERE · COL ") + (root.col + 1) + ", ROW " + (Math.floor(root.halfRow / 2) + 1)
                             size: 10
                             weight: 700
                             customColor: Colors.primary
@@ -212,7 +212,7 @@ Item {
                                 CustomText {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: quickInput.text === ""
-                                    content: "Type to filter"
+                                    content: I18n.t("widgets.widget_quick_add.content_type_to_filter", "Type to filter")
                                     size: 12
                                     customColor: Colors.outline
                                 }
@@ -303,7 +303,7 @@ Item {
 
                             CustomText {
                                 anchors.centerIn: parent
-                                content: "Nothing left to add here"
+                                content: I18n.t("widgets.widget_quick_add.content_nothing_left_to_add_here", "Nothing left to add here")
                                 size: 12
                                 customColor: Colors.outline
                             }
@@ -318,13 +318,13 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: "Esc closes"
+                            content: I18n.t("widgets.widget_quick_add.content_esc_closes", "Esc closes")
                             size: 11
                             customColor: Colors.outline
                         }
 
                         CustomText {
-                            content: "⏎ takes the first"
+                            content: I18n.t("widgets.widget_quick_add.content_takes_the_first", "⏎ takes the first")
                             size: 11
                             weight: 700
                             customColor: Colors.primary

@@ -14,8 +14,8 @@ ColumnLayout {
     spacing: 3
 
     Repeater {
-        model: [{ key: "clockUse24", label: "24-hour time", def: false },
-                { key: "clockShowDate", label: "Show date", def: true }].concat(root.rows)
+        model: [{ key: "clockUse24", label: I18n.t("widgets.clock_options.label_24_hour_time", "24-hour time"), def: false },
+                { key: "clockShowDate", label: I18n.t("widgets.clock_options.label_show_date", "Show date"), def: true }].concat(root.rows)
 
         delegate: CustomCard {
             id: row

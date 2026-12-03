@@ -13,13 +13,13 @@ ColumnLayout {
     readonly property string scheme: SettingsConfig.theme.matugenScheme ?? "scheme-content"
     readonly property string mode: SettingsConfig.theme.matugenTheme ?? "dark"
     readonly property var base: [
-        { value: "scheme-neutral", title: "Calm",     detail: "Mostly greys, colour only where it matters" },
-        { value: "scheme-content", title: "Balanced", detail: "Matches the wallpaper without shouting" },
-        { value: "scheme-vibrant", title: "Vivid",    detail: "Bold and saturated, very obviously yours" }
+        { value: "scheme-neutral", title: I18n.t("welcome.question_colour.title_calm", "Calm"),     detail: "Mostly greys, colour only where it matters" },
+        { value: "scheme-content", title: I18n.t("welcome.question_colour.title_balanced", "Balanced"), detail: "Matches the wallpaper without shouting" },
+        { value: "scheme-vibrant", title: I18n.t("welcome.question_colour.title_vivid", "Vivid"),    detail: "Bold and saturated, very obviously yours" }
     ]
     readonly property bool custom: page.base.every(o => o.value !== page.scheme)
     readonly property var options: page.custom
-        ? page.base.concat([{ value: page.scheme, title: "Keep " + page.pretty(page.scheme), detail: "The scheme you picked in Settings" }])
+        ? page.base.concat([{ value: page.scheme, title: I18n.t("welcome.question_colour.title_keep", "Keep ") + page.pretty(page.scheme), detail: "The scheme you picked in Settings" }])
         : page.base
     readonly property var swatchKeys: ["primary", "primaryContainer", "secondary", "tertiary", "tertiaryContainer"]
     readonly property int keyFrom: 1

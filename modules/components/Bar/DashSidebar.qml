@@ -125,7 +125,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 6
                         MaterialIconSymbol { content: "monitoring"; iconSize: 16; customColor: Colors.primary }
-                        CustomText { Layout.fillWidth: true; content: "System"; size: 12; weight: 800; customColor: Colors.surfaceVariantText }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.dash_sidebar.content_system", "System"); size: 12; weight: 800; customColor: Colors.surfaceVariantText }
                         MaterialIconSymbol { content: "device_thermostat"; iconSize: 15; customColor: Colors.surfaceVariantText }
                         CustomText {
                             content: Math.round(ServiceSystemInfo.cpuTemp) + "°C"
@@ -141,10 +141,10 @@ Item {
                         Layout.fillWidth: true
                         spacing: 0
 
-                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "cookie12"; icon: "memory"; label: "CPU"; value: ServiceSystemInfo.cpuUsage }
-                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "cookie9"; icon: "memory_alt"; label: "RAM"; value: ServiceSystemInfo.memUsage }
-                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "cookie6"; icon: "developer_board"; label: "GPU"; value: ServiceSystemInfo.gpuUsage }
-                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "squircle"; icon: "hard_drive"; label: "Disk"; value: ServiceSystemInfo.diskUsage }
+                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "cookie12"; icon: "memory"; label: I18n.t("bar.dash_sidebar.label_cpu", "CPU"); value: ServiceSystemInfo.cpuUsage }
+                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "cookie9"; icon: "memory_alt"; label: I18n.t("bar.dash_sidebar.label_ram", "RAM"); value: ServiceSystemInfo.memUsage }
+                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "cookie6"; icon: "developer_board"; label: I18n.t("bar.dash_sidebar.label_gpu", "GPU"); value: ServiceSystemInfo.gpuUsage }
+                        DashShapeStat { Layout.fillWidth: true; Layout.preferredWidth: 1; shape: "squircle"; icon: "hard_drive"; label: I18n.t("bar.dash_sidebar.label_disk", "Disk"); value: ServiceSystemInfo.diskUsage }
                     }
                 }
             }
@@ -155,12 +155,12 @@ Item {
                 Layout.leftMargin: 4
                 Layout.topMargin: 2
                 spacing: 6
-                CustomText { content: "Notifications"; size: 15; weight: 800 }
+                CustomText { content: I18n.t("bar.dash_sidebar.content_notifications", "Notifications"); size: 15; weight: 800 }
                 CustomText { content: String(ServiceNotification.notificationsNumber); size: 12; weight: 700; customColor: Colors.outline }
                 Item { Layout.fillWidth: true }
                 CustomText {
                     visible: ServiceNotification.notificationsNumber > 0
-                    content: "Clear all"
+                    content: I18n.t("bar.dash_sidebar.content_clear_all", "Clear all")
                     size: 12
                     weight: 800
                     customColor: Colors.primary
@@ -205,8 +205,8 @@ Item {
                             customColor: Colors.primary
                         }
                     }
-                    CustomText { Layout.alignment: Qt.AlignHCenter; content: "You're all caught up"; size: 13; weight: 800 }
-                    CustomText { Layout.alignment: Qt.AlignHCenter; content: "New notifications will show up here"; size: 12; weight: 500; customColor: Colors.surfaceVariantText }
+                    CustomText { Layout.alignment: Qt.AlignHCenter; content: I18n.t("bar.dash_sidebar.content_youre_all_caught_up", "You're all caught up"); size: 13; weight: 800 }
+                    CustomText { Layout.alignment: Qt.AlignHCenter; content: I18n.t("bar.dash_sidebar.content_new_notifications_will_show_up_here", "New notifications will show up here"); size: 12; weight: 500; customColor: Colors.surfaceVariantText }
                 }
             }
         }

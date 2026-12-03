@@ -21,9 +21,9 @@ Item {
     readonly property bool focusing: ServiceFocus.phase === "focus" || ServiceFocus.phase === "break"
     readonly property string mode: root.focusing ? "focus" : ServiceNotification.dnd ? "quiet" : "available"
     readonly property var modes: [
-        { value: "available", label: "Available", icon: "check_circle", hint: "Everything works as usual", tone: Colors.primary },
-        { value: "focus", label: "Focus", icon: "timer", hint: "Starts a focus session", tone: Colors.tertiary },
-        { value: "quiet", label: "Quiet", icon: "do_not_disturb_on", hint: "Turns on Do not disturb", tone: Colors.error }
+        { value: "available", label: I18n.t("setting.profile_settings.label_available", "Available"), icon: "check_circle", hint: I18n.t("setting.profile_settings.hint_everything_works_as_usual", "Everything works as usual"), tone: Colors.primary },
+        { value: "focus", label: I18n.t("setting.profile_settings.label_focus", "Focus"), icon: "timer", hint: I18n.t("setting.profile_settings.hint_starts_a_focus_session", "Starts a focus session"), tone: Colors.tertiary },
+        { value: "quiet", label: I18n.t("setting.profile_settings.label_quiet", "Quiet"), icon: "do_not_disturb_on", hint: I18n.t("setting.profile_settings.hint_turns_on_do_not_disturb", "Turns on Do not disturb"), tone: Colors.error }
     ]
     readonly property var currentMode: root.modes.find(m => m.value === root.mode) ?? root.modes[0]
     readonly property var logoIds: {
@@ -164,7 +164,7 @@ Item {
                         spacing: 6
 
                         CustomText {
-                            content: "Lock screen greeting"
+                            content: I18n.t("setting.profile_settings.content_lock_screen_greeting", "Lock screen greeting")
                             size: 12
                             weight: 500
                             font.letterSpacing: 1.2
@@ -187,14 +187,14 @@ Item {
 
                             M3Button {
                                 icon: "photo_camera"
-                                label: "Change photo"
+                                label: I18n.t("setting.profile_settings.label_change_photo", "Change photo")
                                 onClicked: root.pickPhoto()
                             }
 
                             M3Button {
                                 variant: "tonal"
                                 icon: "edit"
-                                label: "Edit name"
+                                label: I18n.t("setting.profile_settings.label_edit_name", "Edit name")
                                 onClicked: stages.push("name")
                             }
                         }
@@ -206,23 +206,31 @@ Item {
 
             StageNavRow {
                 icon: "badge"
-                title: "Display name"
-                subtitle: "Shown in the shell and on the lock screen"
+                title: I18n.t("setting.profile_settings.title_display_name", "Display name")
+                subtitle: I18n.t("setting.profile_settings.subtitle_shown_in_the_shell_and_on_the_lock_scree", "Shown in the shell and on the lock screen")
                 value: root.shownName
                 target: "name"
             }
 
             StageNavRow {
                 icon: "waving_hand"
-                title: "Greeting"
-                subtitle: "How the lock and login screens say hello"
+                title: I18n.t("setting.profile_settings.title_greeting", "Greeting")
+                subtitle: I18n.t("setting.profile_settings.subtitle_how_the_lock_and_login_screens_say_hello", "How the lock and login screens say hello")
                 value: ({ time: "Time of day", hello: "Hello", custom: "Custom" })[root.greetingStyle] ?? ""
                 target: "greeting"
             }
 
             StageNavRow {
+                icon: "language"
+                title: I18n.t("settings.language.title", "Language")
+                subtitle: I18n.t("settings.language.subtitle", "Choose the language used in the shell")
+                value: I18n.languageName(SettingsConfig.general.language)
+                target: "language"
+            }
+
+            StageNavRow {
                 icon: root.currentMode.icon
-                title: "Status"
+                title: I18n.t("setting.profile_settings.title_status", "Status")
                 subtitle: root.currentMode.hint
                 value: root.currentMode.label
                 target: "status"
@@ -230,8 +238,8 @@ Item {
 
             StageNavRow {
                 icon: "image"
-                title: "Where your photo shows"
-                subtitle: "Lock screen, login screen, bar logo, widgets"
+                title: I18n.t("setting.profile_settings.title_where_your_photo_shows", "Where your photo shows")
+                subtitle: I18n.t("setting.profile_settings.subtitle_lock_screen_login_screen_bar_logo_widget", "Lock screen, login screen, bar logo, widgets")
                 value: root.photoPlaces + " of 4"
                 target: "photo"
             }
@@ -242,12 +250,12 @@ Item {
 
             StagePage {
                 stageId: "name"
-                title: "Display name"
+                title: I18n.t("setting.profile_settings.title_display_name_2", "Display name")
 
                 StageFieldRow {
                     icon: "badge"
-                    title: "Display name"
-                    subtitle: "Empty uses your login name, " + root.loginName
+                    title: I18n.t("setting.profile_settings.title_display_name_3", "Display name")
+                    subtitle: I18n.t("setting.profile_settings.subtitle_empty_uses_your_login_name", "Empty uses your login name, ") + root.loginName
                     fieldIcon: "person"
                     allowEmpty: true
                     text: SettingsConfig.general.displayName ?? ""
@@ -262,22 +270,50 @@ Item {
 
             StagePage {
                 stageId: "greeting"
-                title: "Greeting"
+                title: I18n.t("setting.profile_settings.title_greeting_2", "Greeting")
 
                 StageChoiceRow {
-                    title: "Say"
-                    options: [{ value: "time", label: "Time of day", icon: "schedule" }, { value: "hello", label: "Hello", icon: "waving_hand" }, { value: "custom", label: "Custom", icon: "edit" }]
+                    title: I18n.t("setting.profile_settings.title_say", "Say")
+                    options: [{ value: "time", label: I18n.t("setting.profile_settings.label_time_of_day", "Time of day"), icon: "schedule" }, { value: "hello", label: I18n.t("setting.profile_settings.label_hello", "Hello"), icon: "waving_hand" }, { value: "custom", label: I18n.t("setting.profile_settings.label_custom", "Custom"), icon: "edit" }]
                     current: root.greetingStyle
                     onPicked: v => root.setGeneral({ greetingStyle: v })
                 }
 
                 StageFieldRow {
                     visible: root.greetingStyle === "custom"
-                    title: "Your greeting"
-                    subtitle: "Followed by your name"
+                    title: I18n.t("setting.profile_settings.title_your_greeting", "Your greeting")
+                    subtitle: I18n.t("setting.profile_settings.subtitle_followed_by_your_name", "Followed by your name")
                     text: SettingsConfig.general.greetingText ?? ""
-                    placeholder: "Welcome back"
+                    placeholder: I18n.t("setting.profile_settings.placeholder_welcome_back", "Welcome back")
                     onSubmitted: t => root.setGeneral({ greetingText: t })
+                }
+            }
+        }
+
+        StageLazy {
+            stageId: "language"
+
+            StagePage {
+                stageId: "language"
+                title: I18n.t("settings.language.title", "Language")
+
+                Repeater {
+                    model: I18n.languageCodes
+
+                    StageRow {
+                        required property string modelData
+                        readonly property string code: modelData
+                        readonly property bool current: I18n.resolvedLanguage(SettingsConfig.general.language) === code
+                        icon: "language"
+                        title: I18n.languageName(code)
+                        subtitle: code === "en" ? I18n.t("settings.language.english", "English")
+                                 : code === "pt" ? I18n.t("settings.language.portuguese", "Português")
+                                 : code
+                        tonal: current
+                        clickable: !current
+                        value: current ? "✓" : ""
+                        onClicked: root.setGeneral({ language: code })
+                    }
                 }
             }
         }
@@ -287,7 +323,7 @@ Item {
 
             StagePage {
                 stageId: "status"
-                title: "Status"
+                title: I18n.t("setting.profile_settings.title_status_2", "Status")
 
                 Repeater {
                     model: root.modes
@@ -312,34 +348,34 @@ Item {
 
             StagePage {
                 stageId: "photo"
-                title: "Photo"
+                title: I18n.t("setting.profile_settings.title_photo", "Photo")
 
                 StageRow {
                     icon: "image"
                     title: root.avatar !== "" ? root.avatar.split("/").pop() : "No photo"
-                    subtitle: "Square images look best"
+                    subtitle: I18n.t("setting.profile_settings.subtitle_square_images_look_best", "Square images look best")
 
                     M3Button {
                         variant: "tonal"
                         icon: "delete"
-                        label: "Remove"
+                        label: I18n.t("setting.profile_settings.label_remove", "Remove")
                         visible: root.avatar !== ""
                         onClicked: root.setGeneral({ profile: "" })
                     }
 
                     M3Button {
                         icon: "folder_open"
-                        label: "Choose"
+                        label: I18n.t("setting.profile_settings.label_choose", "Choose")
                         onClicked: root.pickPhoto()
                     }
                 }
 
-                StageHeading { text: "Show my photo on" }
+                StageHeading { text: I18n.t("setting.profile_settings.text_show_my_photo_on", "Show my photo on") }
 
                 StageSwitchRow {
                     icon: "lock"
-                    title: "Lock screen"
-                    subtitle: "Next to the clock, in the layouts that have one"
+                    title: I18n.t("setting.profile_settings.title_lock_screen", "Lock screen")
+                    subtitle: I18n.t("setting.profile_settings.subtitle_next_to_the_clock_in_the_layouts_that_ha", "Next to the clock, in the layouts that have one")
                     checked: root.lockAvatar
                     onToggled: on => root.setLock({ showAvatar: on })
                 }
@@ -347,7 +383,7 @@ Item {
                 StageSwitchRow {
                     enabled: root.logoIds.length > 0
                     icon: "token"
-                    title: "Bar logo"
+                    title: I18n.t("setting.profile_settings.title_bar_logo", "Bar logo")
                     subtitle: root.logoIds.length > 0 ? "Your photo instead of the Nebula logo" : "Add the Nebula logo item to your bar to use this"
                     checked: root.barAvatar
                     onToggled: on => root.setBarAvatar(on)
@@ -355,7 +391,7 @@ Item {
 
                 StageNavRow {
                     icon: "widgets"
-                    title: "Desktop widgets"
+                    title: I18n.t("setting.profile_settings.title_desktop_widgets", "Desktop widgets")
                     subtitle: root.profileWidgets === 0 ? "No profile widgets on your desktop yet"
                         : root.profileWidgets === 1 ? "1 profile widget on your desktop"
                         : root.profileWidgets + " profile widgets on your desktop"

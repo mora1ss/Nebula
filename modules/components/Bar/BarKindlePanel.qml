@@ -60,7 +60,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 1
                 CustomText {
-                    content: "Kindle frame"
+                    content: I18n.t("bar.bar_kindle_panel.content_kindle_frame", "Kindle frame")
                     size: 16
                     weight: 600
                 }
@@ -137,7 +137,7 @@ Item {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: "Drop an image here"
+                    content: I18n.t("bar.bar_kindle_panel.content_drop_an_image_here", "Drop an image here")
                     size: 13
                     weight: 500
                     customColor: Colors.surfaceVariantText
@@ -190,8 +190,8 @@ Item {
             textSize: 13
             iconSize: 16
             enabled: !ServiceKindle.busy
-            model: [{ value: "cover", label: "Fill screen", icon: "crop" },
-                    { value: "contain", label: "Whole image", icon: "fit_screen" }]
+            model: [{ value: "cover", label: I18n.t("bar.bar_kindle_panel.label_fill_screen", "Fill screen"), icon: "crop" },
+                    { value: "contain", label: I18n.t("bar.bar_kindle_panel.label_whole_image", "Whole image"), icon: "fit_screen" }]
             activeCheck: v => ServiceKindle.fit === v
             onSegmentClicked: v => ServiceKindle.setFit(v)
         }
@@ -203,7 +203,7 @@ Item {
 
             CustomText {
                 Layout.leftMargin: 2
-                content: "Wallpapers"
+                content: I18n.t("bar.bar_kindle_panel.content_wallpapers", "Wallpapers")
                 size: 12
                 weight: 600
                 customColor: Colors.primary
@@ -268,7 +268,7 @@ Item {
                 size: "small"
                 variant: "tonal"
                 icon: "folder_open"
-                label: "Browse"
+                label: I18n.t("bar.bar_kindle_panel.label_browse", "Browse")
                 enabledButton: !ServiceKindle.busy
                 onClicked: ServiceKindle.browse()
             }
@@ -307,7 +307,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 1
                     CustomText {
-                        content: "Send over Wi-Fi"
+                        content: I18n.t("bar.bar_kindle_panel.content_send_over_wi_fi", "Send over Wi-Fi")
                         size: 14
                         weight: 500
                     }

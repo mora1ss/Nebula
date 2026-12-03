@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -140,7 +141,7 @@ Item {
             }
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: "No window focused"
+                content: I18n.t("bar.bar_window_panel.content_no_window_focused", "No window focused")
                 size: 13
                 weight: 600
                 customColor: Colors.outline
@@ -228,7 +229,7 @@ Item {
                 spacing: 10
 
                 CustomText {
-                    content: "Move to workspace"
+                    content: I18n.t("bar.bar_window_panel.content_move_to_workspace", "Move to workspace")
                     size: 12
                     weight: 600
                     customColor: Colors.surfaceVariantText
@@ -256,7 +257,7 @@ Item {
             CustomText {
                 Layout.leftMargin: 2
                 Layout.bottomMargin: 2
-                content: "Other " + root.appClass + " windows"
+                content: I18n.t("bar.bar_window_panel.content_other", "Other ") + root.appClass + " windows"
                 size: 12
                 weight: 600
                 customColor: Colors.outline
@@ -290,7 +291,7 @@ Item {
                             elide: Text.ElideRight
                         }
                         CustomText {
-                            content: "ws " + (sib.modelData.workspace?.id ?? "")
+                            content: I18n.t("bar.bar_window_panel.content_ws", "ws ") + (sib.modelData.workspace?.id ?? "")
                             size: 11
                             customColor: sibMa.containsMouse ? Colors.secondaryContainerText : Colors.outline
                         }

@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import Quickshell
 import QtQuick
 import "EditDiff.js" as EditDiff
+import qs.modules.settings
 
 Singleton {
     id: root
@@ -82,7 +83,7 @@ Singleton {
         root.peek = false
         root.peeked = false
         root.index = -1
-        root.history = [{ s: root.canonOf(root.current()), label: "When you opened edit mode", t: Date.now() }]
+        root.history = [{ s: root.canonOf(root.current()), label: I18n.t("settings_core.edit_session.label_when_you_opened_edit_mode", "When you opened edit mode"), t: Date.now() }]
         root.index = 0
     }
 

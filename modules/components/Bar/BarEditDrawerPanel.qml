@@ -18,7 +18,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: panelSizeSection.spec !== null && !!host.editor && host.editor.panelStage
-        content: "Panel size"
+        content: I18n.t("bar.bar_edit_drawer_panel.content_panel_size", "Panel size")
         size: 13
         customColor: Colors.primary
     }
@@ -47,14 +47,14 @@ ColumnLayout {
 
                     CustomText {
                         Layout.fillWidth: true
-                        content: "Panel size"
+                        content: I18n.t("bar.bar_edit_drawer_panel.content_panel_size_2", "Panel size")
                         size: 13
                         customColor: Colors.primary
                     }
                     M3Button {
                         variant: "text"
                         icon: "restart_alt"
-                        label: "Default size"
+                        label: I18n.t("bar.bar_edit_drawer_panel.label_default_size", "Default size")
                         enabledButton: panelSizeSection.custom
                         onClicked: BarLayout.clearPanelSize(panelSizeSection.kind)
                     }
@@ -64,7 +64,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     visible: host.selected !== "dashboard"
                     wrapMode: Text.WordWrap
-                    content: "The " + (panelSizeSection.spec ? panelSizeSection.spec.label.toLowerCase() : "")
+                    content: I18n.t("bar.bar_edit_drawer_panel.content_the", "The ") + (panelSizeSection.spec ? panelSizeSection.spec.label.toLowerCase() : "")
                         + " panel is open as a live preview. Drag its edges or use the sliders to resize it."
                     size: 12
                     customColor: Colors.outline
@@ -72,9 +72,9 @@ ColumnLayout {
 
                 Repeater {
                     model: panelSizeSection.spec && !panelSizeSection.spec.fitOnly ? [
-                        { key: "w", label: "Width",  min: panelSizeSection.spec.minW, auto: false,
+                        { key: "w", label: I18n.t("bar.bar_edit_drawer_panel.label_width", "Width"),  min: panelSizeSection.spec.minW, auto: false,
                           max: panelSizeSection.spec.maxW },
-                        { key: "h", label: "Height", min: panelSizeSection.spec.minH, auto: panelSizeSection.spec.defH < 0,
+                        { key: "h", label: I18n.t("bar.bar_edit_drawer_panel.label_height", "Height"), min: panelSizeSection.spec.minH, auto: panelSizeSection.spec.defH < 0,
                           max: Math.max(panelSizeSection.spec.minH,
                                         Math.min(panelSizeSection.spec.maxH, panelSizeSection.roomH)) }
                     ] : []
@@ -127,7 +127,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: drawerGroupOpen.visible
-        content: "Its panel"
+        content: I18n.t("bar.bar_edit_drawer_panel.content_its_panel", "Its panel")
         size: 13
         customColor: Colors.primary
     }
@@ -144,7 +144,7 @@ ColumnLayout {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Open the panel with"
+                    content: I18n.t("bar.bar_edit_drawer_panel.content_open_the_panel_with", "Open the panel with")
                     size: 13
                 }
                 M3ButtonGroup {
@@ -156,8 +156,8 @@ ColumnLayout {
                     activeColor: Colors.secondaryContainer
                     activeTextColor: Colors.secondaryContainerText
                     model: [
-                        { value: "click", label: "Click", icon: "ads_click" },
-                        { value: "hover", label: "Hover", icon: "arrow_selector_tool" }
+                        { value: "click", label: I18n.t("bar.bar_edit_drawer_panel.label_click", "Click"), icon: "ads_click" },
+                        { value: "hover", label: I18n.t("bar.bar_edit_drawer_panel.label_hover", "Hover"), icon: "arrow_selector_tool" }
                     ]
                     activeCheck: function(v) { return BarLayout.openOn(host.selected) === v }
                     onSegmentClicked: function(v) { BarLayout.setOpenOn(host.selected, v) }
@@ -166,7 +166,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     visible: BarLayout.openOn(host.selected) === "hover"
                     wrapMode: Text.WordWrap
-                    content: "Pointing at the item opens its panel and leaving closes it. A click still keeps it open."
+                    content: I18n.t("bar.bar_edit_drawer_panel.content_pointing_at_the_item_opens_its_panel_and", "Pointing at the item opens its panel and leaving closes it. A click still keeps it open.")
                     size: 11
                     customColor: Colors.outline
                 }

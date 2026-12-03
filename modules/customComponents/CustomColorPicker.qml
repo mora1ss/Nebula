@@ -4,6 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 import Quickshell.Wayland
 import Quickshell.Hyprland
 
@@ -115,7 +116,7 @@ PopupWindow {
                 spacing: 6
 
                 CustomText {
-                    content: "Enter Hex Color"
+                    content: I18n.t("custom.custom_color_picker.content_enter_hex_color", "Enter Hex Color")
                     size: 12
                 }
 
@@ -221,7 +222,7 @@ PopupWindow {
 
             // ── Color Swatches ────────────────────────────────────────
             CustomText {
-                content: "Colors"
+                content: I18n.t("custom.custom_color_picker.content_colors", "Colors")
                 size: 12
             }
 

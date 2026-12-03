@@ -233,7 +233,7 @@ WidgetHost {
                         }
                         CustomText {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            content: "5 h window"
+                            content: I18n.t("widgets.claude_code_widget.content_5_h_window", "5 h window")
                             size: 10
                             weight: 700
                             customColor: Colors.surfaceVariantText
@@ -279,7 +279,7 @@ WidgetHost {
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignBottom
                         Layout.bottomMargin: 3
-                        content: "today · " + (root.today.sessions ?? 0) + " sessions"
+                        content: I18n.t("widgets.claude_code_widget.content_today", "today · ") + (root.today.sessions ?? 0) + " sessions"
                         size: 11
                         weight: 500
                         elide: Text.ElideRight
@@ -300,8 +300,8 @@ WidgetHost {
                     }
                 }
 
-                LimitRow { Layout.fillWidth: true; label: "5 h"; limit: root.sessionLimit; tone: root.sessionTone }
-                LimitRow { Layout.fillWidth: true; label: "7 day"; limit: root.weeklyLimit; tone: root.weeklyTone }
+                LimitRow { Layout.fillWidth: true; label: I18n.t("widgets.claude_code_widget.label_5_h", "5 h"); limit: root.sessionLimit; tone: root.sessionTone }
+                LimitRow { Layout.fillWidth: true; label: I18n.t("widgets.claude_code_widget.label_7_day", "7 day"); limit: root.weeklyLimit; tone: root.weeklyTone }
 
                 Item { Layout.fillHeight: true }
 
@@ -345,7 +345,7 @@ WidgetHost {
         CustomText {
             anchors.centerIn: parent
             visible: !root.ready && !ServiceClaudeCode.failed
-            content: "Reading transcripts…"
+            content: I18n.t("widgets.claude_code_widget.content_reading_transcripts", "Reading transcripts…")
             size: 12
             customColor: Colors.outline
         }
@@ -353,7 +353,7 @@ WidgetHost {
         CustomText {
             anchors.centerIn: parent
             visible: !root.preview && ServiceClaudeCode.failed
-            content: "No Claude Code data"
+            content: I18n.t("widgets.claude_code_widget.content_no_claude_code_data", "No Claude Code data")
             size: 12
             customColor: Colors.outline
         }

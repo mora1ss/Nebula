@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
+import qs.modules.settings
 
 Item {
     id: root
@@ -157,7 +158,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 topPadding: 10
                 bottomPadding: 10
-                content: "No actions"
+                content: I18n.t("bar.tray_menu_content.content_no_actions", "No actions")
                 size: 12
                 customColor: Colors.outline
             }

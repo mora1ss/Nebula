@@ -24,34 +24,34 @@ Item {
     readonly property bool searching: root.q.length > 0
 
     readonly property var filters: [
-        { value: "all", label: "All" },
-        { value: "apps", label: "Apps" },
-        { value: "actions", label: "Actions" },
-        { value: "windows", label: "Windows" },
-        { value: "shell", label: "Shell" }
+        { value: "all", label: I18n.t("app_launcher.launcher_style_palette.label_all", "All") },
+        { value: "apps", label: I18n.t("app_launcher.launcher_style_palette.label_apps", "Apps") },
+        { value: "actions", label: I18n.t("app_launcher.launcher_style_palette.label_actions", "Actions") },
+        { value: "windows", label: I18n.t("app_launcher.launcher_style_palette.label_windows", "Windows") },
+        { value: "shell", label: I18n.t("app_launcher.launcher_style_palette.label_shell", "Shell") }
     ]
 
     readonly property var shellActions: [
-        { title: "New note", sub: "Pins a note to the screen edge", symbol: "sticky_note_2", words: "sticky memo add",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_new_note", "New note"), sub: "Pins a note to the screen edge", symbol: "sticky_note_2", words: "sticky memo add",
           feature: "notes", run: () => ServiceNotes.requestOpen(ServiceNotes.add()) },
-        { title: "Take a screenshot", sub: "Select an area to capture", symbol: "screenshot_region", words: "capture snip screen",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_take_a_screenshot", "Take a screenshot"), sub: "Select an area to capture", symbol: "screenshot_region", words: "capture snip screen",
           run: () => { GlobalStates.areaSelectMode = "screenshot"; GlobalStates.areaSelectOpen = true } },
-        { title: "Clipboard history", sub: "Paste something you copied", symbol: "content_paste", words: "copy paste cliphist",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_clipboard_history", "Clipboard history"), sub: "Paste something you copied", symbol: "content_paste", words: "copy paste cliphist",
           feature: "clipboard", run: () => { GlobalStates.clipboardOpen = true } },
-        { title: "Change wallpaper", sub: "Opens the wallpaper picker", symbol: "wallpaper", words: "background image theme",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_change_wallpaper", "Change wallpaper"), sub: "Opens the wallpaper picker", symbol: "wallpaper", words: "background image theme",
           run: () => { GlobalStates.wallpaperOpen = true } },
         { title: ServiceNotification.dnd ? "Turn off Do not disturb" : "Turn on Do not disturb",
           sub: "Silences notification popups", symbol: "do_not_disturb_on", words: "dnd quiet notifications mute",
           run: () => ServiceNotification.setDnd(!ServiceNotification.dnd, 0) },
-        { title: "Reading filter", sub: "Warm, sepia or e-ink screen", symbol: "chrome_reader_mode", words: "eye night warm sepia eink",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_reading_filter", "Reading filter"), sub: "Warm, sepia or e-ink screen", symbol: "chrome_reader_mode", words: "eye night warm sepia eink",
           feature: "reading", run: () => ServiceReading.toggle() },
-        { title: "Keep awake", sub: "Stops the screen from sleeping", symbol: "coffee", words: "caffeine idle inhibit",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_keep_awake", "Keep awake"), sub: "Stops the screen from sleeping", symbol: "coffee", words: "caffeine idle inhibit",
           run: () => ServiceIdleInhibit.toggle() },
-        { title: "Open settings", sub: "Shell settings", symbol: "settings", words: "preferences config",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_open_settings", "Open settings"), sub: "Shell settings", symbol: "settings", words: "preferences config",
           run: () => { GlobalStates.settingsOpen = true } },
-        { title: "Power options", sub: "Shut down, restart or log out", symbol: "power_settings_new", words: "shutdown reboot logout suspend",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_power_options", "Power options"), sub: "Shut down, restart or log out", symbol: "power_settings_new", words: "shutdown reboot logout suspend",
           run: () => GlobalStates.openPanel("power") },
-        { title: "Lock screen", sub: "Locks this session", symbol: "lock", words: "lock away",
+        { title: I18n.t("app_launcher.launcher_style_palette.title_lock_screen", "Lock screen"), sub: "Locks this session", symbol: "lock", words: "lock away",
           run: () => Quickshell.execDetached(["loginctl", "lock-session"]) }
     ]
 
@@ -79,7 +79,7 @@ Item {
     }
 
     function appItem(a) {
-        return { key: "app:" + (a.id ?? a.name), kind: "app", title: a.name, sub: root.opened(a) || a.genericName || a.comment || "", label: "App",
+        return { key: "app:" + (a.id ?? a.name), kind: "app", title: a.name, sub: root.opened(a) || a.genericName || a.comment || "", label: I18n.t("app_launcher.launcher_style_palette.label_app", "App"),
                  app: a, iconPath: root.launcher.iconFor(a), rank: root.searching ? root.rank(a.name) : 0 }
     }
 
@@ -96,7 +96,7 @@ Item {
         for (const a of ServiceApps.byUsage(ServiceApps.list)) {
             for (const act of root.actionsOf(a)) {
                 if (root.searching && !root.matches(act.name + " " + a.name)) continue
-                out.push({ key: "act:" + (a.id ?? a.name) + ":" + act.name, kind: "action", title: act.name, sub: a.name, label: "App action", app: a, action: act,
+                out.push({ key: "act:" + (a.id ?? a.name) + ":" + act.name, kind: "action", title: act.name, sub: a.name, label: I18n.t("app_launcher.launcher_style_palette.label_app_action", "App action"), app: a, action: act,
                            iconPath: IconUtil.getDesktopIconPath(act.icon || a.icon || ""),
                            rank: root.searching ? Math.min(root.rank(act.name), root.rank(a.name) + 1) : 0 })
                 if (out.length >= cap) return out
@@ -112,7 +112,7 @@ Item {
             const entry = DesktopEntries.heuristicLookup(t.appId)
             const title = (t.title ?? "").length > 0 ? t.title : t.appId
             if (root.searching && !root.matches(title + " " + t.appId + " " + (entry?.name ?? ""))) continue
-            out.push({ key: "win:" + t.appId + ":" + title, kind: "window", title: title, sub: (entry?.name ?? t.appId) + ", open window", label: "Window",
+            out.push({ key: "win:" + t.appId + ":" + title, kind: "window", title: title, sub: (entry?.name ?? t.appId) + ", open window", label: I18n.t("app_launcher.launcher_style_palette.label_window", "Window"),
                        win: t, iconPath: IconUtil.getDesktopIconPath(entry?.icon ?? t.appId),
                        rank: root.searching ? Math.min(root.rank(title), root.rank(entry?.name ?? t.appId)) : 0 })
         }
@@ -124,7 +124,7 @@ Item {
         for (const s of root.shellActions) {
             if (s.feature && !Features.on(s.feature)) continue
             if (root.searching && !root.matches(s.title + " " + s.words)) continue
-            out.push({ key: "sh:" + s.symbol, kind: "shell", title: s.title, sub: s.sub, label: "Shell", symbol: s.symbol, run: s.run,
+            out.push({ key: "sh:" + s.symbol, kind: "shell", title: s.title, sub: s.sub, label: I18n.t("app_launcher.launcher_style_palette.label_shell_2", "Shell"), symbol: s.symbol, run: s.run,
                        rank: root.searching ? root.rank(s.title) : 0 })
         }
         return out
@@ -164,8 +164,8 @@ Item {
         const sorted = pool.map((it, i) => ({ it, i }))
             .sort((x, y) => (x.it.rank - y.it.rank) || (order[x.it.kind] - order[y.it.kind]) || (x.i - y.i))
             .map(x => x.it)
-        const web = { key: "web", kind: "web", title: "Search the web for “" + root.launcher.query.trim() + "”",
-                      sub: "Opens in your browser", label: "Web", symbol: "travel_explore" }
+        const web = { key: "web", kind: "web", title: I18n.t("app_launcher.launcher_style_palette.title_search_the_web_for", "Search the web for “") + root.launcher.query.trim() + "”",
+                      sub: "Opens in your browser", label: I18n.t("app_launcher.launcher_style_palette.label_web", "Web"), symbol: "travel_explore" }
         if (sorted.length === 0)
             return root.group([web], "")
         const top = Object.assign({}, sorted[0], { top: true, header: "", first: true, last: true })
@@ -890,7 +890,7 @@ Item {
                                                             }
                                                             CustomText {
                                                                 anchors.verticalCenter: parent.verticalCenter
-                                                                content: "Open"
+                                                                content: I18n.t("app_launcher.launcher_style_palette.content_open", "Open")
                                                                 size: 14
                                                                 weight: 600
                                                                 customColor: Colors.primaryText
@@ -1133,7 +1133,7 @@ Item {
                                                                     customColor: Colors.primaryContainerText
                                                                 }
                                                                 CustomText {
-                                                                    content: "Copy name"
+                                                                    content: I18n.t("app_launcher.launcher_style_palette.content_copy_name", "Copy name")
                                                                     size: 13
                                                                     weight: 600
                                                                     customColor: Colors.primaryContainerText
@@ -1270,30 +1270,30 @@ Item {
 
             Row {
                 spacing: 6
-                LauncherKey { label: "↑↓" }
-                CustomText { anchors.verticalCenter: parent.verticalCenter; content: "Move"; size: 12; customColor: Colors.surfaceVariantText }
+                LauncherKey { label: I18n.t("app_launcher.launcher_style_palette.label_text", "↑↓") }
+                CustomText { anchors.verticalCenter: parent.verticalCenter; content: I18n.t("app_launcher.launcher_style_palette.content_move", "Move"); size: 12; customColor: Colors.surfaceVariantText }
             }
             Row {
                 spacing: 6
-                LauncherKey { label: "Enter" }
-                CustomText { anchors.verticalCenter: parent.verticalCenter; content: "Open"; size: 12; customColor: Colors.surfaceVariantText }
+                LauncherKey { label: I18n.t("app_launcher.launcher_style_palette.label_enter", "Enter") }
+                CustomText { anchors.verticalCenter: parent.verticalCenter; content: I18n.t("app_launcher.launcher_style_palette.content_open_2", "Open"); size: 12; customColor: Colors.surfaceVariantText }
             }
             Row {
                 spacing: 6
                 visible: root.topChips.length > 0
                 LauncherKey { label: "→" }
-                CustomText { anchors.verticalCenter: parent.verticalCenter; content: "App actions"; size: 12; customColor: Colors.surfaceVariantText }
+                CustomText { anchors.verticalCenter: parent.verticalCenter; content: I18n.t("app_launcher.launcher_style_palette.content_app_actions", "App actions"); size: 12; customColor: Colors.surfaceVariantText }
             }
             Row {
                 spacing: 6
                 visible: root.width >= 480
-                LauncherKey { label: "Tab" }
-                CustomText { anchors.verticalCenter: parent.verticalCenter; content: "Filter"; size: 12; customColor: Colors.surfaceVariantText }
+                LauncherKey { label: I18n.t("app_launcher.launcher_style_palette.label_tab", "Tab") }
+                CustomText { anchors.verticalCenter: parent.verticalCenter; content: I18n.t("app_launcher.launcher_style_palette.content_filter", "Filter"); size: 12; customColor: Colors.surfaceVariantText }
             }
             Item { Layout.fillWidth: true }
             Row {
                 spacing: 6
-                LauncherKey { label: "Esc" }
+                LauncherKey { label: I18n.t("app_launcher.launcher_style_palette.label_esc", "Esc") }
                 CustomText {
                     anchors.verticalCenter: parent.verticalCenter
                     content: root.filter !== "all" ? "All results" : root.launcher.searching ? "Clear" : "Close"

@@ -134,7 +134,7 @@ ColumnLayout {
         M3Button {
             Layout.fillWidth: true
             icon: "open_in_new"
-            label: "Open"
+            label: I18n.t("notif_kit.notif_file.label_open", "Open")
             onClicked: {
                 ServiceApps.spawn(["xdg-open", file.found])
                 file.opened()
@@ -145,7 +145,7 @@ ColumnLayout {
             Layout.fillWidth: true
             variant: "tonal"
             icon: "folder_open"
-            label: "Show in folder"
+            label: I18n.t("notif_kit.notif_file.label_show_in_folder", "Show in folder")
             onClicked: {
                 ServiceApps.spawn(["xdg-open", file.dir])
                 file.opened()

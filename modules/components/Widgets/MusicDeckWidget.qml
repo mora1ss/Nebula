@@ -126,7 +126,7 @@ WidgetHost {
                         horizontalAlignment: root.turned ? Text.AlignHCenter : Text.AlignLeft
                         wrapMode: root.turned ? Text.WordWrap : Text.NoWrap
                         maximumLineCount: root.turned ? 3 : 1
-                        content: m.hasTrack ? m.title : "Nothing playing"
+                        content: m.hasTrack ? m.title: I18n.t("widgets.music_deck_widget.title_nothing_playing", "Nothing playing")
                         size: root.turned ? 13 : 15
                         weight: 600
                         customColor: center.ink

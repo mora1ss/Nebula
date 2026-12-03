@@ -106,7 +106,7 @@ Item {
             visible: root.count > 0
             size: "xsmall"
             variant: "tonal"
-            label: "Clear all"
+            label: I18n.t("bar.bar_phone_notifs_panel.label_clear_all", "Clear all")
             onClicked: ServicePhone.dismissAll()
         }
     }
@@ -340,7 +340,7 @@ Item {
                             size: "xsmall"
                             variant: "text"
                             icon: "done_all"
-                            label: "Mark as read"
+                            label: I18n.t("bar.bar_phone_notifs_panel.label_mark_as_read", "Mark as read")
                             onClicked: ServicePhone.dismiss(row.modelData.id)
                         }
                     }

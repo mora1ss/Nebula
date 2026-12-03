@@ -147,7 +147,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: host.selected === "wallpaper"
         wrapMode: Text.WordWrap
-        content: "The wallpaper panel is open where it normally appears, as a live preview."
+        content: I18n.t("bar.bar_edit_drawer_item.content_the_wallpaper_panel_is_open_where_it_nor", "The wallpaper panel is open where it normally appears, as a live preview.")
         size: 12
         customColor: Colors.outline
     }
@@ -188,7 +188,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: host.loose && !host.anchorPage
         wrapMode: Text.WordWrap
-        content: "This item isn't in your bar. Only its panel settings are shown."
+        content: I18n.t("bar.bar_edit_drawer_item.content_this_item_isnt_in_your_bar_only_its_pane", "This item isn't in your bar. Only its panel settings are shown.")
         size: 12
         customColor: Colors.outline
     }
@@ -197,7 +197,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: host.selected === "launcher"
         wrapMode: Text.WordWrap
-        content: "The launcher is open as a live preview. Changes show up as you make them."
+        content: I18n.t("bar.bar_edit_drawer_item.content_the_launcher_is_open_as_a_live_preview_c", "The launcher is open as a live preview. Changes show up as you make them.")
         size: 12
         customColor: Colors.outline
     }
@@ -248,7 +248,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: host.selected !== "dashboard"
-        content: "Options"
+        content: I18n.t("bar.bar_edit_drawer_item.content_options", "Options")
         size: 13
         customColor: Colors.primary
     }
@@ -305,7 +305,7 @@ ColumnLayout {
         EditSideRow {
             id: lookRow
             icon: "palette"
-            label: "Look"
+            label: I18n.t("bar.bar_edit_drawer_item.label_look", "Look")
             value: host.lookSummary
             lit: host.sidePage === "look" || host.sidePage === "itemshape"
             onClicked: host.openSide("look", lookRow, null)
@@ -313,7 +313,7 @@ ColumnLayout {
         EditSideRow {
             id: spaceRow
             icon: "space_bar"
-            label: "Space around it"
+            label: I18n.t("bar.bar_edit_drawer_item.label_space_around_it", "Space around it")
             value: host.selMargin[0] + " · " + host.selMargin[1] + " px"
             lit: host.sidePage === "space"
             onClicked: host.openSide("space", spaceRow, null)
@@ -333,7 +333,7 @@ ColumnLayout {
         spacing: 8
         EditSideRow {
             icon: "call_split"
-            label: "Start a new block here"
+            label: I18n.t("bar.bar_edit_drawer_item.label_start_a_new_block_here", "Start a new block here")
             chevron: false
             onClicked: {
                 const e = host.editor

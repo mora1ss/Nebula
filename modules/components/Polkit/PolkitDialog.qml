@@ -225,8 +225,7 @@ Scope {
                             Text {
                                 Layout.fillWidth: true
                                 text: (ServicePolkit.flow && ServicePolkit.flow.message)
-                                    ? ServicePolkit.flow.message
-                                    : "Authentication required"
+                                    ? ServicePolkit.flow.message: I18n.t("polkit.polkit_dialog.message_authentication_required", "Authentication required")
                                 color: Colors.surfaceText
                                 font.pixelSize: 18
                                 font.weight: Font.Medium

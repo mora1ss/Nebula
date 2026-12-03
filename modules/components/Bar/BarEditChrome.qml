@@ -86,15 +86,15 @@ Item {
     }
 
     readonly property var panelList: [
-        { item: "clock",         kind: "calendar",      label: "Calendar",      icon: "calendar_month" },
-        { item: "weather",       kind: "weather",       label: "Weather",       icon: "partly_cloudy_day" },
-        { item: "notifications", kind: "notifications", label: "Notifications", icon: "notifications" },
-        { item: "dashboard",     kind: "dashboard",     label: "Dashboard",     icon: "space_dashboard" },
-        { item: "launcher",      kind: "launcher",      label: "Apps",          icon: "apps" },
-        { item: "wallpaper",     kind: "wallpaper",     label: "Wallpaper",     icon: "wallpaper" },
-        { item: "clipboard",     kind: "clipboard",     label: "Clipboard",     icon: "content_paste" },
-        { item: "popups",        kind: "notifPopup",    label: "Popups",        icon: "notifications_active" },
-        { item: "osd",           kind: "osd",           label: "OSD",           icon: "volume_up" }
+        { item: "clock",         kind: "calendar",      label: I18n.t("bar.bar_edit_chrome.label_calendar", "Calendar"),      icon: "calendar_month" },
+        { item: "weather",       kind: "weather",       label: I18n.t("bar.bar_edit_chrome.label_weather", "Weather"),       icon: "partly_cloudy_day" },
+        { item: "notifications", kind: "notifications", label: I18n.t("bar.bar_edit_chrome.label_notifications", "Notifications"), icon: "notifications" },
+        { item: "dashboard",     kind: "dashboard",     label: I18n.t("bar.bar_edit_chrome.label_dashboard", "Dashboard"),     icon: "space_dashboard" },
+        { item: "launcher",      kind: "launcher",      label: I18n.t("bar.bar_edit_chrome.label_apps", "Apps"),          icon: "apps" },
+        { item: "wallpaper",     kind: "wallpaper",     label: I18n.t("bar.bar_edit_chrome.label_wallpaper", "Wallpaper"),     icon: "wallpaper" },
+        { item: "clipboard",     kind: "clipboard",     label: I18n.t("bar.bar_edit_chrome.label_clipboard", "Clipboard"),     icon: "content_paste" },
+        { item: "popups",        kind: "notifPopup",    label: I18n.t("bar.bar_edit_chrome.label_popups", "Popups"),        icon: "notifications_active" },
+        { item: "osd",           kind: "osd",           label: I18n.t("bar.bar_edit_chrome.label_osd", "OSD"),           icon: "volume_up" }
     ]
 
     function panelOf(id) {
@@ -212,11 +212,11 @@ Item {
     }
 
     readonly property var tints: [
-        { value: "none",        label: "None" },
-        { value: "primary",     label: "Primary" },
-        { value: "secondary",   label: "Secondary" },
-        { value: "tertiary",    label: "Tertiary" },
-        { value: "surfaceText", label: "Neutral" }
+        { value: "none",        label: I18n.t("bar.bar_edit_chrome.label_none", "None") },
+        { value: "primary",     label: I18n.t("bar.bar_edit_chrome.label_primary", "Primary") },
+        { value: "secondary",   label: I18n.t("bar.bar_edit_chrome.label_secondary", "Secondary") },
+        { value: "tertiary",    label: I18n.t("bar.bar_edit_chrome.label_tertiary", "Tertiary") },
+        { value: "surfaceText", label: I18n.t("bar.bar_edit_chrome.label_neutral", "Neutral") }
     ]
 
     function undo() { EditSession.undo() }
@@ -462,7 +462,7 @@ Item {
             addLabel: "Add"
             addLit: chrome.shelfOpen
             actions: [
-                { key: "panels", icon: "view_quilt", label: "Panels", lit: chrome.stage }
+                { key: "panels", icon: "view_quilt", label: I18n.t("bar.bar_edit_chrome.label_panels", "Panels"), lit: chrome.stage }
             ]
             onAdd: {
                 chrome.pop = ""
@@ -537,14 +537,14 @@ Item {
                 CustomText {
                     id: altKey
                     anchors.centerIn: parent
-                    content: "Alt"
+                    content: I18n.t("bar.bar_edit_chrome.content_alt", "Alt")
                     size: 11
                     weight: 600
                 }
             }
             CustomText {
                 anchors.verticalCenter: parent.verticalCenter
-                content: "Hold to see every gap"
+                content: I18n.t("bar.bar_edit_chrome.content_hold_to_see_every_gap", "Hold to see every gap")
                 size: 12
                 customColor: Colors.surfaceVariantText
             }
@@ -558,10 +558,10 @@ Item {
         y: capsule.lowered ? capsule.y - height - 10 : capsule.y + capsule.height + 10
         armed: chrome.resetArmed ? "reset" : ""
         entries: [
-            { key: "keys", icon: "keyboard", label: "Keys and shortcuts", keys: "?" },
-            { key: "peek", icon: "visibility", label: "Peek at the result", keys: "hold Space", hold: true },
-            { key: "settings", icon: "tune", label: "Bar settings", external: true },
-            { key: "reset", icon: "restart_alt", label: "Reset layout", sub: "Puts the default bar back · asks first",
+            { key: "keys", icon: "keyboard", label: I18n.t("bar.bar_edit_chrome.label_keys_and_shortcuts", "Keys and shortcuts"), keys: "?" },
+            { key: "peek", icon: "visibility", label: I18n.t("bar.bar_edit_chrome.label_peek_at_the_result", "Peek at the result"), keys: "hold Space", hold: true },
+            { key: "settings", icon: "tune", label: I18n.t("bar.bar_edit_chrome.label_bar_settings", "Bar settings"), external: true },
+            { key: "reset", icon: "restart_alt", label: I18n.t("bar.bar_edit_chrome.label_reset_layout", "Reset layout"), sub: "Puts the default bar back · asks first",
               armedLabel: "Press again to reset the bar", danger: true, divider: true }
         ]
         onPicked: key => {
@@ -832,7 +832,7 @@ Item {
             EditKit.Pill {
                 id: toolTune
                 icon: "tune"
-                label: "Settings"
+                label: I18n.t("bar.bar_edit_chrome.label_settings", "Settings")
                 tonal: true
                 tip: "Everything about this item · Enter"
                 onClicked: {
@@ -976,7 +976,7 @@ Item {
                 }
                 EditKit.Pill {
                     icon: "link"
-                    label: "With bar"
+                    label: I18n.t("bar.bar_edit_chrome.label_with_bar", "With bar")
                     box: 36
                     lit: edgeGapCtl.pos === "follow"
                     tip: "Sit like the rest of the edge"
@@ -992,7 +992,7 @@ Item {
                 }
                 EditKit.Pill {
                     icon: blockBar.side ? (chrome.blockEdge === "left" ? "align_horizontal_left" : "align_horizontal_right") : (chrome.blockEdge === "top" ? "vertical_align_top" : "vertical_align_bottom")
-                    label: "On edge"
+                    label: I18n.t("bar.bar_edit_chrome.label_on_edge", "On edge")
                     box: 36
                     lit: edgeGapCtl.pos === "edge"
                     tip: "Sit on the screen edge"
@@ -1048,13 +1048,13 @@ Item {
                     onClicked: chrome.pop = chrome.pop === "tint" ? "" : "tint"
                 }
 
-                CustomToolTip { content: "Colour"; visible: tintArea.containsMouse }
+                CustomToolTip { content: I18n.t("bar.bar_edit_chrome.content_colour", "Colour"); visible: tintArea.containsMouse }
             }
 
             EditKit.Pill {
                 id: morePill
                 icon: "tune"
-                label: "More"
+                label: I18n.t("bar.bar_edit_chrome.label_more", "More")
                 tonal: chrome.pop !== "block" && chrome.pop !== "corners"
                 lit: chrome.pop === "block" || chrome.pop === "corners"
                 tip: "Spacing, corners, colour and panels"
@@ -1358,7 +1358,7 @@ Item {
                 }
                 EditKit.Pill {
                     icon: "sync"
-                    label: "Match the edge"
+                    label: I18n.t("bar.bar_edit_chrome.label_match_the_edge", "Match the edge")
                     box: 34
                     usable: chrome.selBlock !== "" && BarLayout.blockHasOwnStyle(chrome.selBlock)
                     tip: "Use the edge's spacing, corners and panel style again"
@@ -1366,7 +1366,7 @@ Item {
                 }
             }
 
-            EditKit.SectionLabel { content: "Spacing" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_chrome.content_spacing", "Spacing") }
 
             RowLayout {
                 Layout.fillWidth: true
@@ -1376,7 +1376,7 @@ Item {
                 }
                 CustomText {
                     Layout.preferredWidth: 120
-                    content: "Lift off the edge"
+                    content: I18n.t("bar.bar_edit_chrome.content_lift_off_the_edge", "Lift off the edge")
                     size: 12
                 }
                 EditStepper {
@@ -1404,7 +1404,7 @@ Item {
                 spacing: 12
                 CustomText {
                     Layout.preferredWidth: 120
-                    content: "Space before it"
+                    content: I18n.t("bar.bar_edit_chrome.content_space_before_it", "Space before it")
                     size: 12
                 }
                 EditStepper {
@@ -1425,7 +1425,7 @@ Item {
 
             EditKit.SectionLabel {
                 visible: !blockBar.split
-                content: "Corners"
+                content: I18n.t("bar.bar_edit_chrome.content_corners", "Corners")
             }
 
             EditChoice {
@@ -1435,10 +1435,10 @@ Item {
                 minCell: 70
                 rowHeight: 34
                 choices: [
-                    { value: "follow", label: "Like the edge" },
-                    { value: "square", label: "Square" },
-                    { value: "soft", label: "Soft" },
-                    { value: "round", label: "Round" }
+                    { value: "follow", label: I18n.t("bar.bar_edit_chrome.label_like_the_edge", "Like the edge") },
+                    { value: "square", label: I18n.t("bar.bar_edit_chrome.label_square", "Square") },
+                    { value: "soft", label: I18n.t("bar.bar_edit_chrome.label_soft", "Soft") },
+                    { value: "round", label: I18n.t("bar.bar_edit_chrome.label_round", "Round") }
                 ]
                 value: blockCard.corner
                 onPicked: v => blockCard.setCorner(v)
@@ -1446,13 +1446,13 @@ Item {
             EditSideRow {
                 visible: !blockBar.split
                 icon: "rounded_corner"
-                label: "Each corner"
+                label: I18n.t("bar.bar_edit_chrome.label_each_corner", "Each corner")
                 value: cornersCard.custom ? "Set one by one" : ""
                 lit: cornersCard.custom
                 onClicked: chrome.pop = "corners"
             }
 
-            EditKit.SectionLabel { content: "Colour" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_chrome.content_colour_2", "Colour") }
 
             RowLayout {
                 Layout.fillWidth: true
@@ -1465,7 +1465,7 @@ Item {
                 Item { Layout.fillWidth: true }
                 CustomText {
                     visible: blockBar.shape === "pill"
-                    content: "Split into shapes"
+                    content: I18n.t("bar.bar_edit_chrome.content_split_into_shapes", "Split into shapes")
                     size: 12
                 }
                 CustomToogle {
@@ -1481,7 +1481,7 @@ Item {
                 spacing: 10
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Opacity"
+                    content: I18n.t("bar.bar_edit_chrome.content_opacity", "Opacity")
                     size: 12
                 }
                 EditStepper {
@@ -1494,7 +1494,7 @@ Item {
                 }
             }
 
-            EditKit.SectionLabel { content: "Panels open" }
+            EditKit.SectionLabel { content: I18n.t("bar.bar_edit_chrome.content_panels_open", "Panels open") }
 
             EditTextChoice {
                 id: panelsChoice
@@ -1503,7 +1503,7 @@ Item {
                 cols: 2
                 model: [{
                     value: "follow",
-                    label: "Like the edge",
+                    label: I18n.t("bar.bar_edit_chrome.label_like_the_edge_2", "Like the edge"),
                     desc: panelsChoice.own ? "Use the edge's style" : ((BarLayout.panelStyleInfo.find(p => p.value === blockBar.panels) ?? { label: "" }).label)
                 }].concat(BarLayout.panelStyleInfo)
                 current: panelsChoice.own ? blockBar.panels : "follow"
@@ -1519,7 +1519,7 @@ Item {
                 }
                 CustomText {
                     Layout.preferredWidth: 120
-                    content: "Gap to its panels"
+                    content: I18n.t("bar.bar_edit_chrome.content_gap_to_its_panels", "Gap to its panels")
                     size: 12
                 }
                 EditStepper {
@@ -1670,7 +1670,7 @@ Item {
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: "Each corner"
+                    content: I18n.t("bar.bar_edit_chrome.content_each_corner", "Each corner")
                     size: 13
                     weight: 600
                 }
@@ -1954,7 +1954,7 @@ Item {
             spacing: 6
             CustomText {
                 visible: stageCard.spec !== null
-                content: "Corners"
+                content: I18n.t("bar.bar_edit_chrome.content_corners_2", "Corners")
                 size: 13
             }
             EditStepper {

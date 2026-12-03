@@ -54,8 +54,8 @@ WidgetHost {
             spacing: 3
 
             Repeater {
-                model: [{ key: "calendarYarnMonday", label: "Start on Monday", sub: "Off starts the week on Sunday", def: true },
-                        { key: "calendarYarnFooter", label: "Show footer", sub: "Holiday name, or days left in the month", def: true }]
+                model: [{ key: "calendarYarnMonday", label: I18n.t("widgets.calendar_yarn_widget.label_start_on_monday", "Start on Monday"), sub: "Off starts the week on Sunday", def: true },
+                        { key: "calendarYarnFooter", label: I18n.t("widgets.calendar_yarn_widget.label_show_footer", "Show footer"), sub: "Holiday name, or days left in the month", def: true }]
 
                 delegate: CustomCard {
                     id: optRow

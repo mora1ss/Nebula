@@ -175,7 +175,7 @@ Item {
 
                 Text {
                     visible: bodyIn.text === "" && !bodyIn.activeFocus
-                    text: "Write something…"
+                    text: I18n.t("edge_notes.note_card.text_write_something", "Write something…")
                     font.family: "Rubik"
                     font.pixelSize: 14
                     color: Qt.alpha(card.ink, 0.42)
@@ -270,7 +270,7 @@ Item {
                     }
                     Text {
                         visible: todoIn.text === "" && !todoIn.activeFocus
-                        text: "Add a to-do"
+                        text: I18n.t("edge_notes.note_card.text_add_a_to_do", "Add a to-do")
                         font.family: "Rubik"
                         font.pixelSize: 14
                         color: Qt.alpha(card.ink, 0.42)
@@ -334,7 +334,7 @@ Item {
                     MaterialIconSymbol { anchors.verticalCenter: parent.verticalCenter; content: "add"; iconSize: 16; customColor: card.paper }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "New"
+                        text: I18n.t("edge_notes.note_card.text_new", "New")
                         font.family: "Rubik"
                         font.pixelSize: 12
                         font.weight: Font.DemiBold

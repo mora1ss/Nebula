@@ -22,9 +22,9 @@ Item {
     readonly property int maxRain: root.week.length ? Math.max(...root.week.map(d => d.rain)) : 0
 
     readonly property var semis: [
-                                    { label: "CPU", value: ServiceSystemInfo.cpuUsage },
-                                    { label: "Memory", value: ServiceSystemInfo.memUsage },
-                                    { label: "Disk", value: ServiceSystemInfo.diskUsage }
+                                    { label: I18n.t("bar.dash_planner.label_cpu", "CPU"), value: ServiceSystemInfo.cpuUsage },
+                                    { label: I18n.t("bar.dash_planner.label_memory", "Memory"), value: ServiceSystemInfo.memUsage },
+                                    { label: I18n.t("bar.dash_planner.label_disk", "Disk"), value: ServiceSystemInfo.diskUsage }
                                 ]
 
     implicitWidth: 980
@@ -70,7 +70,7 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         CustomText { Layout.fillWidth: true; content: ServiceClock.day + ", " + parseInt(ServiceClock.date) + " " + ServiceClock.month; size: 15; weight: 700; customColor: Colors.tertiaryContainerText }
-                        CustomText { content: "Up " + ServiceProfile.uptimeText; size: 12; weight: 600; customColor: Colors.tertiaryContainerText }
+                        CustomText { content: I18n.t("bar.dash_planner.content_up", "Up ") + ServiceProfile.uptimeText; size: 12; weight: 600; customColor: Colors.tertiaryContainerText }
                     }
                 }
             }
@@ -133,7 +133,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.leftMargin: 4
                         Layout.rightMargin: 4
-                        CustomText { Layout.fillWidth: true; content: "Next seven days"; size: 14; weight: 700 }
+                        CustomText { Layout.fillWidth: true; content: I18n.t("bar.dash_planner.content_next_seven_days", "Next seven days"); size: 14; weight: 700 }
                         CustomText {
                             content: root.maxRain < 20 ? "Dry all week" : "Up to " + root.maxRain + "% chance of rain"
                             size: 12
@@ -173,7 +173,7 @@ Item {
                         Layout.bottomMargin: 2
                         spacing: 10
 
-                        CustomText { content: "Coming up"; size: 14; weight: 700 }
+                        CustomText { content: I18n.t("bar.dash_planner.content_coming_up", "Coming up"); size: 14; weight: 700 }
 
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -229,7 +229,7 @@ Item {
                             CustomText {
                                 visible: root.agenda.length === 0
                                 Layout.fillWidth: true
-                                content: "Nothing in the next 60 days"
+                                content: I18n.t("bar.dash_planner.content_nothing_in_the_next_60_days", "Nothing in the next 60 days")
                                 size: 13
                                 weight: 500
                                 customColor: Colors.outline

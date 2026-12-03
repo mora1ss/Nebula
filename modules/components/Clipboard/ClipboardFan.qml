@@ -41,10 +41,10 @@ Rectangle {
     readonly property var upNext: container.visibleEntries.slice(container.activeIndex + 1, container.activeIndex + 40)
 
     readonly property var filters: [
-        { value: "all",   label: "All",    icon: "stacks", n: container.counts.all },
-        { value: "text",  label: "Text",   icon: "notes",  n: container.counts.text },
-        { value: "image", label: "Images", icon: "image",  n: container.counts.image },
-        { value: "link",  label: "Links",  icon: "link",   n: container.counts.link }
+        { value: "all",   label: I18n.t("clipboard.clipboard_fan.label_all", "All"),    icon: "stacks", n: container.counts.all },
+        { value: "text",  label: I18n.t("clipboard.clipboard_fan.label_text", "Text"),   icon: "notes",  n: container.counts.text },
+        { value: "image", label: I18n.t("clipboard.clipboard_fan.label_images", "Images"), icon: "image",  n: container.counts.image },
+        { value: "link",  label: I18n.t("clipboard.clipboard_fan.label_links", "Links"),  icon: "link",   n: container.counts.link }
     ]
 
     function isColor(t) {
@@ -655,7 +655,7 @@ Rectangle {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: searchInput.text.length === 0
-                            content: "Search " + container.counts.all + " clips"
+                            content: I18n.t("clipboard.clipboard_fan.content_search", "Search ") + container.counts.all + " clips"
                             size: 14
                             customColor: Colors.outline
                         }
@@ -788,7 +788,7 @@ Rectangle {
                 Layout.leftMargin: 6
                 Layout.topMargin: 4
                 visible: container.upNext.length > 0
-                content: "UP NEXT"
+                content: I18n.t("clipboard.clipboard_fan.content_up_next", "UP NEXT")
                 size: 11
                 weight: 600
                 font.letterSpacing: 1.2
@@ -895,21 +895,21 @@ Rectangle {
                     visible: container.activeKind === "link"
                     variant: "tonal"
                     icon: "open_in_new"
-                    label: "Open"
+                    label: I18n.t("clipboard.clipboard_fan.label_open", "Open")
                     onClicked: Qt.openUrlExternally(container.linkUrl)
                 }
                 M3Button {
                     visible: !container.cropMode
                     variant: "text"
                     icon: "delete"
-                    label: "Delete"
+                    label: I18n.t("clipboard.clipboard_fan.label_delete", "Delete")
                     onClicked: container.deleteActive()
                 }
             }
 
             CustomText {
                 Layout.fillWidth: true
-                content: "←  → deal the next card · Enter copies · Tab filters · Delete discards"
+                content: I18n.t("clipboard.clipboard_fan.content_deal_the_next_card_enter_copies_tab_filt", "←  → deal the next card · Enter copies · Tab filters · Delete discards")
                 size: 11
                 elide: Text.ElideRight
                 customColor: Colors.outline

@@ -230,7 +230,7 @@ Item {
 
         SectionLabel {
             visible: root.r > 0
-            label: "Pick up where you left off"
+            label: I18n.t("app_launcher.launcher_style_hearth.label_pick_up_where_you_left_off", "Pick up where you left off")
         }
 
         Row {

@@ -36,8 +36,8 @@ WidgetHost {
 
     optionsComponent: Component {
         ClockOptions {
-            rows: [{ key: "clockSeconds", label: "Seconds ring", sub: "A ring that sweeps once a minute", def: true },
-                   { key: "clockMusicRim", label: "Song on the rim", sub: "Shows what's playing along the lower edge", def: true }]
+            rows: [{ key: "clockSeconds", label: I18n.t("widgets.clock_orbit.label_seconds_ring", "Seconds ring"), sub: "A ring that sweeps once a minute", def: true },
+                   { key: "clockMusicRim", label: I18n.t("widgets.clock_orbit.label_song_on_the_rim", "Song on the rim"), sub: "Shows what's playing along the lower edge", def: true }]
         }
     }
 

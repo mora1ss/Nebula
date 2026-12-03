@@ -196,7 +196,7 @@ Item {
                 }
             }
 
-            StageNote { content: "Drag a display to move it; edges snap together. Click one for its settings." }
+            StageNote { content: I18n.t("setting.displays_settings.content_drag_a_display_to_move_it_edges_snap_tog", "Drag a display to move it; edges snap together. Click one for its settings.") }
 
             Repeater {
                 model: root.mons
@@ -216,15 +216,15 @@ Item {
 
             StageNavRow {
                 icon: "tune"
-                title: "All displays"
-                subtitle: "Variable refresh rate mode"
+                title: I18n.t("setting.displays_settings.title_all_displays", "All displays")
+                subtitle: I18n.t("setting.displays_settings.subtitle_variable_refresh_rate_mode", "Variable refresh rate mode")
                 target: "all"
             }
 
             StageNavRow {
                 icon: "screen_search_desktop"
-                title: "Detect displays"
-                subtitle: "Look again for screens that were plugged in"
+                title: I18n.t("setting.displays_settings.title_detect_displays", "Detect displays")
+                subtitle: I18n.t("setting.displays_settings.subtitle_look_again_for_screens_that_were_plugged", "Look again for screens that were plugged in")
                 onClicked: ServiceHyprConfig.refresh()
             }
         }
@@ -238,13 +238,13 @@ Item {
                 aside: root.sel?.name ?? ""
 
                 StageChoiceRow {
-                    title: "Use this display"
+                    title: I18n.t("setting.displays_settings.title_use_this_display", "Use this display")
                     options: {
-                        const m = [{ value: "extend", label: "Extend" }]
+                        const m = [{ value: "extend", label: I18n.t("setting.displays_settings.label_extend", "Extend") }]
                         if (root.others.length)
-                            m.push({ value: "mirror", label: "Mirror " + root.others[0].name })
+                            m.push({ value: "mirror", label: I18n.t("setting.displays_settings.label_mirror", "Mirror ") + root.others[0].name })
                         if (root.enabledCount > 1 || root.sel?.disabled)
-                            m.push({ value: "off", label: "Off" })
+                            m.push({ value: "off", label: I18n.t("setting.displays_settings.label_off", "Off") })
                         return m
                     }
                     current: root.useMode
@@ -262,7 +262,7 @@ Item {
 
                 StageDropdownRow {
                     enabled: !root.sel?.disabled
-                    title: "Resolution"
+                    title: I18n.t("setting.displays_settings.title_resolution", "Resolution")
                     options: Object.keys(root.selModes).map(r => root.niceRes(r))
                     current: root.niceRes(root.selRes)
                     onPicked: name => {
@@ -274,7 +274,7 @@ Item {
 
                 StageChoiceRow {
                     enabled: !root.sel?.disabled
-                    title: "Refresh rate"
+                    title: I18n.t("setting.displays_settings.title_refresh_rate", "Refresh rate")
                     options: (root.selModes[root.selRes] ?? [root.selHz]).map(hz => ({ value: hz, label: Number(hz) + " Hz" }))
                     current: root.selHz
                     onPicked: v => ServiceHyprConfig.setMonitor(root.sel.name, { mode: root.selRes + "@" + v })
@@ -282,7 +282,7 @@ Item {
 
                 StageChoiceRow {
                     enabled: !root.sel?.disabled
-                    title: "Scale"
+                    title: I18n.t("setting.displays_settings.title_scale", "Scale")
                     subtitle: root.sel ? "Apps get " + Math.round(root.sel.width / root.sel.scale) + " × " + Math.round(root.sel.height / root.sel.scale) + " of room" : ""
                     options: [1, 1.25, 1.5, 1.75, 2].map(v => ({ value: v, label: Math.round(v * 100) + "%" }))
                     current: [1, 1.25, 1.5, 1.75, 2].find(v => Math.abs((root.sel?.scale ?? 1) - v) < 0.01)
@@ -291,12 +291,12 @@ Item {
 
                 StageChoiceRow {
                     enabled: !root.sel?.disabled
-                    title: "Orientation"
+                    title: I18n.t("setting.displays_settings.title_orientation", "Orientation")
                     options: [
-                        { value: 0, label: "Landscape", icon: "crop_landscape" },
-                        { value: 1, label: "Portrait", icon: "crop_portrait" },
-                        { value: 2, label: "Flipped", icon: "rotate_right" },
-                        { value: 3, label: "Portrait flipped", icon: "rotate_left" }
+                        { value: 0, label: I18n.t("setting.displays_settings.label_landscape", "Landscape"), icon: "crop_landscape" },
+                        { value: 1, label: I18n.t("setting.displays_settings.label_portrait", "Portrait"), icon: "crop_portrait" },
+                        { value: 2, label: I18n.t("setting.displays_settings.label_flipped", "Flipped"), icon: "rotate_right" },
+                        { value: 3, label: I18n.t("setting.displays_settings.label_portrait_flipped", "Portrait flipped"), icon: "rotate_left" }
                     ]
                     current: root.sel?.transform ?? 0
                     onPicked: v => ServiceHyprConfig.setMonitor(root.sel.name, { transform: v })
@@ -304,16 +304,16 @@ Item {
 
                 StageSwitchRow {
                     enabled: !root.sel?.disabled
-                    title: "Variable refresh rate"
-                    subtitle: "Lets games and video set the refresh rate; some panels flicker with it"
+                    title: I18n.t("setting.displays_settings.title_variable_refresh_rate", "Variable refresh rate")
+                    subtitle: I18n.t("setting.displays_settings.subtitle_lets_games_and_video_set_the_refresh_rat", "Lets games and video set the refresh rate; some panels flicker with it")
                     checked: !!root.sel?.vrr
                     onToggled: on => ServiceHyprConfig.setMonitor(root.sel.name, { vrr: on ? 1 : 0 })
                 }
 
-                StageHeading { text: "Workspaces that open here" }
+                StageHeading { text: I18n.t("setting.displays_settings.text_workspaces_that_open_here", "Workspaces that open here") }
 
                 StageRow {
-                    subtitle: "Click a number to pin it to this display; click again to let it open anywhere"
+                    subtitle: I18n.t("setting.displays_settings.subtitle_click_a_number_to_pin_it_to_this_display", "Click a number to pin it to this display; click again to let it open anywhere")
 
                     below: RowLayout {
                         spacing: 6
@@ -361,18 +361,18 @@ Item {
 
             StagePage {
                 stageId: "all"
-                title: "All displays"
+                title: I18n.t("setting.displays_settings.title_all_displays_2", "All displays")
 
                 HyprChoiceRow {
                     autoRadius: false; topRadius: 20; bottomRadius: 20
-                    title: "Variable refresh rate mode"
-                    subtitle: "Applies to displays that support it"
+                    title: I18n.t("setting.displays_settings.title_variable_refresh_rate_mode", "Variable refresh rate mode")
+                    subtitle: I18n.t("setting.displays_settings.subtitle_applies_to_displays_that_support_it", "Applies to displays that support it")
                     path: "misc.vrr"
                     model: [
-                        { value: 0, label: "Off" },
-                        { value: 1, label: "Always" },
-                        { value: 2, label: "Fullscreen" },
-                        { value: 3, label: "Games" }
+                        { value: 0, label: I18n.t("setting.displays_settings.label_off_2", "Off") },
+                        { value: 1, label: I18n.t("setting.displays_settings.label_always", "Always") },
+                        { value: 2, label: I18n.t("setting.displays_settings.label_fullscreen", "Fullscreen") },
+                        { value: 3, label: I18n.t("setting.displays_settings.label_games", "Games") }
                     ]
                 }
             }
@@ -398,12 +398,12 @@ Item {
             MaterialIconSymbol { content: "timer"; iconSize: 20; customColor: Colors.inverseSurfaceText }
             CustomText {
                 Layout.fillWidth: true
-                content: "Keep these display settings? Reverting in " + ServiceHyprConfig.revertIn + " s"
+                content: I18n.t("setting.displays_settings.content_keep_these_display_settings_reverting_in", "Keep these display settings? Reverting in ") + ServiceHyprConfig.revertIn + " s"
                 size: 13
                 customColor: Colors.inverseSurfaceText
             }
-            M3Button { variant: "tonal"; label: "Revert"; onClicked: ServiceHyprConfig.revertMonitor() }
-            M3Button { variant: "filled"; label: "Keep"; onClicked: ServiceHyprConfig.keepMonitor() }
+            M3Button { variant: "tonal"; label: I18n.t("setting.displays_settings.label_revert", "Revert"); onClicked: ServiceHyprConfig.revertMonitor() }
+            M3Button { variant: "filled"; label: I18n.t("setting.displays_settings.label_keep", "Keep"); onClicked: ServiceHyprConfig.keepMonitor() }
         }
     }
 }

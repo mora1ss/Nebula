@@ -68,7 +68,7 @@ Item {
                 spacing: 3
 
                 CustomText {
-                    content: "Claude Code"
+                    content: I18n.t("bar.bar_claude_panel.content_claude_code", "Claude Code")
                     size: 15
                     weight: 600
                 }
@@ -126,7 +126,7 @@ Item {
                 spacing: 6
 
                 CustomText {
-                    content: "Last prompt, " + root.ago(ServiceClaudeCode.lastAgeSec)
+                    content: I18n.t("bar.bar_claude_panel.content_last_prompt", "Last prompt, ") + root.ago(ServiceClaudeCode.lastAgeSec)
                     size: 11
                     customColor: Colors.outline
                 }
@@ -203,7 +203,7 @@ Item {
 
         CustomText {
             visible: ServiceClaudeCode.limitsStale
-            content: "Limits from " + ServiceClaudeCode.formatSpan(ServiceClaudeCode.limitsAgeSec) + " ago. They refresh while Claude Code is running."
+            content: I18n.t("bar.bar_claude_panel.content_limits_from", "Limits from ") + ServiceClaudeCode.formatSpan(ServiceClaudeCode.limitsAgeSec) + " ago. They refresh while Claude Code is running."
             size: 11
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
@@ -260,7 +260,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "This week"
+                    content: I18n.t("bar.bar_claude_panel.content_this_week", "This week")
                     size: 12
                     weight: 500
                 }

@@ -10,22 +10,22 @@ WelcomeTile {
     id: section
 
     icon: "deployed_code"
-    title: "PACKAGES"
+    title: I18n.t("welcome.tile_packages.title_packages", "PACKAGES")
     note: section.scanning ? "checking"
         : section.missing.length === 0 ? "all present"
                                        : section.missing.length + " missing"
 
     readonly property var tools: [
-        { cmd: "cliphist",      pkg: "cliphist",      label: "Clipboard"   },
-        { cmd: "wl-copy",       pkg: "wl-clipboard",  label: "Copy paste"  },
-        { cmd: "brightnessctl", pkg: "brightnessctl", label: "Brightness"  },
-        { cmd: "grimblast",     pkg: "grimblast-git", label: "Screenshots" },
-        { cmd: "swappy",        pkg: "swappy",        label: "Annotation"  },
-        { cmd: "wf-recorder",   pkg: "wf-recorder",   label: "Recording"   },
-        { cmd: "cava",          pkg: "cava",          label: "Visualiser"  },
-        { cmd: "qalc",          pkg: "libqalculate",  label: "Calculator"  },
-        { cmd: "qrencode",      pkg: "qrencode",      label: "Wi-Fi QR"    },
-        { cmd: "ddcutil",       pkg: "ddcutil",       label: "Monitor DDC" }
+        { cmd: "cliphist",      pkg: "cliphist",      label: I18n.t("welcome.tile_packages.label_clipboard", "Clipboard")   },
+        { cmd: "wl-copy",       pkg: "wl-clipboard",  label: I18n.t("welcome.tile_packages.label_copy_paste", "Copy paste")  },
+        { cmd: "brightnessctl", pkg: "brightnessctl", label: I18n.t("welcome.tile_packages.label_brightness", "Brightness")  },
+        { cmd: "grimblast",     pkg: "grimblast-git", label: I18n.t("welcome.tile_packages.label_screenshots", "Screenshots") },
+        { cmd: "swappy",        pkg: "swappy",        label: I18n.t("welcome.tile_packages.label_annotation", "Annotation")  },
+        { cmd: "wf-recorder",   pkg: "wf-recorder",   label: I18n.t("welcome.tile_packages.label_recording", "Recording")   },
+        { cmd: "cava",          pkg: "cava",          label: I18n.t("welcome.tile_packages.label_visualiser", "Visualiser")  },
+        { cmd: "qalc",          pkg: "libqalculate",  label: I18n.t("welcome.tile_packages.label_calculator", "Calculator")  },
+        { cmd: "qrencode",      pkg: "qrencode",      label: I18n.t("welcome.tile_packages.label_wi_fi_qr", "Wi-Fi QR")    },
+        { cmd: "ddcutil",       pkg: "ddcutil",       label: I18n.t("welcome.tile_packages.label_monitor_ddc", "Monitor DDC") }
     ]
 
     property var found: ({})
@@ -78,7 +78,7 @@ WelcomeTile {
 
     CustomText {
         Layout.fillWidth: true
-        content: "Each backs one feature. A missing package switches that feature off, nothing else."
+        content: I18n.t("welcome.tile_packages.content_each_backs_one_feature_a_missing_package", "Each backs one feature. A missing package switches that feature off, nothing else.")
         size: 12
         customColor: Colors.outline
         wrapMode: Text.WordWrap
@@ -89,7 +89,7 @@ WelcomeTile {
         spacing: 6
 
         StatusChip {
-            label: "Colour engine"
+            label: I18n.t("welcome.tile_packages.label_colour_engine", "Colour engine")
             status: section.scanning ? 0 : section.venvOk ? 1 : 2
         }
 
@@ -115,7 +115,7 @@ WelcomeTile {
             size: "xsmall"
             variant: section.copied ? "filled" : "tonal"
             icon: section.copied ? "check" : "content_copy"
-            label: "Copy install command"
+            label: I18n.t("welcome.tile_packages.label_copy_install_command", "Copy install command")
             onClicked: {
                 Quickshell.clipboardText = "yay -S --needed " + section.missing.join(" ")
                 section.copied = true
@@ -127,7 +127,7 @@ WelcomeTile {
             size: "xsmall"
             variant: "text"
             icon: "refresh"
-            label: "Re-check"
+            label: I18n.t("welcome.tile_packages.label_re_check", "Re-check")
             enabledButton: !section.scanning
             onClicked: section.scan()
         }

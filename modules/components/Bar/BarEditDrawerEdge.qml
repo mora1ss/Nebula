@@ -16,7 +16,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Edge"
+        content: I18n.t("bar.bar_edit_drawer_edge.content_edge", "Edge")
         size: 13
         customColor: Colors.primary
     }
@@ -36,7 +36,7 @@ ColumnLayout {
                     Layout.maximumWidth: 100000
                     spacing: 1
 
-                    CustomText { content: "Show this edge"; size: 13 }
+                    CustomText { content: I18n.t("bar.bar_edit_drawer_edge.content_show_this_edge", "Show this edge"); size: 13 }
                     CustomText {
                         content: host.edgeCfg.hidden ? "Hidden. Its blocks stay saved." : "Turn off to hide every block on this edge"
                         size: 11
@@ -61,9 +61,9 @@ ColumnLayout {
                     Layout.maximumWidth: 100000
                     spacing: 1
 
-                    CustomText { content: "Auto-hide"; size: 13 }
+                    CustomText { content: I18n.t("bar.bar_edit_drawer_edge.content_auto_hide", "Auto-hide"); size: 13 }
                     CustomText {
-                        content: "Slide away until the pointer reaches the edge"
+                        content: I18n.t("bar.bar_edit_drawer_edge.content_slide_away_until_the_pointer_reaches_the", "Slide away until the pointer reaches the edge")
                         size: 11
                         customColor: Colors.outline
                     }
@@ -86,9 +86,9 @@ ColumnLayout {
                     Layout.maximumWidth: 100000
                     spacing: 1
 
-                    CustomText { content: "Hide in game mode"; size: 13 }
+                    CustomText { content: I18n.t("bar.bar_edit_drawer_edge.content_hide_in_game_mode", "Hide in game mode"); size: 13 }
                     CustomText {
-                        content: "Tuck this edge away while game mode hides widgets"
+                        content: I18n.t("bar.bar_edit_drawer_edge.content_tuck_this_edge_away_while_game_mode_hide", "Tuck this edge away while game mode hides widgets")
                         size: 11
                         customColor: Colors.outline
                     }
@@ -106,7 +106,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Shape"
+        content: I18n.t("bar.bar_edit_drawer_edge.content_shape", "Shape")
         size: 13
         customColor: Colors.primary
     }
@@ -133,7 +133,7 @@ ColumnLayout {
                     readonly property bool custom: BarLayout.gapPresetOf(host.edgeSide) === ""
                     readonly property bool open: host.fineOpen || fineHead.custom
                     icon: "tune"
-                    label: "Fine-tune"
+                    label: I18n.t("bar.bar_edit_drawer_edge.label_fine_tune", "Fine-tune")
                     value: fineHead.custom ? "Your own mix" : ""
                     trailing: fineHead.open ? "expand_less" : "expand_more"
                     onClicked: if (!fineHead.custom) host.fineOpen = !host.fineOpen
@@ -141,11 +141,11 @@ ColumnLayout {
 
                 Repeater {
                     model: fineHead.open ? [
-                        { key: "edge",   label: "Distance from the screen edge", sub: "Gap between the screen and every block", min: -60, max: 40, step: 1 },
-                        { key: "block",  label: "Space between blocks",          sub: "Gap between neighbours in a group", min: 0, max: 60,  step: 1 },
-                        { key: "end",    label: "Space at the ends",             sub: "Inset of the first and last block", min: 0, max: 120, step: 2 },
-                        { key: "fill",   label: "Fill between groups",           sub: "How much the gaps between groups fill in", min: 0, max: 100, step: 5, scale: 100 },
-                        { key: "radius", label: "Corner roundness",              sub: "Shared by blocks that follow the edge", min: 0, max: 28,  step: 1, auto: -1 }
+                        { key: "edge",   label: I18n.t("bar.bar_edit_drawer_edge.label_distance_from_the_screen_edge", "Distance from the screen edge"), sub: "Gap between the screen and every block", min: -60, max: 40, step: 1 },
+                        { key: "block",  label: I18n.t("bar.bar_edit_drawer_edge.label_space_between_blocks", "Space between blocks"),          sub: "Gap between neighbours in a group", min: 0, max: 60,  step: 1 },
+                        { key: "end",    label: I18n.t("bar.bar_edit_drawer_edge.label_space_at_the_ends", "Space at the ends"),             sub: "Inset of the first and last block", min: 0, max: 120, step: 2 },
+                        { key: "fill",   label: I18n.t("bar.bar_edit_drawer_edge.label_fill_between_groups", "Fill between groups"),           sub: "How much the gaps between groups fill in", min: 0, max: 100, step: 5, scale: 100 },
+                        { key: "radius", label: I18n.t("bar.bar_edit_drawer_edge.label_corner_roundness", "Corner roundness"),              sub: "Shared by blocks that follow the edge", min: 0, max: 28,  step: 1, auto: -1 }
                     ] : []
                     delegate: RowLayout {
                         id: gapRow
@@ -229,7 +229,7 @@ ColumnLayout {
                         size: "xsmall"
                         variant: "text"
                         icon: "sync"
-                        label: "Make all follow"
+                        label: I18n.t("bar.bar_edit_drawer_edge.label_make_all_follow", "Make all follow")
                         onClicked: {
                             BarLayout.clearEdgeOverrides(host.edgeSide, "corners")
                             BarLayout.clearEdgeOverrides(host.edgeSide, "radius")
@@ -244,7 +244,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Size"
+        content: I18n.t("bar.bar_edit_drawer_edge.content_size", "Size")
         size: 13
         customColor: Colors.primary
     }
@@ -257,13 +257,13 @@ ColumnLayout {
             visible: true
             Repeater {
                 model: [
-                    { key: "height",   label: "Thickness",  min: 28, max: 80,  step: 2, auto: -9,
-                      presets: [{ label: "Slim", value: 32 }, { label: "Default", value: 40 }, { label: "Roomy", value: 48 }] },
-                    { key: "iconSize", label: "Icon size",  min: 16, max: 48,  step: 2, auto: 0, autoText: "Auto" },
-                    { key: "radius",   label: "Corners",    min: 8,  max: 28,  step: 1, auto: -9,
-                      presets: [{ label: "Soft", value: 12 }, { label: "Round", value: 20 }, { label: "Full", value: 28 }] },
-                    { key: "itemGap",  label: "Item gap",   min: 0,  max: 16,  step: 1, auto: -9 },
-                    { key: "blockGap", label: "Block gap",  min: 0,  max: 120, step: 8, auto: -1, autoText: "Auto" }
+                    { key: "height",   label: I18n.t("bar.bar_edit_drawer_edge.label_thickness", "Thickness"),  min: 28, max: 80,  step: 2, auto: -9,
+                      presets: [{ label: I18n.t("bar.bar_edit_drawer_edge.label_slim", "Slim"), value: 32 }, { label: I18n.t("bar.bar_edit_drawer_edge.label_default", "Default"), value: 40 }, { label: I18n.t("bar.bar_edit_drawer_edge.label_roomy", "Roomy"), value: 48 }] },
+                    { key: "iconSize", label: I18n.t("bar.bar_edit_drawer_edge.label_icon_size", "Icon size"),  min: 16, max: 48,  step: 2, auto: 0, autoText: "Auto" },
+                    { key: "radius",   label: I18n.t("bar.bar_edit_drawer_edge.label_corners", "Corners"),    min: 8,  max: 28,  step: 1, auto: -9,
+                      presets: [{ label: I18n.t("bar.bar_edit_drawer_edge.label_soft", "Soft"), value: 12 }, { label: I18n.t("bar.bar_edit_drawer_edge.label_round", "Round"), value: 20 }, { label: I18n.t("bar.bar_edit_drawer_edge.label_full", "Full"), value: 28 }] },
+                    { key: "itemGap",  label: I18n.t("bar.bar_edit_drawer_edge.label_item_gap", "Item gap"),   min: 0,  max: 16,  step: 1, auto: -9 },
+                    { key: "blockGap", label: I18n.t("bar.bar_edit_drawer_edge.label_block_gap", "Block gap"),  min: 0,  max: 120, step: 8, auto: -1, autoText: "Auto" }
                 ].filter(r => r.key !== "radius" && r.key !== "blockGap")
 
                 delegate: RowLayout {
@@ -315,7 +315,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Panels"
+        content: I18n.t("bar.bar_edit_drawer_edge.content_panels", "Panels")
         size: 13
         customColor: Colors.primary
     }
@@ -332,7 +332,7 @@ ColumnLayout {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "How panels open on this edge"
+                    content: I18n.t("bar.bar_edit_drawer_edge.content_how_panels_open_on_this_edge", "How panels open on this edge")
                     size: 13
                     weight: 600
                     customColor: Colors.surfaceVariantText
@@ -356,7 +356,7 @@ ColumnLayout {
                 CustomText {
                     Layout.fillWidth: true
                     Layout.topMargin: 6
-                    content: "Panel motion (all edges)"
+                    content: I18n.t("bar.bar_edit_drawer_edge.content_panel_motion_all_edges", "Panel motion (all edges)")
                     size: 13
                     weight: 600
                     customColor: Colors.surfaceVariantText
@@ -365,8 +365,8 @@ ColumnLayout {
                     Layout.fillWidth: true
                     cols: 2
                     model: [
-                        { value: "default", label: "Grow", desc: "Panels grow out of the bar" },
-                        { value: "shared", label: "Shared elements", desc: "The item turns into the panel" }
+                        { value: "default", label: I18n.t("bar.bar_edit_drawer_edge.label_grow", "Grow"), desc: "Panels grow out of the bar" },
+                        { value: "shared", label: I18n.t("bar.bar_edit_drawer_edge.label_shared_elements", "Shared elements"), desc: "The item turns into the panel" }
                     ]
                     current: SettingsConfig.general.panelMorph ?? "default"
                     onPicked: v => SettingsConfig.general = Object.assign({}, SettingsConfig.general, { panelMorph: v })
@@ -377,7 +377,7 @@ ColumnLayout {
                     size: "xsmall"
                     variant: "text"
                     icon: "sync"
-                    label: "Use edge style for all blocks"
+                    label: I18n.t("bar.bar_edit_drawer_edge.label_use_edge_style_for_all_blocks", "Use edge style for all blocks")
                     onClicked: BarLayout.clearEdgeOverrides(host.edgeSide, "panels")
                 }
 
@@ -391,7 +391,7 @@ ColumnLayout {
 
                     CustomText {
                         Layout.preferredWidth: 84
-                        content: "Panel gap"
+                        content: I18n.t("bar.bar_edit_drawer_edge.content_panel_gap", "Panel gap")
                         size: 12
                     }
                     EditStepper {
@@ -423,7 +423,7 @@ ColumnLayout {
                     size: "xsmall"
                     variant: "text"
                     icon: "sync"
-                    label: "Use edge gap for all blocks"
+                    label: I18n.t("bar.bar_edit_drawer_edge.label_use_edge_gap_for_all_blocks", "Use edge gap for all blocks")
                     onClicked: BarLayout.clearEdgeOverrides(host.edgeSide, "panelGap")
                 }
             }
@@ -434,7 +434,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: 10
         visible: true
-        content: "Blocks"
+        content: I18n.t("bar.bar_edit_drawer_edge.content_blocks", "Blocks")
         size: 13
         customColor: Colors.primary
     }
@@ -449,7 +449,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 8
 
-                CustomText { Layout.fillWidth: true; content: "Add a block on this edge"; size: 13; weight: 600; customColor: Colors.surfaceVariantText }
+                CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_edit_drawer_edge.content_add_a_block_on_this_edge", "Add a block on this edge"); size: 13; weight: 600; customColor: Colors.surfaceVariantText }
                 M3ButtonGroup {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 38
@@ -457,8 +457,8 @@ ColumnLayout {
                     iconSize: 16
                     textSize: 12
                     model: host.edgeSide === "left" || host.edgeSide === "right"
-                        ? [{ value: "left", label: "Top", icon: "add" }, { value: "center", label: "Middle", icon: "add" }, { value: "right", label: "Bottom", icon: "add" }]
-                        : [{ value: "left", label: "Left", icon: "add" }, { value: "center", label: "Centre", icon: "add" }, { value: "right", label: "Right", icon: "add" }]
+                        ? [{ value: "left", label: I18n.t("bar.bar_edit_drawer_edge.label_top", "Top"), icon: "add" }, { value: "center", label: I18n.t("bar.bar_edit_drawer_edge.label_middle", "Middle"), icon: "add" }, { value: "right", label: I18n.t("bar.bar_edit_drawer_edge.label_bottom", "Bottom"), icon: "add" }]
+                        : [{ value: "left", label: I18n.t("bar.bar_edit_drawer_edge.label_left", "Left"), icon: "add" }, { value: "center", label: I18n.t("bar.bar_edit_drawer_edge.label_centre", "Centre"), icon: "add" }, { value: "right", label: I18n.t("bar.bar_edit_drawer_edge.label_right", "Right"), icon: "add" }]
                     activeCheck: function(v) { return false }
                     onSegmentClicked: function(v) { BarLayout.addBlock(v, host.edgeSide) }
                 }

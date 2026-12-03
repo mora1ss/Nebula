@@ -8,7 +8,7 @@ WelcomeTile {
     id: tile
 
     icon: "partly_cloudy_day"
-    title: "WEATHER"
+    title: I18n.t("welcome.tile_weather.title_weather", "WEATHER")
     note: "optional"
 
     Rectangle {
@@ -49,7 +49,7 @@ WelcomeTile {
                 CustomText {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: locationInput.text === ""
-                    content: "City, or 28.61,77.20"
+                    content: I18n.t("welcome.tile_weather.content_city_or_28_61_77_20", "City, or 28.61,77.20")
                     size: 13
                     customColor: Colors.outline
                 }
@@ -62,8 +62,8 @@ WelcomeTile {
         Layout.preferredHeight: 30
         fillWidth: true
         model: [
-            { value: true,  label: "Metric"   },
-            { value: false, label: "Imperial" }
+            { value: true,  label: I18n.t("welcome.tile_weather.label_metric", "Metric")   },
+            { value: false, label: I18n.t("welcome.tile_weather.label_imperial", "Imperial") }
         ]
         activeCheck: v => (SettingsConfig.weather.useMetric ?? true) === v
         onSegmentClicked: v => SettingsConfig.weather = Object.assign({}, SettingsConfig.weather, { useMetric: v })
@@ -71,7 +71,7 @@ WelcomeTile {
 
     CustomText {
         Layout.fillWidth: true
-        content: "Holidays need nothing — the calendar reads your country from the system timezone."
+        content: I18n.t("welcome.tile_weather.content_holidays_need_nothing_the_calendar_reads", "Holidays need nothing — the calendar reads your country from the system timezone.")
         size: 12
         customColor: Colors.outline
         wrapMode: Text.WordWrap

@@ -166,7 +166,7 @@ Scope {
                                 CustomText {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: search.text.length === 0
-                                    content: "Paste… or type to search"
+                                    content: I18n.t("clipboard.clipboard_pocket.content_paste_or_type_to_search", "Paste… or type to search")
                                     size: 13
                                     customColor: Colors.outline
                                 }
@@ -291,9 +291,9 @@ Scope {
                         Layout.rightMargin: 6
                         spacing: 6
 
-                        LauncherKeyHint { keys: "1–9"; label: "paste here" }
+                        LauncherKeyHint { keys: "1–9"; label: I18n.t("clipboard.clipboard_pocket.label_paste_here", "paste here") }
                         Item { Layout.fillWidth: true }
-                        LauncherKeyHint { keys: "⇧"; label: "type it out" }
+                        LauncherKeyHint { keys: "⇧"; label: I18n.t("clipboard.clipboard_pocket.label_type_it_out", "type it out") }
                     }
                 }
             }

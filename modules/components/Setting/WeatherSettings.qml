@@ -40,7 +40,7 @@ Item {
 
     FileDialog {
         id: soundFilePicker
-        title: "Select a shutter sound file"
+        title: I18n.t("setting.weather_settings.title_select_a_shutter_sound_file", "Select a shutter sound file")
         nameFilters: ["WAV files (*.wav)"]
         onAccepted: {
             root.patchShot({ soundPath: soundFilePicker.file.toString().replace(/^file:\/\//, "") })
@@ -51,7 +51,7 @@ Item {
 
     FolderDialog {
         id: recFolderPicker
-        title: "Select recording output folder"
+        title: I18n.t("setting.weather_settings.title_select_recording_output_folder", "Select recording output folder")
         onAccepted: {
             root.patchRec({ outputPath: recFolderPicker.folder.toString().replace(/^file:\/\//, "") })
             GlobalStates.fileDialogOpen = false
@@ -61,7 +61,7 @@ Item {
 
     FolderDialog {
         id: shotFolderPicker
-        title: "Select screenshot output folder"
+        title: I18n.t("setting.weather_settings.title_select_screenshot_output_folder", "Select screenshot output folder")
         onAccepted: {
             root.patchShot({ outputPath: shotFolderPicker.folder.toString().replace(/^file:\/\//, "") })
             GlobalStates.fileDialogOpen = false
@@ -127,7 +127,7 @@ Item {
 
                     CustomText {
                         Layout.fillWidth: true
-                        content: "LATELY"
+                        content: I18n.t("setting.weather_settings.content_lately", "LATELY")
                         size: 11
                         weight: 500
                         customColor: Colors.outline
@@ -351,13 +351,13 @@ Item {
                 }
             }
 
-            StageHeading { text: "Where"; aside: "Places the apps read from and save to" }
+            StageHeading { text: I18n.t("setting.weather_settings.text_where", "Where"); aside: "Places the apps read from and save to" }
 
             StageNavRow {
                 visible: Features.weather
                 tag: "Weather"; tagIcon: "sunny"; tagColor: Colors.tertiaryContainer; tagInk: Colors.tertiaryContainerText; tagWidth: 118
-                title: "Location"
-                subtitle: "City name or coordinates"
+                title: I18n.t("setting.weather_settings.title_location", "Location")
+                subtitle: I18n.t("setting.weather_settings.subtitle_city_name_or_coordinates", "City name or coordinates")
                 value: root.weather.location ?? ""
                 target: "location"
             }
@@ -365,8 +365,8 @@ Item {
             StageNavRow {
                 visible: Features.events
                 tag: "Calendar"; tagIcon: "event"; tagColor: Colors.surfaceContainerHighest; tagInk: Colors.primary; tagWidth: 118
-                title: "Online calendars"
-                subtitle: "Google, Outlook, iCloud or any iCal link"
+                title: I18n.t("setting.weather_settings.title_online_calendars", "Online calendars")
+                subtitle: I18n.t("setting.weather_settings.subtitle_google_outlook_icloud_or_any_ical_link", "Google, Outlook, iCloud or any iCal link")
                 value: root.feeds.length === 0 ? "None"
                     : root.feeds.length === 1 ? "1 calendar" : root.feeds.length + " calendars"
                 target: "calendars"
@@ -374,27 +374,27 @@ Item {
 
             StageNavRow {
                 tag: "Screenshots"; tagIcon: "screenshot_region"; tagColor: Colors.primaryContainer; tagInk: Colors.primaryContainerText; tagWidth: 118
-                title: "Save to"
-                subtitle: "Area, window and full screen"
+                title: I18n.t("setting.weather_settings.title_save_to", "Save to")
+                subtitle: I18n.t("setting.weather_settings.subtitle_area_window_and_full_screen", "Area, window and full screen")
                 value: root.shot.outputPath ?? ""
                 onClicked: root.pick(shotFolderPicker)
             }
 
             StageNavRow {
                 tag: "Recording"; tagIcon: "screen_record"; tagColor: Colors.secondaryContainer; tagInk: Colors.secondaryContainerText; tagWidth: 118
-                title: "Save to"
-                subtitle: "Screen recordings"
+                title: I18n.t("setting.weather_settings.title_save_to_2", "Save to")
+                subtitle: I18n.t("setting.weather_settings.subtitle_screen_recordings", "Screen recordings")
                 value: root.rec.outputPath ?? ""
                 onClicked: root.pick(recFolderPicker)
             }
 
-            StageHeading { text: "How"; aside: "Formats and units" }
+            StageHeading { text: I18n.t("setting.weather_settings.text_how", "How"); aside: "Formats and units" }
 
             StageDropdownRow {
                 visible: Features.weather
                 tag: "Weather"; tagIcon: "sunny"; tagColor: Colors.tertiaryContainer; tagInk: Colors.tertiaryContainerText; tagWidth: 118
-                title: "Units"
-                subtitle: "Temperature, wind and distance"
+                title: I18n.t("setting.weather_settings.title_units", "Units")
+                subtitle: I18n.t("setting.weather_settings.subtitle_temperature_wind_and_distance", "Temperature, wind and distance")
                 options: ["Metric (°C)", "Imperial (°F)"]
                 current: root.metric ? "Metric (°C)" : "Imperial (°F)"
                 dropdownWidth: 160
@@ -403,14 +403,14 @@ Item {
 
             StageNavRow {
                 tag: "Recording"; tagIcon: "screen_record"; tagColor: Colors.secondaryContainer; tagInk: Colors.secondaryContainerText; tagWidth: 118
-                title: "Video"
+                title: I18n.t("setting.weather_settings.title_video", "Video")
                 subtitle: [root.rec.codec, (root.rec.muxer ?? "").toUpperCase(), (root.rec.framerate ?? "") + " fps", root.rec.pixelFormat].join(" · ")
                 target: "video"
             }
 
             StageRow {
                 tag: "Recording"; tagIcon: "screen_record"; tagColor: Colors.secondaryContainer; tagInk: Colors.secondaryContainerText; tagWidth: 118
-                title: "Record audio"
+                title: I18n.t("setting.weather_settings.title_record_audio", "Record audio")
                 subtitle: root.audioOn ? [root.rec.audioSource, root.rec.audioCodec, root.rec.audioBitrate].join(" · ") : "Video only"
                 target: "audio"
 
@@ -420,12 +420,12 @@ Item {
                 }
             }
 
-            StageHeading { text: "When"; aside: "Timing and feedback" }
+            StageHeading { text: I18n.t("setting.weather_settings.text_when", "When"); aside: "Timing and feedback" }
 
             StageDropdownRow {
                 visible: Features.weather
                 tag: "Weather"; tagIcon: "sunny"; tagColor: Colors.tertiaryContainer; tagInk: Colors.tertiaryContainerText; tagWidth: 118
-                title: "Update every"
+                title: I18n.t("setting.weather_settings.title_update_every", "Update every")
                 subtitle: Features.weather && ServiceWeather.lastUpdated ? "Last updated " + Qt.formatTime(ServiceWeather.lastUpdated, "h:mm AP") : "At least 5 minutes"
                 options: [5, 15, 30, 60].map(m => m + " min")
                 current: root.refresh + " min"
@@ -435,15 +435,15 @@ Item {
 
             StageSwitchRow {
                 tag: "Screenshots"; tagIcon: "screenshot_region"; tagColor: Colors.primaryContainer; tagInk: Colors.primaryContainerText; tagWidth: 118
-                title: "Freeze the screen while selecting"
-                subtitle: "Area, window and text work on a still frame"
+                title: I18n.t("setting.weather_settings.title_freeze_the_screen_while_selecting", "Freeze the screen while selecting")
+                subtitle: I18n.t("setting.weather_settings.subtitle_area_window_and_text_work_on_a_still_fra", "Area, window and text work on a still frame")
                 checked: root.shot.freeze === true
                 onToggled: on => root.patchShot({ freeze: on })
             }
 
             StageRow {
                 tag: "Screenshots"; tagIcon: "screenshot_region"; tagColor: Colors.primaryContainer; tagInk: Colors.primaryContainerText; tagWidth: 118
-                title: "Shutter sound"
+                title: I18n.t("setting.weather_settings.title_shutter_sound", "Shutter sound")
                 subtitle: root.shutterName !== "" ? root.shutterName : "No sound file set"
                 target: "screenshots"
 
@@ -459,7 +459,7 @@ Item {
 
             StagePage {
                 stageId: "calendars"
-                title: "Online calendars"
+                title: I18n.t("setting.weather_settings.title_online_calendars_2", "Online calendars")
 
                 Component.onCompleted: if (Features.events) ServiceEvents.retain()
                 Component.onDestruction: if (Features.events) ServiceEvents.release()
@@ -475,7 +475,7 @@ Item {
                     }
 
                     icon: "add_link"
-                    title: "Add a calendar"
+                    title: I18n.t("setting.weather_settings.title_add_a_calendar", "Add a calendar")
                     subtitle: root.addError !== "" ? root.addError : "Paste its iCal or webcal:// link"
                     fieldIcon: "link"
                     fieldWidth: 240
@@ -484,14 +484,14 @@ Item {
                     onAccepted: addField.add()
 
                     M3Button {
-                        label: "Add"
+                        label: I18n.t("setting.weather_settings.label_add", "Add")
                         enabled: addField.typed.trim() !== ""
                         onClicked: addField.add()
                     }
                 }
 
                 StageHeading {
-                    text: "Your calendars"
+                    text: I18n.t("setting.weather_settings.text_your_calendars", "Your calendars")
                     aside: root.feeds.length === 0 ? "" : root.feedsOn + " of " + root.feeds.length + " shown"
 
                     M3IconButton {
@@ -530,14 +530,14 @@ Item {
                 StageRow {
                     visible: root.feeds.length === 0
                     icon: "calendar_month"
-                    title: "No calendars yet"
-                    subtitle: "Add one above and its events show in the calendar panel and dashboard"
+                    title: I18n.t("setting.weather_settings.title_no_calendars_yet", "No calendars yet")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_add_one_above_and_its_events_show_in_the", "Add one above and its events show in the calendar panel and dashboard")
                 }
 
-                StageHeading { text: "Getting the link" }
+                StageHeading { text: I18n.t("setting.weather_settings.text_getting_the_link", "Getting the link") }
 
                 StageNote {
-                    content: "Google: Settings → your calendar → Integrate calendar → Secret address in iCal format.\n"
+                    content: I18n.t("setting.weather_settings.content_google_settings_your_calendar_integrate", "Google: Settings → your calendar → Integrate calendar → Secret address in iCal format.\n")
                         + "Outlook: Settings → Calendar → Shared calendars → Publish a calendar → ICS.\n"
                         + "iCloud: share the calendar as a Public Calendar and copy its webcal:// link.\n\n"
                         + "Keep the link private, anyone who has it can read the calendar. Events refresh every 15 minutes "
@@ -555,8 +555,8 @@ Item {
 
                 StageFieldRow {
                     icon: "edit"
-                    title: "Name"
-                    subtitle: "Leave empty to use the calendar's own name"
+                    title: I18n.t("setting.weather_settings.title_name", "Name")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_leave_empty_to_use_the_calendars_own_nam", "Leave empty to use the calendar's own name")
                     text: root.editFeed?.name ?? ""
                     placeholder: root.editFeed ? (ServiceEvents.info[root.editUrl]?.name || ServiceEvents.hostOf(root.editUrl)) : ""
                     allowEmpty: true
@@ -565,8 +565,8 @@ Item {
 
                 StageSwitchRow {
                     icon: "visibility"
-                    title: "Show events"
-                    subtitle: "In the calendar panel and on the dashboard"
+                    title: I18n.t("setting.weather_settings.title_show_events", "Show events")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_in_the_calendar_panel_and_on_the_dashboa", "In the calendar panel and on the dashboard")
                     checked: root.editFeed?.on ?? false
                     onToggled: on => ServiceEvents.setFeed(root.editUrl, { on: on })
                 }
@@ -574,12 +574,12 @@ Item {
                 StageGap {}
 
                 StageInfoRow {
-                    title: "Status"
+                    title: I18n.t("setting.weather_settings.title_status", "Status")
                     value: root.feedStatus(root.editFeed)
                 }
 
                 StageInfoRow {
-                    title: "Link"
+                    title: I18n.t("setting.weather_settings.title_link", "Link")
                     value: root.editUrl
                 }
 
@@ -590,7 +590,7 @@ Item {
                     danger: true
                     clickable: true
                     title: root.armedRemove === root.editUrl ? "Click again to remove" : "Remove this calendar"
-                    subtitle: "You'll need the link to add it back"
+                    subtitle: I18n.t("setting.weather_settings.subtitle_youll_need_the_link_to_add_it_back", "You'll need the link to add it back")
                     onClicked: {
                         const url = root.editUrl
                         if (root.armedRemove !== url) {
@@ -611,19 +611,19 @@ Item {
 
             StagePage {
                 stageId: "location"
-                title: "Location"
+                title: I18n.t("setting.weather_settings.title_location_2", "Location")
 
                 StageFieldRow {
                     icon: "search"
-                    title: "City"
-                    subtitle: "Name or coordinates, e.g. 51.5,-0.1"
+                    title: I18n.t("setting.weather_settings.title_city", "City")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_name_or_coordinates_e_g_51_5_0_1", "Name or coordinates, e.g. 51.5,-0.1")
                     fieldIcon: "location_on"
                     text: root.weather.location ?? ""
-                    placeholder: "City"
+                    placeholder: I18n.t("setting.weather_settings.placeholder_city", "City")
                     onSubmitted: t => root.patch({ location: t })
                 }
 
-                StageNote { content: "A new location shows on the next refresh." }
+                StageNote { content: I18n.t("setting.weather_settings.content_a_new_location_shows_on_the_next_refresh", "A new location shows on the next refresh.") }
             }
         }
 
@@ -632,27 +632,27 @@ Item {
 
             StagePage {
                 stageId: "screenshots"
-                title: "Screenshots"
+                title: I18n.t("setting.weather_settings.title_screenshots", "Screenshots")
 
                 StageNavRow {
                     icon: "folder"
-                    title: "Save to"
+                    title: I18n.t("setting.weather_settings.title_save_to_3", "Save to")
                     value: root.shot.outputPath ?? ""
                     onClicked: root.pick(shotFolderPicker)
                 }
 
                 StageSwitchRow {
-                    title: "Freeze the screen while selecting"
-                    subtitle: "Area, window and text selection work on a still frame"
+                    title: I18n.t("setting.weather_settings.title_freeze_the_screen_while_selecting_2", "Freeze the screen while selecting")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_area_window_and_text_selection_work_on_a", "Area, window and text selection work on a still frame")
                     checked: root.shot.freeze === true
                     onToggled: on => root.patchShot({ freeze: on })
                 }
 
-                StageHeading { text: "Shutter sound" }
+                StageHeading { text: I18n.t("setting.weather_settings.text_shutter_sound", "Shutter sound") }
 
                 StageSwitchRow {
-                    title: "Play a sound"
-                    subtitle: "When a screenshot is taken"
+                    title: I18n.t("setting.weather_settings.title_play_a_sound", "Play a sound")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_when_a_screenshot_is_taken", "When a screenshot is taken")
                     checked: root.shot.soundEnabled ?? false
                     onToggled: on => root.patchShot({ soundEnabled: on })
                 }
@@ -660,8 +660,8 @@ Item {
                 StageNavRow {
                     enabled: root.shot.soundEnabled ?? false
                     icon: "audio_file"
-                    title: "Sound file"
-                    subtitle: "WAV only (uncompressed PCM)"
+                    title: I18n.t("setting.weather_settings.title_sound_file", "Sound file")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_wav_only_uncompressed_pcm", "WAV only (uncompressed PCM)")
                     value: root.shutterName !== "" ? root.shutterName : "Not set"
                     onClicked: root.pick(soundFilePicker)
                 }
@@ -673,27 +673,27 @@ Item {
 
             StagePage {
                 stageId: "video"
-                title: "Video"
+                title: I18n.t("setting.weather_settings.title_video_2", "Video")
 
                 StageDropdownRow {
-                    title: "Codec"
-                    subtitle: "Video encoding format"
+                    title: I18n.t("setting.weather_settings.title_codec", "Codec")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_video_encoding_format", "Video encoding format")
                     options: ["libx264", "libx265", "libvpx-vp9", "h264_vaapi", "av1_vaapi"]
                     current: root.rec.codec ?? ""
                     onPicked: name => root.patchRec({ codec: name })
                 }
 
                 StageChoiceRow {
-                    title: "Container"
-                    subtitle: "Output file format"
+                    title: I18n.t("setting.weather_settings.title_container", "Container")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_output_file_format", "Output file format")
                     options: ["mp4", "mkv", "webm"].map(v => ({ value: v, label: v.toUpperCase() }))
                     current: root.rec.muxer ?? ""
                     onPicked: v => root.patchRec({ muxer: v })
                 }
 
                 StageSpinRow {
-                    title: "Frame rate"
-                    subtitle: "Frames per second"
+                    title: I18n.t("setting.weather_settings.title_frame_rate", "Frame rate")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_frames_per_second", "Frames per second")
                     from: 10
                     to: 120
                     step: 5
@@ -703,8 +703,8 @@ Item {
                 }
 
                 StageChoiceRow {
-                    title: "Pixel format"
-                    subtitle: "yuv420p plays everywhere"
+                    title: I18n.t("setting.weather_settings.title_pixel_format", "Pixel format")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_yuv420p_plays_everywhere", "yuv420p plays everywhere")
                     options: ["yuv420p", "yuv444p", "nv12"].map(v => ({ value: v, label: v }))
                     current: root.rec.pixelFormat ?? ""
                     onPicked: v => root.patchRec({ pixelFormat: v })
@@ -717,20 +717,20 @@ Item {
 
             StagePage {
                 stageId: "audio"
-                title: "Audio"
+                title: I18n.t("setting.weather_settings.title_audio", "Audio")
 
                 StageSwitchRow {
-                    title: "Record audio"
-                    subtitle: "Capture sound alongside the video"
+                    title: I18n.t("setting.weather_settings.title_record_audio_2", "Record audio")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_capture_sound_alongside_the_video", "Capture sound alongside the video")
                     checked: root.audioOn
                     onToggled: on => root.patchRec({ audioEnabled: on })
                 }
 
                 StageChoiceRow {
                     enabled: root.audioOn
-                    title: "Source"
-                    subtitle: "What audio to capture"
-                    options: [{ value: "mic", label: "Mic", icon: "mic" }, { value: "system", label: "System", icon: "speaker" }, { value: "both", label: "Both", icon: "merge" }]
+                    title: I18n.t("setting.weather_settings.title_source", "Source")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_what_audio_to_capture", "What audio to capture")
+                    options: [{ value: "mic", label: I18n.t("setting.weather_settings.label_mic", "Mic"), icon: "mic" }, { value: "system", label: I18n.t("setting.weather_settings.label_system", "System"), icon: "speaker" }, { value: "both", label: I18n.t("setting.weather_settings.label_both", "Both"), icon: "merge" }]
                     current: root.rec.audioSource ?? "mic"
                     onPicked: v => root.patchRec({ audioSource: v })
                 }
@@ -739,8 +739,8 @@ Item {
 
                 StageDropdownRow {
                     enabled: root.audioOn
-                    title: "Codec"
-                    subtitle: "Audio encoding format"
+                    title: I18n.t("setting.weather_settings.title_codec_2", "Codec")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_audio_encoding_format", "Audio encoding format")
                     options: ["aac", "opus", "libmp3lame", "flac"]
                     current: root.rec.audioCodec ?? ""
                     onPicked: name => root.patchRec({ audioCodec: name })
@@ -748,8 +748,8 @@ Item {
 
                 StageDropdownRow {
                     enabled: root.audioOn
-                    title: "Bitrate"
-                    subtitle: "Quality against file size"
+                    title: I18n.t("setting.weather_settings.title_bitrate", "Bitrate")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_quality_against_file_size", "Quality against file size")
                     options: ["64k", "96k", "128k", "192k", "256k"]
                     current: root.rec.audioBitrate ?? ""
                     onPicked: name => root.patchRec({ audioBitrate: name })
@@ -757,8 +757,8 @@ Item {
 
                 StageChoiceRow {
                     enabled: root.audioOn
-                    title: "Sample rate"
-                    subtitle: "Audio samples per second"
+                    title: I18n.t("setting.weather_settings.title_sample_rate", "Sample rate")
+                    subtitle: I18n.t("setting.weather_settings.subtitle_audio_samples_per_second", "Audio samples per second")
                     options: ["44100", "48000", "96000"].map(v => ({ value: v, label: (Number(v) / 1000) + " kHz" }))
                     current: root.rec.audioSampleRate ?? ""
                     onPicked: v => root.patchRec({ audioSampleRate: v })

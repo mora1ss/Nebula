@@ -315,7 +315,7 @@ Item {
 
     FileDialog {
         id: vpnPicker
-        title: "Import a VPN file"
+        title: I18n.t("setting.networking.title_import_a_vpn_file", "Import a VPN file")
         nameFilters: ["VPN files (*.conf *.ovpn)"]
         onAccepted: {
             root.importVpn(vpnPicker.file)
@@ -345,7 +345,7 @@ Item {
                 visible: root.wiredUp
                 tonal: !root.wifiFirst
                 icon: "lan"
-                title: "Ethernet"
+                title: I18n.t("setting.networking.title_ethernet", "Ethernet")
                 subtitle: ["Connected", ethLink.speed, root.wifiFirst ? "backup" : "in use"].filter(s => s !== "").join(" · ")
                 target: "eth"
             }
@@ -362,7 +362,7 @@ Item {
             StageRow {
                 visible: !root.wiredUp && root.current === null
                 icon: "signal_disconnected"
-                title: "Not connected"
+                title: I18n.t("setting.networking.title_not_connected", "Not connected")
                 subtitle: root.wifiOn ? "Pick a network below" : "Turn on Wi-Fi or plug in a cable"
             }
 
@@ -370,7 +370,7 @@ Item {
 
             StageSwitchRow {
                 icon: root.wifiOn ? "wifi" : "wifi_off"
-                title: "Wi-Fi"
+                title: I18n.t("setting.networking.title_wi_fi", "Wi-Fi")
                 subtitle: !root.hardwareOn ? "Blocked by the hardware switch"
                     : root.wifiOn ? (root.current ? "On · " + root.current.name : "On · not joined") : "Off"
                 checked: root.wifiOn
@@ -382,7 +382,7 @@ Item {
 
             StageHeading {
                 visible: root.wifiOn
-                text: "Networks nearby"
+                text: I18n.t("setting.networking.text_networks_nearby", "Networks nearby")
                 aside: root.scanning ? "Looking…" : root.nearby.length + " found"
 
                 M3IconButton {
@@ -418,30 +418,30 @@ Item {
                 visible: root.wifiOn
                 clickable: true
                 icon: "add"
-                title: "Add a hidden network"
+                title: I18n.t("setting.networking.title_add_a_hidden_network", "Add a hidden network")
                 onClicked: root.openJoin(null)
             }
 
-            StageHeading { text: "More" }
+            StageHeading { text: I18n.t("setting.networking.text_more", "More") }
 
             StageNavRow {
                 icon: "bookmark"
-                title: "Saved networks"
-                subtitle: "Forget old ones, see when each was used"
+                title: I18n.t("setting.networking.title_saved_networks", "Saved networks")
+                subtitle: I18n.t("setting.networking.subtitle_forget_old_ones_see_when_each_was_used", "Forget old ones, see when each was used")
                 value: String(root.savedAll.length)
                 target: "saved"
             }
 
             StageNavRow {
                 icon: "vpn_key"
-                title: "VPN"
+                title: I18n.t("setting.networking.title_vpn", "VPN")
                 subtitle: root.vpns.length === 0 ? "None set up" : root.vpns.filter(v => v.active).map(v => v.name).join(", ") || root.vpns.length + " set up, off"
                 target: "vpn"
             }
 
             StageNavRow {
                 icon: "wifi_tethering"
-                title: "Hotspot"
+                title: I18n.t("setting.networking.title_hotspot", "Hotspot")
                 subtitle: root.hotspotOn ? "Sharing as " + root.hotspotName : "Share this connection with nearby devices"
                 target: "hotspot"
             }
@@ -452,12 +452,12 @@ Item {
 
             StagePage {
                 stageId: "eth"
-                title: "Ethernet"
+                title: I18n.t("setting.networking.title_ethernet_2", "Ethernet")
 
                 StageHero {
                     tone: root.wifiFirst ? "plain" : "primary"
                     icon: "lan"
-                    title: "Connected"
+                    title: I18n.t("setting.networking.title_connected", "Connected")
                     subtitle: ethLink.first("GENERAL.CONNECTION") + (root.wifiFirst ? " · backup" : " · in use")
                     value: ServiceSystemInfo.formatNetSpeed(ServiceSystemInfo.netDownloadBps)
                     valueCaption: "↑ " + ServiceSystemInfo.formatNetSpeed(ServiceSystemInfo.netUploadBps)
@@ -465,7 +465,7 @@ Item {
                     M3Button {
                         variant: "tonal"
                         icon: "link_off"
-                        label: "Disconnect"
+                        label: I18n.t("setting.networking.label_disconnect", "Disconnect")
                         onClicked: {
                             root.nm(["device", "disconnect", ethLink.iface])
                             stages.back()
@@ -475,27 +475,27 @@ Item {
                     M3Button {
                         variant: "tonal"
                         icon: "content_copy"
-                        label: "Copy all"
+                        label: I18n.t("setting.networking.label_copy_all", "Copy all")
                         onClicked: root.copy(ethLink)
                     }
                 }
 
-                StageHeading { text: "Link" }
-                StageInfoRow { title: "Speed"; value: ethLink.speed || "Unknown" }
-                StageInfoRow { title: "Interface"; value: ethLink.iface }
-                StageInfoRow { title: "MTU"; value: ethLink.mtu }
-                StageInfoRow { title: "Priority"; value: (root.wifiFirst ? "Backup" : "Used first") + (ethLink.metric > 0 ? " (metric " + ethLink.metric + ")" : "") }
+                StageHeading { text: I18n.t("setting.networking.text_link", "Link") }
+                StageInfoRow { title: I18n.t("setting.networking.title_speed", "Speed"); value: ethLink.speed || "Unknown" }
+                StageInfoRow { title: I18n.t("setting.networking.title_interface", "Interface"); value: ethLink.iface }
+                StageInfoRow { title: I18n.t("setting.networking.title_mtu", "MTU"); value: ethLink.mtu }
+                StageInfoRow { title: I18n.t("setting.networking.title_priority", "Priority"); value: (root.wifiFirst ? "Backup" : "Used first") + (ethLink.metric > 0 ? " (metric " + ethLink.metric + ")" : "") }
 
-                StageHeading { text: "Addresses" }
-                StageInfoRow { title: "IPv4"; value: ethLink.ipv4 || "None" }
-                StageInfoRow { visible: ethLink.ipv6 !== ""; title: "IPv6"; value: ethLink.ipv6 }
-                StageInfoRow { title: "Gateway"; value: ethLink.gateway || "None" }
-                StageInfoRow { title: "DNS"; value: ethLink.dns || "None" }
-                StageInfoRow { title: "MAC"; value: ethLink.mac }
+                StageHeading { text: I18n.t("setting.networking.text_addresses", "Addresses") }
+                StageInfoRow { title: I18n.t("setting.networking.title_ipv4", "IPv4"); value: ethLink.ipv4 || "None" }
+                StageInfoRow { visible: ethLink.ipv6 !== ""; title: I18n.t("setting.networking.title_ipv6", "IPv6"); value: ethLink.ipv6 }
+                StageInfoRow { title: I18n.t("setting.networking.title_gateway", "Gateway"); value: ethLink.gateway || "None" }
+                StageInfoRow { title: I18n.t("setting.networking.title_dns", "DNS"); value: ethLink.dns || "None" }
+                StageInfoRow { title: I18n.t("setting.networking.title_mac", "MAC"); value: ethLink.mac }
 
-                StageHeading { text: "This session" }
-                StageInfoRow { title: "Downloaded"; value: root.sinceLabel(ethLink.rx) }
-                StageInfoRow { title: "Uploaded"; value: root.sinceLabel(ethLink.tx) }
+                StageHeading { text: I18n.t("setting.networking.text_this_session", "This session") }
+                StageInfoRow { title: I18n.t("setting.networking.title_downloaded", "Downloaded"); value: root.sinceLabel(ethLink.rx) }
+                StageInfoRow { title: I18n.t("setting.networking.title_uploaded", "Uploaded"); value: root.sinceLabel(ethLink.tx) }
             }
         }
 
@@ -515,14 +515,14 @@ Item {
                     M3Button {
                         variant: "tonal"
                         icon: "qr_code_2"
-                        label: "Share"
+                        label: I18n.t("setting.networking.label_share", "Share")
                         onClicked: root.qrCode = true
                     }
 
                     M3Button {
                         variant: "tonal"
                         icon: "link_off"
-                        label: "Disconnect"
+                        label: I18n.t("setting.networking.label_disconnect_2", "Disconnect")
                         onClicked: {
                             root.current?.disconnect()
                             stages.back()
@@ -553,37 +553,37 @@ Item {
                 StageSwitchRow {
                     visible: root.wiredUp
                     icon: "swap_vert"
-                    title: "Use this first"
-                    subtitle: "Send traffic over Wi-Fi even with a cable plugged in"
+                    title: I18n.t("setting.networking.title_use_this_first", "Use this first")
+                    subtitle: I18n.t("setting.networking.subtitle_send_traffic_over_wi_fi_even_with_a_cabl", "Send traffic over Wi-Fi even with a cable plugged in")
                     checked: root.wifiFirst
                     onToggled: on => root.setWifiFirst(on)
                 }
 
-                StageHeading { text: "Radio" }
-                StageInfoRow { title: "Signal"; value: Math.round((root.current?.signalStrength ?? 0) * 100) + "%, " + ServiceNetwork.strengthLabel(root.current?.signalStrength).toLowerCase() }
-                StageInfoRow { title: "Band and channel"; value: [ServiceNetwork.band(parseInt(wifiLink.freq) || 0), wifiLink.channel, wifiLink.freq].filter(s => s !== "").join(" · ") }
-                StageInfoRow { title: "Link rate"; value: wifiLink.rate || "Unknown" }
-                StageInfoRow { title: "Security"; value: ServiceNetwork.securityLabel(root.current?.security) || wifiLink.security }
-                StageInfoRow { visible: wifiLink.bssid !== ""; title: "Router"; value: wifiLink.bssid }
+                StageHeading { text: I18n.t("setting.networking.text_radio", "Radio") }
+                StageInfoRow { title: I18n.t("setting.networking.title_signal", "Signal"); value: Math.round((root.current?.signalStrength ?? 0) * 100) + "%, " + ServiceNetwork.strengthLabel(root.current?.signalStrength).toLowerCase() }
+                StageInfoRow { title: I18n.t("setting.networking.title_band_and_channel", "Band and channel"); value: [ServiceNetwork.band(parseInt(wifiLink.freq) || 0), wifiLink.channel, wifiLink.freq].filter(s => s !== "").join(" · ") }
+                StageInfoRow { title: I18n.t("setting.networking.title_link_rate", "Link rate"); value: wifiLink.rate || "Unknown" }
+                StageInfoRow { title: I18n.t("setting.networking.title_security", "Security"); value: ServiceNetwork.securityLabel(root.current?.security) || wifiLink.security }
+                StageInfoRow { visible: wifiLink.bssid !== ""; title: I18n.t("setting.networking.title_router", "Router"); value: wifiLink.bssid }
 
-                StageHeading { text: "Addresses" }
-                StageInfoRow { title: "IPv4"; value: wifiLink.ipv4 || "None" }
-                StageInfoRow { visible: wifiLink.ipv6 !== ""; title: "IPv6"; value: wifiLink.ipv6 }
-                StageInfoRow { title: "Gateway and DNS"; value: [wifiLink.gateway, wifiLink.dns].filter(s => s !== "").join(" · ") }
-                StageInfoRow { title: "MAC"; value: wifiLink.mac }
+                StageHeading { text: I18n.t("setting.networking.text_addresses_2", "Addresses") }
+                StageInfoRow { title: I18n.t("setting.networking.title_ipv4_2", "IPv4"); value: wifiLink.ipv4 || "None" }
+                StageInfoRow { visible: wifiLink.ipv6 !== ""; title: I18n.t("setting.networking.title_ipv6_2", "IPv6"); value: wifiLink.ipv6 }
+                StageInfoRow { title: I18n.t("setting.networking.title_gateway_and_dns", "Gateway and DNS"); value: [wifiLink.gateway, wifiLink.dns].filter(s => s !== "").join(" · ") }
+                StageInfoRow { title: I18n.t("setting.networking.title_mac_2", "MAC"); value: wifiLink.mac }
 
-                StageHeading { text: "Options" }
+                StageHeading { text: I18n.t("setting.networking.text_options", "Options") }
 
                 StageSwitchRow {
-                    title: "Connect automatically"
-                    subtitle: "Join whenever it is in range"
+                    title: I18n.t("setting.networking.title_connect_automatically", "Connect automatically")
+                    subtitle: I18n.t("setting.networking.subtitle_join_whenever_it_is_in_range", "Join whenever it is in range")
                     checked: wifiLink.autoconnect
                     onToggled: on => root.setAutoconnect(root.current?.name ?? "", on)
                 }
 
                 StageSwitchRow {
-                    title: "Metered connection"
-                    subtitle: "Apps hold back big downloads"
+                    title: I18n.t("setting.networking.title_metered_connection", "Metered connection")
+                    subtitle: I18n.t("setting.networking.subtitle_apps_hold_back_big_downloads", "Apps hold back big downloads")
                     checked: wifiLink.metered === "yes"
                     onToggled: on => root.setMetered(root.current?.name ?? "", on)
                 }
@@ -591,7 +591,7 @@ Item {
                 StageRow {
                     clickable: true
                     icon: "content_copy"
-                    title: "Copy all details"
+                    title: I18n.t("setting.networking.title_copy_all_details", "Copy all details")
                     onClicked: root.copy(wifiLink)
                 }
             }
@@ -612,20 +612,20 @@ Item {
             StageFieldRow {
                 id: joinName
                 visible: root.joinHidden
-                title: "Name"
+                title: I18n.t("setting.networking.title_name", "Name")
                 fieldWidth: 280
-                placeholder: "Network name"
+                placeholder: I18n.t("setting.networking.placeholder_network_name", "Network name")
                 onAccepted: joinPsk.focusField()
             }
 
             StageFieldRow {
                 id: joinPsk
-                title: "Password"
+                title: I18n.t("setting.networking.title_password", "Password")
                 subtitle: root.joinHidden ? "Leave empty for an open network" : ""
                 fieldWidth: 280
                 secret: true
                 allowEmpty: true
-                placeholder: "Password"
+                placeholder: I18n.t("setting.networking.placeholder_password", "Password")
                 onAccepted: root.submitJoin()
             }
 
@@ -642,7 +642,7 @@ Item {
 
                 M3Button {
                     variant: "tonal"
-                    label: "Cancel"
+                    label: I18n.t("setting.networking.label_cancel", "Cancel")
                     onClicked: stages.back()
                 }
 
@@ -657,21 +657,21 @@ Item {
 
         StagePage {
             stageId: "saved"
-            title: "Saved networks"
+            title: I18n.t("setting.networking.title_saved_networks_2", "Saved networks")
             aside: String(root.savedAll.length)
 
             StageFieldRow {
-                title: "Find"
+                title: I18n.t("setting.networking.title_find", "Find")
                 fieldIcon: "search"
                 fieldWidth: 280
                 allowEmpty: true
-                placeholder: "Network name"
+                placeholder: I18n.t("setting.networking.placeholder_network_name_2", "Network name")
                 onTypedChanged: root.savedQuery = typed.trim()
             }
 
             StageHeading {
                 visible: root.savedUsed.length > 0
-                text: "Used before"
+                text: I18n.t("setting.networking.text_used_before", "Used before")
                 aside: String(root.savedUsed.length)
             }
 
@@ -697,13 +697,13 @@ Item {
 
             StageHeading {
                 visible: root.savedNever.length > 0
-                text: "Never joined"
+                text: I18n.t("setting.networking.text_never_joined", "Never joined")
                 aside: String(root.savedNever.length)
             }
 
             StageNote {
                 visible: root.savedNever.length > 0
-                content: "These were saved but never used. They are safe to forget."
+                content: I18n.t("setting.networking.content_these_were_saved_but_never_used_they_are", "These were saved but never used. They are safe to forget.")
             }
 
             Repeater {
@@ -725,14 +725,14 @@ Item {
 
         StagePage {
             stageId: "vpn"
-            title: "VPN"
+            title: I18n.t("setting.networking.title_vpn_2", "VPN")
 
             StageHero {
                 visible: root.vpns.length === 0
                 tone: "plain"
                 icon: "vpn_key"
-                title: "No VPN yet"
-                subtitle: "A VPN sends your traffic through another server. Import the file your provider gives you."
+                title: I18n.t("setting.networking.title_no_vpn_yet", "No VPN yet")
+                subtitle: I18n.t("setting.networking.subtitle_a_vpn_sends_your_traffic_through_another", "A VPN sends your traffic through another server. Import the file your provider gives you.")
             }
 
             Repeater {
@@ -754,8 +754,8 @@ Item {
 
             StageNavRow {
                 icon: "upload_file"
-                title: "Import a WireGuard file"
-                subtitle: ".conf from your provider"
+                title: I18n.t("setting.networking.title_import_a_wireguard_file", "Import a WireGuard file")
+                subtitle: I18n.t("setting.networking.subtitle_conf_from_your_provider", ".conf from your provider")
                 onClicked: {
                     GlobalStates.fileDialogOpen = true
                     vpnPicker.open()
@@ -764,8 +764,8 @@ Item {
 
             StageNavRow {
                 icon: "description"
-                title: "Import an OpenVPN file"
-                subtitle: ".ovpn, needs the networkmanager-openvpn plugin"
+                title: I18n.t("setting.networking.title_import_an_openvpn_file", "Import an OpenVPN file")
+                subtitle: I18n.t("setting.networking.subtitle_ovpn_needs_the_networkmanager_openvpn_pl", ".ovpn, needs the networkmanager-openvpn plugin")
                 onClicked: {
                     GlobalStates.fileDialogOpen = true
                     vpnPicker.open()
@@ -775,7 +775,7 @@ Item {
 
         StagePage {
             stageId: "hotspot"
-            title: "Hotspot"
+            title: I18n.t("setting.networking.title_hotspot_2", "Hotspot")
 
             StageHero {
                 tone: root.hotspotOn ? "primary" : "plain"
@@ -791,18 +791,18 @@ Item {
                 }
             }
 
-            StageHeading { text: "Network" }
+            StageHeading { text: I18n.t("setting.networking.text_network", "Network") }
 
             StageFieldRow {
                 id: hotName
-                title: "Name"
+                title: I18n.t("setting.networking.title_name_2", "Name")
                 text: root.hotspotName || "Nebula"
                 allowEmpty: true
             }
 
             StageFieldRow {
                 id: hotPsk
-                title: "Password"
+                title: I18n.t("setting.networking.title_password_2", "Password")
                 subtitle: hotPsk.typed.length > 0 && hotPsk.typed.length < 8 ? "At least 8 characters" : "Leave empty to make one up"
                 text: root.hotspotPsk
                 secret: true

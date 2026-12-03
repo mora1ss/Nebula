@@ -20,15 +20,15 @@ Item {
     readonly property string shownName: SettingsConfig.profileName || Quickshell.env("USER") || "you"
 
     readonly property var actions: [
-        { id: "lock", label: "Lock", icon: "lock", key: "L", shape: "square", verb: "Locking", instant: true,
+        { id: "lock", label: I18n.t("shutdown_window.shutdown_content.label_lock", "Lock"), icon: "lock", key: "L", shape: "square", verb: "Locking", instant: true,
           command: ["loginctl", "lock-session"] },
-        { id: "sleep", label: "Sleep", icon: "bedtime", key: "S", shape: "circle", verb: "Going to sleep", instant: true,
+        { id: "sleep", label: I18n.t("shutdown_window.shutdown_content.label_sleep", "Sleep"), icon: "bedtime", key: "S", shape: "circle", verb: "Going to sleep", instant: true,
           command: ["systemctl", "suspend"] },
-        { id: "logout", label: "Log out", icon: "logout", key: "E", shape: "arch", verb: "Logging out", instant: false,
+        { id: "logout", label: I18n.t("shutdown_window.shutdown_content.label_log_out", "Log out"), icon: "logout", key: "E", shape: "arch", verb: "Logging out", instant: false,
           command: ["hyprctl", "dispatch", "hl.dsp.exit()"] },
-        { id: "restart", label: "Restart", icon: "restart_alt", key: "R", shape: "cookie9", verb: "Restarting", instant: false,
+        { id: "restart", label: I18n.t("shutdown_window.shutdown_content.label_restart", "Restart"), icon: "restart_alt", key: "R", shape: "cookie9", verb: "Restarting", instant: false,
           command: ["systemctl", "reboot"] },
-        { id: "shutdown", label: "Shut down", icon: "power_settings_new", key: "P", shape: "clover4", verb: "Shutting down", instant: false,
+        { id: "shutdown", label: I18n.t("shutdown_window.shutdown_content.label_shut_down", "Shut down"), icon: "power_settings_new", key: "P", shape: "clover4", verb: "Shutting down", instant: false,
           command: ["systemctl", "poweroff"] }
     ]
 
@@ -349,7 +349,7 @@ Item {
         M3Button {
             size: "medium"
             variant: "tonal"
-            label: "Cancel"
+            label: I18n.t("shutdown_window.shutdown_content.label_cancel", "Cancel")
             onClicked: root.cancel()
         }
 
@@ -367,7 +367,7 @@ Item {
         anchors.bottomMargin: 52 * root.u
         spacing: 10 * root.u
 
-        ShutdownKeyCap { u: root.u; text: "Esc" }
+        ShutdownKeyCap { u: root.u; text: I18n.t("shutdown_window.shutdown_content.text_esc", "Esc") }
 
         CustomText {
             content: root.pending !== "" ? "cancel" : "close"

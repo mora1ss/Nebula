@@ -124,9 +124,9 @@ WidgetHost {
                     spacing: 2
 
                     Repeater {
-                        model: [{ id: "available", icon: "check", text: "Available" },
-                                { id: "focus", icon: "timer", text: "Focus" },
-                                { id: "quiet", icon: "do_not_disturb_on", text: "Quiet" }]
+                        model: [{ id: "available", icon: "check", text: I18n.t("widgets.profile_status_widget.text_available", "Available") },
+                                { id: "focus", icon: "timer", text: I18n.t("widgets.profile_status_widget.text_focus", "Focus") },
+                                { id: "quiet", icon: "do_not_disturb_on", text: I18n.t("widgets.profile_status_widget.text_quiet", "Quiet") }]
 
                         delegate: Rectangle {
                             id: seg

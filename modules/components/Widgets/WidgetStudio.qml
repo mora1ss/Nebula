@@ -360,8 +360,8 @@ Item {
             addLabel: "Add"
             addLit: root.pop === "add"
             actions: [
-                { key: "tidy", icon: "auto_awesome_motion", label: "Tidy" },
-                { key: "look", icon: "palette", label: "Look", lit: root.pop === "look" }
+                { key: "tidy", icon: "auto_awesome_motion", label: I18n.t("widgets.widget_studio.label_tidy", "Tidy") },
+                { key: "look", icon: "palette", label: I18n.t("widgets.widget_studio.label_look", "Look"), lit: root.pop === "look" }
             ]
             onAdd: {
                 if (root.pop === "add") {
@@ -394,9 +394,9 @@ Item {
         x: Math.max(12, Math.min(root.width - width - 12, capsule.x + capRow.x + capRow.moreX - width / 2))
         y: capsule.y - height - 10
         entries: [
-            { key: "keys", icon: "keyboard", label: "Keys and shortcuts", keys: "?" },
-            { key: "peek", icon: "visibility", label: "Peek at the result", keys: "hold Space", hold: true },
-            { key: "settings", icon: "tune", label: "Widget settings", external: true }
+            { key: "keys", icon: "keyboard", label: I18n.t("widgets.widget_studio.label_keys_and_shortcuts", "Keys and shortcuts"), keys: "?" },
+            { key: "peek", icon: "visibility", label: I18n.t("widgets.widget_studio.label_peek_at_the_result", "Peek at the result"), keys: "hold Space", hold: true },
+            { key: "settings", icon: "tune", label: I18n.t("widgets.widget_studio.label_widget_settings", "Widget settings"), external: true }
         ]
         onPicked: key => {
             capRow.moreOpen = false
@@ -440,7 +440,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 8
 
-                SectionLabel { content: "Card surface" }
+                SectionLabel { content: I18n.t("widgets.widget_studio.content_card_surface", "Card surface") }
 
                 CustomCard {
                     autoRadius: false
@@ -448,8 +448,8 @@ Item {
                     Layout.fillWidth: true
                     fillWidth: true
                     model: [
-                        { value: "flat",    label: "Solid", icon: "square" },
-                        { value: "frosted", label: "Frost", icon: "blur_on" }
+                        { value: "flat",    label: I18n.t("widgets.widget_studio.label_solid", "Solid"), icon: "square" },
+                        { value: "frosted", label: I18n.t("widgets.widget_studio.label_frost", "Frost"), icon: "blur_on" }
                     ]
                     activeCheck: function(v) { return WidgetSizes.cardStyle === v }
                     onSegmentClicked: function(v) {
@@ -464,7 +464,7 @@ Item {
                 spacing: 8
                 visible: WidgetSizes.cardStyle !== "flat"
 
-                SectionLabel { content: "Card opacity" }
+                SectionLabel { content: I18n.t("widgets.widget_studio.content_card_opacity", "Card opacity") }
 
                 CustomCard {
                     autoRadius: false
@@ -578,8 +578,8 @@ Item {
                     const home = Qt.size(Math.max(t.spanMin.width, Math.min(t.spanMax.width, t.homeSpan.width)),
                                          Math.max(t.spanMin.height, Math.min(t.spanMax.height, t.homeSpan.height)))
                     const m = { label: "M", c: home.width, r: home.height }
-                    const sm = { label: "S", c: t.spanMin.width, r: t.spanMin.height }
-                    const lg = { label: "L", c: Math.min(t.spanMax.width, home.width + 1),
+                    const sm = { label: I18n.t("widgets.widget_studio.label_s", "S"), c: t.spanMin.width, r: t.spanMin.height }
+                    const lg = { label: I18n.t("widgets.widget_studio.label_l", "L"), c: Math.min(t.spanMax.width, home.width + 1),
                                  r: Math.min(t.spanMax.height, home.height + 1) }
                     const out = []
                     if (sm.c !== m.c || sm.r !== m.r) out.push(sm)
@@ -791,7 +791,7 @@ Item {
                 width: optFlick.width
                 spacing: 10
 
-                SectionLabel { content: "Options" }
+                SectionLabel { content: I18n.t("widgets.widget_studio.content_options", "Options") }
 
                 Loader {
                     Layout.fillWidth: true
@@ -837,7 +837,7 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: "click one to place it in the next free spot"
+                    content: I18n.t("widgets.widget_studio.content_click_one_to_place_it_in_the_next_free_s", "click one to place it in the next free spot")
                     size: 12
                     weight: 400
                     customColor: Colors.outline
@@ -889,7 +889,7 @@ Item {
                             CustomText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: trayInput.text === "" && !trayInput.activeFocus
-                                content: "Search parts, widgets and tiles"
+                                content: I18n.t("widgets.widget_studio.content_search_parts_widgets_and_tiles", "Search parts, widgets and tiles")
                                 size: 13
                                 customColor: Colors.outline
                             }
@@ -1194,7 +1194,7 @@ Item {
 
                         CustomText {
                             anchors.centerIn: parent
-                            content: "Nothing matches that"
+                            content: I18n.t("widgets.widget_studio.content_nothing_matches_that", "Nothing matches that")
                             size: 12
                             customColor: Colors.outline
                         }

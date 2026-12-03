@@ -23,7 +23,7 @@ ColumnLayout {
     StageRow {
         icon: row.own ? "description" : "folder_special"
         tonal: false
-        title: "Saved in " + ServiceHyprConfig.prettyPath(row.file)
+        title: I18n.t("setting.hypr_target_row.title_saved_in", "Saved in ") + ServiceHyprConfig.prettyPath(row.file)
         subtitle: row.own
             ? "Nebula only writes inside its marked block at the end of this file"
             : (row.status && row.status.exists ? "A file Nebula owns, loaded from your hyprland.lua" : "Created the first time you change something here")
@@ -41,7 +41,7 @@ ColumnLayout {
         M3Button {
             visible: row.own
             variant: "text"
-            label: "Nebula file"
+            label: I18n.t("setting.hypr_target_row.label_nebula_file", "Nebula file")
             onClicked: ServiceHyprConfig.setTarget(row.area, "nebula", "")
         }
 
@@ -58,7 +58,7 @@ ColumnLayout {
         visible: row.unloaded
         icon: "warning"
         danger: true
-        title: "Hyprland doesn't load this file"
+        title: I18n.t("setting.hypr_target_row.title_hyprland_doesnt_load_this_file", "Hyprland doesn't load this file")
         subtitle: row.status && row.status.module !== ""
             ? "Add require(\"" + row.status.module + "\") to your hyprland.lua, or let Nebula add it"
             : "Pick a file inside ~/.config/hypr so Hyprland can load it"
@@ -66,14 +66,14 @@ ColumnLayout {
         M3Button {
             visible: !!row.status && row.status.module !== ""
             variant: "tonal"
-            label: "Add it"
+            label: I18n.t("setting.hypr_target_row.label_add_it", "Add it")
             onClicked: ServiceHyprConfig.requireFile(row.area)
         }
     }
 
     FileDialog {
         id: picker
-        title: "Choose the file for " + (ServiceHyprConfig.areaNames[row.area] ?? row.area)
+        title: I18n.t("setting.hypr_target_row.title_choose_the_file_for", "Choose the file for ") + (ServiceHyprConfig.areaNames[row.area] ?? row.area)
         folder: "file://" + ServiceHyprConfig.hyprDir
         nameFilters: ["Lua files (*.lua)"]
         fileMode: FileDialog.OpenFile

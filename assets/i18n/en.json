@@ -1,0 +1,2605 @@
+{
+  "settings": {
+    "window": {
+      "title": "Settings"
+    },
+    "language": {
+      "title": "Language",
+      "subtitle": "Choose the language used in the shell",
+      "english": "English",
+      "portuguese": "Português"
+    }
+  },
+  "config": {
+    "sddm": {
+      "nebula": {
+        "main": {
+          "label_power": "Power",
+          "label_suspend": "Suspend",
+          "label_reboot": "Reboot",
+          "label_power_off": "Power off",
+          "text_password": "Password",
+          "text_caps": "Caps"
+        }
+      }
+    }
+  },
+  "custom": {
+    "custom_color_picker": {
+      "content_enter_hex_color": "Enter Hex Color",
+      "content_colors": "Colors"
+    },
+    "custom_gauge_progress": {
+      "content_used": "Used"
+    },
+    "image_file_picker": {
+      "label_up": "Up",
+      "label_home": "Home",
+      "label_pictures": "Pictures",
+      "label_wallpapers": "Wallpapers",
+      "text_no_images_or_folders_here": "No images or folders here",
+      "label_cancel": "Cancel",
+      "label_select": "Select"
+    },
+    "storage_treemap": {
+      "emptyText_empty_folder": "Empty folder"
+    }
+  },
+  "settings_core": {
+    "features": {
+      "description_notifications_calls_files_and_battery_fr": "Notifications, calls, files and battery from your phone over KDE Connect",
+      "description_keeps_what_you_copy_so_you_can_paste_it": "Keeps what you copy so you can paste it again later",
+      "description_controls_a_wiz_bulb_on_your_network_and": "Controls a WiZ bulb on your network and can follow your music",
+      "description_serves_an_e_ink_dashboard_page_to_a_jail": "Serves an e-ink dashboard page to a jailbroken Kindle",
+      "description_forecast_in_the_bar_on_the_lock_screen_a": "Forecast in the bar, on the lock screen and in weather widgets",
+      "description_events_from_your_online_calendars_in_the": "Events from your online calendars in the calendar and dashboard",
+      "description_top_news_stories_on_a_desktop_widget": "Top news stories on a desktop widget",
+      "description_token_use_and_limits_from_your_claude_co": "Token use and limits from your Claude Code sessions",
+      "description_countdown_and_a_year_ago_widgets_from_yo": "Countdown and \"a year ago\" widgets from your own dates and photos",
+      "description_logs_which_apps_you_use_and_for_how_long": "Logs which apps you use and for how long, for your profile",
+      "description_find_download_and_read_books_in_a_reader": "Find, download and read books in a reader panel",
+      "description_warm_sepia_and_e_ink_screen_filters_for": "Warm, sepia and e-ink screen filters for long reading",
+      "description_bars_along_the_screen_edge_that_move_wit": "Bars along the screen edge that move with your music",
+      "description_equaliser_and_audio_presets_through_easy": "Equaliser and audio presets through EasyEffects",
+      "description_background_loops_like_rain_and_a_caf_to": "Background loops like rain and a café to mix while you work",
+      "description_resolution_refresh_rate_scale_and_arrang": "Resolution, refresh rate, scale and arrangement of your screens",
+      "description_gaps_borders_rounding_blur_and_the_tilin": "Gaps, borders, rounding, blur and the tiling layout",
+      "description_keyboard_layouts_key_repeat_pointer_spee": "Keyboard layouts, key repeat, pointer speed, touchpad and cursor",
+      "description_change_and_add_hyprland_keybinds": "Change and add Hyprland keybinds",
+      "description_notes_that_tuck_into_the_screen_edge_and": "Notes that tuck into the screen edge and slide out when you need them",
+      "description_tuck_windows_away_into_tabs_on_the_scree": "Tuck windows away into tabs on the screen edge",
+      "description_save_and_restore_which_apps_are_open_and": "Save and restore which apps are open and where they sit",
+      "description_apps_pour_out_of_their_dock_icon_when_th": "Apps pour out of their dock icon when they open and back into it when they close. Loads the genie Hyprland plugin"
+    },
+    "settings_config": {
+      "label_local": "Local",
+      "label_tokyo": "Tokyo",
+      "label_london": "London"
+    },
+    "settings": {
+      "label_crop": "Crop",
+      "label_fill": "Fill",
+      "label_full": "Full",
+      "pages": {
+        "theme": "Theme",
+        "sound": "Sound",
+        "notifications": "Notifications",
+        "widgets": "Widgets",
+        "networking": "Networking",
+        "bluetooth": "Bluetooth",
+        "weather": "Weather",
+        "media": "Media",
+        "about": "About",
+        "appearance": "Appearance",
+        "sleep": "Sleep",
+        "storage": "Storage",
+        "lock_screen": "Lock Screen",
+        "sticky_notes": "Sticky Notes",
+        "layouts": "Layouts",
+        "displays": "Displays",
+        "windows": "Windows",
+        "input": "Input",
+        "keybinds": "Keybinds",
+        "profile": "Profile",
+        "features": "Features"
+      },
+      "display_modes": {
+        "extended": "Extended",
+        "mirror": "Mirror",
+        "single": "Single"
+      },
+      "theme_modes": {
+        "dark": "Dark",
+        "light": "Light"
+      }
+    },
+    "edit_session": {
+      "label_when_you_opened_edit_mode": "When you opened edit mode"
+    }
+  },
+  "services": {
+    "service_brightness": {
+      "description_increase_brightness": "Increase brightness",
+      "description_decrease_brightness": "Decrease brightness"
+    },
+    "service_game_mode": {
+      "description_toggle_game_mode": "Toggle game mode"
+    },
+    "service_kindle": {
+      "title_choose_an_image_for_the_kindle": "Choose an image for the Kindle"
+    },
+    "service_notes": {
+      "title_new_note": "New note",
+      "description_add_a_sticky_note_on_the_screen_edge": "Add a sticky note on the screen edge"
+    },
+    "service_genie": {
+      "description_minimize_the_focused_window_into_the_doc": "Minimize the focused window into the dock"
+    },
+    "service_launcher": {
+      "label_calc": "Calc",
+      "hint_1920_0_15_100_usd_to_inr": "1920*0.15 · 100 usd to inr",
+      "label_run": "Run",
+      "hint_shell_command": "shell command",
+      "label_emoji": "Emoji",
+      "hint_fire_rocket_thumbsup": "fire · rocket · thumbsup",
+      "label_windows": "Windows",
+      "hint_open_windows": "open windows",
+      "label_palette": "Palette",
+      "label_hearth": "Hearth",
+      "hint_search_apps": "Search apps",
+      "subtitle_run_command": "Run command",
+      "subtitle_run_in": "Run in "
+    },
+    "service_sound_fx": {
+      "label_bass_boost": "Bass boost",
+      "label_warm": "Warm",
+      "label_clear_vocals": "Clear vocals",
+      "label_late_night": "Late night",
+      "label_flat": "Flat"
+    },
+    "service_tuck": {
+      "description_tuck_the_focused_window_onto_the_screen": "Tuck the focused window onto the screen edge",
+      "description_bring_back_the_last_tucked_window": "Bring back the last tucked window"
+    }
+  },
+  "screenshot": {
+    "live_text_overlay": {
+      "description_live_text_highlight_text_on_screen_and_c": "Live Text — highlight text on screen and click to copy",
+      "content_looking_for_text": "Looking for text…"
+    },
+    "screenshot_preview": {
+      "label_copy": "Copy",
+      "label_edit": "Edit",
+      "label_open": "Open",
+      "label_delete": "Delete"
+    },
+    "capture_countdown": {
+      "content_esc_to_cancel": "Esc to cancel"
+    }
+  },
+  "edit": {
+    "edit_history_card": {
+      "content_this_session": "This session"
+    },
+    "edit_capsule_row": {
+      "label_edges": "Edges",
+      "label_desktop": "Desktop",
+      "label_done": "Done"
+    },
+    "edit_keys_sheet": {
+      "title_select": "Select",
+      "text_next_previous_widget": "Next / previous widget",
+      "text_nearest_widget_that_way": "Nearest widget that way",
+      "text_edges_desktop": "Edges / Desktop",
+      "title_change": "Change",
+      "text_move_one_cell": "Move one cell",
+      "text_options": "Options",
+      "text_remove_undo_brings_it_back": "Remove (undo brings it back)",
+      "text_lock_or_unlock": "Lock or unlock",
+      "text_turn_portrait_or_landscape": "Turn portrait or landscape",
+      "text_add_sheet": "Add sheet",
+      "title_session": "Session",
+      "text_undo_with_redo": "Undo · with ⇧ redo",
+      "text_hold_to_peek": "Hold to peek",
+      "text_close_card_deselect_leave": "Close card → deselect → leave",
+      "text_done": "Done",
+      "title_select_2": "Select",
+      "text_next_previous_part": "Next / previous part",
+      "text_along_the_edge": "Along the edge",
+      "text_up_a_level_part_block_edge": "Up a level: part → block → edge",
+      "text_edges_desktop_2": "Edges / Desktop",
+      "title_change_2": "Change",
+      "text_move_within_the_block": "Move within the block",
+      "text_move_to_the_next_block": "Move to the next block",
+      "text_open_its_settings": "Open its settings",
+      "text_remove_undo_brings_it_back_2": "Remove (undo brings it back)",
+      "text_add_sheet_2": "Add sheet",
+      "title_session_2": "Session",
+      "text_undo_with_redo_2": "Undo · with ⇧ redo",
+      "text_hold_to_peek_2": "Hold to peek",
+      "text_hold_to_see_every_gap": "Hold to see every gap",
+      "text_close_card_deselect_leave_2": "Close card → deselect → leave",
+      "text_done_2": "Done",
+      "content_keys_in_edit_mode": "Keys in edit mode",
+      "content_toggles_this": "? toggles this"
+    },
+    "edit_add_tabs": {
+      "label_bar_parts": "Bar parts",
+      "label_widgets": "Widgets"
+    },
+    "edit_first_tip": {
+      "text_click_a_widget_to_change_its_style_size": "Click a widget to change its style, size and options",
+      "text_drag_to_move_it_pull_its_corner_to_resiz": "Drag to move it, pull its corner to resize",
+      "text_add_puts_a_new_widget_in_the_next_free_s": "Add puts a new widget in the next free spot",
+      "text_press_any_time_for_every_key": "Press ? any time for every key",
+      "text_click_an_item_or_a_block_to_change_it": "Click an item or a block to change it",
+      "text_drag_to_move_it_even_onto_another_edge": "Drag to move it, even onto another edge",
+      "text_select_a_block_to_drag_its_gap_and_corne": "Select a block to drag its gap and corner handles",
+      "text_press_any_time_for_every_key_2": "Press ? any time for every key",
+      "content_youre_editing_the_real_thing": "You're editing the real thing",
+      "content_every_change_shows_up_live_undo_and_disc": "Every change shows up live. Undo and Discard put things back.",
+      "label_show_keys": "Show keys",
+      "label_got_it": "Got it"
+    }
+  },
+  "tuck": {
+    "tuck_tabs": {
+      "content_bring_back": "Bring back"
+    }
+  },
+  "app_launcher": {
+    "launcher_style_hearth": {
+      "label_pick_up_where_you_left_off": "Pick up where you left off"
+    },
+    "launcher_style_palette": {
+      "label_all": "All",
+      "label_apps": "Apps",
+      "label_actions": "Actions",
+      "label_windows": "Windows",
+      "label_shell": "Shell",
+      "title_new_note": "New note",
+      "title_take_a_screenshot": "Take a screenshot",
+      "title_clipboard_history": "Clipboard history",
+      "title_change_wallpaper": "Change wallpaper",
+      "title_reading_filter": "Reading filter",
+      "title_keep_awake": "Keep awake",
+      "title_open_settings": "Open settings",
+      "title_power_options": "Power options",
+      "title_lock_screen": "Lock screen",
+      "label_app": "App",
+      "label_app_action": "App action",
+      "label_window": "Window",
+      "label_shell_2": "Shell",
+      "title_search_the_web_for": "Search the web for “",
+      "label_web": "Web",
+      "content_open": "Open",
+      "content_copy_name": "Copy name",
+      "label_text": "↑↓",
+      "content_move": "Move",
+      "label_enter": "Enter",
+      "content_open_2": "Open",
+      "content_app_actions": "App actions",
+      "label_tab": "Tab",
+      "content_filter": "Filter",
+      "label_esc": "Esc"
+    },
+    "launcher_mode_area": {
+      "content_no_results": "No results"
+    },
+    "app_launcher_content": {
+      "label_all": "All",
+      "label_all_2": "All",
+      "content_launch": "Launch",
+      "content_copy_name": "Copy Name"
+    },
+    "launcher_search": {
+      "hint_search_apps": "Search apps"
+    }
+  },
+  "notif_kit": {
+    "notif_file": {
+      "label_open": "Open",
+      "label_show_in_folder": "Show in folder"
+    }
+  },
+  "books": {
+    "books_library": {
+      "text_reading": "Reading",
+      "label_home": "Home",
+      "label_my_shelf": "My shelf",
+      "label_project_gutenberg": "Project Gutenberg",
+      "label_fantasy_novels": "Fantasy Novels",
+      "label_on_this_computer": "On this computer",
+      "content_eye_comfort": "Eye comfort",
+      "label_warm": "Warm",
+      "label_sepia": "Sepia",
+      "label_e_ink": "E-ink",
+      "title_results": "Results",
+      "content_nothing_found_try_an_authors_surname_or": "Nothing found. Try an author's surname or a shorter title.",
+      "content_continue_reading": "Continue reading",
+      "label_continue": "Continue",
+      "label_my_shelf_2": "My shelf",
+      "content_also_in_progress": "Also in progress",
+      "content_pick_a_book_to_start": "Pick a book to start",
+      "content_every_book_below_is_free_and_in_the_publ": "Every book below is free and in the public domain. It downloads the first time you open it, then stays on your shelf for offline reading.",
+      "title_popular_on_project_gutenberg": "Popular on Project Gutenberg",
+      "label_load_more": "Load more",
+      "title_popular_fantasy_novels": "Popular fantasy novels",
+      "label_load_more_2": "Load more",
+      "title_my_shelf": "My shelf",
+      "content_books_you_open_land_here": "Books you open land here.",
+      "title_on_this_computer": "On this computer",
+      "content_no_epub_files_yet": "No EPUB files yet",
+      "content_put_epub_files_in_books_then_scan_again": "Put .epub files in ~/Books, then scan again.",
+      "label_open_books": "Open ~/Books",
+      "content_opening": "Opening "
+    },
+    "books_panel": {
+      "title_reading": "Reading"
+    },
+    "books_reader_settings": {
+      "label_warm_paper": "Warm paper",
+      "label_sepia": "Sepia",
+      "label_e_ink": "E-ink",
+      "content_reading_settings": "Reading settings",
+      "content_layout": "Layout",
+      "label_two_pages": "Two pages",
+      "label_one_page": "One page",
+      "content_page_colour": "Page colour",
+      "text_aa": "Aa",
+      "content_dark_pages": "Dark pages",
+      "label_off": "Off",
+      "label_on": "On",
+      "label_match_shell": "Match shell",
+      "content_text": "Text",
+      "content_typeface": "Typeface",
+      "content_size": "Size",
+      "content_line_spacing": "Line spacing",
+      "label_tight": "Tight",
+      "label_normal": "Normal",
+      "label_loose": "Loose",
+      "content_justify_text": "Justify text",
+      "content_eye_comfort_filter": "Eye comfort filter",
+      "content_tints_the_whole_screen_while_a_book_is_o": "Tints the whole screen while a book is open",
+      "content_warmth": "Warmth",
+      "content_or_click_a_page_to_turn_t_contents_esc_b": "← → or click a page to turn · T contents · Esc back to the library"
+    }
+  },
+  "widgets": {
+    "sys_chrono_widget": {
+      "content_cpu": "CPU"
+    },
+    "clock_stack": {
+      "label_align_left": "Align left"
+    },
+    "music_deck_widget": {
+      "title_nothing_playing": "Nothing playing"
+    },
+    "widget_catalog": {
+      "label_badge": "Badge",
+      "label_your_day": "Your day",
+      "label_status": "Status",
+      "label_machine": "Machine",
+      "label_shape": "Shape",
+      "label_rings": "Rings",
+      "label_photo_frame": "Photo Frame",
+      "label_a_year_ago": "A year ago",
+      "label_phone": "Phone",
+      "label_countdowns": "Countdowns",
+      "label_expressive": "Expressive",
+      "label_ticket": "Ticket",
+      "label_morph_disc": "Morph Disc",
+      "label_button_deck": "Button Deck",
+      "label_rail": "Rail",
+      "label_pulse": "Pulse",
+      "label_veil": "Veil",
+      "label_bloom": "Bloom",
+      "label_orbit": "Orbit",
+      "label_script": "Script",
+      "label_stack": "Stack",
+      "label_condensed": "Condensed",
+      "label_display": "Display",
+      "label_classic": "Classic",
+      "label_minimal": "Minimal",
+      "label_shape_2": "Shape",
+      "label_hourly": "Hourly",
+      "label_sun_arc": "Sun Arc",
+      "label_poster": "Poster",
+      "label_hours": "Hours",
+      "label_day_clock": "Day Clock",
+      "label_wind": "Wind",
+      "label_tiles_hourly": "Tiles: hourly",
+      "label_tiles_thermometer": "Tiles: thermometer",
+      "label_tiles_5_days": "Tiles: 5 days",
+      "label_tiles_week": "Tiles: week",
+      "label_tiles_conditions": "Tiles: conditions",
+      "label_tiles_mini": "Tiles: mini",
+      "label_tiles_sun_and_sky": "Tiles: sun and sky",
+      "label_tiles_hourly_list": "Tiles: hourly list",
+      "label_mini": "Mini",
+      "label_yarn": "Yarn",
+      "label_almanac": "Almanac",
+      "label_windows": "Windows",
+      "label_year": "Year",
+      "label_moon": "Moon",
+      "label_claude_code": "Claude Code",
+      "label_note": "Note",
+      "label_pomodoro": "Pomodoro",
+      "label_world_clock": "World Clock",
+      "label_headlines": "Headlines",
+      "label_pulse_2": "Pulse",
+      "label_core_garden": "Core Garden",
+      "label_quad_shapes": "Quad Shapes",
+      "label_memory_pill": "Memory Pill",
+      "label_battery_capsule": "Battery Capsule",
+      "label_thermals": "Thermals",
+      "label_net_tide": "Net Tide",
+      "label_orbit_2": "Orbit",
+      "label_chrono": "Chrono",
+      "label_silhouette": "Silhouette"
+    },
+    "photo_frame_widget": {
+      "content_image": "Image",
+      "title_select_a_photo": "Select a photo"
+    },
+    "weather_hours_widget": {
+      "content_now": "Now"
+    },
+    "weather_hourly_widget": {
+      "content_no_hourly_forecast": "No hourly forecast"
+    },
+    "calendar_windows_widget": {
+      "label_start_on_monday": "Start on Monday",
+      "label_show_next_holiday": "Show next holiday"
+    },
+    "weather_tile_days": {
+      "content_next": "Next "
+    },
+    "music_ticket_widget": {
+      "content_admit_one": "ADMIT ONE · ",
+      "content_time": "TIME"
+    },
+    "sys_memory_widget": {
+      "content_ram": "RAM",
+      "content_of": "of ",
+      "content_memory": "Memory"
+    },
+    "weather_tile_stats": {
+      "label_feels": "Feels",
+      "label_humidity": "Humidity",
+      "label_wind": "Wind",
+      "label_uv": "UV"
+    },
+    "sys_battery_widget": {
+      "content_health": "Health "
+    },
+    "widget_quick_add": {
+      "content_add_here_col": "ADD HERE · COL ",
+      "content_type_to_filter": "Type to filter",
+      "content_nothing_left_to_add_here": "Nothing left to add here",
+      "content_esc_closes": "Esc closes",
+      "content_takes_the_first": "⏎ takes the first"
+    },
+    "profile_rings_widget": {
+      "label_screen_time": "screen time",
+      "label_focus_sessions": "focus sessions"
+    },
+    "weather_tile_sky": {
+      "label_sunrise": "Sunrise",
+      "label_sunset": "Sunset",
+      "label_rain": "Rain",
+      "label_humid": "Humid"
+    },
+    "countdowns_widget": {
+      "content_add_a_date": "Add a date",
+      "hint_what_s_coming": "What’s coming?",
+      "hint_12_oct": "12 Oct"
+    },
+    "world_clock_widget": {
+      "label_local": "Local",
+      "label_tokyo": "Tokyo",
+      "label_london": "London",
+      "placeholder_label": "Label",
+      "content_zones_use_iana_names_such_as_asia_tokyo": "Zones use IANA names such as Asia/Tokyo or Europe/London. Leave one empty for your local time."
+    },
+    "profile_day_widget": {
+      "label_screen_time": "screen time"
+    },
+    "calendar_almanac_widget": {
+      "label_start_on_monday": "Start on Monday",
+      "label_dim_other_months": "Dim other months"
+    },
+    "clock_orbit": {
+      "label_seconds_ring": "Seconds ring",
+      "label_song_on_the_rim": "Song on the rim"
+    },
+    "clock_options": {
+      "label_24_hour_time": "24-hour time",
+      "label_show_date": "Show date"
+    },
+    "sys_cores_widget": {
+      "content_cpu": "CPU"
+    },
+    "clock_condensed": {
+      "label_label": "Label"
+    },
+    "calendar_moon_widget": {
+      "label_start_on_monday": "Start on Monday"
+    },
+    "music_pulse_widget": {
+      "title_nothing_playing": "Nothing playing"
+    },
+    "widget_studio": {
+      "label_tidy": "Tidy",
+      "label_look": "Look",
+      "label_keys_and_shortcuts": "Keys and shortcuts",
+      "label_peek_at_the_result": "Peek at the result",
+      "label_widget_settings": "Widget settings",
+      "content_card_surface": "Card surface",
+      "label_solid": "Solid",
+      "label_frost": "Frost",
+      "content_card_opacity": "Card opacity",
+      "label_s": "S",
+      "label_l": "L",
+      "content_options": "Options",
+      "content_click_one_to_place_it_in_the_next_free_s": "click one to place it in the next free spot",
+      "content_search_parts_widgets_and_tiles": "Search parts, widgets and tiles",
+      "content_nothing_matches_that": "Nothing matches that"
+    },
+    "music_disc_widget": {
+      "title_nothing_playing": "Nothing playing"
+    },
+    "sys_thermals_widget": {
+      "content_cpu": "CPU",
+      "content_gpu": " · GPU "
+    },
+    "calendar_mini_widget": {
+      "label_start_on_monday": "Start on Monday",
+      "label_dim_other_months": "Dim other months"
+    },
+    "clock_script": {
+      "label_tilt": "Tilt"
+    },
+    "headlines_widget": {
+      "title_markets_close_higher_as_inflation_eases": "Markets close higher as inflation eases for a third month",
+      "title_researchers_map_an_ocean_current_that_ha": "Researchers map an ocean current that had gone unrecorded",
+      "title_city_transit_plan_adds_two_lines_and_a_n": "City transit plan adds two lines and a night service",
+      "title_long_running_telescope_survey_releases_i": "Long-running telescope survey releases its final catalogue",
+      "title_new_standard_promises_faster_charging_ac": "New standard promises faster charging across devices",
+      "title_archive_of_early_radio_broadcasts_goes_o": "Archive of early radio broadcasts goes online this week"
+    },
+    "calendar_year_widget": {
+      "label_show_holidays": "Show holidays",
+      "content_of": "of "
+    },
+    "year_ago_widget": {
+      "content_a_year_ago": "A year ago"
+    },
+    "system_monitor_pulse": {
+      "content_load": "Load",
+      "content_cpu": "CPU",
+      "label_ram": "RAM",
+      "label_gpu": "GPU",
+      "label_disk": "DISK"
+    },
+    "calendar_yarn_widget": {
+      "label_start_on_monday": "Start on Monday",
+      "label_show_footer": "Show footer"
+    },
+    "weather_tile_data": {
+      "label_today": "Today",
+      "label_wed": "Wed",
+      "label_thu": "Thu",
+      "label_fri": "Fri",
+      "label_sat": "Sat",
+      "label_sun": "Sun",
+      "label_mon": "Mon"
+    },
+    "clock_bloom": {
+      "label_slow_rotation": "Slow rotation"
+    },
+    "clock_veil": {
+      "label_status_line": "Status line"
+    },
+    "profile_status_widget": {
+      "text_available": "Available",
+      "text_focus": "Focus",
+      "text_quiet": "Quiet"
+    },
+    "weather_wind_widget": {
+      "content_km_h": "km/h "
+    },
+    "claude_code_widget": {
+      "content_5_h_window": "5 h window",
+      "content_today": "today · ",
+      "label_5_h": "5 h",
+      "label_7_day": "7 day",
+      "content_reading_transcripts": "Reading transcripts…",
+      "content_no_claude_code_data": "No Claude Code data"
+    },
+    "sticky_note_widget": {
+      "content_note": "NOTE",
+      "placeholderText_jot_something_down": "Jot something down…"
+    }
+  },
+  "overview": {
+    "overview": {
+      "description_toggle_the_workspace_manager": "Toggle the workspace manager",
+      "content_search_windows": "Search windows",
+      "text_text": "↑↓",
+      "text_esc": "ESC"
+    },
+    "overview_detail": {
+      "content_pick_a_workspace_on_the_left": "Pick a workspace on the left",
+      "content_nothing_on_this_workspace": "Nothing on this workspace",
+      "label_go_to": "Go to",
+      "label_rename": "Rename"
+    }
+  },
+  "pie_menu": {
+    "pie_menu": {
+      "label_screenshot": "Screenshot",
+      "hint_drag_a_region": "drag a region",
+      "label_colour_picker": "Colour picker",
+      "hint_copies_hex": "copies hex",
+      "label_clipboard": "Clipboard",
+      "label_live_text": "Live Text",
+      "hint_copy_text_on_screen": "copy text on screen",
+      "label_lock": "Lock",
+      "hint_lock_the_screen": "lock the screen",
+      "description_pie_menu_of_quick_actions_at_the_pointer": "Pie menu of quick actions at the pointer (hold, flick, release)",
+      "label_pick_one": "Pick one"
+    }
+  },
+  "lock_screen": {
+    "lock_layout_snapshot": {
+      "content_where_you_left_off": "Where you left off"
+    },
+    "lock_screen": {
+      "description_lock_the_screen": "Lock the screen"
+    },
+    "lock_layout_deck": {
+      "placeholder_password": "Password"
+    },
+    "lock_power_actions": {
+      "label_sleep": "Sleep",
+      "label_restart": "Restart",
+      "label_shut_down": "Shut Down"
+    },
+    "lock_auth_field": {
+      "placeholder_enter_password": "Enter password",
+      "content_caps": "Caps",
+      "content_caps_2": "Caps"
+    },
+    "lock_catalog": {
+      "label_veil": "Veil",
+      "label_bloom": "Bloom",
+      "label_deck": "Deck",
+      "label_tessera": "Tessera",
+      "label_window": "Window",
+      "label_day_ring": "Day ring",
+      "label_snapshot": "Snapshot"
+    },
+    "lock_layout_bloom": {
+      "placeholder_password": "Password"
+    },
+    "lock_layout_veil": {
+      "placeholder_password": "Password"
+    },
+    "lock_layout_window": {
+      "placeholder_password": "Password"
+    },
+    "lock_layout_tessera": {
+      "content_local_time": "LOCAL TIME · ",
+      "placeholder_password": "Password"
+    },
+    "lock_selector": {
+      "content_lock_screen_style": "Lock screen style",
+      "content_apply": "Apply",
+      "content_in_use": "In use",
+      "content_in_use_2": "In use"
+    }
+  },
+  "clipboard": {
+    "clipboard_fan": {
+      "label_all": "All",
+      "label_text": "Text",
+      "label_images": "Images",
+      "label_links": "Links",
+      "content_search": "Search ",
+      "content_up_next": "UP NEXT",
+      "label_open": "Open",
+      "label_delete": "Delete",
+      "content_deal_the_next_card_enter_copies_tab_filt": "←  → deal the next card · Enter copies · Tab filters · Delete discards"
+    },
+    "clipboard_board": {
+      "text_text": "Text",
+      "content_search": "Search ",
+      "label_all": "All ",
+      "label_text": "Text ",
+      "label_images": "Images ",
+      "label_links": "Links ",
+      "content_showing_the_newest": "Showing the newest "
+    },
+    "clipboard_content": {
+      "label_all": "All ",
+      "label_text": "Text ",
+      "label_images": "Images ",
+      "label_links": "Links ",
+      "content_search_clipboard": "Search clipboard",
+      "content_refresh": "Refresh",
+      "content_clear_all_history": "Clear all history",
+      "content_clear_all": "Clear all",
+      "content_enter_copies_delete_removes_tab_switches": "Enter copies, Delete removes, Tab switches filter",
+      "label_delete": "Delete",
+      "label_open": "Open",
+      "label_copy": "Copy",
+      "content_select_an_entry_to_preview_it": "Select an entry to preview it"
+    },
+    "clipboard_pocket": {
+      "content_paste_or_type_to_search": "Paste… or type to search",
+      "label_paste_here": "paste here",
+      "label_type_it_out": "type it out"
+    }
+  },
+  "polkit": {
+    "polkit_dialog": {
+      "message_authentication_required": "Authentication required"
+    }
+  },
+  "setting": {
+    "theme": {
+      "title_select_wallpaper_directory": "Select wallpaper directory",
+      "label_compact": "Compact",
+      "label_normal": "Normal",
+      "label_large": "Large",
+      "label_x_large": "X-Large",
+      "label_thin": "Thin",
+      "label_regular": "Regular",
+      "label_medium": "Medium",
+      "label_semibold": "Semibold",
+      "label_bold": "Bold",
+      "label_extrabold": "Extrabold",
+      "label_wallpaper": "Wallpaper",
+      "label_bar": "Bar",
+      "label_workspaces": "Workspaces",
+      "label_fonts": "Fonts",
+      "label_light": "Light",
+      "label_dark": "Dark",
+      "label_edit_the_bar": "Edit the bar",
+      "text_picture": "Picture",
+      "title_wallpaper": "Wallpaper",
+      "title_wallhaven": "Wallhaven",
+      "subtitle_search_and_download_wallpapers_online": "Search and download wallpapers online",
+      "title_gowall": "Gowall",
+      "subtitle_repaint_the_wallpaper_and_icons_with_a_f": "Repaint the wallpaper and icons with a fixed palette",
+      "text_colour": "Colour",
+      "title_colours": "Colours",
+      "title_kindle_mode": "Kindle mode",
+      "subtitle_fixed_e_ink_greys_for_the_shell_and_your": "Fixed e-ink greys for the shell and your apps",
+      "text_text_and_bar": "Text and bar",
+      "title_fonts": "Fonts",
+      "title_bar": "Bar",
+      "title_workspaces": "Workspaces",
+      "title_wallpaper_2": "Wallpaper",
+      "title_folder": "Folder",
+      "subtitle_new_wallpapers_are_picked_at_random_from": "New wallpapers are picked at random from here",
+      "title_transition": "Transition",
+      "subtitle_animation_when_the_wallpaper_changes": "Animation when the wallpaper changes",
+      "title_fit": "Fit",
+      "title_workspace_glide": "Workspace glide",
+      "title_performance_mode": "Performance mode",
+      "subtitle_reduces_visual_effects_and_background_wo": "Reduces visual effects and background work to lower CPU and RAM usage",
+      "title_colours_2": "Colours",
+      "content_wallpaper_colours": "Wallpaper colours",
+      "content_colour_scheme": "Colour scheme",
+      "title_kindle_mode_2": "Kindle mode",
+      "title_kindle_mode_3": "Kindle mode",
+      "subtitle_fixed_e_ink_greys_for_the_shell_and_your_2": "Fixed e-ink greys for the shell and your apps",
+      "title_outlines_instead_of_shadows": "Outlines instead of shadows",
+      "subtitle_the_bar_dock_and_panels_get_a_2_px_edge": "The bar, dock and panels get a 2 px edge and panel shadows switch off",
+      "title_wallpaper_3": "Wallpaper",
+      "label_blank_page": "Blank page",
+      "label_e_ink": "E-ink",
+      "label_greyscale": "Greyscale",
+      "label_keep_mine": "Keep mine",
+      "title_grey_app_icons": "Grey app icons",
+      "subtitle_dock_launcher_tray_window_title_and_noti": "Dock, launcher, tray, window title and notification icons lose their colour",
+      "title_grey_terminal_colours": "Grey terminal colours",
+      "text_apps_that_follow": "Apps that follow",
+      "title_gowall_2": "Gowall",
+      "title_palette": "Palette",
+      "title_invert_colours": "Invert colours",
+      "title_use_the_palette_for_the_shell": "Use the palette for the shell",
+      "title_recolour_icons": "Recolour icons",
+      "label_original": "Original",
+      "title_wallhaven_2": "Wallhaven",
+      "title_api_key": "API key",
+      "subtitle_optional_needed_for_adult_content_and_fa": "Optional. Needed for adult content and faster searches",
+      "placeholder_paste_your_key": "Paste your key",
+      "title_fonts_2": "Fonts",
+      "title_body_font": "Body font",
+      "subtitle_applied_to_all_ui_text": "Applied to all UI text",
+      "title_display_font": "Display font",
+      "subtitle_clocks_dates_and_headings": "Clocks, dates and headings",
+      "title_font_size": "Font size",
+      "subtitle_scale_applied_to_all_text": "Scale applied to all text",
+      "title_font_weight": "Font weight",
+      "subtitle_default_weight_for_body_text": "Default weight for body text",
+      "title_bar_2": "Bar",
+      "title_bar_layout": "Bar layout",
+      "subtitle_move_add_and_style_bar_items_in_edit_mod": "Move, add and style bar items in edit mode",
+      "title_weather_panel": "Weather panel",
+      "subtitle_clicking_the_temperature_opens_the_weath": "Clicking the temperature opens the weather panel",
+      "title_main_screen": "Main screen",
+      "label_all": "All",
+      "title_workspaces_2": "Workspaces",
+      "title_workspace_count": "Workspace count",
+      "subtitle_how_many_the_bar_shows": "How many the bar shows",
+      "title_each_screen_has_its_own": "Each screen has its own",
+      "subtitle_a_monitor_shows_only_its_own_workspaces": "A monitor shows only its own workspaces"
+    },
+    "settings_content": {
+      "label_look": "Look",
+      "label_system": "System",
+      "label_desktop": "Desktop",
+      "label_connect": "Connect",
+      "label_more": "More",
+      "label_available": "Available",
+      "hint_everything_works_as_usual": "Everything works as usual",
+      "label_focus": "Focus",
+      "hint_starts_a_focus_session": "Starts a focus session",
+      "label_quiet": "Quiet",
+      "hint_turns_on_do_not_disturb": "Turns on Do not disturb",
+      "content_search_settings": "Search settings",
+      "content_ctrl_k": "Ctrl K",
+      "content_on_this_page": "ON THIS PAGE",
+      "content_no_settings_match": "No settings match “"
+    },
+    "quick_settings": {
+      "label_all_settings": "All settings"
+    },
+    "networking": {
+      "title_import_a_vpn_file": "Import a VPN file",
+      "title_ethernet": "Ethernet",
+      "title_not_connected": "Not connected",
+      "title_wi_fi": "Wi-Fi",
+      "text_networks_nearby": "Networks nearby",
+      "title_add_a_hidden_network": "Add a hidden network",
+      "text_more": "More",
+      "title_saved_networks": "Saved networks",
+      "subtitle_forget_old_ones_see_when_each_was_used": "Forget old ones, see when each was used",
+      "title_vpn": "VPN",
+      "title_hotspot": "Hotspot",
+      "title_ethernet_2": "Ethernet",
+      "title_connected": "Connected",
+      "label_disconnect": "Disconnect",
+      "label_copy_all": "Copy all",
+      "text_link": "Link",
+      "title_speed": "Speed",
+      "title_interface": "Interface",
+      "title_mtu": "MTU",
+      "title_priority": "Priority",
+      "text_addresses": "Addresses",
+      "title_ipv4": "IPv4",
+      "title_ipv6": "IPv6",
+      "title_gateway": "Gateway",
+      "title_dns": "DNS",
+      "title_mac": "MAC",
+      "text_this_session": "This session",
+      "title_downloaded": "Downloaded",
+      "title_uploaded": "Uploaded",
+      "label_share": "Share",
+      "label_disconnect_2": "Disconnect",
+      "title_use_this_first": "Use this first",
+      "subtitle_send_traffic_over_wi_fi_even_with_a_cabl": "Send traffic over Wi-Fi even with a cable plugged in",
+      "text_radio": "Radio",
+      "title_signal": "Signal",
+      "title_band_and_channel": "Band and channel",
+      "title_link_rate": "Link rate",
+      "title_security": "Security",
+      "title_router": "Router",
+      "text_addresses_2": "Addresses",
+      "title_ipv4_2": "IPv4",
+      "title_ipv6_2": "IPv6",
+      "title_gateway_and_dns": "Gateway and DNS",
+      "title_mac_2": "MAC",
+      "text_options": "Options",
+      "title_connect_automatically": "Connect automatically",
+      "subtitle_join_whenever_it_is_in_range": "Join whenever it is in range",
+      "title_metered_connection": "Metered connection",
+      "subtitle_apps_hold_back_big_downloads": "Apps hold back big downloads",
+      "title_copy_all_details": "Copy all details",
+      "title_name": "Name",
+      "placeholder_network_name": "Network name",
+      "title_password": "Password",
+      "placeholder_password": "Password",
+      "label_cancel": "Cancel",
+      "title_saved_networks_2": "Saved networks",
+      "title_find": "Find",
+      "placeholder_network_name_2": "Network name",
+      "text_used_before": "Used before",
+      "text_never_joined": "Never joined",
+      "content_these_were_saved_but_never_used_they_are": "These were saved but never used. They are safe to forget.",
+      "title_vpn_2": "VPN",
+      "title_no_vpn_yet": "No VPN yet",
+      "subtitle_a_vpn_sends_your_traffic_through_another": "A VPN sends your traffic through another server. Import the file your provider gives you.",
+      "title_import_a_wireguard_file": "Import a WireGuard file",
+      "subtitle_conf_from_your_provider": ".conf from your provider",
+      "title_import_an_openvpn_file": "Import an OpenVPN file",
+      "subtitle_ovpn_needs_the_networkmanager_openvpn_pl": ".ovpn, needs the networkmanager-openvpn plugin",
+      "title_hotspot_2": "Hotspot",
+      "text_network": "Network",
+      "title_name_2": "Name",
+      "title_password_2": "Password"
+    },
+    "lockscreen": {
+      "label_off": "Off",
+      "label_display": "Display",
+      "label_stencil": "Stencil",
+      "label_matrix": "Matrix",
+      "label_split": "Split",
+      "label_classic": "Classic",
+      "label_date": "Date",
+      "label_status": "Status",
+      "label_music": "Music",
+      "label_power": "Power",
+      "title_dim_the_screen": "Dim the screen",
+      "subtitle_drops_the_backlight_restores_on_any_inpu": "Drops the backlight; restores on any input",
+      "title_lock": "Lock",
+      "subtitle_shows_the_lock_screen": "Shows the lock screen",
+      "title_screen_off": "Screen off",
+      "subtitle_powers_the_display_down_without_suspendi": "Powers the display down without suspending",
+      "title_suspend": "Suspend",
+      "subtitle_sleeps_the_machine_locks_first": "Sleeps the machine; locks first",
+      "content_when_you_step_away": "WHEN YOU STEP AWAY",
+      "label_lock_now": "Lock now",
+      "content_switch_on_a_step_below_to_place_it_here": "Switch on a step below to place it here",
+      "content_a_later_step_fires_before_an_earlier_one": "A later step fires before an earlier one, so it will never run.",
+      "content_the_lock_screen": "THE LOCK SCREEN",
+      "title_style": "Style",
+      "title_clock_screen_first": "Clock screen first",
+      "title_shows": "Shows",
+      "text_each_step": "Each step",
+      "subtitle_after": "After ",
+      "text_more": "More",
+      "title_rewrite_the_idle_config": "Rewrite the idle config",
+      "subtitle_if_the_steps_stop_firing_after_a_hyprlan": "If the steps stop firing after a Hyprland update",
+      "title_clock_screen": "Clock screen",
+      "content_a_full_screen_clock_shows_first_any_key": "A full-screen clock shows first. Any key, click or mouse movement brings up the lock screen; Esc on an empty password or 20 seconds idle goes back.",
+      "title_clock": "Clock",
+      "title_on_the_lock_screen": "On the lock screen",
+      "title_password_field": "Password field",
+      "title_after": "After",
+      "subtitle_minutes_without_any_input": "Minutes without any input",
+      "title_dimmed_brightness": "Dimmed brightness",
+      "subtitle_backlight_while_dimmed_avoid_0_on_oled_s": "Backlight while dimmed; avoid 0 on OLED screens",
+      "title_advanced": "Advanced",
+      "content_changes_apply_by_themselves_rewrite_the": "Changes apply by themselves. Rewrite the config if the idle stages stopped working, for example after a Hyprland update.",
+      "title_rewrite_config_now": "Rewrite config now",
+      "subtitle_regenerates_hypridle_conf_and_restarts_i": "Regenerates hypridle.conf and restarts it"
+    },
+    "bluetooth": {
+      "title_bluetooth": "Bluetooth",
+      "title_pair_new_device": "Pair new device",
+      "text_connected": "Connected",
+      "text_paired": "Paired",
+      "title_no_devices_yet": "No devices yet",
+      "subtitle_pair_one_to_see_it_here": "Pair one to see it here",
+      "text_this_computer": "This computer",
+      "title_name": "Name",
+      "subtitle_what_other_devices_see": "What other devices see",
+      "title_visible_to_nearby_devices": "Visible to nearby devices",
+      "subtitle_turns_itself_off_after_a_few_minutes": "Turns itself off after a few minutes",
+      "title_name_2": "Name",
+      "subtitle_only_on_this_computer": "Only on this computer",
+      "text_about": "About",
+      "title_type": "Type",
+      "title_address": "Address",
+      "title_battery": "Battery",
+      "title_audio": "Audio",
+      "text_behaviour": "Behaviour",
+      "title_trust_this_device": "Trust this device",
+      "subtitle_it_can_reconnect_on_its_own_without_aski": "It can reconnect on its own without asking",
+      "title_block_this_device": "Block this device",
+      "subtitle_refuse_every_connection_from_it": "Refuse every connection from it",
+      "subtitle_you_will_need_to_pair_it_again": "You will need to pair it again",
+      "title_pair_new_device_2": "Pair new device",
+      "subtitle_put_your_device_in_pairing_mode": "Put your device in pairing mode. ",
+      "label_search_again": "Search again",
+      "text_found": "Found",
+      "content_keyboards_may_ask_you_to_type_a_code_on": "Keyboards may ask you to type a code on them, then press Enter.",
+      "title_name_3": "Name",
+      "content_this_is_the_name_your_phone_headphones_a": "This is the name your phone, headphones and other devices see when they look for this computer.",
+      "title_device_name": "Device name",
+      "title_address_2": "Address",
+      "title_adapter": "Adapter"
+    },
+    "widgets": {
+      "label_clear": "Clear",
+      "label_frosted": "Frosted",
+      "label_hazy": "Hazy",
+      "label_light": "Light",
+      "label_solid": "Solid",
+      "label_compact": "Compact",
+      "label_regular": "Regular",
+      "label_wide": "Wide",
+      "content_desktop_widgets": "Desktop widgets",
+      "label_arrange": "Arrange",
+      "label_widget": "Widget",
+      "label_note": "Note",
+      "text_card_look": "Card look",
+      "title_widget_cards": "Widget cards",
+      "subtitle_frost_lets_the_wallpaper_through": "Frost lets the wallpaper through",
+      "title_how_clear": "How clear",
+      "subtitle_how_much_wallpaper_shows_through_widget": "How much wallpaper shows through widget cards",
+      "title_note_width": "Note width",
+      "text_also_on_the_desktop": "Also on the desktop",
+      "title_music_visualizer": "Music visualizer",
+      "title_where_notes_sit": "Where notes sit",
+      "title_network_speeds": "Network speeds",
+      "subtitle_how_often_widgets_re_read_upload_and_dow": "How often widgets re-read upload and download",
+      "title_music_visualizer_2": "Music visualizer",
+      "title_show_the_visualizer": "Show the visualizer",
+      "subtitle_audio_bars_along_the_bottom_of_the_deskt": "Audio bars along the bottom of the desktop",
+      "title_style": "Style",
+      "subtitle_smooth_wave_glowing_line_led_blocks_bar": "Smooth wave, glowing line, LED blocks, bar chart or a vibrating string",
+      "label_wave": "Wave",
+      "label_neon_line": "Neon line",
+      "label_led_blocks": "LED blocks",
+      "label_chart": "Chart",
+      "label_string": "String",
+      "title_edge": "Edge",
+      "subtitle_all_sides_runs_one_wave_round_the_whole": "All sides runs one wave round the whole screen, bass at the bottom, treble at the top",
+      "label_bottom": "Bottom",
+      "label_top": "Top",
+      "label_left": "Left",
+      "label_right": "Right",
+      "label_all_sides": "All sides",
+      "title_layer": "Layer",
+      "subtitle_draw_it_behind_your_desktop_widgets_or_i": "Draw it behind your desktop widgets or in front of them",
+      "label_behind_widgets": "Behind widgets",
+      "label_in_front": "In front",
+      "title_height": "Height",
+      "subtitle_how_far_it_reaches_in_from_the_edge_in_p": "How far it reaches in from the edge, in pixels",
+      "title_string_spacing": "String spacing",
+      "subtitle_distance_between_the_zig_zag_strokes_of": "Distance between the zig-zag strokes of the String style, in pixels",
+      "title_brightness": "Brightness",
+      "subtitle_how_strongly_it_shows_over_the_wallpaper": "How strongly it shows over the wallpaper, in percent",
+      "title_colour": "Colour",
+      "subtitle_theme_role_for_the_bars_and_their_ghost": "Theme role for the bars and their ghost cap",
+      "title_frame_rate": "Frame rate",
+      "subtitle_higher_is_smoother_and_costs_more_cpu": "Higher is smoother and costs more CPU",
+      "title_bars": "Bars",
+      "subtitle_number_of_frequency_bands_to_render": "Number of frequency bands to render",
+      "title_mirror": "Mirror",
+      "title_beat_pulse": "Beat pulse",
+      "subtitle_flashes_brighter_and_jumps_a_little_on_e": "Flashes brighter and jumps a little on each bass hit",
+      "title_colour_by_frequency": "Colour by frequency",
+      "subtitle_bass_in_your_colour_fading_to_a_second_a": "Bass in your colour, fading to a second accent towards the treble",
+      "title_fade_when_quiet": "Fade when quiet",
+      "subtitle_sinks_away_after_two_seconds_of_silence": "Sinks away after two seconds of silence and rises when sound comes back",
+      "title_network_speeds_2": "Network speeds",
+      "title_update_every": "Update every",
+      "subtitle_how_often_the_speeds_are_re_read": "How often the speeds are re-read",
+      "title_placement": "Placement",
+      "title_screen_edge": "Screen edge",
+      "title_arrangement": "Arrangement",
+      "title_position": "Position",
+      "title_distance_from_the": "Distance from the ",
+      "subtitle_from_the_screen": "From the screen ",
+      "title_gap_between_notes": "Gap between notes",
+      "subtitle_space_between_stacked_notes": "Space between stacked notes"
+    },
+    "layouts_settings": {
+      "label_bar_and_dock": "Bar and dock",
+      "hint_edges_blocks_items_and_the_dock": "Edges, blocks, items and the dock",
+      "label_widgets": "Widgets",
+      "hint_which_widgets_and_where": "Which widgets and where",
+      "label_panel_styles": "Panel styles",
+      "hint_launcher_clipboard_popups": "Launcher, clipboard, popups",
+      "label_lock_screen": "Lock screen",
+      "hint_layout_and_clock": "Layout and clock",
+      "label_bar_edges": "Bar edges",
+      "label_widgets_2": "Widgets",
+      "label_panel_styles_2": "Panel styles",
+      "label_lock_screen_2": "Lock screen",
+      "title_import_a_nebula_layout": "Import a Nebula layout",
+      "label_update": "Update",
+      "label_revert": "Revert",
+      "label_save_as_new": "Save as new",
+      "title_your_previous_layout_was_kept": "Your previous layout was kept",
+      "subtitle_go_back_to_how_things_were_before_you_lo": "Go back to how things were before you loaded one",
+      "label_undo": "Undo",
+      "text_saved_layouts": "Saved layouts",
+      "content_no_layouts_yet_save_the_one_you_have_now": "No layouts yet. Save the one you have now, then experiment freely.",
+      "title_save_what_i_have_now": "Save what I have now",
+      "subtitle_name_it_then_experiment_freely": "Name it, then experiment freely",
+      "title_import_a_nebula_layout_2": "Import a Nebula layout",
+      "subtitle_a_json_file_someone_shared": "A .json file someone shared",
+      "text_switching": "Switching",
+      "title_animate_layout_changes": "Animate layout changes",
+      "content_super_alt_and_super_alt_step_through_you": "Super + Alt + ] and Super + Alt + [ step through your layouts.",
+      "title_open_the_layouts_folder": "Open the layouts folder",
+      "label_update_2": "Update",
+      "content_switching_keeps_what_you_have_now_as_the": "Switching keeps what you have now as the undo point, so you can come back in one click.",
+      "text_what_it_restores": "What it restores",
+      "title_export": "Export",
+      "subtitle_copies_the_layout_file_to_downloads": "Copies the layout file to Downloads",
+      "subtitle_removes_the_saved_file_what_you_have_now": "Removes the saved file; what you have now stays",
+      "title_save_as_new": "Save as new",
+      "title_name": "Name",
+      "placeholder_layout_name": "Layout name",
+      "text_include": "Include",
+      "label_cancel": "Cancel"
+    },
+    "sound": {
+      "title_volume": "Volume",
+      "title_microphone": "Microphone",
+      "title_output": "Output",
+      "title_input": "Input",
+      "title_sound_effects": "Sound effects",
+      "title_playing_now": "Playing now",
+      "title_output_2": "Output",
+      "title_input_2": "Input",
+      "title_sound_effects_2": "Sound effects",
+      "title_sound_effects_3": "Sound effects",
+      "title_style": "Style",
+      "subtitle_bass_boost_adds_weight_warm_softens_clea": "Bass boost adds weight, Warm softens, Clear vocals lifts voices, Late night evens out loud and quiet parts",
+      "title_bass": "Bass",
+      "subtitle_added_on_top_of_the_style": "Added on top of the style",
+      "title_treble": "Treble",
+      "subtitle_added_on_top_of_the_style_2": "Added on top of the style",
+      "title_listening_on": "Listening on",
+      "label_auto": "Auto",
+      "label_speakers": "Speakers",
+      "label_headphones": "Headphones",
+      "content_runs_through_easyeffects_in_the_backgrou": "Runs through EasyEffects in the background. A limiter at the end keeps boosts from distorting.",
+      "title_playing_now_2": "Playing now",
+      "content_nothing_is_playing_apps_show_up_here_wit": "Nothing is playing. Apps show up here with their own volume while they play sound."
+    },
+    "features_settings": {
+      "title_dock_genie": "Dock genie",
+      "subtitle_apps_pour_out_of_their_dock_icon_when_th": "Apps pour out of their dock icon when they open and back into it when they close",
+      "content_the_genie_hyprland_plugin_is_not_install": "The genie Hyprland plugin is not installed. Build it with plugins/HyprGenie/build.sh, then turn Dock genie off and on again.",
+      "title_style": "Style",
+      "label_genie": "Genie",
+      "label_shape_morph": "Shape morph",
+      "text_opening": "Opening",
+      "title_open_from_the_dock": "Open from the dock",
+      "subtitle_apps_you_start_from_the_dock_pour_out_of": "Apps you start from the dock pour out of their icon",
+      "title_tiled_windows_rise_from_the_dock": "Tiled windows rise from the dock",
+      "subtitle_new_tiled_windows_opened_any_other_way_c": "New tiled windows opened any other way come out of their dock icon",
+      "title_opening_time": "Opening time",
+      "subtitle_how_long_the_pour_out_of_the_icon_takes": "How long the pour out of the icon takes",
+      "text_workspaces_and_moves": "Workspaces and moves",
+      "title_workspace_switch": "Workspace switch",
+      "subtitle_animate_changing_workspace_in_the_style": "Animate changing workspace in the style below",
+      "title_workspace_style": "Workspace style",
+      "label_into_the_bar": "Into the bar",
+      "label_glide": "Glide",
+      "label_carousel_hop": "Carousel hop",
+      "content_windows_pour_into_the_old_workspace_dot": "Windows pour into the old workspace dot and out of the new one in your genie style. This needs a workspaces item in the bar.",
+      "content_each_window_slides_on_its_own_spring_the": "Each window slides on its own spring, the leading window first, then settles.",
+      "content_the_desktop_zooms_out_to_show_workspaces": "The desktop zooms out to show workspaces side by side, glides to the next one and zooms back in.",
+      "title_workspace_switch_time": "Workspace switch time",
+      "title_lean_in_flight": "Lean in flight",
+      "subtitle_windows_tilt_away_and_shrink_a_little_wh": "Windows tilt away and shrink a little while they travel",
+      "title_zoom_out": "Zoom out",
+      "subtitle_how_far_the_desktop_pulls_back_mid_switc": "How far the desktop pulls back mid-switch",
+      "title_workspace_cards": "Workspace cards",
+      "subtitle_show_a_card_and_the_workspace_name_behin": "Show a card and the workspace name behind each workspace while zoomed out",
+      "title_window_moves": "Window moves",
+      "subtitle_tiled_windows_that_swap_or_move_travel_i": "Tiled windows that swap or move travel in your style",
+      "title_move_time": "Move time",
+      "subtitle_how_long_a_window_takes_to_reach_its_new": "How long a window takes to reach its new tile",
+      "text_minimize": "Minimize",
+      "title_minimize_into_the_dock": "Minimize into the dock",
+      "subtitle_minimized_windows_pour_into_their_dock_i": "Minimized windows pour into their dock icon and back out when you click it",
+      "title_click_a_focused_app_to_minimize_it": "Click a focused app to minimize it",
+      "subtitle_clicking_the_dock_icon_of_the_window_you": "Clicking the dock icon of the window you're using hides it, like a taskbar",
+      "content_for_a_shortcut_bind_a_key_to_quickshell": "For a shortcut, bind a key to quickshell:minimize, for example hl.bind(\"SUPER + M\", hl.dsp.global(\"quickshell:minimize\")).",
+      "text_overview_and_edit_mode": "Overview and edit mode",
+      "title_fly_windows_into_the_overview": "Fly windows into the overview",
+      "subtitle_your_windows_shrink_into_the_overviews_p": "Your windows shrink into the overview's preview when it opens and fly back out when it closes",
+      "title_step_windows_back_in_edit_mode": "Step windows back in edit mode",
+      "subtitle_windows_shrink_toward_the_middle_and_dim": "Windows shrink toward the middle and dim while you edit the bar, dock and widgets",
+      "text_closing": "Closing",
+      "title_close_into_the_dock": "Close into the dock",
+      "subtitle_closing_an_apps_window_pours_it_back_int": "Closing an app's window pours it back into its dock icon",
+      "title_closing_time": "Closing time",
+      "subtitle_how_long_the_pour_back_into_the_icon_tak": "How long the pour back into the icon takes"
+    },
+    "hypr_new_badge": {
+      "content_new": "New"
+    },
+    "hypr_target_row": {
+      "title_saved_in": "Saved in ",
+      "label_nebula_file": "Nebula file",
+      "title_hyprland_doesnt_load_this_file": "Hyprland doesn't load this file",
+      "label_add_it": "Add it",
+      "title_choose_the_file_for": "Choose the file for "
+    },
+    "sides_editor": {
+      "label_top": "Top",
+      "label_left": "Left",
+      "content_windows": "Windows",
+      "label_right": "Right",
+      "label_bottom": "Bottom",
+      "content_one_value_for_every_edge": "One value for every edge"
+    },
+    "notifications": {
+      "title_select_a_notification_sound_file": "Select a notification sound file",
+      "title_do_not_disturb": "Do not disturb",
+      "subtitle_hold_back_popups_they_still_reach_the_no": "Hold back popups; they still reach the notification center",
+      "title_game_mode": "Game mode",
+      "subtitle_hides_the_bar_and_widgets_holds_back_pop": "Hides the bar and widgets, holds back popups",
+      "title_popups": "Popups",
+      "title_sound": "Sound",
+      "title_notification_center": "Notification center",
+      "subtitle_where_every_notification_is_kept": "Where every notification is kept",
+      "title_edge_light": "Edge light",
+      "subtitle_glow_the_screen_edge_when_something_arri": "Glow the screen edge when something arrives",
+      "title_popups_2": "Popups",
+      "title_show_popups": "Show popups",
+      "subtitle_new_notifications_pop_up_they_always_lan": "New notifications pop up; they always land in the center too",
+      "title_popups_open_from": "Popups open from",
+      "title_without_a_popups_item": "Without a Popups item",
+      "subtitle_add_the_popups_item_to_a_bar_block_in_ed": "Add the Popups item to a bar block in edit mode to open them from there",
+      "label_from_the_bell": "From the bell",
+      "label_dock_icons": "Dock icons",
+      "title_look": "Look",
+      "label_cards": "Cards",
+      "label_island": "Island",
+      "title_seconds_on_screen": "Seconds on screen",
+      "subtitle_hovering_pauses_it": "Hovering pauses it",
+      "title_cards_at_once": "Cards at once",
+      "subtitle_the_rest_wait_behind_a_n_more_row": "The rest wait behind a +N more row",
+      "title_group_by_app": "Group by app",
+      "subtitle_several_from_one_app_share_a_card_with_a": "Several from one app share a card with a count",
+      "title_keep_urgent_ones_until_dismissed": "Keep urgent ones until dismissed",
+      "subtitle_like_low_battery": "Like low battery",
+      "title_sound_2": "Sound",
+      "title_play_a_sound": "Play a sound",
+      "subtitle_when_a_notification_arrives": "When a notification arrives",
+      "title_sound_file": "Sound file",
+      "subtitle_wav_only_uncompressed_pcm": "WAV only (uncompressed PCM)",
+      "title_notification_center_2": "Notification center",
+      "title_keep_notifications_in_the_center": "Keep notifications in the center",
+      "subtitle_open_it_from_the_bell_in_the_bar": "Open it from the bell in the bar",
+      "title_edge_light_2": "Edge light",
+      "content_the_screen_edge_glows_briefly_when_a_not": "The screen edge glows briefly when a notification arrives, handy when popups are hidden.",
+      "title_glow_for": "Glow for",
+      "label_off": "Off",
+      "label_important": "Important",
+      "label_all": "All",
+      "title_important_apps": "Important apps",
+      "subtitle_comma_separated_e_g_discord_telegram": "Comma separated, e.g. discord, telegram",
+      "placeholder_discord_telegram": "discord, telegram",
+      "title_game_mode_2": "Game mode",
+      "subtitle_turn_it_off_again_with_your_settings_sho": "Turn it off again with your settings shortcut",
+      "text_while_it_is_on": "While it is on",
+      "title_hide_widgets_and_dock": "Hide widgets and dock",
+      "subtitle_desktop_widgets_the_dock_and_the_music_v": "Desktop widgets, the dock and the music visualizer",
+      "title_do_not_disturb_2": "Do not disturb",
+      "subtitle_popups_wait_they_still_reach_the_notific": "Popups wait; they still reach the notification center",
+      "title_performance_tweaks": "Performance tweaks",
+      "subtitle_no_blur_shadows_or_animations_your_hyprl": "No blur, shadows or animations; your Hyprland config reloads on exit"
+    },
+    "weather_settings": {
+      "title_select_a_shutter_sound_file": "Select a shutter sound file",
+      "title_select_recording_output_folder": "Select recording output folder",
+      "title_select_screenshot_output_folder": "Select screenshot output folder",
+      "content_lately": "LATELY",
+      "text_where": "Where",
+      "title_location": "Location",
+      "subtitle_city_name_or_coordinates": "City name or coordinates",
+      "title_online_calendars": "Online calendars",
+      "subtitle_google_outlook_icloud_or_any_ical_link": "Google, Outlook, iCloud or any iCal link",
+      "title_save_to": "Save to",
+      "subtitle_area_window_and_full_screen": "Area, window and full screen",
+      "title_save_to_2": "Save to",
+      "subtitle_screen_recordings": "Screen recordings",
+      "text_how": "How",
+      "title_units": "Units",
+      "subtitle_temperature_wind_and_distance": "Temperature, wind and distance",
+      "title_video": "Video",
+      "title_record_audio": "Record audio",
+      "text_when": "When",
+      "title_update_every": "Update every",
+      "title_freeze_the_screen_while_selecting": "Freeze the screen while selecting",
+      "subtitle_area_window_and_text_work_on_a_still_fra": "Area, window and text work on a still frame",
+      "title_shutter_sound": "Shutter sound",
+      "title_online_calendars_2": "Online calendars",
+      "title_add_a_calendar": "Add a calendar",
+      "label_add": "Add",
+      "text_your_calendars": "Your calendars",
+      "title_no_calendars_yet": "No calendars yet",
+      "subtitle_add_one_above_and_its_events_show_in_the": "Add one above and its events show in the calendar panel and dashboard",
+      "text_getting_the_link": "Getting the link",
+      "content_google_settings_your_calendar_integrate": "Google: Settings → your calendar → Integrate calendar → Secret address in iCal format.",
+      "title_name": "Name",
+      "subtitle_leave_empty_to_use_the_calendars_own_nam": "Leave empty to use the calendar's own name",
+      "title_show_events": "Show events",
+      "subtitle_in_the_calendar_panel_and_on_the_dashboa": "In the calendar panel and on the dashboard",
+      "title_status": "Status",
+      "title_link": "Link",
+      "subtitle_youll_need_the_link_to_add_it_back": "You'll need the link to add it back",
+      "title_location_2": "Location",
+      "title_city": "City",
+      "subtitle_name_or_coordinates_e_g_51_5_0_1": "Name or coordinates, e.g. 51.5,-0.1",
+      "placeholder_city": "City",
+      "content_a_new_location_shows_on_the_next_refresh": "A new location shows on the next refresh.",
+      "title_screenshots": "Screenshots",
+      "title_save_to_3": "Save to",
+      "title_freeze_the_screen_while_selecting_2": "Freeze the screen while selecting",
+      "subtitle_area_window_and_text_selection_work_on_a": "Area, window and text selection work on a still frame",
+      "text_shutter_sound": "Shutter sound",
+      "title_play_a_sound": "Play a sound",
+      "subtitle_when_a_screenshot_is_taken": "When a screenshot is taken",
+      "title_sound_file": "Sound file",
+      "subtitle_wav_only_uncompressed_pcm": "WAV only (uncompressed PCM)",
+      "title_video_2": "Video",
+      "title_codec": "Codec",
+      "subtitle_video_encoding_format": "Video encoding format",
+      "title_container": "Container",
+      "subtitle_output_file_format": "Output file format",
+      "title_frame_rate": "Frame rate",
+      "subtitle_frames_per_second": "Frames per second",
+      "title_pixel_format": "Pixel format",
+      "subtitle_yuv420p_plays_everywhere": "yuv420p plays everywhere",
+      "title_audio": "Audio",
+      "title_record_audio_2": "Record audio",
+      "subtitle_capture_sound_alongside_the_video": "Capture sound alongside the video",
+      "title_source": "Source",
+      "subtitle_what_audio_to_capture": "What audio to capture",
+      "label_mic": "Mic",
+      "label_system": "System",
+      "label_both": "Both",
+      "title_codec_2": "Codec",
+      "subtitle_audio_encoding_format": "Audio encoding format",
+      "title_bitrate": "Bitrate",
+      "subtitle_quality_against_file_size": "Quality against file size",
+      "title_sample_rate": "Sample rate",
+      "subtitle_audio_samples_per_second": "Audio samples per second"
+    },
+    "windows_settings": {
+      "title_tiling": "Tiling",
+      "subtitle_how_new_windows_share_the_screen": "How new windows share the screen",
+      "label_dwindle": "Dwindle",
+      "label_master": "Master",
+      "label_scrolling": "Scrolling",
+      "label_monocle": "Monocle",
+      "title_gaps": "Gaps",
+      "subtitle_between_windows_floating_windows_and_the": "Between windows, floating windows and the screen edges",
+      "subtitle_split_direction_columns_snapping_and_res": "Split direction, columns, snapping and resizing",
+      "title_borders_and_corners": "Borders and corners",
+      "subtitle_border": "Border ",
+      "title_effects": "Effects",
+      "subtitle_blur_shadows_glow_dimming_and_animations": "Blur, shadows, glow, dimming and animations",
+      "title_focus": "Focus",
+      "subtitle_whether_apps_can_pull_focus_to_themselve": "Whether apps can pull focus to themselves",
+      "title_gaps_2": "Gaps",
+      "title_between_windows": "Between windows",
+      "title_floating_windows": "Floating windows",
+      "subtitle_gap_kept_from_the_screen_edge_when_a_flo": "Gap kept from the screen edge when a floating window is moved",
+      "content_gap_between_windows_and_the_bar_the_dock": "Gap between windows and the bar, the dock and the screen border. Sides you haven't changed follow the border thickness.",
+      "title_layout_details": "Layout details",
+      "title_keep_the_split_direction": "Keep the split direction",
+      "subtitle_splits_stay_put_when_windows_close": "Splits stay put when windows close",
+      "title_focus_the_master_on_close": "Focus the master on close",
+      "subtitle_closing_a_window_moves_focus_to_the_mast": "Closing a window moves focus to the master window",
+      "title_column_width": "Column width",
+      "subtitle_share_of_the_screen_a_new_column_takes": "Share of the screen a new column takes",
+      "title_scroll_to_the_focused_window": "Scroll to the focused window",
+      "title_snap_floating_windows": "Snap floating windows",
+      "subtitle_floating_windows_snap_to_each_other_and": "Floating windows snap to each other and to the screen edges",
+      "title_resize_from_borders_and_gaps": "Resize from borders and gaps",
+      "title_borders_and_corners_2": "Borders and corners",
+      "title_border_width": "Border width",
+      "title_corner_radius": "Corner radius",
+      "title_corner_shape": "Corner shape",
+      "subtitle_2_is_a_circle_higher_values_give_a_softe": "2 is a circle; higher values give a softer squircle",
+      "title_effects_2": "Effects",
+      "title_blur_behind_see_through_windows": "Blur behind see-through windows",
+      "title_blur_strength": "Blur strength",
+      "title_blur_passes": "Blur passes",
+      "subtitle_more_passes_look_smoother_and_cost_more": "More passes look smoother and cost more GPU time",
+      "title_shadows": "Shadows",
+      "title_inner_glow": "Inner glow",
+      "subtitle_a_soft_glow_along_the_inside_edge_of_eac": "A soft glow along the inside edge of each window",
+      "title_motion_blur": "Motion blur",
+      "subtitle_blurs_windows_while_they_move_or_resize": "Blurs windows while they move or resize",
+      "title_inactive_window_opacity": "Inactive window opacity",
+      "title_dim_inactive_windows": "Dim inactive windows",
+      "title_dim_strength": "Dim strength",
+      "title_animations": "Animations",
+      "title_focus_2": "Focus",
+      "title_let_apps_take_focus": "Let apps take focus",
+      "subtitle_focus_a_window_when_its_app_asks_for_att": "Focus a window when its app asks for attention"
+    },
+    "about": {
+      "title_github": "GitHub",
+      "subtitle_source_and_releases": "Source and releases",
+      "title_report_an_issue": "Report an issue",
+      "subtitle_opens_a_new_issue_on_github": "Opens a new issue on GitHub",
+      "title_star_the_project": "Star the project",
+      "label_home": "Home",
+      "label_system_and_other": "System and other",
+      "label_used": "Used",
+      "label_free": "Free",
+      "title_nebula_1_0_0": "Nebula 1.0.0",
+      "subtitle_a_modern_desktop_shell_for_wayland": "A modern desktop shell for Wayland",
+      "label_restart_shell": "Restart shell",
+      "label_run_setup_again": "Run setup again",
+      "title_this_computer": "This computer",
+      "label_name": "Name",
+      "label_processor": "Processor",
+      "label_memory": "Memory",
+      "label_up_for": "Up for",
+      "title_software": "Software",
+      "label_system": "System",
+      "label_kernel": "Kernel",
+      "label_compositor": "Compositor",
+      "label_runtime": "Runtime",
+      "content_storage": "Storage",
+      "content_used_of": "used of ",
+      "label_other_drives": "Other drives",
+      "title_config": "Config",
+      "label_shell": "Shell",
+      "label_folder": "Folder",
+      "title_help": "Help",
+      "label_github": "GitHub",
+      "label_issues": "Issues",
+      "title_drives": "Drives",
+      "title_this_computer_2": "This computer",
+      "text_software": "Software",
+      "title_nebula": "Nebula",
+      "title_quickshell": "Quickshell",
+      "title_compositor": "Compositor",
+      "title_kernel": "Kernel",
+      "title_distro": "Distro",
+      "text_hardware": "Hardware",
+      "title_processor": "Processor",
+      "title_memory": "Memory",
+      "title_up_for": "Up for",
+      "title_config_2": "Config",
+      "title_location": "Location",
+      "title_open_the_folder": "Open the folder",
+      "title_help_and_feedback": "Help and feedback",
+      "title_keyboard_shortcuts": "Keyboard shortcuts",
+      "subtitle_every_shortcut_grouped": "Every shortcut, grouped",
+      "title_usage_map": "Usage map",
+      "content_open": "Open"
+    },
+    "displays_settings": {
+      "content_drag_a_display_to_move_it_edges_snap_tog": "Drag a display to move it; edges snap together. Click one for its settings.",
+      "title_all_displays": "All displays",
+      "subtitle_variable_refresh_rate_mode": "Variable refresh rate mode",
+      "title_detect_displays": "Detect displays",
+      "subtitle_look_again_for_screens_that_were_plugged": "Look again for screens that were plugged in",
+      "title_use_this_display": "Use this display",
+      "label_extend": "Extend",
+      "label_mirror": "Mirror ",
+      "label_off": "Off",
+      "title_resolution": "Resolution",
+      "title_refresh_rate": "Refresh rate",
+      "title_scale": "Scale",
+      "title_orientation": "Orientation",
+      "label_landscape": "Landscape",
+      "label_portrait": "Portrait",
+      "label_flipped": "Flipped",
+      "label_portrait_flipped": "Portrait flipped",
+      "title_variable_refresh_rate": "Variable refresh rate",
+      "subtitle_lets_games_and_video_set_the_refresh_rat": "Lets games and video set the refresh rate; some panels flicker with it",
+      "text_workspaces_that_open_here": "Workspaces that open here",
+      "subtitle_click_a_number_to_pin_it_to_this_display": "Click a number to pin it to this display; click again to let it open anywhere",
+      "title_all_displays_2": "All displays",
+      "title_variable_refresh_rate_mode": "Variable refresh rate mode",
+      "subtitle_applies_to_displays_that_support_it": "Applies to displays that support it",
+      "label_off_2": "Off",
+      "label_always": "Always",
+      "label_fullscreen": "Fullscreen",
+      "label_games": "Games",
+      "content_keep_these_display_settings_reverting_in": "Keep these display settings? Reverting in ",
+      "label_revert": "Revert",
+      "label_keep": "Keep"
+    },
+    "input_settings": {
+      "label_more": "More",
+      "title_find_a_shortcut": "Find a shortcut",
+      "subtitle_an_action_a_key_or_part_of_a_command": "An action, a key or part of a command",
+      "placeholder_search": "Search",
+      "content_default": "Default",
+      "content_layout": "Layout",
+      "content_switch_layouts_with": "Switch layouts with",
+      "text_shortcuts_on_the_keyboard": "Shortcuts on the keyboard",
+      "content_key_repeat_wait": "Key repeat: wait ",
+      "label_reset_all": "Reset all",
+      "label_add_shortcut": "Add shortcut",
+      "title_pointer_speed": "Pointer speed",
+      "title_acceleration": "Acceleration",
+      "subtitle_flat_moves_the_same_distance_at_any_spee": "Flat moves the same distance at any speed",
+      "label_adaptive": "Adaptive",
+      "label_flat": "Flat",
+      "title_focus_follows_the_mouse": "Focus follows the mouse",
+      "subtitle_hover_focuses_whatever_is_under_the_poin": "Hover focuses whatever is under the pointer; Click waits for a click",
+      "label_click": "Click",
+      "label_hover": "Hover",
+      "label_detached": "Detached",
+      "label_separate": "Separate",
+      "text_shortcuts_on_the_mouse": "Shortcuts on the mouse",
+      "content_no_mouse_shortcuts_yet": "No mouse shortcuts yet.",
+      "title_touchpad": "Touchpad",
+      "title_tap_to_click": "Tap to click",
+      "title_natural_scrolling": "Natural scrolling",
+      "subtitle_content_moves_with_your_fingers": "Content moves with your fingers",
+      "title_ignore_while_typing": "Ignore while typing",
+      "text_gestures": "Gestures",
+      "title_invert_workspace_swipe": "Invert workspace swipe",
+      "title_swipe_past_the_last_workspace_to_make_a": "Swipe past the last workspace to make a new one",
+      "title_cursor": "Cursor",
+      "content_shortcut_changes_go_into": "Shortcut changes go into ",
+      "title_keyboard": "Keyboard",
+      "title_layouts": "Layouts",
+      "subtitle_the_first_one_is_used_at_login": "The first one is used at login",
+      "content_default_2": "Default",
+      "title_switch_layouts_with": "Switch layouts with",
+      "label_alt_shift": "Alt + Shift",
+      "label_super_space": "Super + Space",
+      "label_caps_lock": "Caps Lock",
+      "title_repeat_delay": "Repeat delay",
+      "subtitle_how_long_to_hold_a_key_before_it_repeats": "How long to hold a key before it repeats",
+      "title_repeat_rate": "Repeat rate",
+      "title_try_it": "Try it",
+      "subtitle_hold_a_key_here_to_test_repeat": "Hold a key here to test repeat",
+      "placeholder_type_here": "Type here",
+      "title_num_lock_on_at_login": "Num Lock on at login",
+      "title_mouse": "Mouse",
+      "title_pointer_speed_2": "Pointer speed",
+      "title_acceleration_2": "Acceleration",
+      "subtitle_flat_moves_the_same_distance_at_any_spee_2": "Flat moves the same distance at any speed",
+      "label_adaptive_2": "Adaptive",
+      "label_flat_2": "Flat",
+      "title_scroll_speed": "Scroll speed",
+      "title_natural_scrolling_2": "Natural scrolling",
+      "subtitle_content_moves_with_your_fingers_2": "Content moves with your fingers",
+      "text_focus": "Focus",
+      "title_focus_follows_the_mouse_2": "Focus follows the mouse",
+      "subtitle_hover_focuses_whatever_is_under_the_poin_2": "Hover focuses whatever is under the pointer; Click waits for a click",
+      "label_click_2": "Click",
+      "label_hover_2": "Hover",
+      "label_detached_2": "Detached",
+      "label_separate_2": "Separate",
+      "title_after_closing_a_window": "After closing a window",
+      "subtitle_which_window_gets_focus_next": "Which window gets focus next",
+      "label_next": "Next",
+      "label_under_pointer": "Under pointer",
+      "label_last_used": "Last used",
+      "title_touchpad_2": "Touchpad",
+      "title_tap_to_click_2": "Tap to click",
+      "title_natural_scrolling_3": "Natural scrolling",
+      "title_ignore_while_typing_2": "Ignore while typing",
+      "title_click_with_fingers": "Click with fingers",
+      "subtitle_pressing_with_one_two_or_three_fingers_c": "Pressing with one, two or three fingers clicks left, right or middle",
+      "title_drag_with_fingers": "Drag with fingers",
+      "subtitle_move_windows_and_text_by_dragging_with_s": "Move windows and text by dragging with several fingers",
+      "label_off": "Off",
+      "label_3_fingers": "3 fingers",
+      "label_4_fingers": "4 fingers",
+      "title_scroll_speed_2": "Scroll speed",
+      "text_workspace_swipe": "Workspace swipe",
+      "title_invert_workspace_swipe_2": "Invert workspace swipe",
+      "title_swipe_past_the_last_workspace_to_make_a_2": "Swipe past the last workspace to make a new one",
+      "title_cursor_2": "Cursor",
+      "title_theme": "Theme",
+      "title_size": "Size",
+      "title_hide_while_typing": "Hide while typing",
+      "title_hide_when_idle": "Hide when idle",
+      "content_was": "Was",
+      "placeholder_command_for_example_kitty_e_btop": "Command, for example kitty -e btop",
+      "placeholder_name_optional": "Name (optional)",
+      "label_replace": "Replace · ",
+      "label_keep_both_each_press_runs_both": "Keep both · each press runs both",
+      "label_keep_both_each_press_runs_both_2": "Keep both · each press runs both",
+      "title_works_on_the_lock_screen": "Works on the lock screen",
+      "subtitle_fires_even_while_the_session_is_locked": "Fires even while the session is locked",
+      "title_repeat_while_held": "Repeat while held",
+      "subtitle_for_resize_or_volume_style_actions": "For resize or volume style actions",
+      "title_run_on_key_release": "Run on key release",
+      "subtitle_useful_for_a_lone_super_tap": "Useful for a lone Super tap",
+      "label_reset_to": "Reset to ",
+      "label_cancel": "Cancel",
+      "label_save": "Save",
+      "content_on_lock_screen": "on lock screen",
+      "content_changed": "Changed",
+      "content_not_set": "Not set"
+    },
+    "profile_settings": {
+      "label_available": "Available",
+      "hint_everything_works_as_usual": "Everything works as usual",
+      "label_focus": "Focus",
+      "hint_starts_a_focus_session": "Starts a focus session",
+      "label_quiet": "Quiet",
+      "hint_turns_on_do_not_disturb": "Turns on Do not disturb",
+      "content_lock_screen_greeting": "Lock screen greeting",
+      "label_change_photo": "Change photo",
+      "label_edit_name": "Edit name",
+      "title_display_name": "Display name",
+      "subtitle_shown_in_the_shell_and_on_the_lock_scree": "Shown in the shell and on the lock screen",
+      "title_greeting": "Greeting",
+      "subtitle_how_the_lock_and_login_screens_say_hello": "How the lock and login screens say hello",
+      "title_status": "Status",
+      "title_where_your_photo_shows": "Where your photo shows",
+      "subtitle_lock_screen_login_screen_bar_logo_widget": "Lock screen, login screen, bar logo, widgets",
+      "title_display_name_2": "Display name",
+      "title_display_name_3": "Display name",
+      "subtitle_empty_uses_your_login_name": "Empty uses your login name, ",
+      "title_greeting_2": "Greeting",
+      "title_say": "Say",
+      "label_time_of_day": "Time of day",
+      "label_hello": "Hello",
+      "label_custom": "Custom",
+      "title_your_greeting": "Your greeting",
+      "subtitle_followed_by_your_name": "Followed by your name",
+      "placeholder_welcome_back": "Welcome back",
+      "title_status_2": "Status",
+      "title_photo": "Photo",
+      "subtitle_square_images_look_best": "Square images look best",
+      "label_remove": "Remove",
+      "label_choose": "Choose",
+      "text_show_my_photo_on": "Show my photo on",
+      "title_lock_screen": "Lock screen",
+      "subtitle_next_to_the_clock_in_the_layouts_that_ha": "Next to the clock, in the layouts that have one",
+      "title_bar_logo": "Bar logo",
+      "title_desktop_widgets": "Desktop widgets"
+    }
+  },
+  "file_drop": {
+    "phone_panel": {
+      "title_send_to": "Send to ",
+      "hint_text": "Text ",
+      "label_no_phone_yet": "No phone yet",
+      "label_activity": "Activity",
+      "label_send": "Send",
+      "label_files": "Files",
+      "label_text_back": "Text back",
+      "content_missed_call_from": "Missed call from ",
+      "hint_reply_to": "Reply to ",
+      "content_calls_and_notifications_from": "Calls and notifications from ",
+      "label_clear_all": "Clear all",
+      "content_or_click_to_choose_they_land_in_the_phon": "or click to choose · they land in the phone's Downloads",
+      "hint_send_a_link_or_text": "Send a link or text",
+      "content_links_open_in_the_phones_browser": "Links open in the phone's browser",
+      "label_send_this_pcs_clipboard": "Send this PC's clipboard",
+      "label_browse_phone": "Browse phone",
+      "label_downloads": "Downloads",
+      "content_recent": "Recent",
+      "content_nothing_sent_yet": "Nothing sent yet",
+      "content_files_from_the_phone_land_in_your_downlo": "Files from the phone land in your Downloads folder",
+      "content_paired": "Paired",
+      "label_pair": "Pair",
+      "label_reject": "Reject",
+      "label_accept": "Accept",
+      "label_cancel": "Cancel",
+      "label_send_something": "Send something",
+      "label_kde_connect": "KDE Connect",
+      "content_old_phone": "Old phone: ",
+      "content_forget": "Forget",
+      "content_drop_to_send_to": "Drop to send to "
+    },
+    "phone_browser": {
+      "label_camera": "Camera",
+      "label_screenshots": "Screenshots",
+      "label_screenshots_2": "Screenshots",
+      "label_downloads": "Downloads",
+      "label_documents": "Documents",
+      "label_pictures": "Pictures",
+      "label_videos": "Videos",
+      "label_music": "Music",
+      "label_recordings": "Recordings",
+      "label_whatsapp": "WhatsApp",
+      "label_telegram": "Telegram",
+      "label_all_files": "All files",
+      "content_limited_access": "Limited access",
+      "content_on_the_phone_allow_kde_connect_all_files": "On the phone, allow KDE Connect “All files access” to see every folder.",
+      "content_filter_this_folder": "Filter this folder",
+      "label_try_again": "Try again",
+      "label_copy_to_pc": "Copy to PC",
+      "label_open": "Open",
+      "label_show": "Show"
+    }
+  },
+  "cheat_sheet": {
+    "cheat_sheet": {
+      "description_toggle_the_keybinding_cheat_sheet": "Toggle the keybinding cheat sheet",
+      "content_keybindings": "Keybindings",
+      "text_esc": "ESC",
+      "content_no_keybindings_found": "No keybindings found"
+    }
+  },
+  "spotlight": {
+    "spotlight": {
+      "description_dim_everything_except_the_focused_window": "Dim everything except the focused window"
+    }
+  },
+  "wallpaper_selector": {
+    "wallpaper_gallery": {
+      "label_fits_my_screen": "Fits my screen",
+      "label_at_least": "At least ",
+      "label_only": "Only ",
+      "label_top_of_the_past": "Top of the past ",
+      "content_browse": "Browse",
+      "label_all": "All",
+      "label_favourites": "Favourites",
+      "label_online": "Online",
+      "content_recent_searches": "Recent searches",
+      "content_folder": "Folder",
+      "label_name": "Name",
+      "label_newest": "Newest",
+      "label_fits_my_screen_2": "Fits my screen",
+      "label_in_use": "In use",
+      "content_looking_on_wallhaven": "Looking on Wallhaven…",
+      "content_these_filters_are_narrowing_it_down_remo": "These filters are narrowing it down. Remove one to search again:",
+      "content_search_with_no_filters": "Search with no filters",
+      "content_sfw_only": "SFW only",
+      "content_loading_page": "Loading page ",
+      "content_retry_now": "Retry now",
+      "content_up_next": "Up next",
+      "content_wallhaven": "wallhaven-",
+      "content_transition": "Transition",
+      "content_workspace_glide": "Workspace glide",
+      "label_sort": "Sort",
+      "label_top_of_the": "Top of the",
+      "label_categories": "Categories",
+      "label_content": "Content",
+      "content_fits_my_screen": "Fits my screen",
+      "label_at_least_2": "At least",
+      "label_ratio": "Ratio",
+      "label_order": "Order",
+      "content_reset": "Reset",
+      "content_the_count_updates_as_you_change_filters": "The count updates as you change filters",
+      "content_colour": "Colour",
+      "content_any_colour": "Any colour",
+      "content_match_my_theme": "Match my theme",
+      "content_closest_wallhaven_colour_to_your_primary": "Closest Wallhaven colour to your primary",
+      "content_wallhaven_searches_by_its_own_29_colours": "Wallhaven searches by its own 29 colours. Matching uses hue, so a pale primary still finds a colour."
+    },
+    "wallpaper_context_menu": {
+      "content_set_as_wallpaper": "Set as Wallpaper",
+      "content_copy_path": "Copy Path",
+      "content_delete_file": "Delete File",
+      "content_permanently_delete_this_file": "Permanently delete this file?",
+      "content_yes_delete_permanently": "Yes, delete permanently",
+      "content_cancel": "Cancel",
+      "content_copy_image_url": "Copy Image URL",
+      "content_open_in_browser": "Open in Browser"
+    },
+    "wallpaper_settings_rail": {
+      "title_select_wallpaper_directory": "Select wallpaper directory",
+      "label_colour": "Colour",
+      "label_gowall": "Gowall",
+      "label_source": "Source",
+      "title_current_palette": "Current palette",
+      "title_theme_mode": "Theme mode",
+      "title_colour_scheme": "Colour scheme",
+      "title_transition": "Transition",
+      "title_workspace_glide": "Workspace glide",
+      "title_fit": "Fit",
+      "title_palette": "Palette",
+      "title_invert_colours": "Invert colours",
+      "title_use_palette_for_the_shell": "Use palette for the shell",
+      "title_recolor_icons": "Recolor icons",
+      "label_original": "Original",
+      "title_folder": "Folder",
+      "title_rescan_folder": "Rescan folder",
+      "title_wallhaven_api_key": "Wallhaven API key"
+    }
+  },
+  "shutdown_window": {
+    "shutdown_content": {
+      "label_lock": "Lock",
+      "label_sleep": "Sleep",
+      "label_log_out": "Log out",
+      "label_restart": "Restart",
+      "label_shut_down": "Shut down",
+      "label_cancel": "Cancel",
+      "text_esc": "Esc"
+    }
+  },
+  "welcome": {
+    "tile_weather": {
+      "title_weather": "WEATHER",
+      "content_city_or_28_61_77_20": "City, or 28.61,77.20",
+      "label_metric": "Metric",
+      "label_imperial": "Imperial",
+      "content_holidays_need_nothing_the_calendar_reads": "Holidays need nothing — the calendar reads your country from the system timezone."
+    },
+    "welcome_content": {
+      "title_which_wallpaper_feels_like_home": "Which wallpaper feels like home?",
+      "title_light_or_dark": "Light or dark?",
+      "title_how_much_colour": "How much colour?",
+      "title_which_apps_should_match": "Which apps should match?",
+      "title_what_do_you_do_here_most": "What do you do here most?",
+      "title_whos_this_desktop_for": "Who's this desktop for?",
+      "title_last_one_your_shortcuts": "Last one: your shortcuts",
+      "text_apps_left_as_they_were": "Apps left as they were",
+      "text_adding_nebulas_shortcuts": "Adding Nebula's shortcuts",
+      "text_shortcuts_left_to_your_config": "Shortcuts left to your config",
+      "title_select_wallpaper_directory": "Select wallpaper directory",
+      "content_nebula": "Nebula",
+      "content_pick": "pick   ",
+      "content_next": "next   ",
+      "label_skip_setup": "Skip setup",
+      "label_back": "Back",
+      "label_start_over": "Start over"
+    },
+    "question_colour": {
+      "title_calm": "Calm",
+      "title_balanced": "Balanced",
+      "title_vivid": "Vivid",
+      "title_keep": "Keep "
+    },
+    "tile_displays": {
+      "title_displays": "DISPLAYS",
+      "content_the_primary_screen_carries_the_full_bar": "The primary screen carries the full bar and the widget canvas.",
+      "content_split_workspaces_per_monitor": "Split workspaces per monitor"
+    },
+    "question_apps": {
+      "label_terminal": "Terminal",
+      "label_desktop": "Desktop",
+      "label_apps": "Apps",
+      "content_looking_for_apps_on_this_computer": "Looking for apps on this computer",
+      "content_not_installed_so_left_out": "Not installed, so left out: ",
+      "content_couldnt_read_the_app_list_run_nebula_app": "Couldn't read the app list. Run nebula apps detect in a terminal to see why, then open setup again."
+    },
+    "tile_packages": {
+      "title_packages": "PACKAGES",
+      "label_clipboard": "Clipboard",
+      "label_copy_paste": "Copy paste",
+      "label_brightness": "Brightness",
+      "label_screenshots": "Screenshots",
+      "label_annotation": "Annotation",
+      "label_recording": "Recording",
+      "label_visualiser": "Visualiser",
+      "label_calculator": "Calculator",
+      "label_wi_fi_qr": "Wi-Fi QR",
+      "label_monitor_ddc": "Monitor DDC",
+      "content_each_backs_one_feature_a_missing_package": "Each backs one feature. A missing package switches that feature off, nothing else.",
+      "label_colour_engine": "Colour engine",
+      "label_copy_install_command": "Copy install command",
+      "label_re_check": "Re-check"
+    },
+    "question_shortcuts": {
+      "content_not_bound": "Not bound",
+      "content_no_key_needed_for_edit_mode_right_click": "No key needed for edit mode: right-click an empty part of the bar, or double-click a widget."
+    },
+    "question_wallpaper": {
+      "label_folder": "Folder"
+    },
+    "setup_app_row": {
+      "content_replaces_file": "Replaces file"
+    },
+    "question_mode": {
+      "title_dark": "Dark",
+      "title_light": "Light",
+      "content_gtk_qt_and_firefox_switch_along_with_the": "GTK, Qt and Firefox switch along with the shell when they're picked on the apps question."
+    },
+    "question_interests": {
+      "title_keep_me_up_to_date": "Keep me up to date",
+      "title_my_phone_is_usually_nearby": "My phone is usually nearby",
+      "title_music_is_always_playing": "Music is always playing",
+      "title_i_read_and_write_a_lot": "I read and write a lot",
+      "title_i_keep_a_tidy_desk": "I keep a tidy desk",
+      "title_i_like_to_tweak_hyprland": "I like to tweak Hyprland",
+      "title_show_me_where_my_time_goes": "Show me where my time goes"
+    },
+    "tile_profile": {
+      "title_you": "YOU",
+      "content_overview_and_lock_screen": "Overview and lock screen",
+      "label_remove": "Remove",
+      "content_font": "Font",
+      "content_size": "Size",
+      "label_compact": "Compact",
+      "label_normal": "Normal",
+      "label_large": "Large"
+    },
+    "setup_finish_page": {
+      "content_writing_colour_files": "Writing colour files",
+      "content_bak_saved": ".bak saved",
+      "label_retry": "Retry"
+    }
+  },
+  "bar": {
+    "dash_sidebar": {
+      "content_system": "System",
+      "label_cpu": "CPU",
+      "label_ram": "RAM",
+      "label_gpu": "GPU",
+      "label_disk": "Disk",
+      "content_notifications": "Notifications",
+      "content_clear_all": "Clear all",
+      "content_youre_all_caught_up": "You're all caught up",
+      "content_new_notifications_will_show_up_here": "New notifications will show up here"
+    },
+    "bar_brightness_panel": {
+      "content_ddc": "DDC",
+      "content_color_preset": "Color preset"
+    },
+    "dash_day_ribbon": {
+      "content_now": "Now"
+    },
+    "dash_instruments": {
+      "text_up": "Up ",
+      "label_cpu": "CPU",
+      "label_memory": "Memory",
+      "label_disk": "Disk",
+      "label_temperature": "Temperature",
+      "content_cpu_last_few_minutes": "CPU, last few minutes",
+      "content_peak": "Peak ",
+      "content_per_thread": "Per thread",
+      "content_top_processes": "Top processes",
+      "content_by_memory": "by memory"
+    },
+    "bar_soundscape_panel": {
+      "content_soundscape": "Soundscape",
+      "content_mixes": "Mixes",
+      "content_sounds": "Sounds",
+      "content_overall": "Overall",
+      "content_quieter_while_music_plays": "Quieter while music plays",
+      "content_drops_to_a_third_when_a_song_starts": "Drops to a third when a song starts",
+      "content_recordings_from_wikimedia_commons_credit": "Recordings from Wikimedia Commons, credits in assets/soundscape"
+    },
+    "panel_size_sliders": {
+      "label_width": "Width",
+      "label_height": "Height"
+    },
+    "bar_phone_call_panel": {
+      "content_text_back_instead": "Text back instead",
+      "label_clear_all": "Clear all"
+    },
+    "bar_music_panel_shape": {
+      "text_font_color": "<font color=\""
+    },
+    "bar_item_kindle": {
+      "label_kindle": "Kindle"
+    },
+    "bar_item_week": {
+      "content_w": "W",
+      "content_week": "Week "
+    },
+    "tray_menu_content": {
+      "content_no_actions": "No actions"
+    },
+    "bar_memory_panel": {
+      "content_memory": "Memory"
+    },
+    "dash_ribbon": {
+      "label_cpu": "CPU",
+      "label_memory": "Memory",
+      "label_disk": "Disk",
+      "label_battery": "Battery",
+      "content_high": "High ",
+      "title_nothing_coming_up": "Nothing coming up"
+    },
+    "bar_block_edit_layer": {
+      "content_click_to_select_drag_to_move": "Click to select · drag to move"
+    },
+    "bar_scenes_panel": {
+      "content_scenes": "Scenes",
+      "content_saved": "Saved",
+      "content_restore": "Restore",
+      "content_save_this_desk": "Save this desk",
+      "content_name_it_like_work_or_evening": "Name it, like Work or Evening",
+      "content_save_current": "Save current"
+    },
+    "bar_kindle_panel": {
+      "content_kindle_frame": "Kindle frame",
+      "content_drop_an_image_here": "Drop an image here",
+      "label_fill_screen": "Fill screen",
+      "label_whole_image": "Whole image",
+      "content_wallpapers": "Wallpapers",
+      "label_browse": "Browse",
+      "content_send_over_wi_fi": "Send over Wi-Fi"
+    },
+    "bar_edit_drawer_edge": {
+      "content_edge": "Edge",
+      "content_show_this_edge": "Show this edge",
+      "content_auto_hide": "Auto-hide",
+      "content_slide_away_until_the_pointer_reaches_the": "Slide away until the pointer reaches the edge",
+      "content_hide_in_game_mode": "Hide in game mode",
+      "content_tuck_this_edge_away_while_game_mode_hide": "Tuck this edge away while game mode hides widgets",
+      "content_shape": "Shape",
+      "label_fine_tune": "Fine-tune",
+      "label_distance_from_the_screen_edge": "Distance from the screen edge",
+      "label_space_between_blocks": "Space between blocks",
+      "label_space_at_the_ends": "Space at the ends",
+      "label_fill_between_groups": "Fill between groups",
+      "label_corner_roundness": "Corner roundness",
+      "label_make_all_follow": "Make all follow",
+      "content_size": "Size",
+      "label_thickness": "Thickness",
+      "label_slim": "Slim",
+      "label_default": "Default",
+      "label_roomy": "Roomy",
+      "label_icon_size": "Icon size",
+      "label_corners": "Corners",
+      "label_soft": "Soft",
+      "label_round": "Round",
+      "label_full": "Full",
+      "label_item_gap": "Item gap",
+      "label_block_gap": "Block gap",
+      "content_panels": "Panels",
+      "content_how_panels_open_on_this_edge": "How panels open on this edge",
+      "content_panel_motion_all_edges": "Panel motion (all edges)",
+      "label_grow": "Grow",
+      "label_shared_elements": "Shared elements",
+      "label_use_edge_style_for_all_blocks": "Use edge style for all blocks",
+      "content_panel_gap": "Panel gap",
+      "label_use_edge_gap_for_all_blocks": "Use edge gap for all blocks",
+      "content_blocks": "Blocks",
+      "content_add_a_block_on_this_edge": "Add a block on this edge",
+      "label_top": "Top",
+      "label_middle": "Middle",
+      "label_bottom": "Bottom",
+      "label_left": "Left",
+      "label_centre": "Centre",
+      "label_right": "Right"
+    },
+    "bar_notifications_panel": {
+      "content_notifications": "Notifications",
+      "content_clear_all": "Clear all",
+      "label_off": "Off",
+      "label_1_hour": "1 hour",
+      "label_until": "Until ",
+      "label_until_off": "Until off",
+      "content_new": "New",
+      "content_earlier": "Earlier",
+      "content_youre_all_caught_up": "You're all caught up"
+    },
+    "dash_planner": {
+      "label_cpu": "CPU",
+      "label_memory": "Memory",
+      "label_disk": "Disk",
+      "content_up": "Up ",
+      "content_next_seven_days": "Next seven days",
+      "content_coming_up": "Coming up",
+      "content_nothing_in_the_next_60_days": "Nothing in the next 60 days"
+    },
+    "bar_edit_drawer_item": {
+      "content_the_wallpaper_panel_is_open_where_it_nor": "The wallpaper panel is open where it normally appears, as a live preview.",
+      "content_this_item_isnt_in_your_bar_only_its_pane": "This item isn't in your bar. Only its panel settings are shown.",
+      "content_the_launcher_is_open_as_a_live_preview_c": "The launcher is open as a live preview. Changes show up as you make them.",
+      "content_options": "Options",
+      "label_look": "Look",
+      "label_space_around_it": "Space around it",
+      "label_start_a_new_block_here": "Start a new block here"
+    },
+    "calander": {
+      "content_today": "Today"
+    },
+    "bar_item_wallpaper": {
+      "label_wallpaper": "Wallpaper"
+    },
+    "dash_rail": {
+      "label_cpu": "CPU",
+      "label_memory": "Memory",
+      "label_disk": "Disk",
+      "content_up": "Up ",
+      "content_high": "High "
+    },
+    "bar_item_tools": {
+      "label_tools": "Tools"
+    },
+    "bar_item_sun": {
+      "content_sunrise": "Sunrise "
+    },
+    "dash_reading": {
+      "content_reading": "Reading",
+      "content_aa": "Aa"
+    },
+    "weather_panel_day_night": {
+      "content_day": "DAY · ",
+      "content_night": "NIGHT",
+      "label_low_tonight": "Low tonight",
+      "label_darkest_sky": "Darkest sky"
+    },
+    "bar_item_popups": {
+      "label_notifications": "Notifications"
+    },
+    "bluetooth": {
+      "content_connect_automatically": "Connect automatically",
+      "content_forget_device": "Forget device",
+      "content_pair": "Pair",
+      "content_bluetooth": "Bluetooth",
+      "content_device_name": "Device name",
+      "content_visible_to_nearby_devices": "Visible to nearby devices",
+      "text_your_devices": "Your devices",
+      "text_nearby": "Nearby"
+    },
+    "bar_item_soundscape": {
+      "summary_soundscape": "Soundscape",
+      "summary_soundscape_2": "Soundscape"
+    },
+    "bar_block": {
+      "content_close": "Close",
+      "content_drop_here": "Drop here"
+    },
+    "bar_item_dnd": {
+      "label_do_not_disturb": "Do not disturb"
+    },
+    "dash_poster": {
+      "text_up_for": "Up for ",
+      "text_cpu_at": "CPU at ",
+      "label_power": "Power"
+    },
+    "wifi_password_prompt": {
+      "placeholderText_network_name": "Network name",
+      "content_cancel": "Cancel"
+    },
+    "calendar_panel_alt": {
+      "content_today": "Today",
+      "content_nothing_planned": "Nothing planned",
+      "content_w": "W",
+      "content_week_b": "Week <b>"
+    },
+    "bar_phone_notifs_panel": {
+      "label_clear_all": "Clear all",
+      "label_mark_as_read": "Mark as read"
+    },
+    "bar_layout": {
+      "label_pill": "Pill",
+      "label_stepped": "Stepped",
+      "label_merged": "Merged",
+      "label_full": "Full",
+      "label_attached": "Attached",
+      "label_joined": "Joined",
+      "label_floating": "Floating",
+      "label_snug": "Snug",
+      "label_roomy": "Roomy",
+      "label_wide": "Wide",
+      "label_soft": "Soft",
+      "label_lifted": "Lifted",
+      "label_float": "Float",
+      "label_crisp": "Crisp",
+      "label_halo": "Halo"
+    },
+    "dash_quick": {
+      "label_stay_awake": "Stay awake",
+      "label_game_mode": "Game mode",
+      "label_screenshot": "Screenshot",
+      "label_lock": "Lock",
+      "label_power_menu": "Power menu"
+    },
+    "bar_edge_compass": {
+      "content_all_edges": "All edges",
+      "label_top": "Top",
+      "label_right": "Right",
+      "label_bottom": "Bottom",
+      "label_left": "Left"
+    },
+    "bar_item_dock_search": {
+      "content_search_apps": "Search apps"
+    },
+    "bar_wiz_panel": {
+      "label_white": "White",
+      "label_colour": "Colour",
+      "label_scenes": "Scenes",
+      "label_theme": "Theme",
+      "label_music": "Music",
+      "label_off": "Off",
+      "label_colour_2": "Colour",
+      "label_theme_2": "Theme ",
+      "label_music_sync": "Music sync",
+      "title_wiz_light": "WiZ light",
+      "title_the_light_is_refusing_changes": "The light is refusing changes",
+      "subtitle_in_the_wiz_app_open_settings_security_al": "In the WiZ app open Settings, Security, Allow local, and pick Allow all controls.",
+      "title_search_again": "Search again",
+      "subtitle_looks_at_every_address_on_your_network": "Looks at every address on your network",
+      "label_warm_white": "Warm white",
+      "label_daylight": "Daylight",
+      "title_colour_temperature": "Colour temperature",
+      "label_candle": "Candle",
+      "label_warm": "Warm",
+      "label_neutral": "Neutral",
+      "label_daylight_2": "Daylight",
+      "title_hue": "Hue",
+      "title_saturation": "Saturation",
+      "title_recent": "Recent",
+      "title_speed": "Speed",
+      "title_light_follows": "Light follows",
+      "label_primary": "Primary",
+      "label_secondary": "Secondary",
+      "label_tertiary": "Tertiary",
+      "label_cycle": "Cycle",
+      "title_boost_colour": "Boost colour",
+      "subtitle_theme_colours_are_soft_and_look_almost_w": "Theme colours are soft and look almost white on a bulb",
+      "title_change_with_the_wallpaper": "Change with the wallpaper",
+      "subtitle_sends_the_new_colour_when_the_palette_ch": "Sends the new colour when the palette changes",
+      "label_pulse": "Pulse",
+      "label_spectrum": "Spectrum",
+      "label_theme_beat": "Theme beat",
+      "title_sensitivity": "Sensitivity",
+      "title_listening_to": "Listening to",
+      "title_address": "Address",
+      "title_signal": "Signal",
+      "title_mac": "MAC",
+      "title_firmware": "Firmware",
+      "title_module": "Module",
+      "title_white_range": "White range",
+      "title_search_the_network_again": "Search the network again"
+    },
+    "bar_power_panel": {
+      "content_power": "Power",
+      "content_up": "Up ",
+      "label_lock": "Lock",
+      "label_sleep": "Sleep",
+      "content_slide_to_confirm": "Slide to confirm"
+    },
+    "bar_claude_panel": {
+      "content_claude_code": "Claude Code",
+      "content_last_prompt": "Last prompt, ",
+      "content_limits_from": "Limits from ",
+      "content_this_week": "This week"
+    },
+    "dash_weather": {
+      "description_no_weather": "No weather"
+    },
+    "bar_item_overview": {
+      "label_overview": "Overview"
+    },
+    "bar_item_game_mode": {
+      "label_game_mode": "Game mode"
+    },
+    "bar_window_panel": {
+      "content_no_window_focused": "No window focused",
+      "content_move_to_workspace": "Move to workspace",
+      "content_other": "Other ",
+      "content_ws": "ws "
+    },
+    "bar_item_focus": {
+      "text_88_88": "88:88"
+    },
+    "bar_phone_status_panel": {
+      "label_ring": "Ring",
+      "label_clipboard": "Clipboard",
+      "label_browse": "Browse",
+      "label_send_files": "Send files",
+      "content_recent": "Recent"
+    },
+    "bar_battery_panel": {
+      "content_battery": "Battery",
+      "content_this_laptop": "This laptop",
+      "content_charge_it_soon_to_keep_using_it": "Charge it soon to keep using it"
+    },
+    "bar_item_rec": {
+      "content_click_to_stop_recording": "Click to stop recording"
+    },
+    "bar_edit_drawer": {
+      "label_none": "None",
+      "label_primary": "Primary",
+      "label_secondary": "Secondary",
+      "label_tertiary": "Tertiary",
+      "label_neutral": "Neutral"
+    },
+    "bar_item_dashboard": {
+      "label_dashboard": "Dashboard"
+    },
+    "bar_edit_drawer_general": {
+      "content_screen_border": "Screen border",
+      "content_border_around_the_screen": "Border around the screen",
+      "content_a_frame_in_the_bar_colour_the_bar_and_pa": "A frame in the bar colour; the bar and panels curve into it",
+      "label_thickness": "Thickness",
+      "label_corner_radius": "Corner radius",
+      "content_sides": "Sides",
+      "label_top": "Top",
+      "label_bottom": "Bottom",
+      "label_left": "Left",
+      "label_right": "Right",
+      "content_shadow": "Shadow",
+      "content_shadow_under_the_bar": "Shadow under the bar",
+      "content_a_soft_shadow_around_every_edge_its_pane": "A soft shadow around every edge, its panels and the border",
+      "content_style": "Style",
+      "content_colour": "Colour",
+      "label_black": "Black",
+      "label_theme_tint": "Theme tint",
+      "label_size": "Size",
+      "label_strength": "Strength",
+      "label_offset": "Offset",
+      "label_contact": "Contact",
+      "content_panels": "Panels",
+      "content_panel_gap": "Panel gap",
+      "content_space_between_floating_or_merged_panels": "Space between floating or merged panels and their bar, and beside blocks on the side edges. Changing it resets every edge and block to this gap."
+    },
+    "dash_actions": {
+      "label_wi_fi": "Wi-Fi",
+      "label_bluetooth": "Bluetooth",
+      "label_silence": "Silence",
+      "label_microphone": "Microphone",
+      "label_stay_awake": "Stay awake",
+      "label_game_mode": "Game mode",
+      "label_reading": "Reading",
+      "label_capture": "Capture"
+    },
+    "bar_item_clipboard": {
+      "label_clipboard": "Clipboard"
+    },
+    "bar_network_panel": {
+      "content_network": "Network",
+      "content_download": "Download",
+      "content_upload": "Upload",
+      "content_last_minute": "Last minute",
+      "content_peak": "Peak ↓ ",
+      "content_60_s_ago": "60 s ago",
+      "content_now": "Now",
+      "content_since_startup": "Since startup"
+    },
+    "dash_stage": {
+      "label_cpu": "CPU",
+      "label_memory": "Memory",
+      "label_disk": "Disk",
+      "label_battery": "Battery",
+      "content_played_earlier": "Played earlier",
+      "content_songs_you_play_show_up_here": "Songs you play show up here",
+      "content_up": "Up ",
+      "content_high": "High "
+    },
+    "edit_option_row": {
+      "content_add": "Add"
+    },
+    "system_tray_menu": {
+      "content_back": "Back"
+    },
+    "bar_item_settings": {
+      "label_settings": "Settings"
+    },
+    "bar_edit_drawer_add": {
+      "content_every_item_is_already_on_the_bar_or_dock": "Every item is already on the bar or dock.",
+      "content_drag_an_item_onto_the_bar_or_dock_click": "Drag an item onto the bar or dock. Click one that is already there to change its options."
+    },
+    "music_empty_state": {
+      "message_nothing_playing": "Nothing playing",
+      "hint_start_something_and_itll_show_up_here": "Start something and it'll show up here"
+    },
+    "bar_edit_chrome": {
+      "label_calendar": "Calendar",
+      "label_weather": "Weather",
+      "label_notifications": "Notifications",
+      "label_dashboard": "Dashboard",
+      "label_apps": "Apps",
+      "label_wallpaper": "Wallpaper",
+      "label_clipboard": "Clipboard",
+      "label_popups": "Popups",
+      "label_osd": "OSD",
+      "label_none": "None",
+      "label_primary": "Primary",
+      "label_secondary": "Secondary",
+      "label_tertiary": "Tertiary",
+      "label_neutral": "Neutral",
+      "label_panels": "Panels",
+      "content_alt": "Alt",
+      "content_hold_to_see_every_gap": "Hold to see every gap",
+      "label_keys_and_shortcuts": "Keys and shortcuts",
+      "label_peek_at_the_result": "Peek at the result",
+      "label_bar_settings": "Bar settings",
+      "label_reset_layout": "Reset layout",
+      "label_settings": "Settings",
+      "label_with_bar": "With bar",
+      "label_on_edge": "On edge",
+      "content_colour": "Colour",
+      "label_more": "More",
+      "label_match_the_edge": "Match the edge",
+      "content_spacing": "Spacing",
+      "content_lift_off_the_edge": "Lift off the edge",
+      "content_space_before_it": "Space before it",
+      "content_corners": "Corners",
+      "label_like_the_edge": "Like the edge",
+      "label_square": "Square",
+      "label_soft": "Soft",
+      "label_round": "Round",
+      "label_each_corner": "Each corner",
+      "content_colour_2": "Colour",
+      "content_split_into_shapes": "Split into shapes",
+      "content_opacity": "Opacity",
+      "content_panels_open": "Panels open",
+      "label_like_the_edge_2": "Like the edge",
+      "content_gap_to_its_panels": "Gap to its panels",
+      "content_each_corner": "Each corner",
+      "content_corners_2": "Corners"
+    },
+    "bar_item_music": {
+      "content_nothing_playing": "Nothing playing"
+    },
+    "modes_panel": {
+      "content_modes": "Modes",
+      "content_done": "Done"
+    },
+    "wifi": {
+      "content_wi_fi": "Wi-Fi",
+      "content_add": "Add",
+      "content_add_a_hidden_network": "Add a hidden network",
+      "content_use_wi_fi": "Use Wi-Fi",
+      "content_blocked_by_the_hardware_switch_or_airpla": "Blocked by the hardware switch or airplane mode",
+      "label_disconnect": "Disconnect",
+      "label_ip_address": "IP address",
+      "content_connect_automatically": "Connect automatically",
+      "content_share": "Share",
+      "content_forget": "Forget",
+      "text_available": "Available",
+      "content_connect": "Connect",
+      "content_saved_networks": "Saved networks",
+      "content_couldnt_make_a_code_check_that_qrencode": "Couldn't make a code. Check that qrencode is installed and the password is saved.",
+      "content_scan_with_a_phone_camera_to_join": "Scan with a phone camera to join",
+      "content_done": "Done"
+    },
+    "bar_edit_drawer_panel": {
+      "content_panel_size": "Panel size",
+      "content_panel_size_2": "Panel size",
+      "label_default_size": "Default size",
+      "content_the": "The ",
+      "label_width": "Width",
+      "label_height": "Height",
+      "content_its_panel": "Its panel",
+      "content_open_the_panel_with": "Open the panel with",
+      "label_click": "Click",
+      "label_hover": "Hover",
+      "content_pointing_at_the_item_opens_its_panel_and": "Pointing at the item opens its panel and leaving closes it. A click still keeps it open."
+    },
+    "bar_item_scenes": {
+      "label_scenes": "Scenes"
+    },
+    "bar_edit_stage": {
+      "label_apps_item": "Apps item",
+      "label_apps_widget": "Apps widget",
+      "label_centre": "Centre",
+      "label_item_or_edge": "Item or edge",
+      "label_centre_panel": "Centre panel",
+      "label_popups_item": "Popups item",
+      "label_the_bell": "The bell",
+      "label_dock_icons": "Dock icons",
+      "label_osd_item": "OSD item",
+      "label_edge_centre": "Edge centre",
+      "content_style": "Style",
+      "content_options": "Options",
+      "content_sections": "Sections",
+      "content_opens_from": "Opens from",
+      "content_opens_from_2": "Opens from",
+      "content_drag_onto_any_block_to_open_this_panel_f": "Drag onto any block to open this panel from there"
+    },
+    "bar_item_launcher": {
+      "label_apps": "Apps"
+    },
+    "notification_row": {
+      "label_open": "Open",
+      "label_copy": "Copy",
+      "label_dismiss": "Dismiss"
+    },
+    "bar_item_caffeine": {
+      "label_caffeine": "Caffeine"
+    },
+    "bar_edit_drawer_look": {
+      "content_size": "Size",
+      "content_tint": "Tint",
+      "content_shape": "Shape",
+      "content_single_icon_items_only": "Single-icon items only.",
+      "label_choose": "Choose",
+      "content_rotate": "Rotate",
+      "label_radius": "Radius",
+      "label_padding": "Padding",
+      "label_spacing": "Spacing",
+      "label_min_width": "Min width",
+      "label_height": "Height",
+      "label_hug": "Hug"
+    },
+    "bar_cpu_panel": {
+      "text_load": "Load ",
+      "content_core": "Core ",
+      "content_busiest_right_now": "Busiest right now"
+    },
+    "bar_edge_lanes": {
+      "content_new_block": "New block · ",
+      "content_pick_its_shape_then_the_parts_to_put_in": "Pick its shape, then the parts to put in it",
+      "content_shape": "Shape",
+      "label_as_it_is": "As it is",
+      "label_add_block_and_pick_parts": "Add block and pick parts"
+    },
+    "bar_edit_drawer_pins": {
+      "content_pinned_apps": "Pinned apps",
+      "content_pinned_apps_2": "Pinned apps",
+      "content_drag_icons_in_the_dock_to_reorder_them_o": "Drag icons in the dock to reorder them, or onto this card to unpin.",
+      "content_search_apps_to_pin": "Search apps to pin"
+    },
+    "bar_item_power": {
+      "label_power": "Power"
+    },
+    "bar_item_keyboard": {
+      "content_caps": "CAPS"
+    },
+    "bar_edit_drawer_group": {
+      "content_group": "Group",
+      "content_items_in_this_group": "Items in this group",
+      "content_empty_add_items_below_then_give_the_grou": "Empty. Add items below, then give the group a tint.",
+      "content_add": "Add"
+    },
+    "bar_edit_shelf": {
+      "content_drag_onto_any_edge_drops_it_after_your_s": "drag onto any edge · + drops it after your selection",
+      "content_search_parts_widgets_and_tiles": "Search parts, widgets and tiles",
+      "content_release_to_remove": "Release to remove "
+    },
+    "bar_item_more": {
+      "label_more": "More"
+    },
+    "bar_item_osd": {
+      "label_volume": "Volume "
+    },
+    "bar_sound_panel": {
+      "content_output": "Output",
+      "content_sound_effects": "Sound effects",
+      "content_input": "Input",
+      "content_playbacks": "Playbacks",
+      "content_nothing_is_playing": "Nothing is playing"
+    },
+    "sound_panel": {
+      "content_output": "OUTPUT",
+      "content_input": "INPUT"
+    },
+    "weather_panel": {
+      "label_now": "Now",
+      "label_feels_like": "Feels like",
+      "label_rain": "Rain",
+      "label_tomorrow": "Tomorrow",
+      "content_high": "High ",
+      "content_low": "Low "
+    }
+  },
+  "tools_widget": {
+    "tools_console": {
+      "content_rec": "REC",
+      "content_recording_without_audio": "Recording without audio",
+      "content_change": "Change"
+    },
+    "tools_recent": {
+      "content_recent": "RECENT",
+      "content_open_folder": "Open folder"
+    },
+    "tools_widget_overall": {
+      "label_screenshot": "Screenshot",
+      "label_record": "Record",
+      "label_live_text": "Live Text",
+      "label_pick_a_colour": "Pick a colour",
+      "label_settings": "Settings"
+    },
+    "tools_targets": {
+      "label_whole_screen": "Whole screen",
+      "label_region": "Region",
+      "label_screen": "Screen",
+      "label_window": "Window",
+      "label_area": "Area",
+      "label_screen_2": "Screen",
+      "label_window_2": "Window",
+      "label_area_2": "Area",
+      "content_delay": "Delay",
+      "content_select_on": "Select on",
+      "content_audio": "Audio"
+    }
+  },
+  "edge_notes": {
+    "note_card": {
+      "text_write_something": "Write something…",
+      "text_add_a_to_do": "Add a to-do",
+      "text_new": "New"
+    }
+  },
+  "matrial_shapes": {
+    "example": {
+      "title_shape_morph_demo": "Shape Morph Demo",
+      "text_shape_1_2": "Shape %1/%2"
+    }
+  },
+  "rubiks_cube": {
+    "cube_test": {
+      "text_scramble": "Scramble",
+      "text_reset": "Reset"
+    }
+  }
+}

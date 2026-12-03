@@ -35,7 +35,7 @@ Scope {
         component: FloatingWindow {
             implicitWidth: 1440
             implicitHeight: 900
-            title: "Reading"
+            title: I18n.t("books.books_panel.title_reading", "Reading")
             color: Colors.surface
 
             BooksContent {

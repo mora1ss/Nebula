@@ -135,7 +135,7 @@ Item {
 
             M3Button {
                 variant: "text"
-                label: "More"
+                label: I18n.t("setting.input_settings.label_more", "More")
                 onClicked: stages.push(dev.target)
             }
         }
@@ -315,11 +315,11 @@ Item {
             StageFieldRow {
                 visible: root.bindsOn
                 icon: "search"
-                title: "Find a shortcut"
-                subtitle: "An action, a key or part of a command"
+                title: I18n.t("setting.input_settings.title_find_a_shortcut", "Find a shortcut")
+                subtitle: I18n.t("setting.input_settings.subtitle_an_action_a_key_or_part_of_a_command", "An action, a key or part of a command")
                 fieldWidth: 260
                 allowEmpty: true
-                placeholder: "Search"
+                placeholder: I18n.t("setting.input_settings.placeholder_search", "Search")
                 onTypedChanged: root.query = typed.trim()
             }
 
@@ -375,7 +375,7 @@ Item {
                                     implicitHeight: 18
                                     radius: 6
                                     color: Colors.primary
-                                    CustomText { id: defaultText; anchors.centerIn: parent; content: "Default"; size: 10; weight: 600; customColor: Colors.primaryText }
+                                    CustomText { id: defaultText; anchors.centerIn: parent; content: I18n.t("setting.input_settings.content_default", "Default"); size: 10; weight: 600; customColor: Colors.primaryText }
                                 }
                             }
                         }
@@ -394,7 +394,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: 6
                             MaterialIconSymbol { content: "add"; iconSize: 16; customColor: Colors.primary }
-                            CustomText { content: "Layout"; size: 13 }
+                            CustomText { content: I18n.t("setting.input_settings.content_layout", "Layout"); size: 13 }
                         }
 
                         RippleEffect {
@@ -413,7 +413,7 @@ Item {
 
                     CustomText {
                         Layout.fillWidth: true
-                        content: "Switch layouts with"
+                        content: I18n.t("setting.input_settings.content_switch_layouts_with", "Switch layouts with")
                         size: 13
                         customColor: Colors.outline
                     }
@@ -438,7 +438,7 @@ Item {
 
                 StageHeading {
                     visible: root.bindsOn
-                    text: "Shortcuts on the keyboard"
+                    text: I18n.t("setting.input_settings.text_shortcuts_on_the_keyboard", "Shortcuts on the keyboard")
                     aside: root.keyCount + (root.changed.length > 0 ? " · " + root.changed.length + " changed by you" : "")
                 }
 
@@ -512,7 +512,7 @@ Item {
                     CustomText {
                         visible: root.inputOn
                         Layout.fillWidth: true
-                        content: "Key repeat: wait " + ServiceHyprConfig.value("input.repeat_delay", 600) + " ms, then " + ServiceHyprConfig.value("input.repeat_rate", 25) + " a second"
+                        content: I18n.t("setting.input_settings.content_key_repeat_wait", "Key repeat: wait ") + ServiceHyprConfig.value("input.repeat_delay", 600) + " ms, then " + ServiceHyprConfig.value("input.repeat_rate", 25) + " a second"
                             + (ServiceHyprConfig.value("input.numlock_by_default", false) ? " · Num Lock on at login" : "")
                         size: 12
                         wrapMode: Text.WordWrap
@@ -525,7 +525,7 @@ Item {
                         visible: root.bindsOn && root.changed.length > 0
                         variant: "tonal"
                         icon: "restart_alt"
-                        label: "Reset all"
+                        label: I18n.t("setting.input_settings.label_reset_all", "Reset all")
                         onClicked: ServiceHyprConfig.resetAllBinds()
                     }
 
@@ -533,7 +533,7 @@ Item {
                         visible: root.bindsOn
                         variant: "tonal"
                         icon: "add"
-                        label: "Add shortcut"
+                        label: I18n.t("setting.input_settings.label_add_shortcut", "Add shortcut")
                         onClicked: editor.openFor(null)
                     }
                 }
@@ -549,42 +549,42 @@ Item {
 
                 HyprSliderRow {
                     visible: root.inputOn
-                    title: "Pointer speed"
+                    title: I18n.t("setting.input_settings.title_pointer_speed", "Pointer speed")
                     path: "input.sensitivity"
                     from: -1; to: 1; step: 0.05; decimals: 2
                 }
 
                 HyprChoiceRow {
                     visible: root.inputOn
-                    title: "Acceleration"
-                    subtitle: "Flat moves the same distance at any speed"
+                    title: I18n.t("setting.input_settings.title_acceleration", "Acceleration")
+                    subtitle: I18n.t("setting.input_settings.subtitle_flat_moves_the_same_distance_at_any_spee", "Flat moves the same distance at any speed")
                     path: "input.accel_profile"
                     emptyValue: "adaptive"
-                    model: [{ value: "adaptive", label: "Adaptive" }, { value: "flat", label: "Flat" }]
+                    model: [{ value: "adaptive", label: I18n.t("setting.input_settings.label_adaptive", "Adaptive") }, { value: "flat", label: I18n.t("setting.input_settings.label_flat", "Flat") }]
                 }
 
                 HyprChoiceRow {
                     visible: root.inputOn
-                    title: "Focus follows the mouse"
-                    subtitle: "Hover focuses whatever is under the pointer; Click waits for a click"
+                    title: I18n.t("setting.input_settings.title_focus_follows_the_mouse", "Focus follows the mouse")
+                    subtitle: I18n.t("setting.input_settings.subtitle_hover_focuses_whatever_is_under_the_poin", "Hover focuses whatever is under the pointer; Click waits for a click")
                     path: "input.follow_mouse"
                     model: [
-                        { value: 0, label: "Click" },
-                        { value: 1, label: "Hover" },
-                        { value: 2, label: "Detached" },
-                        { value: 3, label: "Separate" }
+                        { value: 0, label: I18n.t("setting.input_settings.label_click", "Click") },
+                        { value: 1, label: I18n.t("setting.input_settings.label_hover", "Hover") },
+                        { value: 2, label: I18n.t("setting.input_settings.label_detached", "Detached") },
+                        { value: 3, label: I18n.t("setting.input_settings.label_separate", "Separate") }
                     ]
                 }
 
                 StageHeading {
                     visible: root.bindsOn
-                    text: "Shortcuts on the mouse"
+                    text: I18n.t("setting.input_settings.text_shortcuts_on_the_mouse", "Shortcuts on the mouse")
                     aside: String(root.mouseBinds.length)
                 }
 
                 StageNote {
                     visible: root.bindsOn && root.mouseBinds.length === 0
-                    content: "No mouse shortcuts yet."
+                    content: I18n.t("setting.input_settings.content_no_mouse_shortcuts_yet", "No mouse shortcuts yet.")
                 }
 
                 Repeater {
@@ -600,35 +600,35 @@ Item {
                 visible: root.inputOn && ServiceHyprConfig.hasTouchpad
                 Layout.topMargin: 10
                 icon: "touchpad_mouse"
-                title: "Touchpad"
+                title: I18n.t("setting.input_settings.title_touchpad", "Touchpad")
                 subtitle: ServiceHyprConfig.touchpadName !== "" ? ServiceHyprConfig.touchpadName : "Taps, fingers and swipes"
                 target: "touchpad"
 
                 HyprToggleRow {
-                    title: "Tap to click"
+                    title: I18n.t("setting.input_settings.title_tap_to_click", "Tap to click")
                     path: "input.touchpad.tap_to_click"
                 }
 
                 HyprToggleRow {
-                    title: "Natural scrolling"
-                    subtitle: "Content moves with your fingers"
+                    title: I18n.t("setting.input_settings.title_natural_scrolling", "Natural scrolling")
+                    subtitle: I18n.t("setting.input_settings.subtitle_content_moves_with_your_fingers", "Content moves with your fingers")
                     path: "input.touchpad.natural_scroll"
                 }
 
                 HyprToggleRow {
-                    title: "Ignore while typing"
+                    title: I18n.t("setting.input_settings.title_ignore_while_typing", "Ignore while typing")
                     path: "input.touchpad.disable_while_typing"
                 }
 
-                StageHeading { text: "Gestures" }
+                StageHeading { text: I18n.t("setting.input_settings.text_gestures", "Gestures") }
 
                 HyprToggleRow {
-                    title: "Invert workspace swipe"
+                    title: I18n.t("setting.input_settings.title_invert_workspace_swipe", "Invert workspace swipe")
                     path: "gestures.workspace_swipe_invert"
                 }
 
                 HyprToggleRow {
-                    title: "Swipe past the last workspace to make a new one"
+                    title: I18n.t("setting.input_settings.title_swipe_past_the_last_workspace_to_make_a", "Swipe past the last workspace to make a new one")
                     path: "gestures.workspace_swipe_create_new"
                 }
             }
@@ -638,14 +638,14 @@ Item {
             StageNavRow {
                 visible: root.inputOn
                 icon: "arrow_selector_tool"
-                title: "Cursor"
+                title: I18n.t("setting.input_settings.title_cursor", "Cursor")
                 subtitle: ServiceHyprConfig.cursorTheme + " · " + ServiceHyprConfig.cursorSize + " px"
                 target: "cursor"
             }
 
             StageNote {
                 visible: root.bindsOn
-                content: "Shortcut changes go into " + ServiceHyprConfig.prettyPath(ServiceHyprConfig.fileOf("binds"))
+                content: I18n.t("setting.input_settings.content_shortcut_changes_go_into", "Shortcut changes go into ") + ServiceHyprConfig.prettyPath(ServiceHyprConfig.fileOf("binds"))
                     + ". Your own keybind lines are never rewritten; a changed shortcut is unbound and bound again there."
             }
         }
@@ -655,11 +655,11 @@ Item {
 
             StagePage {
                 stageId: "keyboard"
-                title: "Keyboard"
+                title: I18n.t("setting.input_settings.title_keyboard", "Keyboard")
 
                 StageRow {
-                    title: "Layouts"
-                    subtitle: "The first one is used at login"
+                    title: I18n.t("setting.input_settings.title_layouts", "Layouts")
+                    subtitle: I18n.t("setting.input_settings.subtitle_the_first_one_is_used_at_login", "The first one is used at login")
 
                     below: Flow {
                         Layout.fillWidth: true
@@ -689,7 +689,7 @@ Item {
                                         implicitHeight: 18
                                         radius: 6
                                         color: Colors.primary
-                                        CustomText { id: defText; anchors.centerIn: parent; content: "Default"; size: 10; weight: 600; customColor: Colors.primaryText }
+                                        CustomText { id: defText; anchors.centerIn: parent; content: I18n.t("setting.input_settings.content_default_2", "Default"); size: 10; weight: 600; customColor: Colors.primaryText }
                                     }
                                     M3IconButton {
                                         visible: root.layoutCodes.length > 1
@@ -720,11 +720,11 @@ Item {
 
                 StageChoiceRow {
                     visible: root.layoutCodes.length > 1
-                    title: "Switch layouts with"
+                    title: I18n.t("setting.input_settings.title_switch_layouts_with", "Switch layouts with")
                     options: [
-                        { value: "grp:alt_shift_toggle", label: "Alt + Shift" },
-                        { value: "grp:win_space_toggle", label: "Super + Space" },
-                        { value: "grp:caps_toggle", label: "Caps Lock" }
+                        { value: "grp:alt_shift_toggle", label: I18n.t("setting.input_settings.label_alt_shift", "Alt + Shift") },
+                        { value: "grp:win_space_toggle", label: I18n.t("setting.input_settings.label_super_space", "Super + Space") },
+                        { value: "grp:caps_toggle", label: I18n.t("setting.input_settings.label_caps_lock", "Caps Lock") }
                     ]
                     current: root.switchGroup
                     onPicked: v => root.setSwitch(v)
@@ -733,30 +733,30 @@ Item {
                 StageGap {}
 
                 HyprSliderRow {
-                    title: "Repeat delay"
-                    subtitle: "How long to hold a key before it repeats"
+                    title: I18n.t("setting.input_settings.title_repeat_delay", "Repeat delay")
+                    subtitle: I18n.t("setting.input_settings.subtitle_how_long_to_hold_a_key_before_it_repeats", "How long to hold a key before it repeats")
                     path: "input.repeat_delay"
                     from: 150; to: 1000; step: 25; unit: " ms"
                 }
 
                 HyprSliderRow {
-                    title: "Repeat rate"
+                    title: I18n.t("setting.input_settings.title_repeat_rate", "Repeat rate")
                     path: "input.repeat_rate"
                     from: 10; to: 80; unit: "/s"
                 }
 
                 StageFieldRow {
-                    title: "Try it"
-                    subtitle: "Hold a key here to test repeat"
+                    title: I18n.t("setting.input_settings.title_try_it", "Try it")
+                    subtitle: I18n.t("setting.input_settings.subtitle_hold_a_key_here_to_test_repeat", "Hold a key here to test repeat")
                     fieldWidth: 280
                     allowEmpty: true
-                    placeholder: "Type here"
+                    placeholder: I18n.t("setting.input_settings.placeholder_type_here", "Type here")
                 }
 
                 StageGap {}
 
                 HyprToggleRow {
-                    title: "Num Lock on at login"
+                    title: I18n.t("setting.input_settings.title_num_lock_on_at_login", "Num Lock on at login")
                     path: "input.numlock_by_default"
                 }
             }
@@ -767,58 +767,58 @@ Item {
 
             StagePage {
                 stageId: "mouse"
-                title: "Mouse"
+                title: I18n.t("setting.input_settings.title_mouse", "Mouse")
 
                 HyprSliderRow {
-                    title: "Pointer speed"
+                    title: I18n.t("setting.input_settings.title_pointer_speed_2", "Pointer speed")
                     path: "input.sensitivity"
                     from: -1; to: 1; step: 0.05; decimals: 2
                 }
 
                 HyprChoiceRow {
-                    title: "Acceleration"
-                    subtitle: "Flat moves the same distance at any speed"
+                    title: I18n.t("setting.input_settings.title_acceleration_2", "Acceleration")
+                    subtitle: I18n.t("setting.input_settings.subtitle_flat_moves_the_same_distance_at_any_spee_2", "Flat moves the same distance at any speed")
                     path: "input.accel_profile"
                     emptyValue: "adaptive"
-                    model: [{ value: "adaptive", label: "Adaptive" }, { value: "flat", label: "Flat" }]
+                    model: [{ value: "adaptive", label: I18n.t("setting.input_settings.label_adaptive_2", "Adaptive") }, { value: "flat", label: I18n.t("setting.input_settings.label_flat_2", "Flat") }]
                 }
 
                 StageGap {}
 
                 HyprSliderRow {
-                    title: "Scroll speed"
+                    title: I18n.t("setting.input_settings.title_scroll_speed", "Scroll speed")
                     path: "input.scroll_factor"
                     from: 0.2; to: 2; step: 0.1; decimals: 1; unit: "×"
                 }
 
                 HyprToggleRow {
-                    title: "Natural scrolling"
-                    subtitle: "Content moves with your fingers"
+                    title: I18n.t("setting.input_settings.title_natural_scrolling_2", "Natural scrolling")
+                    subtitle: I18n.t("setting.input_settings.subtitle_content_moves_with_your_fingers_2", "Content moves with your fingers")
                     path: "input.natural_scroll"
                 }
 
-                StageHeading { text: "Focus" }
+                StageHeading { text: I18n.t("setting.input_settings.text_focus", "Focus") }
 
                 HyprChoiceRow {
-                    title: "Focus follows the mouse"
-                    subtitle: "Hover focuses whatever is under the pointer; Click waits for a click"
+                    title: I18n.t("setting.input_settings.title_focus_follows_the_mouse_2", "Focus follows the mouse")
+                    subtitle: I18n.t("setting.input_settings.subtitle_hover_focuses_whatever_is_under_the_poin_2", "Hover focuses whatever is under the pointer; Click waits for a click")
                     path: "input.follow_mouse"
                     model: [
-                        { value: 0, label: "Click" },
-                        { value: 1, label: "Hover" },
-                        { value: 2, label: "Detached" },
-                        { value: 3, label: "Separate" }
+                        { value: 0, label: I18n.t("setting.input_settings.label_click_2", "Click") },
+                        { value: 1, label: I18n.t("setting.input_settings.label_hover_2", "Hover") },
+                        { value: 2, label: I18n.t("setting.input_settings.label_detached_2", "Detached") },
+                        { value: 3, label: I18n.t("setting.input_settings.label_separate_2", "Separate") }
                     ]
                 }
 
                 HyprChoiceRow {
-                    title: "After closing a window"
-                    subtitle: "Which window gets focus next"
+                    title: I18n.t("setting.input_settings.title_after_closing_a_window", "After closing a window")
+                    subtitle: I18n.t("setting.input_settings.subtitle_which_window_gets_focus_next", "Which window gets focus next")
                     path: "input.focus_on_close"
                     model: [
-                        { value: 0, label: "Next" },
-                        { value: 1, label: "Under pointer" },
-                        { value: 2, label: "Last used" }
+                        { value: 0, label: I18n.t("setting.input_settings.label_next", "Next") },
+                        { value: 1, label: I18n.t("setting.input_settings.label_under_pointer", "Under pointer") },
+                        { value: 2, label: I18n.t("setting.input_settings.label_last_used", "Last used") }
                     ]
                 }
             }
@@ -829,53 +829,53 @@ Item {
 
             StagePage {
                 stageId: "touchpad"
-                title: "Touchpad"
+                title: I18n.t("setting.input_settings.title_touchpad_2", "Touchpad")
 
                 HyprToggleRow {
-                    title: "Tap to click"
+                    title: I18n.t("setting.input_settings.title_tap_to_click_2", "Tap to click")
                     path: "input.touchpad.tap_to_click"
                 }
 
                 HyprToggleRow {
-                    title: "Natural scrolling"
+                    title: I18n.t("setting.input_settings.title_natural_scrolling_3", "Natural scrolling")
                     path: "input.touchpad.natural_scroll"
                 }
 
                 HyprToggleRow {
-                    title: "Ignore while typing"
+                    title: I18n.t("setting.input_settings.title_ignore_while_typing_2", "Ignore while typing")
                     path: "input.touchpad.disable_while_typing"
                 }
 
                 StageGap {}
 
                 HyprToggleRow {
-                    title: "Click with fingers"
-                    subtitle: "Pressing with one, two or three fingers clicks left, right or middle"
+                    title: I18n.t("setting.input_settings.title_click_with_fingers", "Click with fingers")
+                    subtitle: I18n.t("setting.input_settings.subtitle_pressing_with_one_two_or_three_fingers_c", "Pressing with one, two or three fingers clicks left, right or middle")
                     path: "input.touchpad.clickfinger_behavior"
                 }
 
                 HyprChoiceRow {
-                    title: "Drag with fingers"
-                    subtitle: "Move windows and text by dragging with several fingers"
+                    title: I18n.t("setting.input_settings.title_drag_with_fingers", "Drag with fingers")
+                    subtitle: I18n.t("setting.input_settings.subtitle_move_windows_and_text_by_dragging_with_s", "Move windows and text by dragging with several fingers")
                     path: "input.touchpad.drag_3fg"
-                    model: [{ value: 0, label: "Off" }, { value: 1, label: "3 fingers" }, { value: 2, label: "4 fingers" }]
+                    model: [{ value: 0, label: I18n.t("setting.input_settings.label_off", "Off") }, { value: 1, label: I18n.t("setting.input_settings.label_3_fingers", "3 fingers") }, { value: 2, label: I18n.t("setting.input_settings.label_4_fingers", "4 fingers") }]
                 }
 
                 HyprSliderRow {
-                    title: "Scroll speed"
+                    title: I18n.t("setting.input_settings.title_scroll_speed_2", "Scroll speed")
                     path: "input.touchpad.scroll_factor"
                     from: 0.2; to: 2; step: 0.1; decimals: 1; unit: "×"
                 }
 
-                StageHeading { text: "Workspace swipe" }
+                StageHeading { text: I18n.t("setting.input_settings.text_workspace_swipe", "Workspace swipe") }
 
                 HyprToggleRow {
-                    title: "Invert workspace swipe"
+                    title: I18n.t("setting.input_settings.title_invert_workspace_swipe_2", "Invert workspace swipe")
                     path: "gestures.workspace_swipe_invert"
                 }
 
                 HyprToggleRow {
-                    title: "Swipe past the last workspace to make a new one"
+                    title: I18n.t("setting.input_settings.title_swipe_past_the_last_workspace_to_make_a_2", "Swipe past the last workspace to make a new one")
                     path: "gestures.workspace_swipe_create_new"
                 }
             }
@@ -886,10 +886,10 @@ Item {
 
             StagePage {
                 stageId: "cursor"
-                title: "Cursor"
+                title: I18n.t("setting.input_settings.title_cursor_2", "Cursor")
 
                 StageDropdownRow {
-                    title: "Theme"
+                    title: I18n.t("setting.input_settings.title_theme", "Theme")
                     options: ServiceHyprConfig.cursorThemes
                     current: ServiceHyprConfig.cursorTheme
                     dropdownWidth: 220
@@ -897,7 +897,7 @@ Item {
                 }
 
                 StageSpinRow {
-                    title: "Size"
+                    title: I18n.t("setting.input_settings.title_size", "Size")
                     from: 16
                     to: 96
                     step: 8
@@ -909,12 +909,12 @@ Item {
                 StageGap {}
 
                 HyprToggleRow {
-                    title: "Hide while typing"
+                    title: I18n.t("setting.input_settings.title_hide_while_typing", "Hide while typing")
                     path: "cursor.hide_on_key_press"
                 }
 
                 HyprSliderRow {
-                    title: "Hide when idle"
+                    title: I18n.t("setting.input_settings.title_hide_when_idle", "Hide when idle")
                     path: "cursor.inactive_timeout"
                     from: 0; to: 20; unit: " s"; zeroLabel: "Never"
                 }
@@ -1046,7 +1046,7 @@ Item {
                         visible: !editor.isNew && editor.originalKey !== ""
                         Layout.alignment: Qt.AlignHCenter
                         spacing: 6
-                        CustomText { content: "Was"; size: 12; customColor: Colors.outline }
+                        CustomText { content: I18n.t("setting.input_settings.content_was", "Was"); size: 12; customColor: Colors.outline }
                         HyprKeyCaps { keyString: editor.originalKey; capSize: 22 }
                     }
                 }
@@ -1057,8 +1057,8 @@ Item {
                 Layout.fillWidth: true
                 spacing: 8
 
-                DialogField { id: commandInput; placeholder: "Command, for example kitty -e btop" }
-                DialogField { id: nameInput; placeholder: "Name (optional)" }
+                DialogField { id: commandInput; placeholder: I18n.t("setting.input_settings.placeholder_command_for_example_kitty_e_btop", "Command, for example kitty -e btop") }
+                DialogField { id: nameInput; placeholder: I18n.t("setting.input_settings.placeholder_name_optional", "Name (optional)") }
             }
 
             Rectangle {
@@ -1093,10 +1093,10 @@ Item {
                         model: editor.conflictEditable
                             ? [
                                 { value: "swap", label: editor.originalKey !== "" ? "Swap · " + (editor.conflict?.name ?? "") + " moves to " + ServiceKeybinds.pretty(editor.originalKey) : "Move · " + (editor.conflict?.name ?? "") + " is left without a shortcut" },
-                                { value: "replace", label: "Replace · " + (editor.conflict?.name ?? "") + " is left without a shortcut" },
-                                { value: "both", label: "Keep both · each press runs both" }
+                                { value: "replace", label: I18n.t("setting.input_settings.label_replace", "Replace · ") + (editor.conflict?.name ?? "") + " is left without a shortcut" },
+                                { value: "both", label: I18n.t("setting.input_settings.label_keep_both_each_press_runs_both", "Keep both · each press runs both") }
                             ]
-                            : [{ value: "both", label: "Keep both · each press runs both" }]
+                            : [{ value: "both", label: I18n.t("setting.input_settings.label_keep_both_each_press_runs_both_2", "Keep both · each press runs both") }]
 
                         Item {
                             id: opt
@@ -1141,22 +1141,22 @@ Item {
             StageGap {}
 
             StageSwitchRow {
-                title: "Works on the lock screen"
-                subtitle: "Fires even while the session is locked"
+                title: I18n.t("setting.input_settings.title_works_on_the_lock_screen", "Works on the lock screen")
+                subtitle: I18n.t("setting.input_settings.subtitle_fires_even_while_the_session_is_locked", "Fires even while the session is locked")
                 checked: editor.locked
                 onToggled: on => editor.locked = on
             }
 
             StageSwitchRow {
-                title: "Repeat while held"
-                subtitle: "For resize or volume style actions"
+                title: I18n.t("setting.input_settings.title_repeat_while_held", "Repeat while held")
+                subtitle: I18n.t("setting.input_settings.subtitle_for_resize_or_volume_style_actions", "For resize or volume style actions")
                 checked: editor.repeating
                 onToggled: on => editor.repeating = on
             }
 
             StageSwitchRow {
-                title: "Run on key release"
-                subtitle: "Useful for a lone Super tap"
+                title: I18n.t("setting.input_settings.title_run_on_key_release", "Run on key release")
+                subtitle: I18n.t("setting.input_settings.subtitle_useful_for_a_lone_super_tap", "Useful for a lone Super tap")
                 checked: editor.release
                 onToggled: on => editor.release = on
             }
@@ -1169,15 +1169,15 @@ Item {
                 M3Button {
                     visible: !editor.isNew && !!editor.entry?.changed && !editor.entry?.addedBind
                     variant: "text"
-                    label: "Reset to " + ServiceKeybinds.pretty(editor.entry?.origKey ?? "")
+                    label: I18n.t("setting.input_settings.label_reset_to", "Reset to ") + ServiceKeybinds.pretty(editor.entry?.origKey ?? "")
                     onClicked: {
                         ServiceHyprConfig.resetBind(editor.entry)
                         editor.close()
                     }
                 }
                 Item { Layout.fillWidth: true }
-                M3Button { variant: "text"; label: "Cancel"; onClicked: editor.close() }
-                M3Button { variant: "filled"; label: "Save"; enabledButton: editor.canSave; onClicked: editor.save() }
+                M3Button { variant: "text"; label: I18n.t("setting.input_settings.label_cancel", "Cancel"); onClicked: editor.close() }
+                M3Button { variant: "filled"; label: I18n.t("setting.input_settings.label_save", "Save"); enabledButton: editor.canSave; onClicked: editor.save() }
             }
         }
     }
@@ -1214,7 +1214,7 @@ Item {
                         visible: !!row.entry.locked
                         spacing: 3
                         MaterialIconSymbol { content: "lock"; iconSize: 13; customColor: Colors.tertiary }
-                        CustomText { content: "on lock screen"; size: 11; customColor: Colors.tertiary }
+                        CustomText { content: I18n.t("setting.input_settings.content_on_lock_screen", "on lock screen"); size: 11; customColor: Colors.tertiary }
                     }
                     Rectangle {
                         visible: !!row.entry.changed && !row.entry.unset
@@ -1222,7 +1222,7 @@ Item {
                         implicitHeight: 18
                         radius: 9
                         color: Colors.secondaryContainer
-                        CustomText { id: chText; anchors.centerIn: parent; content: "Changed"; size: 10; weight: 600; customColor: Colors.secondaryContainerText }
+                        CustomText { id: chText; anchors.centerIn: parent; content: I18n.t("setting.input_settings.content_changed", "Changed"); size: 10; weight: 600; customColor: Colors.secondaryContainerText }
                     }
                 }
                 CustomText {
@@ -1248,7 +1248,7 @@ Item {
                 color: "transparent"
                 border.width: 1
                 border.color: Colors.outlineVariant
-                CustomText { id: unsetText; anchors.centerIn: parent; content: "Not set"; size: 12; customColor: Colors.outline }
+                CustomText { id: unsetText; anchors.centerIn: parent; content: I18n.t("setting.input_settings.content_not_set", "Not set"); size: 12; customColor: Colors.outline }
             }
 
             Loader {
