@@ -438,7 +438,11 @@ fi
 # ── system update ─────────────────────────────────────────────────────────────
 if ! $SKIP_SYSUPDATE; then
   step "System update"
-  v sudo pacman -Syu
+  if $ask; then
+    v sudo pacman -Syu
+  else
+    v sudo pacman -Syu --noconfirm
+  fi
 fi
 
 # ── AUR helper ────────────────────────────────────────────────────────────────
