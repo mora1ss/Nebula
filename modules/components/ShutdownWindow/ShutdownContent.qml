@@ -52,12 +52,12 @@ Item {
     readonly property string appsLine: {
         const a = root.openApps
         if (a.length === 0)
-            return "Nothing else is open"
+            return I18n.t("ui.shutdown.nothing_open", "Nothing else is open")
         if (a.length === 1)
-            return a[0] + " is open and will close"
+            return I18n.t("ui.shutdown.one_open", { name: a[0] })
         if (a.length <= 4)
-            return a.slice(0, -1).join(", ") + " and " + a[a.length - 1] + " will close"
-        return a.slice(0, 3).join(", ") + " and " + (a.length - 3) + " more will close"
+            return I18n.t("ui.shutdown.list_close", { names: a.slice(0, -1).join(", ") + " and " + a[a.length - 1] })
+        return I18n.t("ui.shutdown.more_close", { names: a.slice(0, 3).join(", "), count: a.length - 3 })
     }
 
     property string uptime: ""
@@ -222,7 +222,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             content: root.counting ? root.pendingAction.verb + " in " + root.remaining
                    : root.pending !== "" ? root.pendingAction.verb + "…"
-                   : "See you soon, " + root.shownName
+                   : I18n.t("ui.shutdown.see_soon", { name: root.shownName })
             family: SettingsConfig.general.displayFont ?? "Titan One"
             renderType: Text.QtRendering
             size: Math.round(84 * root.u)

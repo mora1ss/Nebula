@@ -34,25 +34,33 @@ Item {
 
     readonly property real hue: Math.max(0, ServiceWiz.rgb.hsvHue)
     readonly property real sat: ServiceWiz.rgb.hsvSaturation
-    readonly property string signalWord: ServiceWiz.rssi >= -55 ? "strong" : ServiceWiz.rssi >= -70 ? "good" : "weak"
+    readonly property string signalWord: ServiceWiz.rssi >= -55 ? I18n.t("ui.bar.wiz.signal_strong", "strong")
+        : ServiceWiz.rssi >= -70 ? I18n.t("ui.bar.wiz.signal_good", "good")
+        : I18n.t("ui.bar.wiz.signal_weak", "weak")
 
     readonly property var hero: {
         if (!root.live)
-            return { label: ServiceWiz.status === "notfound" ? "No light found" : "Searching",
-                     sub: ServiceWiz.status === "notfound" ? "Check that it is powered and on Wi-Fi" : "Looking on your network", icon: "search" }
+            return { label: ServiceWiz.status === "notfound" ? I18n.t("ui.bar.wiz.no_light", "No light found") : I18n.t("ui.bar.wiz.searching", "Searching"),
+                     sub: ServiceWiz.status === "notfound" ? I18n.t("ui.bar.wiz.check_power", "Check that it is powered and on Wi-Fi")
+                                                           : I18n.t("ui.bar.wiz.looking_network", "Looking on your network"), icon: "search" }
         if (!ServiceWiz.on)
-            return { label: I18n.t("bar.bar_wiz_panel.label_off", "Off"), sub: "Use the switch to turn it on", icon: "light_off" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_off", "Off"), sub: I18n.t("ui.bar.wiz.use_switch", "Use the switch to turn it on"), icon: "light_off" }
         switch (root.mode) {
         case "colour":
-            return { label: I18n.t("bar.bar_wiz_panel.label_colour_2", "Colour"), sub: "Hue " + Math.round(root.hue * 360) + "°, saturation " + Math.round(root.sat * 100) + "%", icon: "palette" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_colour_2", "Colour"),
+                     sub: I18n.t("ui.bar.wiz.hue_sat", { hue: Math.round(root.hue * 360), sat: Math.round(root.sat * 100) }), icon: "palette" }
         case "scenes": {
             const s = ServiceWiz.scene
-            return { label: s ? s.name : "Scene", sub: s && s.moving ? "Moving scene, speed " + ServiceWiz.speed + "%" : "Still scene", icon: "auto_awesome" }
+            return { label: s ? s.name : I18n.t("ui.bar.wiz.scene", "Scene"),
+                     sub: s && s.moving ? I18n.t("ui.bar.wiz.moving_scene", { speed: ServiceWiz.speed })
+                                        : I18n.t("ui.bar.wiz.still_scene", "Still scene"), icon: "auto_awesome" }
         }
         case "theme":
-            return { label: I18n.t("bar.bar_wiz_panel.label_theme_2", "Theme ") + ServiceWiz.liveRole, sub: Qt.color(Colors[ServiceWiz.liveRole]).toString() + (ServiceWiz.boost ? ", boosted for the bulb" : ""), icon: "format_paint" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_theme_2", "Theme ") + ServiceWiz.liveRole,
+                     sub: Qt.color(Colors[ServiceWiz.liveRole]).toString() + (ServiceWiz.boost ? I18n.t("ui.bar.wiz.boost", ", boosted for the bulb") : ""), icon: "format_paint" }
         case "music":
-            return { label: I18n.t("bar.bar_wiz_panel.label_music_sync", "Music sync"), sub: root.styleName(ServiceWiz.musicStyle) + ", follows what's playing", icon: "graphic_eq" }
+            return { label: I18n.t("bar.bar_wiz_panel.label_music_sync", "Music sync"),
+                     sub: root.styleName(ServiceWiz.musicStyle) + I18n.t("ui.bar.wiz.music_follows", ", follows what's playing"), icon: "graphic_eq" }
         }
         const k = ServiceWiz.temp
         return { label: k < 3200 ? "Warm white" : k < 4500 ? "Neutral white" : k < 6000 ? "Daylight" : "Cool white",
@@ -88,9 +96,10 @@ Item {
                 StageSwitchRow {
                     icon: "lightbulb"
                     title: I18n.t("bar.bar_wiz_panel.title_wiz_light", "WiZ light")
-                    subtitle: root.live ? ServiceWiz.ip + ", " + root.signalWord + " signal"
-                        : ServiceWiz.status === "lost" ? "Lost the light, looking again"
-                        : ServiceWiz.status === "notfound" ? "Not found on your network" : "Searching your network"
+                    subtitle: root.live ? ServiceWiz.ip + I18n.t("ui.bar.wiz.signal_suffix", { signal: root.signalWord })
+                        : ServiceWiz.status === "lost" ? I18n.t("ui.bar.wiz.lost_light", "Lost the light, looking again")
+                        : ServiceWiz.status === "notfound" ? I18n.t("ui.bar.wiz.not_found_network", "Not found on your network")
+                        : I18n.t("ui.bar.wiz.searching_network", "Searching your network")
                     tonal: ServiceWiz.on && root.live
                     enabled: root.live
                     checked: ServiceWiz.on
@@ -270,7 +279,8 @@ Item {
                 }
                 M3IconButton {
                     icon: root.showInfo ? "close" : "info"
-                    tip: root.showInfo ? "Back to the light" : "Light details"
+                    tip: root.showInfo ? I18n.t("ui.bar.wiz.back_to_light", "Back to the light")
+                        : I18n.t("ui.bar.wiz.light_details", "Light details")
                     onClicked: root.showInfo = !root.showInfo
                 }
             }
@@ -353,7 +363,7 @@ Item {
                 }
                 M3IconButton {
                     icon: "add"
-                    tip: "Save this colour"
+                    tip: I18n.t("ui.bar.tips.save_colour", "Save this colour")
                     onClicked: ServiceWiz.rememberColor(ServiceWiz.rgb)
                 }
             }
@@ -430,7 +440,8 @@ Item {
                     Layout.fillWidth: true
                     variant: "tonal"
                     icon: root.allScenes ? "expand_less" : "expand_more"
-                    label: root.allScenes ? "Show fewer" : "See all " + ServiceWiz.scenes.length + " scenes"
+                    label: root.allScenes ? I18n.t("ui.bar.wiz.show_fewer", "Show fewer")
+                        : I18n.t("ui.bar.wiz.see_all", { count: ServiceWiz.scenes.length })
                     onClicked: root.allScenes = !root.allScenes
                 }
             }

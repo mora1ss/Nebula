@@ -193,7 +193,9 @@ Item {
                 visible: Features.notes
                 icon: root.side === "R" ? "align_horizontal_right" : "align_horizontal_left"
                 title: I18n.t("setting.widgets.title_where_notes_sit", "Where notes sit")
-                subtitle: (root.side === "R" ? "Right" : "Left") + " edge · " + (root.stacked ? "stacked from the " + root.anchorAt + " · " + root.gap + " px apart" : "placed freely")
+                subtitle: (root.side === "R" ? "Right" : "Left") + " edge · "
+                    + (root.stacked ? I18n.t("ui.settings.widgets.stacked_from", { anchor: root.anchorAt, gap: root.gap })
+                                    : I18n.t("ui.settings.widgets.placed_freely", "placed freely"))
                 target: "notesPlacement"
             }
 
@@ -334,8 +336,8 @@ Item {
                     icon: "flip"
                     title: I18n.t("setting.widgets.title_mirror", "Mirror")
                     subtitle: (root.general.musicVisEdge ?? "bottom") === "all"
-                        ? "All sides is already mirrored: bass at the bottom, treble at the top"
-                        : "Bass in the centre, treble out to both ends"
+                        ? I18n.t("ui.settings.widgets.all_mirrored", "All sides is already mirrored: bass at the bottom, treble at the top")
+                        : I18n.t("ui.settings.widgets.bass_centre", "Bass in the centre, treble out to both ends")
                     checked: root.general.musicVisMirror === true || root.general.musicVisStyle === "Mirror"
                     onToggled: on => root.patchGeneral(root.general.musicVisStyle === "Mirror"
                         ? { musicVisMirror: on, musicVisStyle: "Wave" } : { musicVisMirror: on })

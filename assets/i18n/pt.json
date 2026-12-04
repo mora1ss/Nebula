@@ -10,20 +10,6 @@
       "portuguese": "Português"
     }
   },
-  "config": {
-    "sddm": {
-      "nebula": {
-        "main": {
-          "label_power": "Energia",
-          "label_suspend": "Suspender",
-          "label_reboot": "Reiniciar",
-          "label_power_off": "Desligar",
-          "text_password": "Senha",
-          "text_caps": "Caps"
-        }
-      }
-    }
-  },
   "custom": {
     "custom_color_picker": {
       "content_enter_hex_color": "Inserir cor hexadecimal",
@@ -2600,6 +2586,1712 @@
     "cube_test": {
       "text_scramble": "Embaralhar",
       "text_reset": "Redefinir"
+    }
+  },
+  "ui": {
+    "settings": {
+      "merges": {
+        "lock_sleep": "Bloqueio e suspensão",
+        "keyboard_mouse": "Teclado e mouse",
+        "builtin_apps": "Apps integrados"
+      },
+      "tabs": {
+        "wallpaper_colours": "Papel de parede e cores",
+        "fonts_bar": "Fontes e barra",
+        "widgets": "Widgets",
+        "sticky_notes": "Notas adesivas",
+        "mouse_keyboard": "Mouse e teclado",
+        "shortcuts": "Atalhos",
+        "screenshots_recording": "Capturas de tela e gravação",
+        "nebula": "Nebula"
+      },
+      "tips": {
+        "copy_path": "Copiar o caminho",
+        "back": "Voltar"
+      },
+      "about": {
+        "item_count": {
+          "one": "{count} item  ·  clique em um bloco para aprofundar",
+          "other": "{count} itens  ·  clique em um bloco para aprofundar"
+        }
+      },
+      "bluetooth": {
+        "this_computer": "Este computador",
+        "on_seen_as": "Ligado · visível como {name}",
+        "nearby": "{count} por perto agora",
+        "nearby_hint": "Fones, teclados, telefones e mais",
+        "forget_armed": "Pressione de novo para esquecer",
+        "forget": "Esquecer este dispositivo",
+        "looking": "Procurando dispositivos",
+        "nothing_yet": "Nada ainda. Os dispositivos aparecem aqui conforme são encontrados.",
+        "nothing_found": "Nada encontrado. Verifique se o dispositivo está em modo de pareamento e procure de novo.",
+        "on": "Ativado",
+        "off": "Desligado"
+      },
+      "displays": {
+        "built_in": "Tela integrada",
+        "apps_room": "Apps recebem {w} × {h} de espaço"
+      },
+      "features": {
+        "opens_in": "Abre em {ms} ms",
+        "closes_in": "fecha em {ms} ms",
+        "both_off": "Abertura e fechamento estão ambos desativados",
+        "needs_install": "Precisa de {pkg} — instale para usar isto",
+        "genie_on": "Gênio do dock está ligado",
+        "genie_off": "Gênio do dock está desligado",
+        "turn_on": "Ligar",
+        "switch_time": "Quanto tempo a troca inteira leva"
+      },
+      "hypr": {
+        "own_block": "O Nebula só grava dentro do bloco marcado no fim deste arquivo",
+        "owned_file": "Um arquivo do Nebula, carregado pelo seu hyprland.lua",
+        "created": "Criado na primeira vez que você muda algo aqui",
+        "add_require": "Adicione require(\"{module}\") ao seu hyprland.lua, ou deixe o Nebula adicionar",
+        "pick_file": "Escolha um arquivo em ~/.config/hypr para o Hyprland poder carregá-lo"
+      },
+      "input": {
+        "group_nebula": "Launcher, área de transferência, ferramentas, notas, menu radial",
+        "group_windows": "Fechar, flutuar, focar, mover, redimensionar, trocar",
+        "group_workspaces": "Ir para, enviar para, próximo e anterior",
+        "group_apps": "Terminal, navegador, arquivos, seus comandos",
+        "group_media": "Volume, brilho e teclas do player",
+        "numlock": " · Num Lock ativo ao entrar",
+        "pick_keys": "Escolha as teclas e depois o comando que elas executam",
+        "press_keys": "Pressione as novas teclas",
+        "click_record": "Clique para gravar",
+        "click_record_again": "Clique para gravar de novo",
+        "already_runs": "{keys} já executa {name} ({group}).",
+        "choose_what": " Escolha o que acontece com ele.",
+        "only_in_file": " Esse só pode ser alterado no arquivo dele.",
+        "swap": "Trocar · {name} vai para {keys}",
+        "move": "Mover · {name} fica sem atalho",
+        "changed_count": " · {count} alterados por você",
+        "add_layout": "Adicionar um layout",
+        "new_shortcut": "Novo atalho",
+        "change_shortcut": "Alterar atalho"
+      },
+      "layouts": {
+        "in_use_edited": "Em uso · editado desde que você salvou {when}",
+        "in_use_saved": "Em uso · salvo {when}",
+        "saved": "Salvo {when}",
+        "none_in_use": "Nenhum layout salvo em uso",
+        "save_hint": "Salve o que você tem agora para voltar quando quiser",
+        "fly": "Os itens voam para seus novos lugares",
+        "in_use": "Em uso",
+        "switch": "Mudar para este",
+        "copied": "Copiado para Downloads",
+        "delete_armed": "Clique de novo para excluir",
+        "reverted": "Revertido para “{name}”",
+        "applied": "Aplicado “{name}”"
+      },
+      "lockscreen": {
+        "nothing": "Nada acontece quando você se afasta",
+        "dim_suffix": " · reduz para {level}% · qualquer entrada restaura",
+        "locks_first": " · bloqueia primeiro"
+      },
+      "networking": {
+        "out_of_range": "Rede fora de alcance",
+        "disconnected": "Desconectado pela rede",
+        "password_needed": "É necessária uma senha",
+        "backup": "reserva",
+        "in_use": "em uso",
+        "turn_on_hint": "Ative o Wi-Fi ou conecte um cabo",
+        "blocked": "Bloqueado pelo interruptor físico",
+        "on_joined": "Ligado · {name}",
+        "on_not_joined": "Ligado · não conectado",
+        "none_vpn": "Nenhuma configurada",
+        "share_hint": "Compartilhe esta conexão com dispositivos por perto",
+        "backup_suffix": " · reserva",
+        "in_use_suffix": " · em uso",
+        "takes_over": "Assume se o cabo Ethernet cair",
+        "all_traffic": "Todo o tráfego passa por esta rede",
+        "leave_empty_open": "Deixe vazio para uma rede aberta",
+        "connected_now": "Conectado agora",
+        "hotspot_off": "O hotspot está desligado",
+        "devices_join": "Dispositivos podem entrar em {name}",
+        "nearby_join": "Dispositivos por perto entram na sua conexão via Wi-Fi",
+        "turn_on": "Ligar",
+        "leave_empty_make": "Deixe vazio para gerar uma",
+        "hotspot_wired": "O hotspot compartilha sua conexão Ethernet. Enquanto está ligado, o Wi-Fi não pode entrar em outra rede.",
+        "hotspot_wireless": "Sem cabo, o hotspot assume o rádio Wi-Fi, então este computador fica offline enquanto ele roda."
+      },
+      "notifications": {
+        "island_clock": "Uma ilha sob o relógio",
+        "island_item": "Uma ilha ao lado do item Popups",
+        "island_bell": "Uma ilha ao lado do sino",
+        "dock": "o dock",
+        "bar": "a barra",
+        "item_placed": "O item Popups em {where}",
+        "bell_on": "O sino em {where}",
+        "screen_corner": "O canto da tela",
+        "move_it": "Mover",
+        "place_it": "Posicionar",
+        "game_on": "O modo jogo está ligado",
+        "game_off": "O modo jogo está desligado",
+        "turn_on": "Ligar",
+        "edge_off": "Desligado",
+        "edge_important": "Importante",
+        "edge_all": "Tudo"
+      },
+      "profile": {
+        "time_of_day": "Hora do dia",
+        "of_four": "{count} de 4",
+        "photo_sub": "Sua foto em vez do logo do Nebula",
+        "photo_hint": "Adicione o item do logo do Nebula à sua barra para usar isto",
+        "no_widgets": "Ainda sem widgets de perfil na sua área de trabalho",
+        "widgets": {
+          "one": "{count} widget de perfil na sua área de trabalho",
+          "other": "{count} widgets de perfil na sua área de trabalho"
+        }
+      },
+      "status": {
+        "dnd": "Não perturbe",
+        "connected_word": " conectado",
+        "lock_now": "Bloquear agora"
+      },
+      "sides": {
+        "same": "Igual em todos os lados"
+      },
+      "sound": {
+        "nothing_playing": "Nada está tocando",
+        "detected": "Detectado: {name}. Alto-falantes recebem graves harmônicos em vez de um reforço profundo que não conseguem reproduzir.",
+        "harmonic": "Alto-falantes recebem graves harmônicos em vez de um reforço profundo que não conseguem reproduzir",
+        "in_use": "Em uso",
+        "no_output": "Sem saída",
+        "no_input": "Sem entrada"
+      },
+      "theme": {
+        "every_app": "Todos os apps instalados",
+        "fonts": "{body} define todos os rótulos. {display} define os títulos e números grandes.",
+        "picked_wallpaper": "Extraído do papel de parede",
+        "apps_follow": "{count} apps seguem",
+        "every_follows": "todos os apps seguem",
+        "full_every": "Barra completa em todas as telas",
+        "full_on": "Barra completa em {name}",
+        "per_screen": " · cada tela tem a sua",
+        "shared": " · compartilhada por todas as telas",
+        "stretched": "Esticado até as bordas da tela",
+        "whole_image": "A imagem inteira, com barras onde ela não alcança",
+        "covers": "Cobre a tela, cortando o que não cabe",
+        "glide_off": "Desativado enquanto o papel de parede inteiro é exibido",
+        "glide_on": "O papel de parede desliza um pouco quando você troca de área de trabalho",
+        "one_colour": "Este papel de parede tem uma cor clara",
+        "kindle_ignores": "O Kindle ignora o papel de parede e usa cinzas fixos",
+        "how_colours": "Como as cores são extraídas do seu papel de parede",
+        "kindle_eink": "Seu papel de parede nos 16 cinzas do Kindle, via gowall",
+        "kindle_nogowall": "O gowall não está instalado, então isto cai para escala de cinza",
+        "kindle_grey": "Seu papel de parede, em cinzas",
+        "kindle_keep": "Seu papel de parede, inalterado",
+        "kindle_blank": "Uma página lisa atrás das janelas",
+        "terminals_normal": "Os terminais mantêm suas cores normais",
+        "gowall_checking": "Verificando o gowall…",
+        "gowall_missing": "gowall não está instalado",
+        "gowall_match": "Segue as cores que o shell já usa",
+        "gowall_follows": "Papel de parede e cores seguem a paleta {palette}",
+        "invert_painted": "Papel de parede invertido e depois repintado",
+        "invert_day": "Papel de parede invertido, então a luz do dia parece noite",
+        "invert_flip": "Inverter o papel de parede",
+        "match_shell": "match já é a paleta do shell",
+        "palette_from": "As cores da interface vêm de {palette}, não do papel de parede",
+        "palette_hint": "Colorir a interface a partir da paleta em vez do papel de parede",
+        "rebuild_icons": "Reconstruir seu tema de ícones nesta paleta (leva cerca de 10 s)",
+        "icons_follow": "O tema de ícones segue a paleta",
+        "full_bar_all": "Todas as telas mostram a barra completa"
+      },
+      "weather": {
+        "not_loaded": "Ainda não carregado",
+        "cached": "Offline · mostrando a última cópia",
+        "not_ical": "Este link não é um calendário iCal",
+        "unreachable": "Não foi possível alcançar este link",
+        "refresh_weather": "Atualizar o clima",
+        "load_failed": "Não foi possível carregar o clima",
+        "weather_in": "{desc} em {city}",
+        "no_screenshots": "Ainda sem capturas de tela",
+        "no_clips": "Ainda sem clipes",
+        "clips": {
+          "one": "{count} clipe",
+          "other": "{count} clipes"
+        },
+        "video_only": "Apenas vídeo",
+        "refresh_now": "Atualizar agora",
+        "calendar_note": "Mantenha o link privado; qualquer pessoa que o tenha pode ler o calendário. Os eventos são atualizados a cada 15 minutos e aparecem no painel Dia, nos painéis de calendário Semanas e Formas e no dashboard.",
+        "remove_armed": "Clique de novo para remover",
+        "remove_calendar": "Remover este calendário",
+        "events": {
+          "one": "{count} evento",
+          "other": "{count} eventos"
+        },
+        "reach_link": "Não foi possível alcançar este link"
+      },
+      "widgets": {
+        "stacked_from": "empilhados a partir de {anchor} · {gap} px de distância",
+        "placed_freely": "posicionados livremente",
+        "all_mirrored": "Todos os lados já estão espelhados: graves embaixo, agudos em cima",
+        "bass_centre": "Graves no centro, agudos nas duas pontas"
+      },
+      "sections": {
+        "hide": "Ocultar seções",
+        "show": "Mostrar seções"
+      }
+    },
+    "features": {
+      "groups": {
+        "connect": "Conectar",
+        "information": "Informações",
+        "reading_sound": "Leitura e som",
+        "hyprland": "Hyprland",
+        "desktop": "Área de trabalho"
+      },
+      "names": {
+        "phone": "Telefone",
+        "clipboard": "Histórico da área de transferência",
+        "wiz": "Luz inteligente",
+        "kindle": "Painel do Kindle",
+        "weather": "Clima",
+        "events": "Eventos do calendário",
+        "headlines": "Manchetes",
+        "claude_code": "Uso do Claude Code",
+        "countdowns": "Contagens regressivas",
+        "screen_time": "Tempo de tela",
+        "books": "Estante de livros",
+        "reading": "Filtro de leitura",
+        "visualiser": "Visualizador de música",
+        "sound_fx": "Efeitos sonoros",
+        "soundscape": "Paisagem sonora",
+        "displays": "Telas",
+        "windows": "Janelas",
+        "keyboard_mouse": "Teclado e mouse",
+        "shortcuts": "Atalhos",
+        "desk_notes": "Notas de mesa",
+        "window_tuck": "Janelas em abas",
+        "desk_scenes": "Cenas da mesa",
+        "dock_genie": "Gênio do dock"
+      },
+      "settings": {
+        "note": "{on} de {total} recursos ativados. Um recurso desativado nunca inicia: nenhum trabalho em segundo plano, e seus itens da barra, widgets e painéis ficam ocultos, mas mantêm o lugar. Desativar um recarrega o shell quando você fechar as configurações."
+      }
+    },
+    "keybinds": {
+      "groups": {
+        "nebula": "Nebula",
+        "windows": "Janelas",
+        "workspaces": "Áreas de trabalho",
+        "apps": "Apps",
+        "media": "Mídia"
+      },
+      "actions": {
+        "appLauncher": {
+          "name": "Iniciador de apps",
+          "desc": "Pesquise apps, cálculos, comandos, emojis e janelas"
+        },
+        "overview": {
+          "name": "Visão geral",
+          "desc": "Todas as áreas de trabalho e janelas de uma vez"
+        },
+        "clipboard": {
+          "name": "Área de transferência",
+          "desc": "Histórico com prévias e fixados"
+        },
+        "clipboardPocket": {
+          "name": "Bolso da área de transferência",
+          "desc": "Histórico curto no ponteiro, cola no lugar"
+        },
+        "wallpaperLauncher": {
+          "name": "Papéis de parede",
+          "desc": "Navegue e aplique papéis de parede"
+        },
+        "toolsWidget": {
+          "name": "Ferramentas",
+          "desc": "Capturas de tela, gravação e seletor de cores"
+        },
+        "settingOpen": {
+          "name": "Configurações",
+          "desc": "Abrir esta janela"
+        },
+        "cheatsheet": {
+          "name": "Folha de atalhos",
+          "desc": "Todos os atalhos em uma tela"
+        },
+        "filedrop": {
+          "name": "Painel do telefone",
+          "desc": "Arquivos, links e área de transferência pelo KDE Connect"
+        },
+        "ocr": {
+          "name": "Texto ao vivo",
+          "desc": "Selecione texto direto da tela"
+        },
+        "pie": {
+          "name": "Menu radial",
+          "desc": "Segure, deslize até uma ação, solte"
+        },
+        "tuck": {
+          "name": "Guardar janela",
+          "desc": "Guarde a janela focada na borda da tela"
+        },
+        "untuck": {
+          "name": "Restaurar janela",
+          "desc": "Traga de volta a última janela guardada"
+        },
+        "spotlight": {
+          "name": "Holofote",
+          "desc": "Escureça tudo exceto a janela focada"
+        },
+        "note": {
+          "name": "Nova nota",
+          "desc": "Nota adesiva na borda da tela"
+        },
+        "lock": {
+          "name": "Bloquear",
+          "desc": "Bloquear a sessão"
+        },
+        "shutdown": {
+          "name": "Menu de sessão",
+          "desc": "Bloquear, suspender, sair, reiniciar, desligar"
+        },
+        "barEdit": {
+          "name": "Modo de edição",
+          "desc": "Reorganize e reestilize a barra e os widgets"
+        },
+        "books": {
+          "name": "Modo de leitura",
+          "desc": "Biblioteca de livros gratuitos e leitor de duas páginas"
+        },
+        "brightnessIncrease": {
+          "name": "Aumentar brilho",
+          "desc": "Aumente o brilho da tela com o OSD"
+        },
+        "brightnessDecrease": {
+          "name": "Diminuir brilho",
+          "desc": "Diminua o brilho da tela com o OSD"
+        }
+      },
+      "window_names": {
+        "close": {
+          "name": "Fechar janela",
+          "desc": "Peça para a janela focada fechar"
+        },
+        "force_quit": {
+          "name": "Forçar encerramento",
+          "desc": "Encerre o app focado"
+        },
+        "fullscreen": {
+          "name": "Tela cheia",
+          "desc": "Alternar tela cheia para a janela focada"
+        },
+        "float": {
+          "name": "Flutuante",
+          "desc": "Alternar flutuante para a janela focada"
+        },
+        "center": {
+          "name": "Centralizar",
+          "desc": "Centralize a janela flutuante"
+        },
+        "pin": {
+          "name": "Fixar",
+          "desc": "Mantenha a janela em todas as áreas de trabalho"
+        },
+        "pseudo_tile": {
+          "name": "Pseudo-ladrilho",
+          "desc": "Mantenha o tamanho próprio da janela dentro do bloco"
+        },
+        "toggle_split": {
+          "name": "Alternar divisão",
+          "desc": "Inverta a direção da divisão"
+        },
+        "swap_split": {
+          "name": "Trocar divisão",
+          "desc": "Troque as duas metades"
+        },
+        "group": {
+          "name": "Agrupar",
+          "desc": "Transforme a janela em um grupo de abas"
+        },
+        "next_in_group": {
+          "name": "Próxima do grupo",
+          "desc": "Vá para a próxima aba do grupo"
+        },
+        "move_focus": {
+          "name": "Mover foco",
+          "desc": "Foque a janela naquela direção"
+        },
+        "swap_windows": {
+          "name": "Trocar janelas",
+          "desc": "Troque com a janela naquela direção"
+        },
+        "resize": {
+          "name": "Redimensionar",
+          "desc": "Aumente ou diminua a janela focada"
+        },
+        "move_with_mouse": {
+          "name": "Mover com o mouse",
+          "desc": "Arraste uma janela segurando o modificador"
+        },
+        "resize_with_mouse": {
+          "name": "Redimensionar com o mouse",
+          "desc": "Redimensione uma janela segurando o modificador"
+        },
+        "cycle_windows": {
+          "name": "Alternar janelas",
+          "desc": "Alterne entre as janelas desta área de trabalho"
+        },
+        "scratchpad": {
+          "name": "Área de rascunho",
+          "desc": "Mostre ou oculte a área de rascunho"
+        },
+        "send_to_scratchpad": {
+          "name": "Enviar para a área de rascunho",
+          "desc": "Mova a janela para a área de rascunho"
+        },
+        "move_to_workspace": {
+          "name": "Mover para área de trabalho",
+          "desc": "Envie a janela para uma área de trabalho"
+        },
+        "empty_workspace": {
+          "name": "Área de trabalho vazia",
+          "desc": "Vá para a primeira área de trabalho vazia"
+        },
+        "next_workspace": {
+          "name": "Próxima área de trabalho",
+          "desc": "Vá para a próxima área de trabalho"
+        },
+        "previous_workspace": {
+          "name": "Área de trabalho anterior",
+          "desc": "Vá para a área de trabalho anterior"
+        },
+        "go_to_workspace": {
+          "name": "Ir para área de trabalho",
+          "desc": "Alterne para uma área de trabalho"
+        },
+        "exit_hyprland": {
+          "name": "Sair do Hyprland",
+          "desc": "Encerre a sessão do Hyprland"
+        }
+      }
+    },
+    "bar": {
+      "tips": {
+        "drag_to_move": "Arraste para mover",
+        "preview_panel": "Pré-visualize o painel e mude como ele abre",
+        "everything_about_item": "Tudo sobre este item · Enter",
+        "remove_from_bar": "Remover da barra · Del",
+        "drag_to_move_block": "Arraste para mover o bloco",
+        "sit_like_edge": "Fique como o resto da borda",
+        "float_above_bar": "Flutue acima do resto da barra · role para ajustar",
+        "sit_on_edge": "Fique na borda da tela",
+        "spacing_corners_colour_panels": "Espaçamento, cantos, cor e painéis",
+        "remove_block_drawer": "Remover bloco · seus itens vão para a gaveta",
+        "use_edge_style": "Use novamente o espaçamento, cantos e estilo de painel da borda",
+        "back_to_block": "Voltar ao bloco",
+        "changing_one_changes_all": "Mudar um muda todos",
+        "corners_change_separately": "Os cantos mudam separadamente",
+        "back_to_block_corners": "Voltar aos cantos do bloco",
+        "close_esc": "Fechar · Esc",
+        "add_after_selected": "Adicionar após o item selecionado",
+        "less_rounded": "Menos arredondado",
+        "more_rounded": "Mais arredondado",
+        "dnd_on": "Não perturbe ativado",
+        "dnd_off": "Não perturbe desativado",
+        "game_mode_on": "Modo jogo ativado",
+        "game_mode_off": "Modo jogo desativado",
+        "power_menu": "Menu de energia",
+        "dashboard": "Painel",
+        "screenshot_recording_tools": "Ferramentas de captura de tela e gravação",
+        "cpu_usage": "CPU {value}%",
+        "memory_usage": "Memória {used} / {total} GB",
+        "cpu_temp": "CPU {value} °C",
+        "network_settings": "Configurações de rede",
+        "bluetooth_settings": "Configurações de Bluetooth",
+        "refresh": "Atualizar",
+        "save_colour": "Salvar esta cor",
+        "search_again": "Pesquisar novamente"
+      },
+      "battery": {
+        "charging_full_in": "Carregando, cheia em {time}",
+        "charging": "Carregando",
+        "fully_charged_ac": "Totalmente carregada, na tomada",
+        "plugged_not_charging": "Conectada, sem carregar",
+        "battery_low": "Bateria fraca",
+        "on_battery": "Na bateria",
+        "status_with_left": "{state}, {time} restantes",
+        "chip_health": "Saúde",
+        "chip_in": "Entrada",
+        "chip_draw": "Consumo",
+        "kind_controller": "Controle",
+        "kind_headphones": "Fones",
+        "kind_touchpad": "Touchpad",
+        "conn_usb_receiver": "Receptor USB",
+        "conn_bluetooth": "Bluetooth",
+        "conn_usb": "USB",
+        "state_full": "Cheia",
+        "state_charge_soon": "Carregue em breve",
+        "detail_full_in": "cheia em {time}",
+        "detail_about_left": "cerca de {time} restantes",
+        "detail_health": "saúde {percent}%",
+        "devices_with_battery": {
+          "one": "{count} dispositivo com bateria",
+          "other": "{count} dispositivos com bateria"
+        },
+        "lowest_at": "{name} com {percent}%"
+      },
+      "brightness": {
+        "displays": "Telas",
+        "display": "Tela",
+        "builtin_display": "Tela integrada",
+        "external_display": "Tela externa",
+        "reading_suffix": " · lendo…"
+      },
+      "claude": {
+        "just_now": "agora mesmo",
+        "ago": "há {time}",
+        "working_in": "Trabalhando em {project}",
+        "idle_for": "Inativo há {time}",
+        "idle": "Inativo",
+        "resets_in": "Reinicia em {time}",
+        "no_data_yet": "Ainda sem dados",
+        "limits_from": "Limites de há {time}. Eles atualizam enquanto o Claude Code está em execução.",
+        "last_prompt": "Último prompt, {time}",
+        "stat_tokens": "tokens",
+        "stat_written": "escritos",
+        "stat_messages": "mensagens",
+        "stat_sessions": "sessões",
+        "this_week": "Esta semana",
+        "tokens_suffix": "{count} tokens"
+      },
+      "edge_compass": {
+        "detail": "Borda, sombra, painéis e apps fixados"
+      },
+      "edges": {
+        "drop_to_start": "Solte aqui para iniciar a borda {edge}",
+        "edge_empty": "A borda {edge} está vazia · arraste um item aqui ou adicione um bloco",
+        "empty_block": "Bloco vazio · adicione partes",
+        "add_block_at": "Adicione um bloco no {position} da borda {edge}",
+        "anchor_top": "superior",
+        "anchor_bottom": "inferior",
+        "anchor_middle": "meio",
+        "anchor_left": "esquerda",
+        "anchor_right": "direita",
+        "anchor_centre": "centro",
+        "edge_top": "Superior",
+        "edge_right": "Direita",
+        "edge_bottom": "Inferior",
+        "edge_left": "Esquerda"
+      },
+      "gimbal": {
+        "drag_group": "Arraste para mover este grupo pela borda · clique para devolvê-lo ao final",
+        "at_end": "!No final da barra",
+        "px_from_end": "{value} px do final da barra",
+        "merged_hint": "Unido a {name} · arraste para mudar · clique para separar",
+        "apart_hint": "Separado de {name} · arraste para mudar · clique para unir",
+        "merged_offset": "!Unido a {name}",
+        "px_from": "{value} px de {name}",
+        "lift_hint": "Arraste para longe da borda para elevar este bloco, e em direção a ela para assentá-lo na borda",
+        "on_edge": "!Na borda",
+        "lifted": "Elevado {value} px",
+        "corner_hint": "Arraste para dentro para arredondar os cantos deste bloco",
+        "square": "!Cantos retos",
+        "fully_round": "!Totalmente arredondado",
+        "corners": "Cantos {value} px"
+      },
+      "chrome": {
+        "from_its_item": "Do item {name}",
+        "from_the_item": "Do item {name}",
+        "centre_of_edge": "Centro da borda {edge}",
+        "centre_of_screen": "Centro da tela",
+        "over_dock_icon": "Sobre o ícone do app no dock",
+        "screen_corner": "Canto da tela",
+        "item_not_placed": "O item {name} não está posicionado",
+        "reset_armed": "Pressione de novo para redefinir a barra",
+        "like_edge": "Como a borda",
+        "use_edge_style": "Use o estilo da borda",
+        "like_bar": "Como a barra"
+      },
+      "drawer": {
+        "title_look": "Aparência",
+        "title_space": "Espaço ao redor",
+        "title_shape": "Forma",
+        "space_vertical": "Espaço acima e abaixo desta parte na barra",
+        "space_horizontal": "Espaço à esquerda e à direita desta parte na barra",
+        "all_edges": "Todas as bordas",
+        "edge_top": "Borda superior",
+        "edge_right": "Borda direita",
+        "edge_bottom": "Borda inferior",
+        "edge_left": "Borda esquerda",
+        "nothing_here": "Nada aqui ainda · arraste um item para esta borda ou adicione um bloco",
+        "blocks": {
+          "one": "{count} bloco",
+          "other": "{count} blocos"
+        },
+        "drop_unpin": "Solte aqui para desafixar {label}",
+        "drop_hide": "Solte aqui para ocultar {label}",
+        "release_unpin": "Solte para desafixar {label}",
+        "release_hide": "Solte para ocultar {label}"
+      },
+      "drawer_add": {
+        "add_another": "Arraste para a barra ou o dock para adicionar outro",
+        "add": "Arraste para a barra ou o dock"
+      },
+      "drawer_edge": {
+        "hidden_saved": "Oculta. Seus blocos permanecem salvos.",
+        "hide_hint": "Desative para ocultar todos os blocos desta borda",
+        "own_mix": "Sua própria mistura",
+        "own_corners": {
+          "one": "{count} bloco mantém seus próprios cantos e não seguirá isto",
+          "other": "{count} blocos mantêm seus próprios cantos e não seguirão isto"
+        },
+        "panel_follow": "Todos os blocos desta borda seguem isto. Selecione um bloco para dar a ele um estilo próprio.",
+        "panel_overrides": {
+          "one": "{count} bloco usa seu próprio estilo.",
+          "other": "{count} blocos usam seu próprio estilo."
+        }
+      },
+      "item": {
+        "beside_volume": "Volume e brilho aparecem ao lado deste bloco",
+        "beside_notif": "As notificações aparecem ao lado deste bloco",
+        "not_in_bar": "Fora da sua barra · somente configurações de painel",
+        "group_all": "Todos",
+        "group_core": "Principais",
+        "group_stats": "Estatísticas",
+        "group_toggles": "Alternadores",
+        "group_launchers": "Lançadores",
+        "group_layout": "Layout",
+        "group_item": "Item {group}",
+        "bar_item": "Item da barra",
+        "osd_not_placed": "Não posicionado, então o OSD abre no centro da borda {edge}. Arraste o OSD de Adicionar à barra para um bloco para movê-lo.",
+        "popups_not_placed": "Não posicionado. Arraste Popups de Adicionar à barra para um bloco para escolher onde os popups aparecem.",
+        "pin_not_shown": "Nada aparece na barra. Arraste o pino para outro bloco para mudar onde ele aparece.",
+        "no_options": "Este item não tem opções.",
+        "no_options_margins": "Este item não tem opções além de suas margens.",
+        "battery_full_in": "Cheia em {time}",
+        "bluetooth_connected": {
+          "one": "{count} conectado",
+          "other": "{count} conectados"
+        },
+        "bluetooth_off": "Bluetooth desligado",
+        "bluetooth_manage": "Clique para gerenciar dispositivos",
+        "claude_working": "Claude Code, trabalhando em {project}",
+        "claude_name": "Claude Code",
+        "claude_limits": "Sessão {session}%, semana {week}%",
+        "no_usage_data": "Ainda sem dados de uso",
+        "charging_percent": "Carregando, {percent}%",
+        "on_battery_percent": "Na bateria · {percent}%",
+        "focus_break": "pausa",
+        "focus_done": "Foco concluído · iniciar pausa",
+        "break_over": "Pausa encerrada · focar",
+        "start_focus": "Iniciar uma sessão de foco de {minutes} min",
+        "click_continue": "Clique para continuar · clique do meio para pular · clique direito para redefinir",
+        "click_pause": "Clique para pausar · clique do meio para pular · clique direito para redefinir",
+        "click_resume": "Clique para retomar · clique do meio para pular · clique direito para redefinir",
+        "keyboard_layout": "Layout do teclado",
+        "click_to_switch": " · clique para alternar",
+        "mic_off": "Microfone desligado",
+        "mic": "Microfone",
+        "microphone_muted": "Microfone mudo",
+        "microphone_on": "Microfone ligado",
+        "more_blocks": "Mostrar os outros blocos",
+        "more_items": "Mais itens",
+        "next_event": "{name} · {date}",
+        "next_event_days": "{name} · {date} · em {count} dias",
+        "no_notifications": "Sem notificações",
+        "notifications": {
+          "one": "{count} notificação",
+          "other": "{count} notificações"
+        },
+        "dnd_suffix": ", Não perturbe ativado",
+        "is_calling": "{name} está ligando",
+        "missed_calls": {
+          "one": "{count} chamada perdida",
+          "other": "{count} chamadas perdidas"
+        },
+        "ringer_silenced": "Toque silenciado",
+        "middle_silence": "Clique do meio para silenciar o toque",
+        "right_clear": "Clique direito para limpar",
+        "nothing_new_from": "Nada novo de ",
+        "notification_from": {
+          "one": "{count} notificação de ",
+          "other": "{count} notificações de "
+        },
+        "muted_suffix": ", silenciado",
+        "new_suffix": ", {count} novas",
+        "right_unmute": "Clique direito para reativar o som",
+        "right_mute_hour": "Clique direito para silenciar por uma hora",
+        "not_paired": "Ainda não pareado",
+        "not_nearby": ", não por perto",
+        "battery_suffix": " · {percent}%",
+        "charging_suffix": ", carregando",
+        "middle_ring": "Clique do meio para tocar",
+        "sunset_in": "pôr do sol em {time}",
+        "sunrise_in": "Nascer do sol em {time}",
+        "no_network": "Sem rede",
+        "wired": "Cabeada · {interface}",
+        "wifi_signal": "Sinal {percent}% · clique para redes",
+        "pick_network": "Clique para escolher uma rede",
+        "light": "Luz",
+        "light_prefix": "Luz: {status}",
+        "wiz_notfound": "não encontrada",
+        "wiz_searching": "pesquisando",
+        "light_on": "Luz ligada, {percent}%",
+        "light_off": "Luz desligada",
+        "other_monitor": {
+          "one": "{count} área de trabalho em outro monitor",
+          "other": "{count} áreas de trabalho em outro monitor"
+        },
+        "other_monitor_active": {
+          "one": "{count} área de trabalho em outro monitor (ativa)",
+          "other": "{count} áreas de trabalho em outro monitor (ativas)"
+        },
+        "today": "Hoje",
+        "tomorrow": "Amanhã",
+        "staying_awake": "Mantendo acordado",
+        "caffeine_off": "Cafeína desligada",
+        "power_menu": "Menu de energia",
+        "nebula_settings": "Configurações do Nebula",
+        "quick_actions": "Ações rápidas",
+        "apps": "Apps",
+        "overview": "Visão geral",
+        "charging_prefix": "Carregando · "
+      },
+      "drawer_panel": {
+        "preview": "O painel {panel} está aberto como pré-visualização ao vivo. Arraste suas bordas ou use os controles para redimensioná-lo."
+      },
+      "pins": {
+        "pinned_appear": "{tag} aparecem aqui · clique para opções, arraste para mover",
+        "click_preview": "Clique para pré-visualizar · arraste para um bloco para abri-lo a partir dele"
+      },
+      "shelf": {
+        "nothing_matches": "Nada corresponde a isso",
+        "all_on_bar": "Tudo aqui já está na sua barra"
+      },
+      "stage": {
+        "panel_label": "Painel {panel}",
+        "panels": "Painéis",
+        "host_missing": "O item da barra não está posicionado, então não há nada para pré-visualizar",
+        "send_test": "Envie um teste para ver onde ele aparece",
+        "open_live_resize": "Abrir ao vivo · arraste as bordas para redimensionar",
+        "open_live": "Abrir ao vivo",
+        "wide_layout_wide": "Layouts largos, mostrados no tamanho Largo",
+        "wide_layout_pick": "Layouts largos. Escolher um muda o painel para o tamanho Largo",
+        "size_and_corners": "Tamanho e cantos",
+        "corners": "Cantos",
+        "drag_handle": "Arraste a alça para um bloco para posicioná-lo"
+      },
+      "kindle": {
+        "preparing": "Preparando a imagem",
+        "refitting": "Reajustando",
+        "copying": "Copiando para o Kindle",
+        "removing": "Removendo",
+        "delivery_pick": "Escolha uma imagem, depois conecte o Kindle ou ative o Wi-Fi",
+        "delivery_on_kindle": "No Kindle. Aparece na aba Frame e quando ocioso",
+        "delivery_usb": "Kindle conectado. Envie por USB",
+        "delivery_serving": "O Kindle pega a imagem na próxima vez que descansar",
+        "delivery_plug": "Conecte o Kindle ou ative o envio por Wi-Fi",
+        "drop_to_use": "Solte para usar no Kindle",
+        "on_kindle": "No Kindle",
+        "send_over_usb": "Enviar por USB",
+        "serving_laptop": "Servindo deste notebook",
+        "off_cant_fetch": "Desligado. O Kindle não consegue buscar novas imagens"
+      },
+      "layout": {
+        "test_notification": "É aqui que suas notificações aparecem."
+      },
+      "memory": {
+        "system_others": "Sistema e outros",
+        "collecting": "Coletando o último minuto",
+        "range": "{min} a {max} GB no último minuto",
+        "usage": "{used} de {total} GB em uso, {ready} GB livres"
+      },
+      "music": {
+        "now_playing": "Tocando agora"
+      },
+      "network": {
+        "on_ethernet_wifi_standby": "Na Ethernet, Wi-Fi em espera",
+        "on_ethernet": "Na Ethernet",
+        "on_wifi": "No Wi-Fi, {ssid}",
+        "not_connected": "Não conectado",
+        "turned_off": "Desligado",
+        "not_connected_tap": "Não conectado, toque para escolher uma rede",
+        "cable_unplugged": "Cabo desconectado",
+        "in_use": "Em uso",
+        "standby": "Em espera"
+      },
+      "notifications": {
+        "popups_on": "Popups e sons estão ativados",
+        "dnd_until_off": "Não perturbe está ativado até você desativar",
+        "dnd_until": "Não perturbe até {time}",
+        "tomorrow": " amanhã",
+        "new_wait": "As novas vão esperar aqui em silêncio",
+        "new_show": "Novas notificações aparecerão aqui",
+        "show_less": "Mostrar menos",
+        "more": {
+          "one": "mais {count}",
+          "other": "mais {count}"
+        }
+      },
+      "phone_call": {
+        "quick_cant_talk": "Não posso falar, te ligo depois",
+        "quick_meeting": "Em reunião",
+        "quick_on_way": "Estou a caminho",
+        "just_now": "agora mesmo",
+        "min_ago": "há {count} min",
+        "h_ago": "há {count} h",
+        "no_missed": "Sem chamadas perdidas"
+      },
+      "phone_notifs": {
+        "not_nearby": "Não por perto",
+        "nothing_new": "Nada novo",
+        "notifications": {
+          "one": "{count} notificação",
+          "other": "{count} notificações"
+        },
+        "muted_suffix": ", silenciado",
+        "all_caught_up": "Você está em dia",
+        "phone_offline": "Seu telefone não está neste Wi-Fi",
+        "new_land": "Novas notificações do seu telefone chegam aqui. Se nenhuma aparecer, permita a sincronização de notificações no app KDE Connect no telefone.",
+        "back_nearby": "Elas aparecerão aqui de novo quando o telefone voltar a ficar por perto.",
+        "sent": "Enviado",
+        "reply_to": "Responder a {name}"
+      },
+      "phone_status": {
+        "full_in_about": "Cheia em cerca de {time}",
+        "fully_charged": "Totalmente carregada",
+        "charging": "Carregando",
+        "battery_low_plug": "Bateria fraca, conecte o carregador",
+        "on_battery": "Na bateria",
+        "not_paired": "Ainda não pareado",
+        "looking": "Procurando…",
+        "not_on_wifi": "Não está neste Wi-Fi",
+        "look_again": "Procurar de novo",
+        "pair_phone": "Parear um telefone",
+        "failed": "falhou",
+        "from_phone": "do telefone",
+        "to_phone": "para o telefone",
+        "minutes": {
+          "one": "{count} minuto",
+          "other": "{count} minutos"
+        },
+        "last_seen": "visto por último",
+        "left": "restante"
+      },
+      "power": {
+        "suspend_ram": "Suspender para a RAM",
+        "log_out": "sair",
+        "restart": "reiniciar",
+        "shut_down": "desligar",
+        "press_esc_stop": "Pressione Esc para parar",
+        "let_go_cancel": "Solte antes do fim para cancelar",
+        "click_again_firmware": "Clique de novo para reiniciar no firmware",
+        "restart_firmware": "Reiniciar no firmware",
+        "let_go_to": "Solte para {verb}",
+        "slide_to": "Deslize para {verb}",
+        "keeps_open": "Mantém tudo aberto"
+      },
+      "privacy": {
+        "mic_in_use": "Microfone em uso · {apps}",
+        "screen_shared": "A tela está sendo compartilhada"
+      },
+      "scenes": {
+        "desk_restore": "Traga de volta uma mesa inteira de apps, cada um na sua área de trabalho",
+        "live": {
+          "one": "{count} janela em {workspaces} agora",
+          "other": "{count} janelas em {workspaces} agora"
+        },
+        "workspaces": {
+          "one": "{count} área de trabalho",
+          "other": "{count} áreas de trabalho"
+        }
+      },
+      "wiz": {
+        "no_light": "Nenhuma luz encontrada",
+        "searching": "Pesquisando",
+        "check_power": "Verifique se está ligada e no Wi-Fi",
+        "looking_network": "Procurando na sua rede",
+        "use_switch": "Use o interruptor para ligá-la",
+        "scene": "Cena",
+        "moving_scene": "Cena em movimento, velocidade {speed}%",
+        "still_scene": "Cena parada",
+        "boost": ", reforçado para a lâmpada",
+        "music_follows": ", segue o que está tocando",
+        "signal_strong": "forte",
+        "signal_good": "bom",
+        "signal_weak": "fraco",
+        "lost_light": "Perdi a luz, procurando de novo",
+        "not_found_network": "Não encontrada na sua rede",
+        "searching_network": "Pesquisando na sua rede",
+        "back_to_light": "Voltar à luz",
+        "light_details": "Detalhes da luz",
+        "show_fewer": "Mostrar menos",
+        "see_all": "Ver todas as {count} cenas",
+        "hue_sat": "Matiz {hue}°, saturação {sat}%",
+        "signal_suffix": " sinal {signal}"
+      },
+      "calendar": {
+        "week": {
+          "one": "Semana <b>{week}</b>, {count} evento{holidays} esta semana",
+          "other": "Semana <b>{week}</b>, {count} eventos{holidays} esta semana"
+        },
+        "holiday": {
+          "one": ", {count} feriado",
+          "other": ", {count} feriados"
+        },
+        "nothing_on": "{date}, nada marcado"
+      },
+      "dash": {
+        "dry_week": "Sem chuva a semana toda",
+        "rain_chance": "Até {percent}% de chance de chuva",
+        "no_weather": "Sem clima agora",
+        "high_of": "máxima de {temp} hoje",
+        "battery_full_plugged": "Bateria cheia e na tomada",
+        "battery_at": "Bateria em {percent}%",
+        "charging_percent": "Carregando, {percent}%",
+        "cpu_mem": "CPU em {cpu}%, {used} de {total} GB de memória em uso",
+        "muted": "Microfone mudo",
+        "mic_on": "Microfone ligado",
+        "mem_ctx": "{percent}% de {total} GB",
+        "disk_free": "{gb} GB livres",
+        "sunset_was": "O pôr do sol foi às {time}",
+        "sunset_at": "Pôr do sol às {time}",
+        "charging": "Carregando",
+        "full_on_ac": "Cheia, na tomada",
+        "on_battery": "Na bateria",
+        "on_every_app": "{filter} em todos os apps",
+        "off": "Desligado",
+        "clear_60": "Seus próximos 60 dias estão livres",
+        "up": "ativo há {uptime}",
+        "date_up": "{date}, ativo há {uptime}",
+        "weather_line": "{desc} e {temp} agora, {detail}",
+        "by_morning": "{temp} pela manhã"
+      },
+      "weather": {
+        "updating": "Atualizando…",
+        "offline": "Offline",
+        "just_now": "agora mesmo",
+        "mins_ago": "há {count} min",
+        "hours_ago": "há {count} h",
+        "days_ago": "há {count} d",
+        "no_weather_yet": "Ainda sem clima",
+        "high": "{word}, máxima de {temp}°",
+        "at_hour": " às {time}",
+        "sunrise_in": "Nascer do sol em {time}",
+        "light_left": "{time} de luz restante",
+        "partly_cloudy": "Parcialmente nublado",
+        "stormy": "Tempestuoso",
+        "snowy": "Nevando",
+        "icy": "Gelado",
+        "rainy": "Chuvoso",
+        "foggy": "Neblina",
+        "cloudy": "Nublado",
+        "clear": "Limpo",
+        "sunny": "Ensolarado",
+        "until_sunrise": "Até o nascer do sol",
+        "tonight": "Esta noite",
+        "feels_dry": "ar seco",
+        "feels_comfortable": "confortável",
+        "feels_humid": "úmido",
+        "by_hour": "{temp}° às {time}",
+        "moon_phase": "Lua · {phase}, {lit}%"
+      },
+      "wifi": {
+        "wrong_password": "Senha incorreta",
+        "out_of_range": "Rede fora de alcance",
+        "disconnected_by_network": "Desconectado pela rede",
+        "connection_failed": "Falha na conexão",
+        "connected": "Conectado",
+        "on_ethernet": "Na Ethernet",
+        "not_connected": "Não conectado",
+        "using_switch": "Usando {interface}, escolha uma rede para alternar",
+        "pick_below": "Escolha uma rede abaixo",
+        "turn_on": "Ative o Wi-Fi para ver as redes",
+        "blocked": "O Wi-Fi está bloqueado",
+        "looking": "Procurando redes…",
+        "no_other": "Nenhuma outra rede encontrada"
+      },
+      "wifi_password": {
+        "joining": "Entrando…",
+        "hidden_name": "Entrar em uma rede oculta pelo nome",
+        "protected": "Esta rede tem senha",
+        "password_open": "Senha (deixe vazio se aberta)",
+        "password": "Senha",
+        "add_network": "Adicionar rede",
+        "network_fallback": "Rede Wi-Fi"
+      },
+      "bluetooth": {
+        "this_laptop": "este notebook",
+        "discoverable_on": "Ligado, outros podem encontrar {name}",
+        "discoverable_off": "Desligado, outros não podem encontrar {name}",
+        "turn_on_devices": "Ative o Bluetooth para ver seus dispositivos",
+        "no_adapter": "Nenhum adaptador Bluetooth encontrado",
+        "looking": "Procurando dispositivos…",
+        "nothing_found": "Nada encontrado ainda",
+        "pair_new": "Parear novo dispositivo",
+        "use": "Usar Bluetooth",
+        "stop_searching": "Parar procura"
+      },
+      "cpu": {
+        "browser_tabs": "Abas do navegador"
+      },
+      "edit": {
+        "set_one_by_one": "Definir um a um",
+        "no_tint": "Sem tonalidade",
+        "auto_size": "tamanho automático",
+        "rounded_rectangle": "Retângulo arredondado",
+        "show_volume": "Mostrar volume",
+        "show_brightness": "Mostrar brilho",
+        "send_test": "Enviar um popup de teste",
+        "send_urgent": "Enviar um urgente",
+        "test_popup": "Popup de teste",
+        "urgent_one": "Urgente"
+      },
+      "soundscape": {
+        "pick_mix": "Escolha uma mixagem abaixo",
+        "paused": "Pausado, "
+      }
+    },
+    "edit": {
+      "tips": {
+        "add_widget": "Adicionar um widget · A",
+        "add_items_blocks": "Adicionar itens e blocos · A",
+        "undo_hold": "Desfazer: {label} · segure para a lista",
+        "redo": "Refazer: {label}",
+        "more_keys_peek_settings": "Mais: teclas, espiada, configurações",
+        "close_q_esc": "Fechar · ? ou Esc",
+        "back_esc": "Voltar · Esc",
+        "put_group_back": "Restaure apenas este grupo",
+        "discard_armed": "Pressione de novo para restaurar tudo · Esc cancela",
+        "discard_idle": "Restaure tudo como estava quando você abriu o modo de edição"
+      },
+      "bar_dock": "Editar a barra e o dock",
+      "widgets": "Editar widgets da área de trabalho",
+      "key": " · tecla {key}"
+    },
+    "books": {
+      "tips": {
+        "remove_from_shelf": "Remover da sua estante",
+        "clear_search": "Limpar pesquisa",
+        "close_reading_esc": "Fechar modo de leitura · Esc",
+        "dismiss": "Dispensar",
+        "previous_page": "Página anterior · ←",
+        "next_page": "Próxima página · →",
+        "back_to_library": "Voltar à biblioteca · Esc",
+        "contents": "Sumário · T",
+        "reading_settings": "Configurações de leitura"
+      },
+      "library": {
+        "eye_off": "Desativado durante a leitura",
+        "search_asura": "Pesquisar romances de fantasia por título ou autor",
+        "search_gutenberg": "Pesquisar no Project Gutenberg por título, autor ou assunto",
+        "popular_gutenberg_sub": "Grátis, domínio público · baixa quando você abre",
+        "see_all": "Ver tudo",
+        "popular_fantasy_sub": "Web novels · apenas capítulos grátis, baixa quando você abre",
+        "shelf_count": {
+          "one": "{count} livro · mantido para leitura offline",
+          "other": "{count} livros · mantidos para leitura offline"
+        },
+        "local_sub": "Arquivos EPUB em ~/Books",
+        "scan_again": "Procurar de novo",
+        "from_shelf": "Da sua estante",
+        "download_first": "Baixa na primeira vez, depois fica offline",
+        "while_reading": "durante a leitura"
+      },
+      "reader": {
+        "min_left": " · {count} min restantes no capítulo",
+        "last_page": " · última página do capítulo",
+        "pages_spread": "Páginas {from}–{to} de cerca de {total}",
+        "page": "Página {page} de cerca de {total}"
+      },
+      "open_shelf": "Abrir estante"
+    },
+    "tools": {
+      "tips": {
+        "mark_moment": "Marcar este momento",
+        "play": "Reproduzir",
+        "copy": "Copiar",
+        "edit": "Editar",
+        "send_to_phone": "Enviar para o telefone",
+        "delete": "Excluir"
+      },
+      "looking_captures": "Procurando capturas…",
+      "captures_here": "As capturas aparecem aqui"
+    },
+    "phone": {
+      "tips": {
+        "ring_phone": "Tocar telefone",
+        "send_file": "Enviar um arquivo",
+        "send_clipboard": "Enviar área de transferência"
+      }
+    },
+    "widgets": {
+      "tips": {
+        "turn_landscape": "Voltar para paisagem · T",
+        "turn_portrait": "Girar para retrato · T",
+        "options_enter": "Opções · Enter",
+        "reset_size_spot": "Voltar ao tamanho e posição padrão",
+        "unlock_move": "Desbloquear para mover · L",
+        "lock_place": "Fixar no lugar · L",
+        "remove_del": "Remover · Del"
+      },
+      "analog_hint": "O clássico biscoito de 12 lados",
+      "calendar": {
+        "days_to_go": {
+          "one": "{count} para ir",
+          "other": "{count} para ir"
+        },
+        "no_holidays": "Não há mais feriados este ano",
+        "last_tonight": " aceso · última noite",
+        "next": "Próximo · {name}"
+      },
+      "yarn": {
+        "last_day": "Último dia do mês",
+        "days_left": {
+          "one": "{count} dia restante",
+          "other": "{count} dias restantes"
+        }
+      },
+      "claude": {
+        "resets_in": "reinicia em {time}",
+        "no_data": "sem dados"
+      },
+      "bloom_hint": "Uma forma diferente para cada dígito",
+      "countdowns": {
+        "no_dates": "Ainda sem datas",
+        "add_hint": "Adicione uma viagem, um aniversário, um prazo"
+      },
+      "headlines": {
+        "just_now": "agora mesmo",
+        "min_ago": "há {count} min",
+        "h_ago": "há {count} h"
+      },
+      "music": {
+        "start_player": "Comece algo em qualquer player"
+      },
+      "phone": {
+        "pair_connect": "Parear com o KDE Connect",
+        "not_nearby": "Não está por perto",
+        "nearby": "Por perto",
+        "charging_nearby": "Carregando · por perto"
+      },
+      "photo_hint": "Uma forma nova a cada dia",
+      "profile": {
+        "percent_of": "{percent}% de {day}",
+        "on_break": "Em pausa",
+        "notifications_muted": "As notificações estão silenciadas",
+        "on_desktop": "Na área de trabalho",
+        "commits_today": {
+          "one": "commit hoje",
+          "other": "commits hoje"
+        }
+      },
+      "sun": {
+        "daylight_left": "de luz do dia restante",
+        "no_data": "sem dados do sol"
+      },
+      "battery": {
+        "on_battery": "Na bateria",
+        "to_full": "{time} para cheia",
+        "left": "{time} restantes",
+        "no_battery": "Sem bateria"
+      },
+      "orbit": {
+        "cpu_up": "CPU · ATIVO {uptime}"
+      },
+      "weather": {
+        "warming": "Esquentando",
+        "cooling": "Esfriando",
+        "until_sunset": "até o pôr do sol",
+        "until_sunrise": "até o nascer do sol",
+        "none": "Sem clima",
+        "loading": "Carregando…"
+      },
+      "host": {
+        "options_hint": " · clique para opções, arraste para mover"
+      },
+      "studio": {
+        "on_desk": "Na sua mesa",
+        "swap": "Trocar estilo"
+      },
+      "yearago": {
+        "nothing": "Nada desta semana no ano passado",
+        "since_then": "{count} desde então",
+        "screenshots": {
+          "one": "{count} captura de tela",
+          "other": "{count} capturas de tela"
+        }
+      },
+      "clock": {
+        "local_time": "Hora local"
+      },
+      "worldclock": {
+        "hint": "Sol de dia, fantasma à noite",
+        "area_city": "Área/Cidade"
+      }
+    },
+    "welcome": {
+      "finish_writing": "Gravando um arquivo de cor para cada app que você escolheu.",
+      "finish_needs_help": {
+        "one": "Um app precisa de ajuda. Todo o resto foi gravado e recarregado.",
+        "other": "{count} apps precisam de ajuda. Todo o resto foi gravado e recarregado."
+      },
+      "finish_default": "Mude qualquer coisa depois em Configurações, ou execute nebula setup para responder novamente.",
+      "light": "Claro",
+      "dark": "Escuro",
+      "summary_colour": "{mode}, cor {colour}",
+      "apps_follow": "{ok} de {total} apps seguem suas cores",
+      "apps_follow_count": {
+        "one": "{count} app segue suas cores",
+        "other": "{count} apps seguem suas cores"
+      },
+      "features_on": "{on} de {total} recursos ativados",
+      "shortcuts_on": "Os atalhos do Nebula estão ativos",
+      "shortcuts_from_config": "Os atalhos vêm da sua configuração",
+      "step_wallpaper_sub": "Todas as cores do Nebula vêm dele, e você pode trocá-lo quando quiser.",
+      "step_contrast_sub": "O shell e os apps que você escolher em seguida mudam juntos.",
+      "step_colour_sub": "Calmo mantém tudo quase cinza. Vívido deixa a cor do papel de parede permear tudo.",
+      "step_apps_sub": "Os apps escolhidos ganham novas cores sempre que o papel de parede muda.",
+      "step_interests_sub": "Escolha qualquer um. Cada um ativa as partes do Nebula que ajudam com aquilo.",
+      "step_profile_sub": "Uma foto e um nome para a tela de bloqueio, e uma cidade para o clima. Tudo opcional.",
+      "step_shortcuts_sub": "Estes quatro abrem as partes do Nebula que você vai usar todos os dias.",
+      "all_set": "Tudo pronto",
+      "applying_colours": "Aplicando suas cores",
+      "apps_follow_wallpaper": "{ok} de {total} apps seguem seu papel de parede",
+      "short_list": "Voltar à lista curta",
+      "show_every": "Mostrar todos os recursos",
+      "shortcuts": {
+        "not_bound_key": "Ainda sem atalho · a tecla do Nebula é {key}",
+        "not_bound": "Ainda sem atalho",
+        "on": "Os atalhos do Nebula estão ativos",
+        "covered": "Sua configuração já os define",
+        "adding": "Adicionando os atalhos do Nebula",
+        "add": "Adicionar os atalhos do Nebula ao hyprland.lua",
+        "just_four": "Apenas os quatro",
+        "show_all": "Mostrar todos os {count}"
+      },
+      "packages_all_present": "todos presentes",
+      "packages_missing": "{count} faltando",
+      "setup_error": "nebula hypr require saiu com {code}",
+      "interests_summary": "{on} de {total} recursos ativos. O que estiver desligado nunca roda.",
+      "open_desktop": "Abrir minha área de trabalho",
+      "finish": "Concluir",
+      "continue": "Continuar"
+    },
+    "shortcuts": {
+      "error_prefix": "Isso não funcionou: {error}",
+      "active_hint": "Eles carregam de hypr/nebula/keybinds.lua. Altere qualquer um em Configurações › Atalhos.",
+      "covered_hint": "Toda ação do Nebula já tem uma tecla na sua própria configuração, então nada precisa ser adicionado. Altere em Configurações › Atalhos.",
+      "unbound": {
+        "one": "1 ação do Nebula ainda não tem tecla. Isso copia nebula/keybinds.lua para perto da sua configuração e adiciona uma linha require quando você terminar.",
+        "other": "{count} ações do Nebula ainda não têm tecla. Isso copia nebula/keybinds.lua para perto da sua configuração e adiciona uma linha require quando você terminar."
+      },
+      "none_taken": "Nenhuma das teclas está ocupada.",
+      "conflicts": {
+        "one": "{count} das teclas já está vinculada na sua configuração ({keys}), e o Hyprland executaria as duas.",
+        "other": "{count} das teclas já estão vinculadas na sua configuração ({keys}), e o Hyprland executaria as duas."
+      },
+      "and_more": "e mais"
+    },
+    "apps": {
+      "pick_none": "Não escolher nenhum",
+      "pick_all": "Escolher todos os {count}",
+      "replace": {
+        "one": "1 escolha substitui um arquivo que você já tem. O Nebula guarda uma cópia .bak antes.",
+        "other": "{count} escolhas substituem arquivos que você já tem. O Nebula guarda uma cópia .bak antes."
+      },
+      "rewritten": "Os arquivos que o Nebula grava são reescritos sempre que o papel de parede muda."
+    },
+    "sddm": {
+      "session": "Sessão",
+      "greeting_still_up": "Ainda acordado",
+      "greeting_morning": "Bom dia",
+      "greeting_afternoon": "Boa tarde",
+      "greeting_evening": "Boa noite",
+      "greeting_night": "Boa noite",
+      "click_again": "Clique de novo: {label}",
+      "power": "Energia",
+      "suspend": "Suspender",
+      "reboot": "Reiniciar",
+      "power_off": "Desligar",
+      "sign_in": "Entre para continuar",
+      "password": "Senha",
+      "caps": "Caps",
+      "wrong_password_attempt": "Senha incorreta — tentativa {count}",
+      "wrong_password_try_again": "Senha incorreta — tente novamente"
+    },
+    "lock": {
+      "wrong_attempt": "Senha incorreta — tentativa {count}",
+      "wrong_try": "Senha incorreta — tente novamente",
+      "sign_in_name": "Entre, {name}",
+      "now_playing": "TOCANDO AGORA",
+      "sign_in_upper": "ENTRAR",
+      "nothing_playing": "NADA TOCANDO",
+      "sunrise_in": "Nascer do sol em {time}",
+      "daylight_left": "{time} de luz do dia restante",
+      "sign_in_as": "Entrar como {name}",
+      "password_for": "Senha de {name}",
+      "your_desktop": "Sua área de trabalho",
+      "windows": {
+        "one": "{count} janela",
+        "other": "{count} janelas"
+      },
+      "locked_at": " · bloqueado às {time}",
+      "sign_in_comma": "Entre,",
+      "sign_in": "Entrar",
+      "unlock": "Desbloquear",
+      "sign_in_continue": "Entre para continuar",
+      "is_your_lock": "{name} é sua tela de bloqueio",
+      "greeting_still_up": "Ainda acordado",
+      "greeting_morning": "Bom dia",
+      "greeting_afternoon": "Boa tarde",
+      "greeting_evening": "Boa noite",
+      "greeting_night": "Boa noite",
+      "hello": "Olá",
+      "password": "Senha"
+    },
+    "wallpaper": {
+      "menu": {
+        "add_fav": "Adicionar aos favoritos",
+        "remove_fav": "Remover dos favoritos"
+      },
+      "gallery": {
+        "all_categories": "Todas as categorias",
+        "in_use": "Em uso",
+        "queued": "Na fila · {position}",
+        "failed_retry": "Falhou · toque para tentar de novo",
+        "loading": "Carregando papéis de parede…",
+        "no_fav": "Ainda sem favoritos — pressione F em um papel de parede",
+        "no_in_dir": "Nenhum papel de parede em {dir}",
+        "no_match": "Nenhum papel de parede corresponde à sua pesquisa",
+        "nothing_for": "Nada para “{query}”",
+        "nothing_filters": "Nada corresponde a estes filtros",
+        "nsfw_key": "Resultados NSFW exigem uma chave válida. Verifique nas configurações de papel de parede ou pesquise sem NSFW por enquanto.",
+        "load_failed": "Nada foi carregado. Verifique sua conexão e tente de novo.",
+        "open_settings": "Abrir configurações",
+        "try_again": "Tentar de novo",
+        "wallhaven_busy": "O Wallhaven está ocupado",
+        "couldnt_load_more": "Não foi possível carregar mais",
+        "rate_limit": "Ele permite 45 pesquisas por minuto. A página {page} carrega de novo em {seconds} s, e você mantém seu lugar.",
+        "downloading_pct": "Baixando · {percent}%",
+        "downloading": "Baixando {percent}%",
+        "previewing": "Pré-visualizando — nada aplicado ainda",
+        "shell_wearing": "Seu shell está usando estas cores",
+        "shell_will": "Seu shell vai adotar estas cores",
+        "gowall_decides": "O Gowall decide suas cores",
+        "reading_colours": "Lendo cores…",
+        "applies_when_done": " · aplica ao terminar",
+        "saves_folder": " · salva na sua pasta",
+        "retry_download": "Tentar baixar de novo",
+        "set_wallpaper": "Definir papel de parede",
+        "apply_wallpaper": "Aplicar papel de parede",
+        "fits_screen": "{size} ou maior, {ratio} · lido de {screens}"
+      },
+      "settings": {
+        "colour_sub": "Como as cores são extraídas do papel de parede",
+        "transition_sub": "Animação quando o papel de parede muda",
+        "glide_off": "Desativado enquanto o papel de parede inteiro é exibido",
+        "glide_on": "O papel de parede desliza um pouco quando você troca de área de trabalho",
+        "fit_sub": "Cortar cobre, Preencher estica, Completo mostra a imagem inteira",
+        "gowall_checking": "Verificando o gowall…",
+        "gowall_missing": "gowall não está instalado",
+        "gowall_match": "Segue as cores que o shell já usa",
+        "gowall_follows": "O papel de parede segue a paleta {palette}",
+        "gowall_off": "Desativado: o papel de parede mantém suas próprias cores",
+        "invert_on": "Papel de parede invertido, o dia parece noite",
+        "invert_off": "Inverter as cores do papel de parede",
+        "match_shell": "match já é a paleta do shell",
+        "palette_interface": "As cores da interface vêm da paleta",
+        "recolor_rebuild": "Reconstruir o tema de ícones nesta paleta (~10 s)",
+        "recolor_using": "Usando {name}",
+        "recolor_follows": "O tema de ícones segue a paleta",
+        "rescan_sub": "Detectar papéis de parede adicionados fora do shell",
+        "key_sub": "Opcional. Necessário para conteúdo adulto e pesquisas mais rápidas"
+      },
+      "counting": "Contando…",
+      "show_results": "Mostrar resultados",
+      "show_results_n": {
+        "one": "Mostrar {count} resultado",
+        "other": "Mostrar {count} resultados"
+      },
+      "sort_newest": "Mais recentes primeiro",
+      "sort_oldest": "Mais antigos primeiro",
+      "sort_highest": "Maiores primeiro",
+      "sort_lowest": "Menores primeiro"
+    },
+    "launcher": {
+      "just_now": "Agora mesmo",
+      "min_ago": "há {count} min",
+      "h_ago": "há {count} h",
+      "yesterday": "Ontem",
+      "days_ago": "há {count} dias",
+      "pin_dock": "Fixar no Dock",
+      "unpin_dock": "Desafixar do Dock",
+      "pin_dock_lower": "Fixar no dock",
+      "unpin_dock_lower": "Desafixar do dock",
+      "dnd_on": "Ativar Não perturbe",
+      "dnd_off": "Desativar Não perturbe",
+      "more_matches": "Mais correspondências",
+      "search_placeholder": "Pesquisar apps, ações e janelas",
+      "search_short": "Pesquisar",
+      "all_results": "Todos os resultados",
+      "clear": "Limpar",
+      "close": "Fechar",
+      "still_up": "Ainda acordado, {name}?",
+      "good_morning": "Bom dia, {name}",
+      "good_afternoon": "Boa tarde, {name}",
+      "good_evening": "Boa noite, {name}",
+      "cosy_night": "Noite aconchegante, {name}",
+      "what_tonight": "O que vamos abrir hoje à noite?",
+      "what_today": "O que vamos abrir hoje?",
+      "most_used": "mais usados",
+      "match": {
+        "one": "{count} correspondência",
+        "other": "{count} correspondências"
+      },
+      "everything_else": "Todo o resto",
+      "pinned": "Fixado",
+      "opened_once": "Aberto uma vez",
+      "opened_times": "Aberto {count} vezes",
+      "open_windows": "Janelas abertas",
+      "hide_details": "Ocultar detalhes",
+      "details": "Detalhes",
+      "last_opened": "Última abertura",
+      "never": "Nunca",
+      "no_open_windows": "Nenhuma janela aberta",
+      "nothing_matches": "Nada corresponde",
+      "silences_popups": "Silencia popups de notificação",
+      "category": "Categoria",
+      "other": "Outro",
+      "runs": "Execuções"
+    },
+    "clipboard": {
+      "nothing_copied": "Nada copiado ainda",
+      "no_clips_match": "Nenhum item corresponde",
+      "empty": "A área de transferência está vazia",
+      "no_matches": "Nenhuma correspondência para “{query}”",
+      "nothing_here": "Nada aqui ainda",
+      "copy_hint": "Copie algo e ele aparece aqui.",
+      "try_filter": "Tente outra pesquisa ou filtro.",
+      "no_text_image": "Nenhum texto encontrado nesta imagem",
+      "copied_words": {
+        "one": "Copiada {count} palavra da imagem",
+        "other": "Copiadas {count} palavras da imagem"
+      },
+      "cropped_copied": "Imagem recortada copiada",
+      "crop_failed": "Não foi possível recortar esta imagem",
+      "drag_keep": "Arraste para escolher a parte a manter",
+      "image": "Imagem",
+      "code": "Código",
+      "no_matches_short": "Nenhuma correspondência"
+    },
+    "menu": {
+      "not_running": "Não está em execução",
+      "windows_open": {
+        "one": "{count} janela aberta",
+        "other": "{count} janelas abertas"
+      },
+      "pin_dock": "Fixar no dock",
+      "unpin_dock": "Desafixar do dock",
+      "close_all": "Fechar tudo",
+      "close": "Fechar"
+    },
+    "edge_light": {
+      "test": "É assim que chega uma notificação importante"
+    },
+    "phone_browser": {
+      "not_connected": "{name} não está conectado",
+      "opening": "Abrindo o armazenamento do telefone…",
+      "couldnt_open": "Não foi possível abrir o armazenamento do telefone",
+      "loading": "Carregando…",
+      "nothing_matches": "Nada corresponde a “{query}”",
+      "folder_empty": "Esta pasta está vazia"
+    },
+    "phone_panel": {
+      "quick_cant_talk": "Não posso falar, te ligo depois",
+      "quick_meeting": "Em reunião",
+      "quick_on_way": "Estou a caminho",
+      "connected": "Conectado",
+      "not_paired": "Não pareado",
+      "waiting": "Aguardando o telefone",
+      "wants_pair": "Quer parear",
+      "looking": "Procurando…",
+      "not_nearby": "Não está por perto",
+      "no_phone": "Sem telefone",
+      "full_in": ", cheia em {count} min",
+      "is_calling": "{name} está ligando",
+      "just_now": "agora mesmo",
+      "ago": "há {time}",
+      "notifications_muted": "Notificações silenciadas",
+      "all_caught_up": "Você está em dia",
+      "unmute": "Reativar som",
+      "mute_hour": "Silenciar por uma hora",
+      "let_go_send": "Solte para enviar",
+      "drop_send": "Solte arquivos para enviar",
+      "found": "{name} está no seu Wi-Fi com o KDE Connect aberto, mas ainda não pareado com este PC.",
+      "accept": "Aceite o pedido em {name}. As duas telas devem mostrar esta chave:",
+      "asked": "{name} quer parear. Verifique se a chave corresponde à do telefone.",
+      "away": "Abra o KDE Connect em {name} e confirme que está no mesmo Wi-Fi. Ele se reconecta sozinho, não precisa escanear.",
+      "install": "Instale o KDE Connect no seu telefone, abra-o e entre no mesmo Wi-Fi deste PC. Ele aparece aqui para parear.",
+      "reconnects": "{name} se reconecta sozinho sempre que está neste Wi-Fi. Não precisa escanear de novo.",
+      "look_again": "Procurar de novo"
+    },
+    "notif": {
+      "saved_to": "Salvo em {name}",
+      "app_saved_to": "{app}, salvo em {name}",
+      "more_waiting": {
+        "one": "{count} mais esperando · abra a central",
+        "other": "{count} mais esperando · abra a central"
+      }
+    },
+    "overview": {
+      "move_all": "Mover tudo para…",
+      "cancel_move": "Cancelar movimento",
+      "close_all": "Fechar tudo",
+      "close_count": "Fechar {count}?",
+      "window_open": {
+        "one": "{count} janela aberta",
+        "other": "{count} janelas abertas"
+      },
+      "no_windows": "Nenhuma janela"
+    },
+    "pie": {
+      "hint_history": "histórico",
+      "stop_recording": "Parar gravação",
+      "record": "Gravar",
+      "save_clip": "salvar o clipe",
+      "drag_region": "arraste uma região",
+      "flick_release": "deslize e solte",
+      "click_shortcuts": "clique ou 1–6"
+    },
+    "polkit": {
+      "request": "Um aplicativo está solicitando acesso administrativo."
+    },
+    "screenshot": {
+      "screenshot": "Captura de tela",
+      "record": "Gravar",
+      "this_screen": "esta tela",
+      "click_copy": "Clique para copiar",
+      "no_text_drag": "Nenhum texto encontrado — arraste para fazer OCR de uma região",
+      "lines_drag": {
+        "one": "{count} linha — arraste para selecionar",
+        "other": "{count} linhas — arraste para selecionar"
+      },
+      "click_window": "Clique numa janela",
+      "window_default": "Janela"
+    },
+    "shutdown": {
+      "nothing_open": "Nada mais está aberto",
+      "one_open": "{name} está aberto e vai fechar",
+      "list_close": "{names} vão fechar",
+      "more_close": "{names} e mais {count} vão fechar",
+      "see_soon": "Até logo, {name}"
+    },
+    "tuck": {
+      "tucked_from": "{name}, guardado da área de trabalho {workspace}"
+    },
+    "time": {
+      "just_now": "agora mesmo",
+      "min_ago": "há {count} min",
+      "h_ago": "há {count} h",
+      "yesterday": "ontem",
+      "days_ago": "há {count} dias",
+      "today_at": "hoje {time}"
+    },
+    "services": {
+      "books": {
+        "bad_reply": "Resposta inválida do auxiliar de livros",
+        "cant_open": "Não foi possível abrir este livro",
+        "damaged_cache": "O cache deste livro está danificado",
+        "cant_load": "Não foi possível carregar o arquivo do livro"
+      },
+      "focus": {
+        "session_done": "Sessão de foco concluída",
+        "long_break": "Hora de uma pausa longa",
+        "short_break": "Hora de uma pausa curta",
+        "start_timer": " · clique no timer para iniciar",
+        "break_over": "Pausa encerrada",
+        "start_next": "Clique no timer para iniciar a próxima sessão de foco"
+      },
+      "game": {
+        "on": "Modo jogo ativado",
+        "off": "Modo jogo desativado"
+      },
+      "keybinds": {
+        "scroll_down": "Rolar para baixo",
+        "scroll_up": "Rolar para cima",
+        "volume_up": "Aumentar volume",
+        "volume_down": "Diminuir volume",
+        "brightness_up": "Aumentar brilho",
+        "brightness_down": "Diminuir brilho",
+        "left_drag": "Arrastar com o esquerdo",
+        "right_drag": "Arrastar com o direito",
+        "mute": "Mudo",
+        "mic_mute": "Mudo microfone",
+        "next": "Próxima",
+        "previous": "Anterior",
+        "play": "Reproduzir",
+        "pause": "Pausar"
+      },
+      "layouts": {
+        "skipped": "[nebula] Ignorado: outro layout foi escolhido"
+      },
+      "polkit": {
+        "auth_failed": "Falha na autenticação. Tente novamente."
+      },
+      "profile": {
+        "still_up": "Ainda acordado,",
+        "morning": "Bom dia,",
+        "afternoon": "Boa tarde,",
+        "evening": "Boa noite,",
+        "night": "Boa noite,"
+      },
+      "scenes": {
+        "moved": "Movido {app} para a área de trabalho {ws}",
+        "opening": "Abrindo {app} na área de trabalho {ws}…"
+      },
+      "soundfx": {
+        "missing": "O EasyEffects não está instalado",
+        "cant_start": "Não foi possível iniciar o EasyEffects"
+      },
+      "soundscape": {
+        "rain": "Chuva",
+        "window": "Chuva na janela",
+        "fire": "Lareira",
+        "cat": "Gato ronronando",
+        "cafe": "Café",
+        "stream": "Riacho",
+        "waves": "Ondas",
+        "night": "Floresta noturna",
+        "chimes": "Sinos de vento"
+      },
+      "tools": {
+        "no_text": "Nada reconhecível naquela região",
+        "capture_failed": "Não foi possível capturar a tela",
+        "no_audio": "sem áudio"
+      },
+      "wallpaper": {
+        "busy": "O Wallhaven está ocupado — tentando de novo em {seconds}s",
+        "unreadable": "O Wallhaven enviou algo ilegível — tente de novo",
+        "unreachable": "Não é possível alcançar o Wallhaven — verifique sua conexão"
+      },
+      "events": {
+        "not_calendar": "Esse não é um link de calendário. Ele deve começar com https:// ou webcal://",
+        "already_added": "Esse calendário já foi adicionado"
+      },
+      "bluetooth": {
+        "paired_not_connected": "Pareado, não conectado",
+        "connected": "Conectado",
+        "battery": "bateria {percent}%",
+        "audio_output": "saída de áudio"
+      },
+      "network": {
+        "enhanced_open": "Aberta aprimorada"
+      },
+      "weather": {
+        "no_data": "Sem dados"
+      }
+    },
+    "shape": {
+      "locked": "Bloqueado nesta forma",
+      "auto": "Automático"
+    },
+    "filedrop": {
+      "open_folder_failed": "Não foi possível abrir esta pasta",
+      "opened_on_phone": "aberto no celular"
     }
   }
 }

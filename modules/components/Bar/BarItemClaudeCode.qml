@@ -128,8 +128,8 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: ServiceClaudeCode.live ? "Claude Code, working in " + ServiceClaudeCode.project : "Claude Code"
-        detail: root.hasLimits ? "Session " + Math.round(root.sessionPct) + "%, week " + Math.round(root.weeklyPct) + "%" : "No usage data yet"
+        content: ServiceClaudeCode.live ? I18n.t("ui.bar.item.claude_working", { project: ServiceClaudeCode.project }) : I18n.t("ui.bar.item.claude_name", "Claude Code")
+        detail: root.hasLimits ? I18n.t("ui.bar.item.claude_limits", { session: Math.round(root.sessionPct), week: Math.round(root.weeklyPct) }) : I18n.t("ui.bar.item.no_usage_data", "No usage data yet")
         visible: hov.containsMouse && !root.open
     }
 }

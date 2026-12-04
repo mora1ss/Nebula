@@ -88,10 +88,12 @@ ColumnLayout {
             CustomText {
                 Layout.fillWidth: true
                 visible: !crumbs.visible
-                content: host.anchorPage && !host.loose ? (host.osdPage ? "Volume and brightness pop out beside this block"
-                                                                           : "Notifications pop out beside this block")
-                    : host.loose ? "Not in your bar · panel settings only"
-                    : selectedSection.entry && selectedSection.entry.group ? selectedSection.entry.group + " item" : "Bar item"
+                content: host.anchorPage && !host.loose ? (host.osdPage ? I18n.t("ui.bar.item.beside_volume", "Volume and brightness pop out beside this block")
+                                                                           : I18n.t("ui.bar.item.beside_notif", "Notifications pop out beside this block"))
+                    : host.loose ? I18n.t("ui.bar.item.not_in_bar", "Not in your bar · panel settings only")
+                    : selectedSection.entry && selectedSection.entry.group
+                        ? I18n.t("ui.bar.item.group_item", { group: BarLayout.groupLabel(selectedSection.entry.group) })
+                        : I18n.t("ui.bar.item.bar_item", "Bar item")
                 size: 12
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -99,7 +101,7 @@ ColumnLayout {
         }
         M3IconButton {
             icon: "close"
-            tip: "Close · Esc"
+            tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
             onClicked: if (host.editor) host.editor.drawerMode = ""
         }
     }
@@ -157,9 +159,9 @@ ColumnLayout {
         visible: host.anchorPage
         wrapMode: Text.WordWrap
         content: host.loose
-            ? (host.osdPage ? "Not placed, so the OSD opens at the centre of the " + BarLayout.sysEdge + " edge. Drag OSD from Add to bar onto a block to move it."
-                              : "Not placed. Drag Popups from Add to bar onto a block to choose where popups appear.")
-            : "Nothing shows in the bar. Drag the pin to another block to move where it appears."
+            ? (host.osdPage ? I18n.t("ui.bar.item.osd_not_placed", { edge: BarLayout.sysEdge })
+                              : I18n.t("ui.bar.item.popups_not_placed", "Not placed. Drag Popups from Add to bar onto a block to choose where popups appear."))
+            : I18n.t("ui.bar.item.pin_not_shown", "Nothing shows in the bar. Drag the pin to another block to move where it appears.")
         size: 12
         customColor: Colors.outline
     }
@@ -172,14 +174,16 @@ ColumnLayout {
         M3Button {
             Layout.fillWidth: true
             icon: host.osdPage ? "volume_up" : "send"
-            label: host.osdPage ? "Show volume" : "Send a test popup"
+            label: host.osdPage ? I18n.t("ui.bar.edit.show_volume", "Show volume")
+                                : I18n.t("ui.bar.edit.send_test", "Send a test popup")
             onClicked: host.osdPage ? BarLayout.testOsd("volume") : BarLayout.testPopup(false)
         }
         M3Button {
             Layout.fillWidth: true
             variant: "tonal"
             icon: host.osdPage ? "brightness_6" : "priority_high"
-            label: host.osdPage ? "Show brightness" : "Send an urgent one"
+            label: host.osdPage ? I18n.t("ui.bar.edit.show_brightness", "Show brightness")
+                                : I18n.t("ui.bar.edit.send_urgent", "Send an urgent one")
             onClicked: host.osdPage ? BarLayout.testOsd("brightness") : BarLayout.testPopup(true)
         }
     }
@@ -284,8 +288,8 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: selectedSection.options.length === 0 && host.selected !== "dashboard"
                 wrapMode: Text.WordWrap
-                content: host.dashPage || host.anchorPage ? "This item has no options."
-                                         : "This item has no options besides its margins."
+                content: host.dashPage || host.anchorPage ? I18n.t("ui.bar.item.no_options", "This item has no options.")
+                                         : I18n.t("ui.bar.item.no_options_margins", "This item has no options besides its margins.")
                 size: 12
                 customColor: Colors.outline
             }

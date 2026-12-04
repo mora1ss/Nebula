@@ -67,7 +67,8 @@ Singleton {
             if (root.optHyprPerf) root._revertHyprPerf()
         }
 
-        root.toastText = root.active ? "Game Mode On" : "Game Mode Off"
+        root.toastText = root.active ? I18n.t("ui.services.game.on", "Game Mode On")
+                                     : I18n.t("ui.services.game.off", "Game Mode Off")
         root.toastVisible = true
         toastTimer.restart()
     }

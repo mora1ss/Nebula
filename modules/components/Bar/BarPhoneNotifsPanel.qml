@@ -83,9 +83,10 @@ Item {
             }
             CustomText {
                 Layout.fillWidth: true
-                content: !ServicePhone.ready ? "Not nearby"
-                    : (root.count === 0 ? "Nothing new" : root.count === 1 ? "1 notification" : root.count + " notifications")
-                      + (ServicePhone.muted ? ", muted" : "")
+                content: !ServicePhone.ready ? I18n.t("ui.bar.phone_notifs.not_nearby", "Not nearby")
+                    : (root.count === 0 ? I18n.t("ui.bar.phone_notifs.nothing_new", "Nothing new")
+                                        : I18n.tn("ui.bar.phone_notifs.notifications", root.count))
+                      + (ServicePhone.muted ? I18n.t("ui.bar.phone_notifs.muted_suffix", ", muted") : "")
                 size: 12
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -128,7 +129,8 @@ Item {
         }
         CustomText {
             Layout.alignment: Qt.AlignHCenter
-            content: ServicePhone.ready ? "You're all caught up" : "Your phone isn't on this Wi-Fi"
+            content: ServicePhone.ready ? I18n.t("ui.bar.phone_notifs.all_caught_up", "You're all caught up")
+                : I18n.t("ui.bar.phone_notifs.phone_offline", "Your phone isn't on this Wi-Fi")
             size: 14
             weight: 600
         }
@@ -138,8 +140,8 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             content: ServicePhone.ready
-                ? "New notifications from your phone land here. If none ever show, allow notification sync in the KDE Connect app on the phone."
-                : "They'll show here again once it's back nearby."
+                ? I18n.t("ui.bar.phone_notifs.new_land", "New notifications from your phone land here. If none ever show, allow notification sync in the KDE Connect app on the phone.")
+                : I18n.t("ui.bar.phone_notifs.back_nearby", "They'll show here again once it's back nearby.")
             size: 12
             weight: 400
             customColor: Colors.surfaceVariantText
@@ -309,8 +311,8 @@ Item {
                                     CustomText {
                                         anchors.verticalCenter: parent.verticalCenter
                                         visible: replyIn.text === ""
-                                        content: root.sentId === row.modelData.id ? "Sent"
-                                            : "Reply to " + (row.modelData.title || row.modelData.app)
+                                        content: root.sentId === row.modelData.id ? I18n.t("ui.bar.phone_notifs.sent", "Sent")
+                                            : I18n.t("ui.bar.phone_notifs.reply_to", { name: row.modelData.title || row.modelData.app })
                                         size: 13
                                         weight: 400
                                         customColor: root.sentId === row.modelData.id ? Colors.primary : Colors.outline

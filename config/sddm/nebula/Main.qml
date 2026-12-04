@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import SddmComponents 2.0
+import "i18n.js" as I18n
 
 Rectangle {
     id: root
@@ -84,16 +85,16 @@ Rectangle {
         return ""
     }
     function sessionName() {
-        return (sessionHelper.currentItem && sessionHelper.currentItem.sName) ? sessionHelper.currentItem.sName : "Session"
+        return (sessionHelper.currentItem && sessionHelper.currentItem.sName) ? sessionHelper.currentItem.sName : I18n.tr("ui.sddm.session", "Session")
     }
 
     function greeting() {
         const h = now.getHours()
-        if (h < 5) return "Still up"
-        if (h < 12) return "Good morning"
-        if (h < 17) return "Good afternoon"
-        if (h < 22) return "Good evening"
-        return "Good night"
+        if (h < 5) return I18n.tr("ui.sddm.greeting_still_up", "Still up")
+        if (h < 12) return I18n.tr("ui.sddm.greeting_morning", "Good morning")
+        if (h < 17) return I18n.tr("ui.sddm.greeting_afternoon", "Good afternoon")
+        if (h < 22) return I18n.tr("ui.sddm.greeting_evening", "Good evening")
+        return I18n.tr("ui.sddm.greeting_night", "Good night")
     }
 
     Timer { interval: 1000; running: true; repeat: true; onTriggered: root.now = new Date() }
@@ -299,7 +300,7 @@ Rectangle {
             component PowerBtn: Rectangle {
                 id: pbtn
                 property string iconName: "power"
-                property string label: "Power"
+                property string label: I18n.tr("ui.sddm.power", "Power")
                 property var cmd: function() {}
                 property bool enabledBtn: true
                 property int confirmState: 0 // 0 idle, 1 armed
@@ -348,25 +349,25 @@ Rectangle {
 
                 ToolTipLike {
                     visible: pma.containsMouse
-                    text: pbtn.confirmState === 1 ? "Click again: " + pbtn.label : pbtn.label
+                    text: pbtn.confirmState === 1 ? I18n.trArgs("ui.sddm.click_again", { label: pbtn.label }) : pbtn.label
                 }
             }
 
             PowerBtn {
                 iconName: "sleep"
-                label: "Suspend"
+                label: I18n.tr("ui.sddm.suspend", "Suspend")
                 enabledBtn: root.isQuickshell || (typeof sddm !== "undefined" && sddm.canSuspend)
                 cmd: function() { if (!root.isQuickshell && typeof sddm !== "undefined") sddm.suspend() }
             }
             PowerBtn {
                 iconName: "reboot"
-                label: "Reboot"
+                label: I18n.tr("ui.sddm.reboot", "Reboot")
                 enabledBtn: root.isQuickshell || (typeof sddm !== "undefined" && sddm.canReboot)
                 cmd: function() { if (!root.isQuickshell && typeof sddm !== "undefined") sddm.reboot() }
             }
             PowerBtn {
                 iconName: "power"
-                label: "Power off"
+                label: I18n.tr("ui.sddm.power_off", "Power off")
                 enabledBtn: root.isQuickshell || (typeof sddm !== "undefined" && sddm.canPowerOff)
                 cmd: function() { if (!root.isQuickshell && typeof sddm !== "undefined") sddm.powerOff() }
             }
@@ -390,7 +391,7 @@ Rectangle {
                 }
                 Text {
                     Layout.alignment: Qt.AlignRight
-                    text: root.isQuickshell ? "Sign in to continue" : root.greeting()
+                    text: root.isQuickshell ? I18n.tr("ui.sddm.sign_in", "Sign in to continue") : root.greeting()
                     font.family: root.sans
                     font.pixelSize: Math.round(19 * root.u)
                     font.weight: Font.Normal
@@ -541,7 +542,7 @@ Rectangle {
 
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: "Password"
+                                text: I18n.tr("ui.sddm.password", "Password")
                                 font.family: root.sans
                                 font.pixelSize: Math.round(24 * root.u)
                                 color: Qt.alpha(root.cText, 0.6)
@@ -661,7 +662,7 @@ Rectangle {
                                 anchors.centerIn: parent
                                 spacing: 6 * root.u
                                 Ico { name: "caps"; tint: "#ffcc6a"; size: 15 * root.u; anchors.verticalCenter: parent.verticalCenter }
-                                Text { text: "Caps"; font.family: root.sans; font.pixelSize: Math.round(11 * root.u); font.weight: Font.Bold; color: "#ffcc6a"; anchors.verticalCenter: parent.verticalCenter }
+                                Text { text: I18n.tr("ui.sddm.caps", "Caps"); font.family: root.sans; font.pixelSize: Math.round(11 * root.u); font.weight: Font.Bold; color: "#ffcc6a"; anchors.verticalCenter: parent.verticalCenter }
                             }
                         }
                     }
@@ -718,7 +719,7 @@ Rectangle {
                 anchors.topMargin: 6 * root.u
                 anchors.left: parent.left
                 anchors.leftMargin: 8 * root.u
-                text: root.failed ? (root.failedAttempts > 1 ? "Wrong password — attempt " + root.failedAttempts : "Wrong password — try again") : ""
+                text: root.failed ? (root.failedAttempts > 1 ? I18n.trArgs("ui.sddm.wrong_password_attempt", { count: root.failedAttempts }) : I18n.tr("ui.sddm.wrong_password_try_again", "Wrong password — try again")) : ""
                 font.family: root.sans
                 font.pixelSize: Math.round(12 * root.u)
                 font.weight: Font.Medium

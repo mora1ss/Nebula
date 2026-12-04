@@ -120,7 +120,10 @@ ColumnLayout {
 
         CustomText {
             Layout.fillWidth: true
-            content: (file.notif?.appName ?? "") + (file.found !== "" ? (file.notif?.appName ? ", saved to " : "Saved to ") + file.dirName : "")
+            content: (file.notif?.appName ?? "") + (file.found !== ""
+                ? (file.notif?.appName ? I18n.t("ui.notif.app_saved_to", { app: file.notif.appName, name: file.dirName })
+                                       : I18n.t("ui.notif.saved_to", { name: file.dirName }))
+                : "")
             size: 12
             customColor: file.subInk
         }

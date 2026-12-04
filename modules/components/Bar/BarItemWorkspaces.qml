@@ -319,7 +319,9 @@ Item {
                     }
 
                     CustomToolTip {
-                        content: root.otherOccupied + " workspace" + (root.otherOccupied !== 1 ? "s" : "") + " on other monitor" + (root.otherFocused ? " — focused" : "")
+                        content: root.otherFocused
+                            ? I18n.tn("ui.bar.item.other_monitor_active", root.otherOccupied)
+                            : I18n.tn("ui.bar.item.other_monitor", root.otherOccupied)
                         visible: otherMonHov.containsMouse
                     }
                     MouseArea { id: otherMonHov; anchors.fill: parent; hoverEnabled: true }

@@ -120,7 +120,7 @@ ColumnLayout {
 
         CustomText {
             content: root.windowCount === 0
-                ? "No windows"
+                ? I18n.t("ui.overview.no_windows", "No windows")
                 : root.windowCount + (root.windowCount === 1 ? " window" : " windows")
             size: 14
             weight: 400
@@ -256,7 +256,8 @@ ColumnLayout {
 
         ActionBtn {
             icon: root.moveMode ? "close" : "move_group"
-            label: root.moveMode ? "Cancel move" : "Move all to…"
+            label: root.moveMode ? I18n.t("ui.overview.cancel_move", "Cancel move")
+                                 : I18n.t("ui.overview.move_all", "Move all to…")
             enabled: root.windowCount > 0 || root.moveMode
             onActivated: {
                 if (root.moveMode) root.moveCancelled()
@@ -267,8 +268,8 @@ ColumnLayout {
         ActionBtn {
             icon: root.confirmingClose ? "warning" : "close"
             label: root.confirmingClose
-                   ? "Close " + root.windowCount + "?"
-                   : "Close all"
+                   ? I18n.t("ui.overview.close_count", { count: root.windowCount })
+                   : I18n.t("ui.overview.close_all", "Close all")
             danger: true
             enabled: root.windowCount > 0
             onActivated: {

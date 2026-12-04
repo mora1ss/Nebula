@@ -203,7 +203,7 @@ Item {
 
                     SettingCard {
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_colour_scheme", "Colour scheme")
-                        sub: "How colours are pulled from the wallpaper"
+                        sub: I18n.t("ui.wallpaper.settings.colour_sub", "How colours are pulled from the wallpaper")
 
                         CustomListNew {
                             Layout.fillWidth: true
@@ -224,7 +224,7 @@ Item {
                     SettingCard {
                         bottomRadius: 5
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_transition", "Transition")
-                        sub: "Animation when the wallpaper changes"
+                        sub: I18n.t("ui.wallpaper.settings.transition_sub", "Animation when the wallpaper changes")
 
                         CustomListNew {
                             Layout.fillWidth: true
@@ -244,8 +244,8 @@ Item {
                         bottomRadius: 5
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_workspace_glide", "Workspace glide")
                         sub: SettingsConfig.general.wallpaperFill === "full"
-                            ? "Off while the whole wallpaper is shown"
-                            : "The wallpaper slides a little when you switch workspace"
+                            ? I18n.t("ui.wallpaper.settings.glide_off", "Off while the whole wallpaper is shown")
+                            : I18n.t("ui.wallpaper.settings.glide_on", "The wallpaper slides a little when you switch workspace")
                         trailing: CustomToogle {
                             isToggleOn: SettingsConfig.general.wallpaperGlide ?? false
                             onToggled: state => {
@@ -257,7 +257,7 @@ Item {
                     SettingCard {
                         bottomRadius: 20
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_fit", "Fit")
-                        sub: "Crop covers, Fill stretches, Full shows the whole image"
+                        sub: I18n.t("ui.wallpaper.settings.fit_sub", "Crop covers, Fill stretches, Full shows the whole image")
                         trailing: M3ButtonGroup {
                             model: Settings.wallpaperFills
                             activeCheck: v => Settings.wallpaperFillOrDefault(SettingsConfig.general.wallpaperFill) === v
@@ -278,11 +278,11 @@ Item {
                         topRadius: 20
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_palette", "Palette")
                         sub: {
-                            if (!ServiceWallpaper.gowallChecked) return "Checking for gowall…"
-                            if (!ServiceWallpaper.gowallAvailable) return "gowall is not installed"
-                            if (root.gowallPalette === "match") return "Follows the colours the shell already uses"
-                            if (root.gowallOn) return "Wallpaper follows the " + root.gowallPalette + " palette"
-                            return "Off: the wallpaper keeps its own colours"
+                            if (!ServiceWallpaper.gowallChecked) return I18n.t("ui.wallpaper.settings.gowall_checking", "Checking for gowall…")
+                            if (!ServiceWallpaper.gowallAvailable) return I18n.t("ui.wallpaper.settings.gowall_missing", "gowall is not installed")
+                            if (root.gowallPalette === "match") return I18n.t("ui.wallpaper.settings.gowall_match", "Follows the colours the shell already uses")
+                            if (root.gowallOn) return I18n.t("ui.wallpaper.settings.gowall_follows", { palette: root.gowallPalette })
+                            return I18n.t("ui.wallpaper.settings.gowall_off", "Off: the wallpaper keeps its own colours")
                         }
 
                         CustomListNew {
@@ -314,8 +314,8 @@ Item {
                         bottomRadius: root.gowallOn ? 5 : 20
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_invert_colours", "Invert colours")
                         sub: (SettingsConfig.theme.gowallInvert ?? false)
-                             ? "Wallpaper is flipped, day reads as night"
-                             : "Flip the wallpaper's colours"
+                             ? I18n.t("ui.wallpaper.settings.invert_on", "Wallpaper is flipped, day reads as night")
+                             : I18n.t("ui.wallpaper.settings.invert_off", "Flip the wallpaper's colours")
                         trailing: CustomToogle {
                             isToggleOn: SettingsConfig.theme.gowallInvert ?? false
                             onToggled: state => {
@@ -328,8 +328,8 @@ Item {
                     SettingCard {
                         visible: root.gowallOn
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_use_palette_for_the_shell", "Use palette for the shell")
-                        sub: root.gowallPalette === "match" ? "match already is the shell's palette"
-                             : "Interface colours come from the palette"
+                        sub: root.gowallPalette === "match" ? I18n.t("ui.wallpaper.settings.match_shell", "match already is the shell's palette")
+                             : I18n.t("ui.wallpaper.settings.palette_interface", "Interface colours come from the palette")
                         trailing: CustomToogle {
                             isToggleOn: SettingsConfig.theme.gowallShell ?? false
                             onToggled: state => {
@@ -345,9 +345,9 @@ Item {
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_recolor_icons", "Recolor icons")
                         sub: {
                             if (ServiceWallpaper.iconBusy) return ServiceWallpaper.iconStatus
-                            if (!(SettingsConfig.theme.gowallIcons ?? false)) return "Rebuild the icon theme in this palette (~10 s)"
-                            if (ServiceWallpaper.iconThemeName.length > 0) return "Using " + ServiceWallpaper.iconThemeName
-                            return "Icon theme follows the palette"
+                            if (!(SettingsConfig.theme.gowallIcons ?? false)) return I18n.t("ui.wallpaper.settings.recolor_rebuild", "Rebuild the icon theme in this palette (~10 s)")
+                            if (ServiceWallpaper.iconThemeName.length > 0) return I18n.t("ui.wallpaper.settings.recolor_using", { name: ServiceWallpaper.iconThemeName })
+                            return I18n.t("ui.wallpaper.settings.recolor_follows", "Icon theme follows the palette")
                         }
                         trailing: CustomToogle {
                             isToggleOn: SettingsConfig.theme.gowallIcons ?? false
@@ -465,7 +465,7 @@ Item {
 
                     SettingCard {
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_rescan_folder", "Rescan folder")
-                        sub: "Pick up wallpapers added outside the shell"
+                        sub: I18n.t("ui.wallpaper.settings.rescan_sub", "Pick up wallpapers added outside the shell")
                         trailing: M3IconButton {
                             implicitHeight: 32
                             implicitWidth: 40
@@ -478,7 +478,7 @@ Item {
                     SettingCard {
                         bottomRadius: 20
                         title: I18n.t("wallpaper_selector.wallpaper_settings_rail.title_wallhaven_api_key", "Wallhaven API key")
-                        sub: "Optional. Needed for adult content and faster searches"
+                        sub: I18n.t("ui.wallpaper.settings.key_sub", "Optional. Needed for adult content and faster searches")
 
                         Rectangle {
                             Layout.fillWidth: true

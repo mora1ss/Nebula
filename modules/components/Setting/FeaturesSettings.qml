@@ -25,18 +25,18 @@ Item {
             return root.genieInfo.description
         const parts = []
         if (root.genieOpenOn)
-            parts.push("Opens in " + root.genieOpenMs + " ms")
+            parts.push(I18n.t("ui.settings.features.opens_in", { ms: root.genieOpenMs }))
         if (root.genieCloseOn)
-            parts.push("closes in " + root.genieCloseMs + " ms")
+            parts.push(I18n.t("ui.settings.features.closes_in", { ms: root.genieCloseMs }))
         if (parts.length === 0)
-            return "Opening and closing are both off"
+            return I18n.t("ui.settings.features.both_off", "Opening and closing are both off")
         const s = parts.join(" · ")
         return s.charAt(0).toUpperCase() + s.slice(1)
     }
 
     function subtitleOf(f) {
         if (Features.missingTool(f.id))
-            return "Needs " + f.pkg + " — install it to use this"
+            return I18n.t("ui.settings.features.needs_install", { pkg: f.pkg })
         return f.description
     }
 
@@ -49,9 +49,10 @@ Item {
             stageId: "front"
 
             StageNote {
-                content: root.onCount + " of " + Features.list.length + " features on. A feature that is off never starts: "
-                    + "no background work, and its bar items, widgets and panels are hidden but keep their place. "
-                    + "Turning one off reloads the shell once you close settings."
+                content: I18n.t("ui.features.settings.note", {
+                    on: root.onCount,
+                    total: Features.list.length
+                })
             }
 
             Repeater {
@@ -63,7 +64,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 3
 
-                    StageHeading { text: group.modelData }
+                    StageHeading { text: Features.groupLabel(group.modelData) }
 
                     Repeater {
                         model: Features.list.filter(f => f.group === group.modelData && f.id !== "genie")
@@ -106,12 +107,13 @@ Item {
                 StageHero {
                     tone: Features.genie ? "primary" : "plain"
                     icon: "auto_awesome"
-                    title: Features.genie ? "Dock genie is on" : "Dock genie is off"
+                    title: Features.genie ? I18n.t("ui.settings.features.genie_on", "Dock genie is on")
+                                          : I18n.t("ui.settings.features.genie_off", "Dock genie is off")
                     subtitle: I18n.t("setting.features_settings.subtitle_apps_pour_out_of_their_dock_icon_when_th", "Apps pour out of their dock icon when they open and back into it when they close")
 
                     M3Button {
                         icon: Features.genie ? "stop" : "play_arrow"
-                        label: Features.genie ? "Turn off" : "Turn on"
+                        label: Features.genie ? "Turn off" : I18n.t("ui.settings.features.turn_on", "Turn on")
                         onClicked: Features.set("genie", !Features.genie)
                     }
                 }
@@ -198,7 +200,9 @@ Item {
                 StageSliderRow {
                     enabled: Features.genie && root.genieWsOn
                     title: I18n.t("setting.features_settings.title_workspace_switch_time", "Workspace switch time")
-                    subtitle: root.genieWsStyle === "dot" ? "How long each window takes; new windows start a third of the way in" : "How long the whole switch takes"
+                    subtitle: root.genieWsStyle === "dot"
+                        ? "How long each window takes; new windows start a third of the way in"
+                        : I18n.t("ui.settings.features.switch_time", "How long the whole switch takes")
                     from: 200
                     to: 1500
                     step: 50

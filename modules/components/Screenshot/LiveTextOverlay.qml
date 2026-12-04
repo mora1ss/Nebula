@@ -229,9 +229,9 @@ Scope {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             content: {
-                                if (overlay.hoveredIdx >= 0) return "Click to copy"
-                                if (overlay.lines.length === 0) return "No text found — drag to OCR a region"
-                                return overlay.lines.length + " lines — drag to select"
+                                if (overlay.hoveredIdx >= 0) return I18n.t("ui.screenshot.click_copy", "Click to copy")
+                                if (overlay.lines.length === 0) return I18n.t("ui.screenshot.no_text_drag", "No text found — drag to OCR a region")
+                                return I18n.tn("ui.screenshot.lines_drag", overlay.lines.length)
                             }
                             size: 11; weight: 700; color: Colors.surfaceText
                         }

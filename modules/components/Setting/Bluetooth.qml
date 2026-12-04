@@ -23,7 +23,7 @@ Item {
 
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property bool powered: root.adapter?.enabled ?? false
-    readonly property string computerName: root.systemAlias || root.adapter?.name || "This computer"
+    readonly property string computerName: root.systemAlias || root.adapter?.name || I18n.t("ui.settings.bluetooth.this_computer", "This computer")
     readonly property var connected: root.powered ? ServiceBluetooth.connectedDevicesList : []
     readonly property var paired: root.powered ? ServiceBluetooth.pairedDevices : []
     readonly property var knownNames: ServiceBluetooth.connectedAndPairedDevices.map(d => d.name).filter(n => !!n)
@@ -192,8 +192,9 @@ Item {
             StageSwitchRow {
                 icon: root.powered ? "bluetooth" : "bluetooth_disabled"
                 title: I18n.t("setting.bluetooth.title_bluetooth", "Bluetooth")
-                subtitle: !root.adapter ? "No adapter found"
-                    : root.powered ? "On · seen as " + root.computerName : "Off"
+                subtitle: !root.adapter ? I18n.t("ui.bar.bluetooth.no_adapter", "No Bluetooth adapter found")
+                    : root.powered ? I18n.t("ui.settings.bluetooth.on_seen_as", { name: root.computerName })
+                    : I18n.t("ui.settings.bluetooth.off", "Off")
                 checked: root.powered
                 onToggled: on => {
                     if (root.adapter)
@@ -206,7 +207,9 @@ Item {
                 tonal: true
                 icon: "add"
                 title: I18n.t("setting.bluetooth.title_pair_new_device", "Pair new device")
-                subtitle: root.fresh.length > 0 ? root.fresh.length + " nearby right now" : "Headphones, keyboards, phones and more"
+                subtitle: root.fresh.length > 0
+                    ? I18n.t("ui.settings.bluetooth.nearby", { count: root.fresh.length })
+                    : I18n.t("ui.settings.bluetooth.nearby_hint", "Headphones, keyboards, phones and more")
                 target: "pair"
             }
 
@@ -339,7 +342,8 @@ Item {
                     clickable: true
                     danger: true
                     icon: "delete"
-                    title: root.forgetArmed ? "Press again to forget" : "Forget this device"
+                    title: root.forgetArmed ? I18n.t("ui.settings.bluetooth.forget_armed", "Press again to forget")
+                                            : I18n.t("ui.settings.bluetooth.forget", "Forget this device")
                     subtitle: I18n.t("setting.bluetooth.subtitle_you_will_need_to_pair_it_again", "You will need to pair it again")
                     onClicked: root.forget()
                 }
@@ -356,7 +360,7 @@ Item {
                 StageHero {
                     tone: "primary"
                     icon: "bluetooth_searching"
-                    title: root.scanning ? "Looking for devices" : "Search paused"
+                    title: root.scanning ? I18n.t("ui.settings.bluetooth.looking", "Looking for devices") : "Search paused"
                     subtitle: I18n.t("setting.bluetooth.subtitle_put_your_device_in_pairing_mode", "Put your device in pairing mode. ") + root.computerName + " is visible to others while this is open."
 
                     M3Button {
@@ -396,7 +400,9 @@ Item {
 
                 StageNote {
                     visible: root.fresh.length === 0
-                    content: root.scanning ? "Nothing yet. Devices show up here as they are found." : "Nothing found. Check the device is in pairing mode and search again."
+                    content: root.scanning
+                        ? I18n.t("ui.settings.bluetooth.nothing_yet", "Nothing yet. Devices show up here as they are found.")
+                        : I18n.t("ui.settings.bluetooth.nothing_found", "Nothing found. Check the device is in pairing mode and search again.")
                 }
 
                 StageNote {

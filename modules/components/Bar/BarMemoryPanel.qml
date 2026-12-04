@@ -35,7 +35,7 @@ Item {
     readonly property var rows: {
         const out = root.apps.map((a, i) => Object.assign({}, a, { color: root.tones[i % root.tones.length], ink: root.inks[i % root.inks.length] }))
         if (root.otherMb > 1)
-            out.push({ name: "System and others", mb: root.otherMb, comm: "", color: Colors.surfaceContainerHighest, ink: Colors.surfaceVariantText, system: true })
+            out.push({ name: I18n.t("ui.bar.memory.system_others", "System and others"), mb: root.otherMb, comm: "", color: Colors.surfaceContainerHighest, ink: Colors.surfaceVariantText, system: true })
         return out
     }
     readonly property real maxMb: root.rows.reduce((a, b) => Math.max(a, b.mb), 1)
@@ -144,7 +144,9 @@ Item {
                 CustomText { Layout.fillWidth: true; content: I18n.t("bar.bar_memory_panel.content_memory", "Memory"); size: 20; weight: 600 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: root.usedGb.toFixed(1) + " of " + root.totalGb.toFixed(1) + " GB in use, " + root.readyGb.toFixed(1) + " GB ready"
+                    content: I18n.t("ui.bar.memory.usage", {
+                        used: root.usedGb.toFixed(1), total: root.totalGb.toFixed(1), ready: root.readyGb.toFixed(1)
+                    })
                     size: 13
                     weight: 400
                     elide: Text.ElideRight
@@ -336,8 +338,11 @@ Item {
                     CustomText { content: root.trend; size: 14; weight: 400 }
                     CustomText {
                         Layout.fillWidth: true
-                        content: root.history.length < 2 ? "Collecting the last minute"
-                            : Math.min.apply(null, root.history).toFixed(1) + " to " + Math.max.apply(null, root.history).toFixed(1) + " GB over the last minute"
+                        content: root.history.length < 2 ? I18n.t("ui.bar.memory.collecting", "Collecting the last minute")
+                            : I18n.t("ui.bar.memory.range", {
+                                min: Math.min.apply(null, root.history).toFixed(1),
+                                max: Math.max.apply(null, root.history).toFixed(1)
+                            })
                         size: 12
                         weight: 400
                         elide: Text.ElideRight

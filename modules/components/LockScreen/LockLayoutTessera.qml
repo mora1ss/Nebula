@@ -103,7 +103,7 @@ Item {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 34 * root.u
             CustomText {
-                content: root.greeter ? "Sign in," : LockSession.greeting + ","
+                content: root.greeter ? I18n.t("ui.lock.sign_in_comma", "Sign in,") : LockSession.greeting + ","
                 size: Math.round(24 * root.u)
                 weight: 500
                 customColor: "#f3e9ec"
@@ -356,7 +356,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 16 * root.u
-                CustomText { content: root.greeter ? "Sign in" : "Unlock"; size: Math.round(40 * root.u); renderType: root.preview ? Text.CurveRendering : Text.NativeRendering; weight: 700 }
+                CustomText { content: root.greeter ? I18n.t("ui.lock.sign_in", "Sign in") : I18n.t("ui.lock.unlock", "Unlock"); size: Math.round(40 * root.u); renderType: root.preview ? Text.CurveRendering : Text.NativeRendering; weight: 700 }
                 LockAuthField {
                     id: auth
                     context: root.context

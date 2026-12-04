@@ -52,7 +52,7 @@ Item {
         if (root.friendly[comm])
             return root.friendly[comm]
         if (/^(Isolate|Web Con|WebExte|Privile|RDD Pro|Utility|Socket)/.test(comm))
-            return "Browser tabs"
+            return I18n.t("ui.bar.cpu.browser_tabs", "Browser tabs")
         const e = DesktopEntries.heuristicLookup(comm.replace(/\+$/, ""))
         return e ? e.name : comm.replace(/\+$/, "")
     }

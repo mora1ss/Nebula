@@ -49,7 +49,9 @@ WidgetHost {
         const t = ServiceNews.lastUpdated
         if (!t) return ""
         const m = Math.max(0, Math.round((Date.now() - t.getTime()) / 60000))
-        return m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"
+        return m < 1 ? I18n.t("ui.widgets.headlines.just_now", "just now")
+            : m < 60 ? I18n.t("ui.widgets.headlines.min_ago", { count: m })
+            : I18n.t("ui.widgets.headlines.h_ago", { count: Math.round(m / 60) })
     }
 
     function open(item) {

@@ -32,28 +32,41 @@ Singleton {
 
     readonly property var groupOrder: ["Nebula", "Windows", "Workspaces", "Apps", "Media"]
 
+    // Group ids stay stable for comparisons; these are display labels only.
+    readonly property var groupLabels: ({
+        "Nebula": I18n.t("ui.keybinds.groups.nebula", "Nebula"),
+        "Windows": I18n.t("ui.keybinds.groups.windows", "Windows"),
+        "Workspaces": I18n.t("ui.keybinds.groups.workspaces", "Workspaces"),
+        "Apps": I18n.t("ui.keybinds.groups.apps", "Apps"),
+        "Media": I18n.t("ui.keybinds.groups.media", "Media")
+    })
+
+    function groupLabel(id) {
+        return root.groupLabels[id] ?? id
+    }
+
     readonly property var actions: ({
-        "appLauncher":        { name: "App launcher",      desc: "Search apps, maths, commands, emoji and windows", icon: "apps" },
-        "overview":           { name: "Overview",          desc: "Every workspace and window at once",            icon: "grid_view" },
-        "clipboard":          { name: "Clipboard",         desc: "History with previews and pins",                icon: "content_paste" },
-        "clipboardPocket":    { name: "Clipboard pocket",  desc: "Small history at the pointer, pastes in place", icon: "ads_click" },
-        "wallpaperLauncher":  { name: "Wallpapers",        desc: "Browse and apply wallpapers",                   icon: "wallpaper" },
-        "toolsWidget":        { name: "Tools",             desc: "Screenshots, recording and colour picker",      icon: "construction" },
-        "settingOpen":        { name: "Settings",          desc: "Open this window",                              icon: "settings" },
-        "cheatsheet":         { name: "Cheat sheet",       desc: "Every shortcut on one screen",                  icon: "keyboard" },
-        "filedrop":           { name: "Phone panel",       desc: "Files, links and clipboard over KDE Connect",   icon: "send_to_mobile" },
-        "ocr":                { name: "Live Text",         desc: "Select text straight off the screen",           icon: "document_scanner" },
-        "pie":                { name: "Pie menu",          desc: "Hold, flick toward an action, release",         icon: "donut_large" },
-        "tuck":               { name: "Tuck window",       desc: "Park the focused window on the screen edge",    icon: "vertical_align_bottom" },
-        "untuck":             { name: "Untuck window",     desc: "Bring back the last tucked window",             icon: "vertical_align_top" },
-        "spotlight":          { name: "Spotlight",         desc: "Dim everything except the focused window",      icon: "highlight" },
-        "note":               { name: "New note",          desc: "Sticky note on the screen edge",                icon: "sticky_note_2" },
-        "lock":               { name: "Lock",              desc: "Lock the session",                              icon: "lock" },
-        "shutdown":           { name: "Session menu",      desc: "Lock, sleep, log out, restart, power off",      icon: "power_settings_new" },
-        "barEdit":            { name: "Edit mode",         desc: "Rearrange and restyle the bar and widgets",     icon: "edit_square" },
-        "books":              { name: "Reading mode",      desc: "Library of free books and a two-page reader",   icon: "menu_book" },
-        "brightnessIncrease": { name: "Brightness up",     desc: "Raise the screen brightness with the OSD",      icon: "brightness_high" },
-        "brightnessDecrease": { name: "Brightness down",   desc: "Lower the screen brightness with the OSD",      icon: "brightness_low" }
+        "appLauncher":        { name: I18n.t("ui.keybinds.actions.appLauncher.name", "App launcher"),      desc: I18n.t("ui.keybinds.actions.appLauncher.desc", "Search apps, maths, commands, emoji and windows"), icon: "apps" },
+        "overview":           { name: I18n.t("ui.keybinds.actions.overview.name", "Overview"),          desc: I18n.t("ui.keybinds.actions.overview.desc", "Every workspace and window at once"),            icon: "grid_view" },
+        "clipboard":          { name: I18n.t("ui.keybinds.actions.clipboard.name", "Clipboard"),         desc: I18n.t("ui.keybinds.actions.clipboard.desc", "History with previews and pins"),                icon: "content_paste" },
+        "clipboardPocket":    { name: I18n.t("ui.keybinds.actions.clipboardPocket.name", "Clipboard pocket"),  desc: I18n.t("ui.keybinds.actions.clipboardPocket.desc", "Small history at the pointer, pastes in place"), icon: "ads_click" },
+        "wallpaperLauncher":  { name: I18n.t("ui.keybinds.actions.wallpaperLauncher.name", "Wallpapers"),        desc: I18n.t("ui.keybinds.actions.wallpaperLauncher.desc", "Browse and apply wallpapers"),                   icon: "wallpaper" },
+        "toolsWidget":        { name: I18n.t("ui.keybinds.actions.toolsWidget.name", "Tools"),             desc: I18n.t("ui.keybinds.actions.toolsWidget.desc", "Screenshots, recording and colour picker"),      icon: "construction" },
+        "settingOpen":        { name: I18n.t("ui.keybinds.actions.settingOpen.name", "Settings"),          desc: I18n.t("ui.keybinds.actions.settingOpen.desc", "Open this window"),                              icon: "settings" },
+        "cheatsheet":         { name: I18n.t("ui.keybinds.actions.cheatsheet.name", "Cheat sheet"),       desc: I18n.t("ui.keybinds.actions.cheatsheet.desc", "Every shortcut on one screen"),                  icon: "keyboard" },
+        "filedrop":           { name: I18n.t("ui.keybinds.actions.filedrop.name", "Phone panel"),       desc: I18n.t("ui.keybinds.actions.filedrop.desc", "Files, links and clipboard over KDE Connect"),   icon: "send_to_mobile" },
+        "ocr":                { name: I18n.t("ui.keybinds.actions.ocr.name", "Live Text"),         desc: I18n.t("ui.keybinds.actions.ocr.desc", "Select text straight off the screen"),           icon: "document_scanner" },
+        "pie":                { name: I18n.t("ui.keybinds.actions.pie.name", "Pie menu"),          desc: I18n.t("ui.keybinds.actions.pie.desc", "Hold, flick toward an action, release"),         icon: "donut_large" },
+        "tuck":               { name: I18n.t("ui.keybinds.actions.tuck.name", "Tuck window"),       desc: I18n.t("ui.keybinds.actions.tuck.desc", "Park the focused window on the screen edge"),    icon: "vertical_align_bottom" },
+        "untuck":             { name: I18n.t("ui.keybinds.actions.untuck.name", "Untuck window"),     desc: I18n.t("ui.keybinds.actions.untuck.desc", "Bring back the last tucked window"),             icon: "vertical_align_top" },
+        "spotlight":          { name: I18n.t("ui.keybinds.actions.spotlight.name", "Spotlight"),         desc: I18n.t("ui.keybinds.actions.spotlight.desc", "Dim everything except the focused window"),      icon: "highlight" },
+        "note":               { name: I18n.t("ui.keybinds.actions.note.name", "New note"),          desc: I18n.t("ui.keybinds.actions.note.desc", "Sticky note on the screen edge"),                icon: "sticky_note_2" },
+        "lock":               { name: I18n.t("ui.keybinds.actions.lock.name", "Lock"),              desc: I18n.t("ui.keybinds.actions.lock.desc", "Lock the session"),                              icon: "lock" },
+        "shutdown":           { name: I18n.t("ui.keybinds.actions.shutdown.name", "Session menu"),      desc: I18n.t("ui.keybinds.actions.shutdown.desc", "Lock, sleep, log out, restart, power off"),      icon: "power_settings_new" },
+        "barEdit":            { name: I18n.t("ui.keybinds.actions.barEdit.name", "Edit mode"),         desc: I18n.t("ui.keybinds.actions.barEdit.desc", "Rearrange and restyle the bar and widgets"),     icon: "edit_square" },
+        "books":              { name: I18n.t("ui.keybinds.actions.books.name", "Reading mode"),      desc: I18n.t("ui.keybinds.actions.books.desc", "Library of free books and a two-page reader"),   icon: "menu_book" },
+        "brightnessIncrease": { name: I18n.t("ui.keybinds.actions.brightnessIncrease.name", "Brightness up"),     desc: I18n.t("ui.keybinds.actions.brightnessIncrease.desc", "Raise the screen brightness with the OSD"),      icon: "brightness_high" },
+        "brightnessDecrease": { name: I18n.t("ui.keybinds.actions.brightnessDecrease.name", "Brightness down"),   desc: I18n.t("ui.keybinds.actions.brightnessDecrease.desc", "Lower the screen brightness with the OSD"),      icon: "brightness_low" }
     })
 
     readonly property var entries: {
@@ -143,11 +156,21 @@ Singleton {
         "SUPER": "Super", "SHIFT": "Shift", "CTRL": "Ctrl", "CONTROL": "Ctrl", "ALT": "Alt",
         "RETURN": "Enter", "ENTER": "Enter", "grave": "`", "slash": "/", "TAB": "Tab", "Tab": "Tab",
         "left": "←", "right": "→", "up": "↑", "down": "↓", "SPACE": "Space", "space": "Space",
-        "mouse:272": "Left drag", "mouse:273": "Right drag", "mouse_down": "Scroll down", "mouse_up": "Scroll up",
+        "mouse:272": I18n.t("ui.services.keybinds.left_drag", "Left drag"),
+        "mouse:273": I18n.t("ui.services.keybinds.right_drag", "Right drag"),
+        "mouse_down": I18n.t("ui.services.keybinds.scroll_down", "Scroll down"),
+        "mouse_up": I18n.t("ui.services.keybinds.scroll_up", "Scroll up"),
         "PRINT": "Print", "ESCAPE": "Esc", "BACKSPACE": "Backspace", "DELETE": "Delete",
-        "XF86AudioRaiseVolume": "Volume up", "XF86AudioLowerVolume": "Volume down", "XF86AudioMute": "Mute",
-        "XF86AudioMicMute": "Mic mute", "XF86MonBrightnessUp": "Brightness up", "XF86MonBrightnessDown": "Brightness down",
-        "XF86AudioNext": "Next", "XF86AudioPrev": "Previous", "XF86AudioPlay": "Play", "XF86AudioPause": "Pause"
+        "XF86AudioRaiseVolume": I18n.t("ui.services.keybinds.volume_up", "Volume up"),
+        "XF86AudioLowerVolume": I18n.t("ui.services.keybinds.volume_down", "Volume down"),
+        "XF86AudioMute": I18n.t("ui.services.keybinds.mute", "Mute"),
+        "XF86AudioMicMute": I18n.t("ui.services.keybinds.mic_mute", "Mic mute"),
+        "XF86MonBrightnessUp": I18n.t("ui.services.keybinds.brightness_up", "Brightness up"),
+        "XF86MonBrightnessDown": I18n.t("ui.services.keybinds.brightness_down", "Brightness down"),
+        "XF86AudioNext": I18n.t("ui.services.keybinds.next", "Next"),
+        "XF86AudioPrev": I18n.t("ui.services.keybinds.previous", "Previous"),
+        "XF86AudioPlay": I18n.t("ui.services.keybinds.play", "Play"),
+        "XF86AudioPause": I18n.t("ui.services.keybinds.pause", "Pause")
     })
 
     function keyParts(key) {
@@ -259,31 +282,31 @@ Singleton {
     }
 
     readonly property var windowNames: [
-        [/window\.close\(/, "Close window", "close", "Ask the focused window to close"],
-        [/kill/, "Force quit", "dangerous", "Kill the focused app"],
-        [/fullscreen\(/, "Fullscreen", "fullscreen", "Toggle fullscreen for the focused window"],
-        [/window\.float\(/, "Float", "picture_in_picture", "Toggle floating for the focused window"],
-        [/window\.center\(/, "Center", "filter_center_focus", "Center the floating window"],
-        [/window\.pin\(/, "Pin", "push_pin", "Keep the window on every workspace"],
-        [/window\.pseudo\(/, "Pseudo-tile", "crop_free", "Keep the window's own size inside its tile"],
-        [/togglesplit/, "Toggle split", "splitscreen_right", "Flip the split direction"],
-        [/swapsplit/, "Swap split", "swap_horiz", "Swap the two halves"],
-        [/group\.toggle\(/, "Group", "tab_group", "Turn the window into a tab group"],
-        [/group\.next\(/, "Next in group", "tab", "Switch to the next tab in the group"],
-        [/focus\(\{\s*direction/, "Move focus", "open_with", "Focus the window in that direction"],
-        [/window\.swap\(/, "Swap windows", "swap_vert", "Swap with the window in that direction"],
-        [/window\.resize\(\{/, "Resize", "aspect_ratio", "Grow or shrink the focused window"],
-        [/window\.drag\(/, "Move with mouse", "drag_pan", "Drag a window with the modifier held"],
-        [/window\.resize\(\)/, "Resize with mouse", "open_in_full", "Resize a window with the modifier held"],
-        [/cycle_next|bring_to_top/, "Cycle windows", "tab", "Switch between windows on this workspace"],
-        [/toggle_special/, "Scratchpad", "inventory_2", "Show or hide the scratchpad"],
-        [/special:/, "Send to scratchpad", "move_to_inbox", "Move the window to the scratchpad"],
-        [/window\.move\(\{\s*workspace/, "Move to workspace", "drive_file_move", "Send the window to a workspace"],
-        [/focus\(\{\s*workspace\s*=\s*"empty"/, "Empty workspace", "add_box", "Go to the first empty workspace"],
-        [/focus\(\{\s*workspace\s*=\s*"[me]\+1"/, "Next workspace", "arrow_forward", "Go to the next workspace"],
-        [/focus\(\{\s*workspace\s*=\s*"[me]-1"/, "Previous workspace", "arrow_back", "Go to the previous workspace"],
-        [/focus\(\{\s*workspace/, "Go to workspace", "counter_1", "Switch to a workspace"],
-        [/hl\.dsp\.exit|dispatch 'hl\.dsp\.exit/, "Exit Hyprland", "logout", "End the Hyprland session"]
+        [/window\.close\(/, I18n.t("ui.keybinds.window_names.close.name", "Close window"), "close", I18n.t("ui.keybinds.window_names.close.desc", "Ask the focused window to close")],
+        [/kill/, I18n.t("ui.keybinds.window_names.force_quit.name", "Force quit"), "dangerous", I18n.t("ui.keybinds.window_names.force_quit.desc", "Kill the focused app")],
+        [/fullscreen\(/, I18n.t("ui.keybinds.window_names.fullscreen.name", "Fullscreen"), "fullscreen", I18n.t("ui.keybinds.window_names.fullscreen.desc", "Toggle fullscreen for the focused window")],
+        [/window\.float\(/, I18n.t("ui.keybinds.window_names.float.name", "Float"), "picture_in_picture", I18n.t("ui.keybinds.window_names.float.desc", "Toggle floating for the focused window")],
+        [/window\.center\(/, I18n.t("ui.keybinds.window_names.center.name", "Center"), "filter_center_focus", I18n.t("ui.keybinds.window_names.center.desc", "Center the floating window")],
+        [/window\.pin\(/, I18n.t("ui.keybinds.window_names.pin.name", "Pin"), "push_pin", I18n.t("ui.keybinds.window_names.pin.desc", "Keep the window on every workspace")],
+        [/window\.pseudo\(/, I18n.t("ui.keybinds.window_names.pseudo_tile.name", "Pseudo-tile"), "crop_free", I18n.t("ui.keybinds.window_names.pseudo_tile.desc", "Keep the window's own size inside its tile")],
+        [/togglesplit/, I18n.t("ui.keybinds.window_names.toggle_split.name", "Toggle split"), "splitscreen_right", I18n.t("ui.keybinds.window_names.toggle_split.desc", "Flip the split direction")],
+        [/swapsplit/, I18n.t("ui.keybinds.window_names.swap_split.name", "Swap split"), "swap_horiz", I18n.t("ui.keybinds.window_names.swap_split.desc", "Swap the two halves")],
+        [/group\.toggle\(/, I18n.t("ui.keybinds.window_names.group.name", "Group"), "tab_group", I18n.t("ui.keybinds.window_names.group.desc", "Turn the window into a tab group")],
+        [/group\.next\(/, I18n.t("ui.keybinds.window_names.next_in_group.name", "Next in group"), "tab", I18n.t("ui.keybinds.window_names.next_in_group.desc", "Switch to the next tab in the group")],
+        [/focus\(\{\s*direction/, I18n.t("ui.keybinds.window_names.move_focus.name", "Move focus"), "open_with", I18n.t("ui.keybinds.window_names.move_focus.desc", "Focus the window in that direction")],
+        [/window\.swap\(/, I18n.t("ui.keybinds.window_names.swap_windows.name", "Swap windows"), "swap_vert", I18n.t("ui.keybinds.window_names.swap_windows.desc", "Swap with the window in that direction")],
+        [/window\.resize\(\{/, I18n.t("ui.keybinds.window_names.resize.name", "Resize"), "aspect_ratio", I18n.t("ui.keybinds.window_names.resize.desc", "Grow or shrink the focused window")],
+        [/window\.drag\(/, I18n.t("ui.keybinds.window_names.move_with_mouse.name", "Move with mouse"), "drag_pan", I18n.t("ui.keybinds.window_names.move_with_mouse.desc", "Drag a window with the modifier held")],
+        [/window\.resize\(\)/, I18n.t("ui.keybinds.window_names.resize_with_mouse.name", "Resize with mouse"), "open_in_full", I18n.t("ui.keybinds.window_names.resize_with_mouse.desc", "Resize a window with the modifier held")],
+        [/cycle_next|bring_to_top/, I18n.t("ui.keybinds.window_names.cycle_windows.name", "Cycle windows"), "tab", I18n.t("ui.keybinds.window_names.cycle_windows.desc", "Switch between windows on this workspace")],
+        [/toggle_special/, I18n.t("ui.keybinds.window_names.scratchpad.name", "Scratchpad"), "inventory_2", I18n.t("ui.keybinds.window_names.scratchpad.desc", "Show or hide the scratchpad")],
+        [/special:/, I18n.t("ui.keybinds.window_names.send_to_scratchpad.name", "Send to scratchpad"), "move_to_inbox", I18n.t("ui.keybinds.window_names.send_to_scratchpad.desc", "Move the window to the scratchpad")],
+        [/window\.move\(\{\s*workspace/, I18n.t("ui.keybinds.window_names.move_to_workspace.name", "Move to workspace"), "drive_file_move", I18n.t("ui.keybinds.window_names.move_to_workspace.desc", "Send the window to a workspace")],
+        [/focus\(\{\s*workspace\s*=\s*"empty"/, I18n.t("ui.keybinds.window_names.empty_workspace.name", "Empty workspace"), "add_box", I18n.t("ui.keybinds.window_names.empty_workspace.desc", "Go to the first empty workspace")],
+        [/focus\(\{\s*workspace\s*=\s*"[me]\+1"/, I18n.t("ui.keybinds.window_names.next_workspace.name", "Next workspace"), "arrow_forward", I18n.t("ui.keybinds.window_names.next_workspace.desc", "Go to the next workspace")],
+        [/focus\(\{\s*workspace\s*=\s*"[me]-1"/, I18n.t("ui.keybinds.window_names.previous_workspace.name", "Previous workspace"), "arrow_back", I18n.t("ui.keybinds.window_names.previous_workspace.desc", "Go to the previous workspace")],
+        [/focus\(\{\s*workspace/, I18n.t("ui.keybinds.window_names.go_to_workspace.name", "Go to workspace"), "counter_1", I18n.t("ui.keybinds.window_names.go_to_workspace.desc", "Switch to a workspace")],
+        [/hl\.dsp\.exit|dispatch 'hl\.dsp\.exit/, I18n.t("ui.keybinds.window_names.exit_hyprland.name", "Exit Hyprland"), "logout", I18n.t("ui.keybinds.window_names.exit_hyprland.desc", "End the Hyprland session")]
     ]
 
     function _classify(key, disp, locals) {

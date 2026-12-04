@@ -53,7 +53,8 @@ ColumnLayout {
 
         CustomText {
             anchors.centerIn: parent
-            content: ServiceCaptures.scanning ? "Looking for captures…" : "Captures show up here"
+            content: ServiceCaptures.scanning ? I18n.t("ui.tools.looking_captures", "Looking for captures…")
+                                              : I18n.t("ui.tools.captures_here", "Captures show up here")
             size: 11; weight: 500
             color: Colors.outline
         }
@@ -144,7 +145,7 @@ ColumnLayout {
 
                             TileAction {
                                 icon: cell.isVideo ? "play_arrow" : "content_copy"
-                                tip:  cell.isVideo ? "Play" : "Copy"
+                                tip:  cell.isVideo ? I18n.t("ui.tools.tips.play", "Play") : I18n.t("ui.tools.tips.copy", "Copy")
                                 onActivated: {
                                     if (cell.isVideo) Quickshell.execDetached(["xdg-open", cell.modelData.path])
                                     else              ServiceTools.copyScreenshot(cell.modelData.path)
@@ -153,7 +154,7 @@ ColumnLayout {
                             }
                             TileAction {
                                 visible: !cell.isVideo
-                                icon: "edit"; tip: "Edit"
+                                icon: "edit"; tip: I18n.t("ui.tools.tips.edit", "Edit")
                                 onActivated: {
                                     ServiceTools.editScreenshot(cell.modelData.path)
                                     GlobalStates.toolsWidgetOpen = false
@@ -161,7 +162,7 @@ ColumnLayout {
                             }
                             TileAction {
                                 visible: Features.phone
-                                icon: "smartphone"; tip: "Send to phone"
+                                icon: "smartphone"; tip: I18n.t("ui.tools.tips.send_to_phone", "Send to phone")
                                 onActivated: {
                                     ServicePhone.share([cell.modelData.path])
                                     GlobalStates.toolsWidgetOpen = false
@@ -169,7 +170,7 @@ ColumnLayout {
                                 }
                             }
                             TileAction {
-                                icon: "delete"; tip: "Delete"; danger: true
+                                icon: "delete"; tip: I18n.t("ui.tools.tips.delete", "Delete"); danger: true
                                 onActivated: {
                                     ServiceTools.deleteScreenshot(cell.modelData.path)
                                     ServiceCaptures.forget(cell.modelData.path)

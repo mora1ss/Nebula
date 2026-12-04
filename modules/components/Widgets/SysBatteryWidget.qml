@@ -33,12 +33,13 @@ WidgetHost {
         return h > 0 ? h + "h " + m + "m" : m + "m"
     }
 
-    readonly property string stateText: !root.present ? "No battery"
+    readonly property string stateText: !root.present ? I18n.t("ui.widgets.battery.no_battery", "No battery")
         : root.full ? "Fully charged"
         : root.charging ? "Charging"
-        : root.low ? "Battery low" : "On battery"
+        : root.low ? "Battery low" : I18n.t("ui.widgets.battery.on_battery", "On battery")
     readonly property string timeText: !root.present || root.full || root.secs <= 0 ? ""
-        : root.charging ? root.duration(root.secs) + " to full" : root.duration(root.secs) + " left"
+        : root.charging ? I18n.t("ui.widgets.battery.to_full", { time: root.duration(root.secs) })
+                        : I18n.t("ui.widgets.battery.left", { time: root.duration(root.secs) })
     readonly property string icon: root.charging ? "bolt"
         : root.low ? "battery_alert" : ""
 

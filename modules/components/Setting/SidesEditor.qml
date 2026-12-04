@@ -15,7 +15,7 @@ ColumnLayout {
     property int topRadius: 20
     property int bottomRadius: 20
     property string barSide: "top"
-    property string linkLabel: "Same on all sides"
+    property string linkLabel: I18n.t("ui.settings.sides.same", "Same on all sides")
 
     signal changed(var patch)
 

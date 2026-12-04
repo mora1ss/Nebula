@@ -12,8 +12,8 @@ WelcomeTile {
     icon: "deployed_code"
     title: I18n.t("welcome.tile_packages.title_packages", "PACKAGES")
     note: section.scanning ? "checking"
-        : section.missing.length === 0 ? "all present"
-                                       : section.missing.length + " missing"
+        : section.missing.length === 0 ? I18n.t("ui.welcome.packages_all_present", "all present")
+                                       : I18n.t("ui.welcome.packages_missing", { count: section.missing.length })
 
     readonly property var tools: [
         { cmd: "cliphist",      pkg: "cliphist",      label: I18n.t("welcome.tile_packages.label_clipboard", "Clipboard")   },

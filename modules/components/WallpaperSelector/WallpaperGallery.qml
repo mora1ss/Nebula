@@ -91,7 +91,7 @@ Item {
 
     function catsText(bits) {
         const names = ["General", "Anime", "People"].filter((n, i) => String(bits)[i] === "1")
-        return names.length === 3 ? "All categories" : names.join(", ")
+        return names.length === 3 ? I18n.t("ui.wallpaper.gallery.all_categories", "All categories") : names.join(", ")
     }
 
     function purityText(bits) {
@@ -107,7 +107,9 @@ Item {
     }
 
     function orderNames(sorting) {
-        return sorting === "date_added" ? ["Newest first", "Oldest first"] : ["Highest first", "Lowest first"]
+        return sorting === "date_added"
+            ? [I18n.t("ui.wallpaper.sort_newest", "Newest first"), I18n.t("ui.wallpaper.sort_oldest", "Oldest first")]
+            : [I18n.t("ui.wallpaper.sort_highest", "Highest first"), I18n.t("ui.wallpaper.sort_lowest", "Lowest first")]
     }
 
     function idOf(it) {
@@ -1044,7 +1046,8 @@ Item {
                                     anchors.top: parent.top
                                     anchors.margins: 8
                                     icon: cell.onlineInUse ? "check_circle" : "schedule"
-                                    label: cell.onlineInUse ? "In use" : "Queued · " + cell.qpos
+                                    label: cell.onlineInUse ? I18n.t("ui.wallpaper.gallery.in_use", "In use")
+                                        : I18n.t("ui.wallpaper.gallery.queued", { position: cell.qpos })
                                     color: cell.onlineInUse ? Qt.rgba(0, 0, 0, 0.58) : pal.secondaryContainer
                                     fg: cell.onlineInUse ? "white" : pal.secondaryContainerText
                                 }
@@ -1172,7 +1175,7 @@ Item {
                                     anchors.centerIn: parent
                                     implicitHeight: 30
                                     icon: cell.failed ? "refresh" : "download"
-                                    label: cell.failed ? "Failed · tap to retry"
+                                    label: cell.failed ? I18n.t("ui.wallpaper.gallery.failed_retry", "Failed · tap to retry")
                                         : Math.round(ServiceWallpaper.downloadProgress * 100) + "%"
                                           + (ServiceWallpaper.downloadTotalBytes > 0
                                              ? " · " + (ServiceWallpaper.downloadedBytes / 1048576).toFixed(1)
@@ -1339,10 +1342,10 @@ Item {
                     }
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: ServiceWallpaper.isProcessing ? "Loading wallpapers…"
-                            : root.tab === "favorites" ? "No favourites yet — press F on a wallpaper"
-                            : ServiceWallpaper.wallpapers.length === 0 ? "No wallpapers in " + ServiceWallpaper.wallpaperDir
-                            : "No wallpapers match your search"
+                        content: ServiceWallpaper.isProcessing ? I18n.t("ui.wallpaper.gallery.loading", "Loading wallpapers…")
+                            : root.tab === "favorites" ? I18n.t("ui.wallpaper.gallery.no_fav", "No favourites yet — press F on a wallpaper")
+                            : ServiceWallpaper.wallpapers.length === 0 ? I18n.t("ui.wallpaper.gallery.no_in_dir", { dir: ServiceWallpaper.wallpaperDir })
+                            : I18n.t("ui.wallpaper.gallery.no_match", "No wallpapers match your search")
                         size: 13
                         weight: 400
                         customColor: pal.subtext
@@ -1391,8 +1394,8 @@ Item {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         content: ServiceWallpaper.currentSearchText.length > 0
-                            ? "Nothing for “" + ServiceWallpaper.currentSearchText + "”"
-                            : "Nothing matches these filters"
+                            ? I18n.t("ui.wallpaper.gallery.nothing_for", { query: ServiceWallpaper.currentSearchText })
+                            : I18n.t("ui.wallpaper.gallery.nothing_filters", "Nothing matches these filters")
                         size: 17
                         weight: 600
                         elide: Text.ElideRight
@@ -1512,8 +1515,9 @@ Item {
                     CustomText {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
-                        content: errBox.isKey ? "NSFW results need a valid key. Check it in the wallpaper settings, or search without NSFW for now."
-                            : "Nothing was loaded. Check your connection and try again."
+                        content: errBox.isKey
+                            ? I18n.t("ui.wallpaper.gallery.nsfw_key", "NSFW results need a valid key. Check it in the wallpaper settings, or search without NSFW for now.")
+                            : I18n.t("ui.wallpaper.gallery.load_failed", "Nothing was loaded. Check your connection and try again.")
                         size: 13
                         wrapMode: Text.WordWrap
                         customColor: pal.subtext
@@ -1533,7 +1537,8 @@ Item {
                                 anchors.centerIn: parent
                                 spacing: 6
                                 MaterialIconSymbol { content: errBox.isKey ? "settings" : "refresh"; iconSize: 18; customColor: pal.primaryText }
-                                CustomText { content: errBox.isKey ? "Open settings" : "Try again"; size: 13; weight: 600; customColor: pal.primaryText }
+                                CustomText { content: errBox.isKey ? I18n.t("ui.wallpaper.gallery.open_settings", "Open settings")
+                                    : I18n.t("ui.wallpaper.gallery.try_again", "Try again"); size: 13; weight: 600; customColor: pal.primaryText }
                             }
                             CustomMouseArea {
                                 id: errAArea
@@ -1676,7 +1681,8 @@ Item {
                             spacing: 3
                             CustomText {
                                 Layout.fillWidth: true
-                                content: toast.rate ? "Wallhaven is busy" : "Couldn't load more"
+                                content: toast.rate ? I18n.t("ui.wallpaper.gallery.wallhaven_busy", "Wallhaven is busy")
+                                    : I18n.t("ui.wallpaper.gallery.couldnt_load_more", "Couldn't load more")
                                 size: 14
                                 weight: 600
                                 customColor: pal.text
@@ -1684,8 +1690,10 @@ Item {
                             CustomText {
                                 Layout.fillWidth: true
                                 content: toast.rate
-                                    ? "It allows 45 searches a minute. Page " + ServiceWallpaper.requestPage + " loads again in "
-                                      + ServiceWallpaper.onlineRetryIn + " s, and you keep your place."
+                                    ? I18n.t("ui.wallpaper.gallery.rate_limit", {
+                                          page: ServiceWallpaper.requestPage,
+                                          seconds: ServiceWallpaper.onlineRetryIn
+                                      })
                                     : ServiceWallpaper.onlineError
                                 size: 12
                                 wrapMode: Text.WordWrap
@@ -1860,11 +1868,11 @@ Item {
                             customColor: "white"
                         }
                         CustomText {
-                            content: root.downloading ? "Downloading · " + Math.round(ServiceWallpaper.downloadProgress * 100) + "%"
-                                : root.pickedIsCurrent ? "In use"
+                            content: root.downloading ? I18n.t("ui.wallpaper.gallery.downloading_pct", { percent: Math.round(ServiceWallpaper.downloadProgress * 100) })
+                                : root.pickedIsCurrent ? I18n.t("ui.wallpaper.gallery.in_use", "In use")
                                 : root.online ? "Wallhaven" + (root.pickedId !== "" && root.picked.category
                                                                ? " · " + root.capital(root.picked.category) : "")
-                                : "Previewing — nothing applied yet"
+                                : I18n.t("ui.wallpaper.gallery.previewing", "Previewing — nothing applied yet")
                             size: 12
                             weight: 500
                             customColor: "white"
@@ -1929,9 +1937,9 @@ Item {
                                 ? (ServiceWallpaper.downloadedBytes / 1048576).toFixed(1) + " of "
                                   + (ServiceWallpaper.downloadTotalBytes / 1048576).toFixed(1) + " MB downloaded"
                                 : root.statsText)
-                            : root.pickedIsCurrent ? "Your shell is wearing these colours"
-                            : root.preview ? "Your shell will take these colours"
-                            : "Reading colours…"
+                            : root.pickedIsCurrent ? I18n.t("ui.wallpaper.gallery.shell_wearing", "Your shell is wearing these colours")
+                            : root.preview ? I18n.t("ui.wallpaper.gallery.shell_will", "Your shell will take these colours")
+                            : I18n.t("ui.wallpaper.gallery.reading_colours", "Reading colours…")
                         size: 12
                         weight: 400
                         elide: Text.ElideRight
@@ -1982,9 +1990,10 @@ Item {
                         Layout.fillWidth: true
                         Layout.leftMargin: root.preview ? 6 : 0
                         elide: Text.ElideRight
-                        content: !ServiceWallpaper.previewUsable ? "Gowall decides your colours"
-                            : root.pickedIsCurrent ? "Your shell is wearing these colours"
-                            : root.preview ? "Your shell will take these colours" : "Reading colours…"
+                        content: !ServiceWallpaper.previewUsable ? I18n.t("ui.wallpaper.gallery.gowall_decides", "Gowall decides your colours")
+                            : root.pickedIsCurrent ? I18n.t("ui.wallpaper.gallery.shell_wearing", "Your shell is wearing these colours")
+                            : root.preview ? I18n.t("ui.wallpaper.gallery.shell_will", "Your shell will take these colours")
+                            : I18n.t("ui.wallpaper.gallery.reading_colours", "Reading colours…")
                         size: 12
                         customColor: pal.subtext
                     }
@@ -2075,7 +2084,8 @@ Item {
                                 CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_wallhaven", "wallhaven-") + qrow.modelData.id; size: 13; weight: 600; customColor: pal.text }
                                 CustomText {
                                     content: ServiceWallpaper.formatBytes(qrow.modelData.fileSize || 0)
-                                        + (qrow.applies ? " · applies when done" : " · saves to your folder")
+                                        + (qrow.applies ? I18n.t("ui.wallpaper.gallery.applies_when_done", " · applies when done")
+                                                        : I18n.t("ui.wallpaper.gallery.saves_folder", " · saves to your folder"))
                                     size: 11
                                     customColor: pal.subtext
                                 }
@@ -2201,11 +2211,12 @@ Item {
                             customColor: applyBtn.usable ? pal.primaryText : pal.subtext
                         }
                         CustomText {
-                            content: root.downloading ? "Downloading " + Math.round(ServiceWallpaper.downloadProgress * 100) + "%"
-                                : root.queued ? "Queued · " + ServiceWallpaper.queuePosition(root.pickedId)
-                                : root.pickFailed ? "Retry download"
-                                : root.pickedIsCurrent ? "In use"
-                                : root.online ? "Set wallpaper" : "Apply wallpaper"
+                            content: root.downloading ? I18n.t("ui.wallpaper.gallery.downloading", { percent: Math.round(ServiceWallpaper.downloadProgress * 100) })
+                                : root.queued ? I18n.t("ui.wallpaper.gallery.queued", { position: ServiceWallpaper.queuePosition(root.pickedId) })
+                                : root.pickFailed ? I18n.t("ui.wallpaper.gallery.retry_download", "Retry download")
+                                : root.pickedIsCurrent ? I18n.t("ui.wallpaper.gallery.in_use", "In use")
+                                : root.online ? I18n.t("ui.wallpaper.gallery.set_wallpaper", "Set wallpaper")
+                                : I18n.t("ui.wallpaper.gallery.apply_wallpaper", "Apply wallpaper")
                             size: 14
                             weight: 600
                             customColor: applyBtn.usable ? pal.primaryText : pal.subtext
@@ -2432,9 +2443,11 @@ Item {
                                     CustomText { content: I18n.t("wallpaper_selector.wallpaper_gallery.content_fits_my_screen", "Fits my screen"); size: 14; weight: 600; customColor: pal.text }
                                     CustomText {
                                         Layout.fillWidth: true
-                                        content: ServiceWallpaper.fitAtleast.replace("x", "×") + " or larger, "
-                                            + ServiceWallpaper.fitRatio.replace("x", ":") + " · read from "
-                                            + Array.prototype.map.call(Quickshell.screens, s => s.name).join(" and ")
+                                        content: I18n.t("ui.wallpaper.gallery.fits_screen", {
+                                            size: ServiceWallpaper.fitAtleast.replace("x", "×"),
+                                            ratio: ServiceWallpaper.fitRatio.replace("x", ":"),
+                                            screens: Array.prototype.map.call(Quickshell.screens, s => s.name).join(" and ")
+                                        })
                                         size: 11
                                         elide: Text.ElideRight
                                         customColor: pal.subtext
@@ -2556,10 +2569,11 @@ Item {
                                 spacing: 6
                                 MaterialIconSymbol { content: "done"; iconSize: 18; customColor: pal.primaryText }
                                 CustomText {
-                                    content: ServiceWallpaper.draftCount === -1 ? "Counting…"
-                                        : ServiceWallpaper.draftCount < 0 ? "Show results"
-                                        : ServiceWallpaper.draftCount === 1 ? "Show 1 result"
-                                        : "Show " + ServiceWallpaper.draftCount + " results"
+                                    content: ServiceWallpaper.draftCount === -1
+                                        ? I18n.t("ui.wallpaper.counting", "Counting…")
+                                        : ServiceWallpaper.draftCount < 0
+                                            ? I18n.t("ui.wallpaper.show_results", "Show results")
+                                            : I18n.tn("ui.wallpaper.show_results_n", ServiceWallpaper.draftCount)
                                     size: 13
                                     weight: 600
                                     customColor: pal.primaryText

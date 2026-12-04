@@ -10,20 +10,6 @@
       "portuguese": "Português"
     }
   },
-  "config": {
-    "sddm": {
-      "nebula": {
-        "main": {
-          "label_power": "Power",
-          "label_suspend": "Suspend",
-          "label_reboot": "Reboot",
-          "label_power_off": "Power off",
-          "text_password": "Password",
-          "text_caps": "Caps"
-        }
-      }
-    }
-  },
   "custom": {
     "custom_color_picker": {
       "content_enter_hex_color": "Enter Hex Color",
@@ -2600,6 +2586,1712 @@
     "cube_test": {
       "text_scramble": "Scramble",
       "text_reset": "Reset"
+    }
+  },
+  "ui": {
+    "settings": {
+      "merges": {
+        "lock_sleep": "Lock & sleep",
+        "keyboard_mouse": "Keyboard & mouse",
+        "builtin_apps": "Built-in apps"
+      },
+      "tabs": {
+        "wallpaper_colours": "Wallpaper & colours",
+        "fonts_bar": "Fonts & bar",
+        "widgets": "Widgets",
+        "sticky_notes": "Sticky notes",
+        "mouse_keyboard": "Mouse & keyboard",
+        "shortcuts": "Shortcuts",
+        "screenshots_recording": "Screenshots & recording",
+        "nebula": "Nebula"
+      },
+      "tips": {
+        "copy_path": "Copy the path",
+        "back": "Back"
+      },
+      "about": {
+        "item_count": {
+          "one": "{count} item  ·  click a tile to go deeper",
+          "other": "{count} items  ·  click a tile to go deeper"
+        }
+      },
+      "bluetooth": {
+        "this_computer": "This computer",
+        "on_seen_as": "On · seen as {name}",
+        "nearby": "{count} nearby right now",
+        "nearby_hint": "Headphones, keyboards, phones and more",
+        "forget_armed": "Press again to forget",
+        "forget": "Forget this device",
+        "looking": "Looking for devices",
+        "nothing_yet": "Nothing yet. Devices show up here as they are found.",
+        "nothing_found": "Nothing found. Check the device is in pairing mode and search again.",
+        "on": "On",
+        "off": "Off"
+      },
+      "displays": {
+        "built_in": "Built-in display",
+        "apps_room": "Apps get {w} × {h} of room"
+      },
+      "features": {
+        "opens_in": "Opens in {ms} ms",
+        "closes_in": "closes in {ms} ms",
+        "both_off": "Opening and closing are both off",
+        "needs_install": "Needs {pkg} — install it to use this",
+        "genie_on": "Dock genie is on",
+        "genie_off": "Dock genie is off",
+        "turn_on": "Turn on",
+        "switch_time": "How long the whole switch takes"
+      },
+      "hypr": {
+        "own_block": "Nebula only writes inside its marked block at the end of this file",
+        "owned_file": "A file Nebula owns, loaded from your hyprland.lua",
+        "created": "Created the first time you change something here",
+        "add_require": "Add require(\"{module}\") to your hyprland.lua, or let Nebula add it",
+        "pick_file": "Pick a file inside ~/.config/hypr so Hyprland can load it"
+      },
+      "input": {
+        "group_nebula": "Launcher, clipboard, tools, notes, pie menu",
+        "group_windows": "Close, float, focus, move, resize, swap",
+        "group_workspaces": "Go to, send to, next and previous",
+        "group_apps": "Terminal, browser, files, your commands",
+        "group_media": "Volume, brightness and player keys",
+        "numlock": " · Num Lock on at login",
+        "pick_keys": "Pick the keys, then the command they run",
+        "press_keys": "Press the new keys",
+        "click_record": "Click to record",
+        "click_record_again": "Click to record again",
+        "already_runs": "{keys} already runs {name} ({group}).",
+        "choose_what": " Pick what happens to it.",
+        "only_in_file": " That one can only be changed in its file.",
+        "swap": "Swap · {name} moves to {keys}",
+        "move": "Move · {name} is left without a shortcut",
+        "changed_count": " · {count} changed by you",
+        "add_layout": "Add a layout",
+        "new_shortcut": "New shortcut",
+        "change_shortcut": "Change shortcut"
+      },
+      "layouts": {
+        "in_use_edited": "In use · edited since you saved it {when}",
+        "in_use_saved": "In use · saved {when}",
+        "saved": "Saved {when}",
+        "none_in_use": "No saved layout in use",
+        "save_hint": "Save what you have now to come back to it any time",
+        "fly": "Items fly to their new places",
+        "in_use": "In use",
+        "switch": "Switch to this",
+        "copied": "Copied to Downloads",
+        "delete_armed": "Click again to delete",
+        "reverted": "Reverted to “{name}”",
+        "applied": "Applied “{name}”"
+      },
+      "lockscreen": {
+        "nothing": "Nothing happens when you step away",
+        "dim_suffix": " · down to {level}% · any input restores it",
+        "locks_first": " · locks first"
+      },
+      "networking": {
+        "out_of_range": "Network out of range",
+        "disconnected": "Disconnected by the network",
+        "password_needed": "A password is needed",
+        "backup": "backup",
+        "in_use": "in use",
+        "turn_on_hint": "Turn on Wi-Fi or plug in a cable",
+        "blocked": "Blocked by the hardware switch",
+        "on_joined": "On · {name}",
+        "on_not_joined": "On · not joined",
+        "none_vpn": "None set up",
+        "share_hint": "Share this connection with nearby devices",
+        "backup_suffix": " · backup",
+        "in_use_suffix": " · in use",
+        "takes_over": "Takes over if the Ethernet cable drops",
+        "all_traffic": "All traffic goes through this network",
+        "leave_empty_open": "Leave empty for an open network",
+        "connected_now": "Connected now",
+        "hotspot_off": "Hotspot is off",
+        "devices_join": "Devices can join {name}",
+        "nearby_join": "Nearby devices join your connection over Wi-Fi",
+        "turn_on": "Turn on",
+        "leave_empty_make": "Leave empty to make one up",
+        "hotspot_wired": "The hotspot shares your Ethernet connection. While it is on, Wi-Fi can't also join a network.",
+        "hotspot_wireless": "Without a cable the hotspot takes over the Wi-Fi radio, so this computer goes offline while it runs."
+      },
+      "notifications": {
+        "island_clock": "An island under the clock",
+        "island_item": "An island beside the Popups item",
+        "island_bell": "An island beside the bell",
+        "dock": "the dock",
+        "bar": "the bar",
+        "item_placed": "The Popups item on {where}",
+        "bell_on": "The bell on {where}",
+        "screen_corner": "The screen corner",
+        "move_it": "Move it",
+        "place_it": "Place it",
+        "game_on": "Game mode is on",
+        "game_off": "Game mode is off",
+        "turn_on": "Turn on",
+        "edge_off": "Off",
+        "edge_important": "Important",
+        "edge_all": "All"
+      },
+      "profile": {
+        "time_of_day": "Time of day",
+        "of_four": "{count} of 4",
+        "photo_sub": "Your photo instead of the Nebula logo",
+        "photo_hint": "Add the Nebula logo item to your bar to use this",
+        "no_widgets": "No profile widgets on your desktop yet",
+        "widgets": {
+          "one": "{count} profile widget on your desktop",
+          "other": "{count} profile widgets on your desktop"
+        }
+      },
+      "status": {
+        "dnd": "Do not disturb",
+        "connected_word": " connected",
+        "lock_now": "Lock now"
+      },
+      "sides": {
+        "same": "Same on all sides"
+      },
+      "sound": {
+        "nothing_playing": "Nothing is playing",
+        "detected": "Detected: {name}. Speakers get harmonic bass instead of a deep boost they can't play.",
+        "harmonic": "Speakers get harmonic bass instead of a deep boost they can't play",
+        "in_use": "In use",
+        "no_output": "No output",
+        "no_input": "No input"
+      },
+      "theme": {
+        "every_app": "Every installed app",
+        "fonts": "{body} sets every label. {display} sets the big titles and numbers.",
+        "picked_wallpaper": "Picked from the wallpaper",
+        "apps_follow": "{count} apps follow it",
+        "every_follows": "every app follows it",
+        "full_every": "Full bar on every screen",
+        "full_on": "Full bar on {name}",
+        "per_screen": " · each screen has its own",
+        "shared": " · shared by every screen",
+        "stretched": "Stretched to the screen edges",
+        "whole_image": "The whole image, with bars where it doesn't reach",
+        "covers": "Covers the screen, trimming what doesn't fit",
+        "glide_off": "Off while the whole wallpaper is shown",
+        "glide_on": "The wallpaper slides a little when you switch workspace",
+        "one_colour": "This wallpaper has one clear colour",
+        "kindle_ignores": "Kindle ignores the wallpaper and uses fixed greys",
+        "how_colours": "How colours are pulled from your wallpaper",
+        "kindle_eink": "Your wallpaper in the Kindle's 16 greys, through gowall",
+        "kindle_nogowall": "gowall isn't installed, so this falls back to greyscale",
+        "kindle_grey": "Your wallpaper, in greys",
+        "kindle_keep": "Your wallpaper, unchanged",
+        "kindle_blank": "A plain page behind the windows",
+        "terminals_normal": "Terminals keep their normal colours",
+        "gowall_checking": "Checking for gowall…",
+        "gowall_missing": "gowall is not installed",
+        "gowall_match": "Follows the colours the shell already uses",
+        "gowall_follows": "Wallpaper and colours follow the {palette} palette",
+        "invert_painted": "Wallpaper is flipped, then repainted",
+        "invert_day": "Wallpaper is flipped, so daylight reads as night",
+        "invert_flip": "Flip the wallpaper",
+        "match_shell": "match already is the shell's palette",
+        "palette_from": "Interface colours come from {palette}, not the wallpaper",
+        "palette_hint": "Colour the interface from the palette instead of the wallpaper",
+        "rebuild_icons": "Rebuild your icon theme in this palette (takes about 10 s)",
+        "icons_follow": "Icon theme follows the palette",
+        "full_bar_all": "Every screen shows the full bar"
+      },
+      "weather": {
+        "not_loaded": "Not loaded yet",
+        "cached": "Offline · showing the last copy",
+        "not_ical": "This link isn't an iCal calendar",
+        "unreachable": "Couldn't reach this link",
+        "refresh_weather": "Refresh the weather",
+        "load_failed": "Couldn't load the weather",
+        "weather_in": "{desc} in {city}",
+        "no_screenshots": "No screenshots yet",
+        "no_clips": "No clips yet",
+        "clips": {
+          "one": "{count} clip",
+          "other": "{count} clips"
+        },
+        "video_only": "Video only",
+        "refresh_now": "Refresh now",
+        "calendar_note": "Keep the link private, anyone who has it can read the calendar. Events refresh every 15 minutes and show in the Day sheet, Weeks and Shapes calendar panels and on the dashboard.",
+        "remove_armed": "Click again to remove",
+        "remove_calendar": "Remove this calendar",
+        "events": {
+          "one": "{count} event",
+          "other": "{count} events"
+        },
+        "reach_link": "Couldn't reach this link"
+      },
+      "widgets": {
+        "stacked_from": "stacked from the {anchor} · {gap} px apart",
+        "placed_freely": "placed freely",
+        "all_mirrored": "All sides is already mirrored: bass at the bottom, treble at the top",
+        "bass_centre": "Bass in the centre, treble out to both ends"
+      },
+      "sections": {
+        "hide": "Hide sections",
+        "show": "Show sections"
+      }
+    },
+    "features": {
+      "groups": {
+        "connect": "Connect",
+        "information": "Information",
+        "reading_sound": "Reading and sound",
+        "hyprland": "Hyprland",
+        "desktop": "Desktop"
+      },
+      "names": {
+        "phone": "Phone",
+        "clipboard": "Clipboard history",
+        "wiz": "Smart light",
+        "kindle": "Kindle dashboard",
+        "weather": "Weather",
+        "events": "Calendar events",
+        "headlines": "Headlines",
+        "claude_code": "Claude Code usage",
+        "countdowns": "Countdowns",
+        "screen_time": "Screen time",
+        "books": "Book shelf",
+        "reading": "Reading filter",
+        "visualiser": "Music visualiser",
+        "sound_fx": "Sound effects",
+        "soundscape": "Soundscape",
+        "displays": "Displays",
+        "windows": "Windows",
+        "keyboard_mouse": "Keyboard & mouse",
+        "shortcuts": "Shortcuts",
+        "desk_notes": "Desk notes",
+        "window_tuck": "Window tuck",
+        "desk_scenes": "Desk scenes",
+        "dock_genie": "Dock genie"
+      },
+      "settings": {
+        "note": "{on} of {total} features on. A feature that is off never starts: no background work, and its bar items, widgets and panels are hidden but keep their place. Turning one off reloads the shell once you close settings."
+      }
+    },
+    "keybinds": {
+      "groups": {
+        "nebula": "Nebula",
+        "windows": "Windows",
+        "workspaces": "Workspaces",
+        "apps": "Apps",
+        "media": "Media"
+      },
+      "actions": {
+        "appLauncher": {
+          "name": "App launcher",
+          "desc": "Search apps, maths, commands, emoji and windows"
+        },
+        "overview": {
+          "name": "Overview",
+          "desc": "Every workspace and window at once"
+        },
+        "clipboard": {
+          "name": "Clipboard",
+          "desc": "History with previews and pins"
+        },
+        "clipboardPocket": {
+          "name": "Clipboard pocket",
+          "desc": "Small history at the pointer, pastes in place"
+        },
+        "wallpaperLauncher": {
+          "name": "Wallpapers",
+          "desc": "Browse and apply wallpapers"
+        },
+        "toolsWidget": {
+          "name": "Tools",
+          "desc": "Screenshots, recording and colour picker"
+        },
+        "settingOpen": {
+          "name": "Settings",
+          "desc": "Open this window"
+        },
+        "cheatsheet": {
+          "name": "Cheat sheet",
+          "desc": "Every shortcut on one screen"
+        },
+        "filedrop": {
+          "name": "Phone panel",
+          "desc": "Files, links and clipboard over KDE Connect"
+        },
+        "ocr": {
+          "name": "Live Text",
+          "desc": "Select text straight off the screen"
+        },
+        "pie": {
+          "name": "Pie menu",
+          "desc": "Hold, flick toward an action, release"
+        },
+        "tuck": {
+          "name": "Tuck window",
+          "desc": "Park the focused window on the screen edge"
+        },
+        "untuck": {
+          "name": "Untuck window",
+          "desc": "Bring back the last tucked window"
+        },
+        "spotlight": {
+          "name": "Spotlight",
+          "desc": "Dim everything except the focused window"
+        },
+        "note": {
+          "name": "New note",
+          "desc": "Sticky note on the screen edge"
+        },
+        "lock": {
+          "name": "Lock",
+          "desc": "Lock the session"
+        },
+        "shutdown": {
+          "name": "Session menu",
+          "desc": "Lock, sleep, log out, restart, power off"
+        },
+        "barEdit": {
+          "name": "Edit mode",
+          "desc": "Rearrange and restyle the bar and widgets"
+        },
+        "books": {
+          "name": "Reading mode",
+          "desc": "Library of free books and a two-page reader"
+        },
+        "brightnessIncrease": {
+          "name": "Brightness up",
+          "desc": "Raise the screen brightness with the OSD"
+        },
+        "brightnessDecrease": {
+          "name": "Brightness down",
+          "desc": "Lower the screen brightness with the OSD"
+        }
+      },
+      "window_names": {
+        "close": {
+          "name": "Close window",
+          "desc": "Ask the focused window to close"
+        },
+        "force_quit": {
+          "name": "Force quit",
+          "desc": "Kill the focused app"
+        },
+        "fullscreen": {
+          "name": "Fullscreen",
+          "desc": "Toggle fullscreen for the focused window"
+        },
+        "float": {
+          "name": "Float",
+          "desc": "Toggle floating for the focused window"
+        },
+        "center": {
+          "name": "Center",
+          "desc": "Center the floating window"
+        },
+        "pin": {
+          "name": "Pin",
+          "desc": "Keep the window on every workspace"
+        },
+        "pseudo_tile": {
+          "name": "Pseudo-tile",
+          "desc": "Keep the window's own size inside its tile"
+        },
+        "toggle_split": {
+          "name": "Toggle split",
+          "desc": "Flip the split direction"
+        },
+        "swap_split": {
+          "name": "Swap split",
+          "desc": "Swap the two halves"
+        },
+        "group": {
+          "name": "Group",
+          "desc": "Turn the window into a tab group"
+        },
+        "next_in_group": {
+          "name": "Next in group",
+          "desc": "Switch to the next tab in the group"
+        },
+        "move_focus": {
+          "name": "Move focus",
+          "desc": "Focus the window in that direction"
+        },
+        "swap_windows": {
+          "name": "Swap windows",
+          "desc": "Swap with the window in that direction"
+        },
+        "resize": {
+          "name": "Resize",
+          "desc": "Grow or shrink the focused window"
+        },
+        "move_with_mouse": {
+          "name": "Move with mouse",
+          "desc": "Drag a window with the modifier held"
+        },
+        "resize_with_mouse": {
+          "name": "Resize with mouse",
+          "desc": "Resize a window with the modifier held"
+        },
+        "cycle_windows": {
+          "name": "Cycle windows",
+          "desc": "Switch between windows on this workspace"
+        },
+        "scratchpad": {
+          "name": "Scratchpad",
+          "desc": "Show or hide the scratchpad"
+        },
+        "send_to_scratchpad": {
+          "name": "Send to scratchpad",
+          "desc": "Move the window to the scratchpad"
+        },
+        "move_to_workspace": {
+          "name": "Move to workspace",
+          "desc": "Send the window to a workspace"
+        },
+        "empty_workspace": {
+          "name": "Empty workspace",
+          "desc": "Go to the first empty workspace"
+        },
+        "next_workspace": {
+          "name": "Next workspace",
+          "desc": "Go to the next workspace"
+        },
+        "previous_workspace": {
+          "name": "Previous workspace",
+          "desc": "Go to the previous workspace"
+        },
+        "go_to_workspace": {
+          "name": "Go to workspace",
+          "desc": "Switch to a workspace"
+        },
+        "exit_hyprland": {
+          "name": "Exit Hyprland",
+          "desc": "End the Hyprland session"
+        }
+      }
+    },
+    "bar": {
+      "tips": {
+        "drag_to_move": "Drag to move",
+        "preview_panel": "Preview its panel and change how it opens",
+        "everything_about_item": "Everything about this item · Enter",
+        "remove_from_bar": "Remove from the bar · Del",
+        "drag_to_move_block": "Drag to move the block",
+        "sit_like_edge": "Sit like the rest of the edge",
+        "float_above_bar": "Float above the rest of the bar · scroll to adjust",
+        "sit_on_edge": "Sit on the screen edge",
+        "spacing_corners_colour_panels": "Spacing, corners, colour and panels",
+        "remove_block_drawer": "Remove block · its items go to the drawer",
+        "use_edge_style": "Use the edge's spacing, corners and panel style again",
+        "back_to_block": "Back to the block",
+        "changing_one_changes_all": "Changing one changes all",
+        "corners_change_separately": "Corners change separately",
+        "back_to_block_corners": "Back to the block's corners",
+        "close_esc": "Close · Esc",
+        "add_after_selected": "Add after the selected item",
+        "less_rounded": "Less rounded",
+        "more_rounded": "More rounded",
+        "dnd_on": "Do not disturb on",
+        "dnd_off": "Do not disturb off",
+        "game_mode_on": "Game mode on",
+        "game_mode_off": "Game mode off",
+        "power_menu": "Power menu",
+        "dashboard": "Dashboard",
+        "screenshot_recording_tools": "Screenshot and recording tools",
+        "cpu_usage": "CPU {value}%",
+        "memory_usage": "Memory {used} / {total} GB",
+        "cpu_temp": "CPU {value} °C",
+        "network_settings": "Network settings",
+        "bluetooth_settings": "Bluetooth settings",
+        "refresh": "Refresh",
+        "save_colour": "Save this colour",
+        "search_again": "Search again"
+      },
+      "battery": {
+        "charging_full_in": "Charging, full in {time}",
+        "charging": "Charging",
+        "fully_charged_ac": "Fully charged, on AC",
+        "plugged_not_charging": "Plugged in, not charging",
+        "battery_low": "Battery low",
+        "on_battery": "On battery",
+        "status_with_left": "{state}, {time} left",
+        "chip_health": "Health",
+        "chip_in": "In",
+        "chip_draw": "Draw",
+        "kind_controller": "Controller",
+        "kind_headphones": "Headphones",
+        "kind_touchpad": "Touchpad",
+        "conn_usb_receiver": "USB receiver",
+        "conn_bluetooth": "Bluetooth",
+        "conn_usb": "USB",
+        "state_full": "Full",
+        "state_charge_soon": "Charge soon",
+        "detail_full_in": "full in {time}",
+        "detail_about_left": "about {time} left",
+        "detail_health": "health {percent}%",
+        "devices_with_battery": {
+          "one": "{count} device with a battery",
+          "other": "{count} devices with a battery"
+        },
+        "lowest_at": "{name} at {percent}%"
+      },
+      "brightness": {
+        "displays": "Displays",
+        "display": "Display",
+        "builtin_display": "Built-in display",
+        "external_display": "External display",
+        "reading_suffix": " · reading…"
+      },
+      "claude": {
+        "just_now": "just now",
+        "ago": "{time} ago",
+        "working_in": "Working in {project}",
+        "idle_for": "Idle for {time}",
+        "idle": "Idle",
+        "resets_in": "Resets in {time}",
+        "no_data_yet": "No data yet",
+        "limits_from": "Limits from {time} ago. They refresh while Claude Code is running.",
+        "last_prompt": "Last prompt, {time}",
+        "stat_tokens": "tokens",
+        "stat_written": "written",
+        "stat_messages": "messages",
+        "stat_sessions": "sessions",
+        "this_week": "This week",
+        "tokens_suffix": "{count} tokens"
+      },
+      "edge_compass": {
+        "detail": "Border, shadow, panels and pinned apps"
+      },
+      "edges": {
+        "drop_to_start": "Drop here to start the {edge} edge",
+        "edge_empty": "{edge} edge is empty · drag an item here or add a block",
+        "empty_block": "Empty block · add parts",
+        "add_block_at": "Add a block at the {position} of the {edge} edge",
+        "anchor_top": "top",
+        "anchor_bottom": "bottom",
+        "anchor_middle": "middle",
+        "anchor_left": "left",
+        "anchor_right": "right",
+        "anchor_centre": "centre",
+        "edge_top": "Superior",
+        "edge_right": "Right",
+        "edge_bottom": "Bottom",
+        "edge_left": "Left"
+      },
+      "gimbal": {
+        "drag_group": "Drag to move this group along the edge · click to put it back at the end",
+        "at_end": "!At the end of the bar",
+        "px_from_end": "{value} px from the end of the bar",
+        "merged_hint": "Merged with {name} · drag to change · click to separate",
+        "apart_hint": "Apart from {name} · drag to change · click to merge",
+        "merged_offset": "!Merged with {name}",
+        "px_from": "{value} px from {name}",
+        "lift_hint": "Drag away from the edge to lift this block, toward it to set it on the edge",
+        "on_edge": "!On the edge",
+        "lifted": "Lifted {value} px",
+        "corner_hint": "Drag inward to round this block's corners",
+        "square": "!Square corners",
+        "fully_round": "!Fully round",
+        "corners": "Corners {value} px"
+      },
+      "chrome": {
+        "from_its_item": "From its {name} item",
+        "from_the_item": "From the {name} item",
+        "centre_of_edge": "Centre of the {edge} edge",
+        "centre_of_screen": "Centre of the screen",
+        "over_dock_icon": "Over the app's dock icon",
+        "screen_corner": "Screen corner",
+        "item_not_placed": "Its {name} item isn't placed",
+        "reset_armed": "Press again to reset the bar",
+        "like_edge": "Like the edge",
+        "use_edge_style": "Use the edge's style",
+        "like_bar": "Like the bar"
+      },
+      "drawer": {
+        "title_look": "Look",
+        "title_space": "Space around it",
+        "title_shape": "Shape",
+        "space_vertical": "Space above and below this part on the bar",
+        "space_horizontal": "Space to the left and right of this part on the bar",
+        "all_edges": "All edges",
+        "edge_top": "Top edge",
+        "edge_right": "Right edge",
+        "edge_bottom": "Bottom edge",
+        "edge_left": "Left edge",
+        "nothing_here": "Nothing here yet · drag an item onto this edge or add a block",
+        "blocks": {
+          "one": "{count} block",
+          "other": "{count} blocks"
+        },
+        "drop_unpin": "Drop here to unpin {label}",
+        "drop_hide": "Drop here to hide {label}",
+        "release_unpin": "Release to unpin {label}",
+        "release_hide": "Release to hide {label}"
+      },
+      "drawer_add": {
+        "add_another": "Drag onto the bar or dock to add another",
+        "add": "Drag onto the bar or dock"
+      },
+      "drawer_edge": {
+        "hidden_saved": "Hidden. Its blocks stay saved.",
+        "hide_hint": "Turn off to hide every block on this edge",
+        "own_mix": "Your own mix",
+        "own_corners": {
+          "one": "{count} block keeps its own corners and won't follow this",
+          "other": "{count} blocks keep their own corners and won't follow this"
+        },
+        "panel_follow": "Every block on this edge follows this. Select a block to give it its own style.",
+        "panel_overrides": {
+          "one": "{count} block uses its own style.",
+          "other": "{count} blocks use their own style."
+        }
+      },
+      "item": {
+        "beside_volume": "Volume and brightness pop out beside this block",
+        "beside_notif": "Notifications pop out beside this block",
+        "not_in_bar": "Not in your bar · panel settings only",
+        "group_all": "All",
+        "group_core": "Core",
+        "group_stats": "Stats",
+        "group_toggles": "Toggles",
+        "group_launchers": "Launchers",
+        "group_layout": "Layout",
+        "group_item": "{group} item",
+        "bar_item": "Bar item",
+        "osd_not_placed": "Not placed, so the OSD opens at the centre of the {edge} edge. Drag OSD from Add to bar onto a block to move it.",
+        "popups_not_placed": "Not placed. Drag Popups from Add to bar onto a block to choose where popups appear.",
+        "pin_not_shown": "Nothing shows in the bar. Drag the pin to another block to move where it appears.",
+        "no_options": "This item has no options.",
+        "no_options_margins": "This item has no options besides its margins.",
+        "battery_full_in": "Full in {time}",
+        "bluetooth_connected": {
+          "one": "{count} connected",
+          "other": "{count} connected"
+        },
+        "bluetooth_off": "Bluetooth off",
+        "bluetooth_manage": "Click to manage devices",
+        "claude_working": "Claude Code, working in {project}",
+        "claude_name": "Claude Code",
+        "claude_limits": "Session {session}%, week {week}%",
+        "no_usage_data": "No usage data yet",
+        "charging_percent": "Charging · {percent}%",
+        "on_battery_percent": "On battery · {percent}%",
+        "focus_break": "break",
+        "focus_done": "Focus done · start break",
+        "break_over": "Break over · focus",
+        "start_focus": "Start a {minutes} min focus session",
+        "click_continue": "Click to continue · middle-click to skip · right-click to reset",
+        "click_pause": "Click to pause · middle-click to skip · right-click to reset",
+        "click_resume": "Click to resume · middle-click to skip · right-click to reset",
+        "keyboard_layout": "Keyboard layout",
+        "click_to_switch": " · click to switch",
+        "mic_off": "Mic off",
+        "mic": "Mic",
+        "microphone_muted": "Microphone muted",
+        "microphone_on": "Microphone on",
+        "more_blocks": "Show the other blocks",
+        "more_items": "More items",
+        "next_event": "{name} · {date}",
+        "next_event_days": "{name} · {date} · in {count} days",
+        "no_notifications": "No notifications",
+        "notifications": {
+          "one": "{count} notification",
+          "other": "{count} notifications"
+        },
+        "dnd_suffix": ", Do Not Disturb on",
+        "is_calling": "{name} is calling",
+        "missed_calls": {
+          "one": "{count} missed call",
+          "other": "{count} missed calls"
+        },
+        "ringer_silenced": "Ringer silenced",
+        "middle_silence": "Middle-click to silence the ringer",
+        "right_clear": "Right-click to clear",
+        "nothing_new_from": "Nothing new from ",
+        "notification_from": {
+          "one": "{count} notification from ",
+          "other": "{count} notifications from "
+        },
+        "muted_suffix": ", muted",
+        "new_suffix": ", {count} new",
+        "right_unmute": "Right-click to unmute",
+        "right_mute_hour": "Right-click to mute for an hour",
+        "not_paired": ", not paired",
+        "not_nearby": ", not nearby",
+        "battery_suffix": " · {percent}%",
+        "charging_suffix": ", charging",
+        "middle_ring": "Middle-click to ring it",
+        "sunset_in": "sunset in {time}",
+        "sunrise_in": "sunrise in {time}",
+        "no_network": "No network",
+        "wired": "Wired · {interface}",
+        "wifi_signal": "Signal {percent}% · click for networks",
+        "pick_network": "Click to pick a network",
+        "light": "Light",
+        "light_prefix": "Light: {status}",
+        "wiz_notfound": "not found",
+        "wiz_searching": "searching",
+        "light_on": "Light on, {percent}%",
+        "light_off": "Light off",
+        "other_monitor": {
+          "one": "{count} workspace on other monitor",
+          "other": "{count} workspaces on other monitor"
+        },
+        "other_monitor_active": {
+          "one": "{count} workspace on other monitor (active)",
+          "other": "{count} workspaces on other monitor (active)"
+        },
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "staying_awake": "Staying awake",
+        "caffeine_off": "Caffeine off",
+        "power_menu": "Power menu",
+        "nebula_settings": "Nebula settings",
+        "quick_actions": "Quick actions",
+        "apps": "Apps",
+        "overview": "Overview",
+        "charging_prefix": "Charging · "
+      },
+      "drawer_panel": {
+        "preview": "The {panel} panel is open as a live preview. Drag its edges or use the sliders to resize it."
+      },
+      "pins": {
+        "pinned_appear": "{tag} appear here · click for options, drag to move",
+        "click_preview": "Click to preview · drag onto a block to open it from there"
+      },
+      "shelf": {
+        "nothing_matches": "Nothing matches that",
+        "all_on_bar": "Everything here is already on your bar"
+      },
+      "stage": {
+        "panel_label": "{panel} panel",
+        "panels": "Panels",
+        "host_missing": "Its bar item isn't placed, so there's nothing to preview",
+        "send_test": "Send a test to see where it appears",
+        "open_live_resize": "Open live · drag its edges to resize",
+        "open_live": "Open live",
+        "wide_layout_wide": "Wide layouts, shown at the Wide size",
+        "wide_layout_pick": "Wide layouts. Picking one switches the panel to its Wide size",
+        "size_and_corners": "Size and corners",
+        "corners": "Corners",
+        "drag_handle": "Drag the handle onto a block to place it"
+      },
+      "kindle": {
+        "preparing": "Preparing the image",
+        "refitting": "Re-fitting",
+        "copying": "Copying to the Kindle",
+        "removing": "Removing",
+        "delivery_pick": "Pick an image, then plug in the Kindle or turn on Wi-Fi",
+        "delivery_on_kindle": "On the Kindle. It shows on the Frame tab and when idle",
+        "delivery_usb": "Kindle plugged in. Send it over USB",
+        "delivery_serving": "The Kindle picks it up the next time it rests",
+        "delivery_plug": "Plug in the Kindle, or turn on Wi-Fi sending",
+        "drop_to_use": "Drop to use on the Kindle",
+        "on_kindle": "On the Kindle",
+        "send_over_usb": "Send over USB",
+        "serving_laptop": "Serving from this laptop",
+        "off_cant_fetch": "Off. The Kindle can't fetch new images"
+      },
+      "layout": {
+        "test_notification": "This is where your notifications appear."
+      },
+      "memory": {
+        "system_others": "System and others",
+        "collecting": "Collecting the last minute",
+        "range": "{min} to {max} GB over the last minute",
+        "usage": "{used} of {total} GB in use, {ready} GB ready"
+      },
+      "music": {
+        "now_playing": "Now playing"
+      },
+      "network": {
+        "on_ethernet_wifi_standby": "On Ethernet, Wi-Fi standing by",
+        "on_ethernet": "On Ethernet",
+        "on_wifi": "On Wi-Fi, {ssid}",
+        "not_connected": "Not connected",
+        "turned_off": "Turned off",
+        "not_connected_tap": "Not connected, tap to pick a network",
+        "cable_unplugged": "Cable unplugged",
+        "in_use": "In use",
+        "standby": "Standby"
+      },
+      "notifications": {
+        "popups_on": "Popups and sounds are on",
+        "dnd_until_off": "Do Not Disturb is on until you turn it off",
+        "dnd_until": "Do Not Disturb until {time}",
+        "tomorrow": " tomorrow",
+        "new_wait": "New ones will wait here quietly",
+        "new_show": "New notifications will show up here",
+        "show_less": "Show less",
+        "more": {
+          "one": "{count} more",
+          "other": "{count} more"
+        }
+      },
+      "phone_call": {
+        "quick_cant_talk": "Can't talk, I'll call you back",
+        "quick_meeting": "In a meeting",
+        "quick_on_way": "On my way",
+        "just_now": "just now",
+        "min_ago": "{count} min ago",
+        "h_ago": "{count} h ago",
+        "no_missed": "No missed calls"
+      },
+      "phone_notifs": {
+        "not_nearby": "Not nearby",
+        "nothing_new": "Nothing new",
+        "notifications": {
+          "one": "{count} notification",
+          "other": "{count} notifications"
+        },
+        "muted_suffix": ", muted",
+        "all_caught_up": "You're all caught up",
+        "phone_offline": "Your phone isn't on this Wi-Fi",
+        "new_land": "New notifications from your phone land here. If none ever show, allow notification sync in the KDE Connect app on the phone.",
+        "back_nearby": "They'll show here again once it's back nearby.",
+        "sent": "Sent",
+        "reply_to": "Reply to {name}"
+      },
+      "phone_status": {
+        "full_in_about": "Full in about {time}",
+        "fully_charged": "Fully charged",
+        "charging": "Charging",
+        "battery_low_plug": "Battery low, plug it in",
+        "on_battery": "On battery",
+        "not_paired": "Not paired yet",
+        "looking": "Looking for it…",
+        "not_on_wifi": "Not on this Wi-Fi",
+        "look_again": "Look again",
+        "pair_phone": "Pair a phone",
+        "failed": "failed",
+        "from_phone": "from phone",
+        "to_phone": "to phone",
+        "minutes": {
+          "one": "{count} minute",
+          "other": "{count} minutes"
+        },
+        "last_seen": "last seen",
+        "left": "left"
+      },
+      "power": {
+        "suspend_ram": "Suspend to RAM",
+        "log_out": "log out",
+        "restart": "restart",
+        "shut_down": "shut down",
+        "press_esc_stop": "Press Esc to stop",
+        "let_go_cancel": "Let go before the end to cancel",
+        "click_again_firmware": "Click again to restart to firmware",
+        "restart_firmware": "Restart to firmware",
+        "let_go_to": "Let go to {verb}",
+        "slide_to": "Slide to {verb}",
+        "keeps_open": "Keeps everything open"
+      },
+      "privacy": {
+        "mic_in_use": "Mic in use · {apps}",
+        "screen_shared": "Screen is being shared"
+      },
+      "scenes": {
+        "desk_restore": "Bring back a whole desk of apps, each on its workspace",
+        "live": {
+          "one": "{count} window on {workspaces} right now",
+          "other": "{count} windows on {workspaces} right now"
+        },
+        "workspaces": {
+          "one": "{count} workspace",
+          "other": "{count} workspaces"
+        }
+      },
+      "wiz": {
+        "no_light": "No light found",
+        "searching": "Searching",
+        "check_power": "Check that it is powered and on Wi-Fi",
+        "looking_network": "Looking on your network",
+        "use_switch": "Use the switch to turn it on",
+        "scene": "Scene",
+        "moving_scene": "Moving scene, speed {speed}%",
+        "still_scene": "Still scene",
+        "boost": ", boosted for the bulb",
+        "music_follows": ", follows what's playing",
+        "signal_strong": "strong",
+        "signal_good": "good",
+        "signal_weak": "weak",
+        "lost_light": "Lost the light, looking again",
+        "not_found_network": "Not found on your network",
+        "searching_network": "Searching your network",
+        "back_to_light": "Back to the light",
+        "light_details": "Light details",
+        "show_fewer": "Show fewer",
+        "see_all": "See all {count} scenes",
+        "hue_sat": "Hue {hue}°, saturation {sat}%",
+        "signal_suffix": " {signal} signal"
+      },
+      "calendar": {
+        "week": {
+          "one": "Week <b>{week}</b>, {count} event{holidays} this week",
+          "other": "Week <b>{week}</b>, {count} events{holidays} this week"
+        },
+        "holiday": {
+          "one": ", {count} holiday",
+          "other": ", {count} holidays"
+        },
+        "nothing_on": "{date}, nothing on"
+      },
+      "dash": {
+        "dry_week": "Dry all week",
+        "rain_chance": "Up to {percent}% chance of rain",
+        "no_weather": "No weather right now",
+        "high_of": "high of {temp} today",
+        "battery_full_plugged": "Battery full and plugged in",
+        "battery_at": "Battery at {percent}%",
+        "charging_percent": "Charging, {percent}%",
+        "cpu_mem": "CPU at {cpu}%, {used} of {total} GB memory in use",
+        "muted": "Microphone muted",
+        "mic_on": "Microphone on",
+        "mem_ctx": "{percent}% of {total} GB",
+        "disk_free": "{gb} GB free",
+        "sunset_was": "Sunset was {time}",
+        "sunset_at": "Sunset at {time}",
+        "charging": "Charging",
+        "full_on_ac": "Full, on AC",
+        "on_battery": "On battery",
+        "on_every_app": "{filter} on every app",
+        "off": "Off",
+        "clear_60": "Your next 60 days are clear",
+        "up": "up {uptime}",
+        "date_up": "{date}, up {uptime}",
+        "weather_line": "{desc} and {temp} now, {detail}",
+        "by_morning": "{temp} by morning"
+      },
+      "weather": {
+        "updating": "Updating…",
+        "offline": "Offline",
+        "just_now": "Just now",
+        "mins_ago": "{count}m ago",
+        "hours_ago": "{count}h ago",
+        "days_ago": "{count}d ago",
+        "no_weather_yet": "No weather yet",
+        "high": "{word}, high {temp}°",
+        "at_hour": " at {time}",
+        "sunrise_in": "Sunrise in {time}",
+        "light_left": "{time} of light left",
+        "partly_cloudy": "Partly cloudy",
+        "stormy": "Stormy",
+        "snowy": "Snowy",
+        "icy": "Icy",
+        "rainy": "Rainy",
+        "foggy": "Foggy",
+        "cloudy": "Cloudy",
+        "clear": "Clear",
+        "sunny": "Sunny",
+        "until_sunrise": "Until sunrise",
+        "tonight": "Tonight",
+        "feels_dry": "dry air",
+        "feels_comfortable": "comfortable",
+        "feels_humid": "humid",
+        "by_hour": "{temp}° by {time}",
+        "moon_phase": "Moon · {phase}, {lit}%"
+      },
+      "wifi": {
+        "wrong_password": "Wrong password",
+        "out_of_range": "Network out of range",
+        "disconnected_by_network": "Disconnected by the network",
+        "connection_failed": "Connection failed",
+        "connected": "Connected",
+        "on_ethernet": "On Ethernet",
+        "not_connected": "Not connected",
+        "using_switch": "Using {interface}, pick a network to switch",
+        "pick_below": "Pick a network below",
+        "turn_on": "Turn Wi-Fi on to see networks",
+        "blocked": "Wi-Fi is blocked",
+        "looking": "Looking for networks…",
+        "no_other": "No other networks found"
+      },
+      "wifi_password": {
+        "joining": "Joining…",
+        "hidden_name": "Join a hidden network by its name",
+        "protected": "This network is password protected",
+        "password_open": "Password (leave empty if open)",
+        "password": "Password",
+        "add_network": "Add network",
+        "network_fallback": "Wi-Fi network"
+      },
+      "bluetooth": {
+        "this_laptop": "this laptop",
+        "discoverable_on": "On, others can find {name}",
+        "discoverable_off": "Off, others can't find {name}",
+        "turn_on_devices": "Turn Bluetooth on to see your devices",
+        "no_adapter": "No Bluetooth adapter found",
+        "looking": "Looking for devices…",
+        "nothing_found": "Nothing found yet",
+        "pair_new": "Pair new device",
+        "use": "Use Bluetooth",
+        "stop_searching": "Stop searching"
+      },
+      "cpu": {
+        "browser_tabs": "Browser tabs"
+      },
+      "edit": {
+        "set_one_by_one": "Set one by one",
+        "no_tint": "No tint",
+        "auto_size": "auto size",
+        "rounded_rectangle": "Rounded rectangle",
+        "show_volume": "Show volume",
+        "show_brightness": "Show brightness",
+        "send_test": "Send a test popup",
+        "send_urgent": "Send an urgent one",
+        "test_popup": "Test popup",
+        "urgent_one": "Urgent one"
+      },
+      "soundscape": {
+        "pick_mix": "Pick a mix below",
+        "paused": "Paused, "
+      }
+    },
+    "edit": {
+      "tips": {
+        "add_widget": "Add a widget · A",
+        "add_items_blocks": "Add items and blocks · A",
+        "undo_hold": "Undo: {label} · hold for the list",
+        "redo": "Redo: {label}",
+        "more_keys_peek_settings": "More: keys, peek, settings",
+        "close_q_esc": "Close · ? or Esc",
+        "back_esc": "Back · Esc",
+        "put_group_back": "Put just this group back",
+        "discard_armed": "Press again to put everything back · Esc cancels",
+        "discard_idle": "Put everything back as it was when you opened edit mode"
+      },
+      "bar_dock": "Edit the bar and dock",
+      "widgets": "Edit desktop widgets",
+      "key": " · key {key}"
+    },
+    "books": {
+      "tips": {
+        "remove_from_shelf": "Remove from your shelf",
+        "clear_search": "Clear search",
+        "close_reading_esc": "Close reading mode · Esc",
+        "dismiss": "Dismiss",
+        "previous_page": "Previous page · ←",
+        "next_page": "Next page · →",
+        "back_to_library": "Back to the library · Esc",
+        "contents": "Contents · T",
+        "reading_settings": "Reading settings"
+      },
+      "library": {
+        "eye_off": "Off while reading",
+        "search_asura": "Search Fantasy Novels by title or author",
+        "search_gutenberg": "Search Project Gutenberg by title, author or subject",
+        "popular_gutenberg_sub": "Free, public domain · downloads when you open one",
+        "see_all": "See all",
+        "popular_fantasy_sub": "Web novels · free chapters only, downloads when you open one",
+        "shelf_count": {
+          "one": "{count} book · kept for offline reading",
+          "other": "{count} books · kept for offline reading"
+        },
+        "local_sub": "EPUB files in ~/Books",
+        "scan_again": "Scan again",
+        "from_shelf": "From your shelf",
+        "download_first": "Downloading it the first time, then it stays offline",
+        "while_reading": "while reading"
+      },
+      "reader": {
+        "min_left": " · {count} min left in chapter",
+        "last_page": " · last page of the chapter",
+        "pages_spread": "Pages {from}–{to} of about {total}",
+        "page": "Page {page} of about {total}"
+      },
+      "open_shelf": "Open shelf"
+    },
+    "tools": {
+      "tips": {
+        "mark_moment": "Mark this moment",
+        "play": "Play",
+        "copy": "Copy",
+        "edit": "Edit",
+        "send_to_phone": "Send to phone",
+        "delete": "Delete"
+      },
+      "looking_captures": "Looking for captures…",
+      "captures_here": "Captures show up here"
+    },
+    "phone": {
+      "tips": {
+        "ring_phone": "Ring phone",
+        "send_file": "Send a file",
+        "send_clipboard": "Send clipboard"
+      }
+    },
+    "widgets": {
+      "tips": {
+        "turn_landscape": "Turn back to landscape · T",
+        "turn_portrait": "Turn to portrait · T",
+        "options_enter": "Options · Enter",
+        "reset_size_spot": "Back to its default size and spot",
+        "unlock_move": "Unlock so it can move · L",
+        "lock_place": "Lock in place · L",
+        "remove_del": "Remove · Del"
+      },
+      "analog_hint": "The classic 12-sided cookie",
+      "calendar": {
+        "days_to_go": {
+          "one": "{count} to go",
+          "other": "{count} to go"
+        },
+        "no_holidays": "No more holidays this year",
+        "last_tonight": " lit · last tonight",
+        "next": "Next · {name}"
+      },
+      "yarn": {
+        "last_day": "Last day of the month",
+        "days_left": {
+          "one": "{count} day left",
+          "other": "{count} days left"
+        }
+      },
+      "claude": {
+        "resets_in": "resets in {time}",
+        "no_data": "no data"
+      },
+      "bloom_hint": "A different shape for each digit",
+      "countdowns": {
+        "no_dates": "No dates yet",
+        "add_hint": "Add a trip, a birthday, a deadline"
+      },
+      "headlines": {
+        "just_now": "just now",
+        "min_ago": "{count} min ago",
+        "h_ago": "{count} h ago"
+      },
+      "music": {
+        "start_player": "Start something in any player"
+      },
+      "phone": {
+        "pair_connect": "Pair with KDE Connect",
+        "not_nearby": "Not nearby",
+        "nearby": "Nearby",
+        "charging_nearby": "Charging · nearby"
+      },
+      "photo_hint": "A new shape every day",
+      "profile": {
+        "percent_of": "{percent}% of {day}",
+        "on_break": "On a break",
+        "notifications_muted": "Notifications are muted",
+        "on_desktop": "On the desktop",
+        "commits_today": {
+          "one": "commit today",
+          "other": "commits today"
+        }
+      },
+      "sun": {
+        "daylight_left": "of daylight left",
+        "no_data": "no sun data"
+      },
+      "battery": {
+        "on_battery": "On battery",
+        "to_full": "{time} to full",
+        "left": "{time} left",
+        "no_battery": "No battery"
+      },
+      "orbit": {
+        "cpu_up": "CPU · UP {uptime}"
+      },
+      "weather": {
+        "warming": "Warming up",
+        "cooling": "Cooling down",
+        "until_sunset": "until sunset",
+        "until_sunrise": "until sunrise",
+        "none": "No weather",
+        "loading": "Loading…"
+      },
+      "host": {
+        "options_hint": " · click for options, drag to move"
+      },
+      "studio": {
+        "on_desk": "On your desk",
+        "swap": "Swap style"
+      },
+      "yearago": {
+        "nothing": "Nothing from this week last year",
+        "since_then": "{count} since then",
+        "screenshots": {
+          "one": "{count} screenshot",
+          "other": "{count} screenshots"
+        }
+      },
+      "clock": {
+        "local_time": "Local time"
+      },
+      "worldclock": {
+        "hint": "Sun by day, ghost at night",
+        "area_city": "Area/City"
+      }
+    },
+    "welcome": {
+      "finish_writing": "Writing a colour file for each app you picked.",
+      "finish_needs_help": {
+        "one": "One app needs a hand. Everything else is written and reloaded.",
+        "other": "{count} apps need a hand. Everything else is written and reloaded."
+      },
+      "finish_default": "Change anything later in Settings, or run nebula setup to answer these again.",
+      "light": "Light",
+      "dark": "Dark",
+      "summary_colour": "{mode}, {colour} colour",
+      "apps_follow": "{ok} of {total} apps follow your colours",
+      "apps_follow_count": {
+        "one": "{count} app follows your colours",
+        "other": "{count} apps follow your colours"
+      },
+      "features_on": "{on} of {total} features on",
+      "shortcuts_on": "Nebula's shortcuts are on",
+      "shortcuts_from_config": "Shortcuts come from your config",
+      "step_wallpaper_sub": "Every colour in Nebula comes from it, and you can swap it any time.",
+      "step_contrast_sub": "The shell and the apps you pick next switch together.",
+      "step_colour_sub": "Calm keeps things mostly grey. Vivid lets the wallpaper's colour run through everything.",
+      "step_apps_sub": "Picked apps get new colours every time the wallpaper changes.",
+      "step_interests_sub": "Pick any. Each one turns on the parts of Nebula that help with it.",
+      "step_profile_sub": "A picture and name for the lock screen, and a city for the weather. All optional.",
+      "step_shortcuts_sub": "These four open the parts of Nebula you'll reach for every day.",
+      "all_set": "You're all set",
+      "applying_colours": "Applying your colours",
+      "apps_follow_wallpaper": "{ok} of {total} apps follow your wallpaper",
+      "short_list": "Back to the short list",
+      "show_every": "Show every feature",
+      "shortcuts": {
+        "not_bound_key": "Not bound yet · Nebula's key is {key}",
+        "not_bound": "Not bound yet",
+        "on": "Nebula's shortcuts are on",
+        "covered": "Your config already binds them",
+        "adding": "Adding Nebula's shortcuts",
+        "add": "Add Nebula's shortcuts to hyprland.lua",
+        "just_four": "Just the four",
+        "show_all": "Show all {count}"
+      },
+      "packages_all_present": "all present",
+      "packages_missing": "{count} missing",
+      "setup_error": "nebula hypr require exited with {code}",
+      "interests_summary": "{on} of {total} features on. Anything off never runs.",
+      "open_desktop": "Open my desktop",
+      "finish": "Finish",
+      "continue": "Continue"
+    },
+    "shortcuts": {
+      "error_prefix": "That didn't work: {error}",
+      "active_hint": "They load from hypr/nebula/keybinds.lua. Change any of them in Settings › Shortcuts.",
+      "covered_hint": "Every Nebula action already has a key in your own config, so nothing needs adding. Change them in Settings › Shortcuts.",
+      "unbound": {
+        "one": "1 Nebula action has no key yet. This copies nebula/keybinds.lua next to your config and adds one require line when you finish.",
+        "other": "{count} Nebula actions have no key yet. This copies nebula/keybinds.lua next to your config and adds one require line when you finish."
+      },
+      "none_taken": "None of its keys are taken.",
+      "conflicts": {
+        "one": "{count} of its keys is already bound in your config ({keys}), and Hyprland would run both.",
+        "other": "{count} of its keys are already bound in your config ({keys}), and Hyprland would run both."
+      },
+      "and_more": "and more"
+    },
+    "apps": {
+      "pick_none": "Pick none",
+      "pick_all": "Pick all {count}",
+      "replace": {
+        "one": "1 pick replaces a file you already have. Nebula keeps a .bak copy first.",
+        "other": "{count} picks replace files you already have. Nebula keeps a .bak copy first."
+      },
+      "rewritten": "Files Nebula writes are rewritten each time the wallpaper changes."
+    },
+    "sddm": {
+      "session": "Session",
+      "greeting_still_up": "Still up",
+      "greeting_morning": "Good morning",
+      "greeting_afternoon": "Good afternoon",
+      "greeting_evening": "Good evening",
+      "greeting_night": "Good night",
+      "click_again": "Click again: {label}",
+      "power": "Power",
+      "suspend": "Suspend",
+      "reboot": "Reboot",
+      "power_off": "Power off",
+      "sign_in": "Sign in to continue",
+      "password": "Password",
+      "caps": "Caps",
+      "wrong_password_attempt": "Wrong password — attempt {count}",
+      "wrong_password_try_again": "Wrong password — try again"
+    },
+    "lock": {
+      "wrong_attempt": "Wrong password — attempt {count}",
+      "wrong_try": "Wrong password — try again",
+      "sign_in_name": "Sign in, {name}",
+      "now_playing": "NOW PLAYING",
+      "sign_in_upper": "SIGN IN",
+      "nothing_playing": "NOTHING PLAYING",
+      "sunrise_in": "Sunrise in {time}",
+      "daylight_left": "{time} of daylight left",
+      "sign_in_as": "Sign in as {name}",
+      "password_for": "Password for {name}",
+      "your_desktop": "Your desktop",
+      "windows": {
+        "one": "{count} window",
+        "other": "{count} windows"
+      },
+      "locked_at": " · locked at {time}",
+      "sign_in_comma": "Sign in,",
+      "sign_in": "Sign in",
+      "unlock": "Unlock",
+      "sign_in_continue": "Sign in to continue",
+      "is_your_lock": "{name} is your lock screen",
+      "greeting_still_up": "Still up",
+      "greeting_morning": "Good morning",
+      "greeting_afternoon": "Good afternoon",
+      "greeting_evening": "Good evening",
+      "greeting_night": "Good night",
+      "hello": "Hello",
+      "password": "Password"
+    },
+    "wallpaper": {
+      "menu": {
+        "add_fav": "Add to Favorites",
+        "remove_fav": "Remove from Favorites"
+      },
+      "gallery": {
+        "all_categories": "All categories",
+        "in_use": "In use",
+        "queued": "Queued · {position}",
+        "failed_retry": "Failed · tap to retry",
+        "loading": "Loading wallpapers…",
+        "no_fav": "No favourites yet — press F on a wallpaper",
+        "no_in_dir": "No wallpapers in {dir}",
+        "no_match": "No wallpapers match your search",
+        "nothing_for": "Nothing for “{query}”",
+        "nothing_filters": "Nothing matches these filters",
+        "nsfw_key": "NSFW results need a valid key. Check it in the wallpaper settings, or search without NSFW for now.",
+        "load_failed": "Nothing was loaded. Check your connection and try again.",
+        "open_settings": "Open settings",
+        "try_again": "Try again",
+        "wallhaven_busy": "Wallhaven is busy",
+        "couldnt_load_more": "Couldn't load more",
+        "rate_limit": "It allows 45 searches a minute. Page {page} loads again in {seconds} s, and you keep your place.",
+        "downloading_pct": "Downloading · {percent}%",
+        "downloading": "Downloading {percent}%",
+        "previewing": "Previewing — nothing applied yet",
+        "shell_wearing": "Your shell is wearing these colours",
+        "shell_will": "Your shell will take these colours",
+        "gowall_decides": "Gowall decides your colours",
+        "reading_colours": "Reading colours…",
+        "applies_when_done": " · applies when done",
+        "saves_folder": " · saves to your folder",
+        "retry_download": "Retry download",
+        "set_wallpaper": "Set wallpaper",
+        "apply_wallpaper": "Apply wallpaper",
+        "fits_screen": "{size} or larger, {ratio} · read from {screens}"
+      },
+      "settings": {
+        "colour_sub": "How colours are pulled from the wallpaper",
+        "transition_sub": "Animation when the wallpaper changes",
+        "glide_off": "Off while the whole wallpaper is shown",
+        "glide_on": "The wallpaper slides a little when you switch workspace",
+        "fit_sub": "Crop covers, Fill stretches, Full shows the whole image",
+        "gowall_checking": "Checking for gowall…",
+        "gowall_missing": "gowall is not installed",
+        "gowall_match": "Follows the colours the shell already uses",
+        "gowall_follows": "Wallpaper follows the {palette} palette",
+        "gowall_off": "Off: the wallpaper keeps its own colours",
+        "invert_on": "Wallpaper is flipped, day reads as night",
+        "invert_off": "Flip the wallpaper's colours",
+        "match_shell": "match already is the shell's palette",
+        "palette_interface": "Interface colours come from the palette",
+        "recolor_rebuild": "Rebuild the icon theme in this palette (~10 s)",
+        "recolor_using": "Using {name}",
+        "recolor_follows": "Icon theme follows the palette",
+        "rescan_sub": "Pick up wallpapers added outside the shell",
+        "key_sub": "Optional. Needed for adult content and faster searches"
+      },
+      "counting": "Counting…",
+      "show_results": "Show results",
+      "show_results_n": {
+        "one": "Show {count} result",
+        "other": "Show {count} results"
+      },
+      "sort_newest": "Newest first",
+      "sort_oldest": "Oldest first",
+      "sort_highest": "Highest first",
+      "sort_lowest": "Lowest first"
+    },
+    "launcher": {
+      "just_now": "Just now",
+      "min_ago": "{count} min ago",
+      "h_ago": "{count} h ago",
+      "yesterday": "Yesterday",
+      "days_ago": "{count} days ago",
+      "pin_dock": "Pin to Dock",
+      "unpin_dock": "Unpin from Dock",
+      "pin_dock_lower": "Pin to dock",
+      "unpin_dock_lower": "Unpin from dock",
+      "dnd_on": "Turn on Do not disturb",
+      "dnd_off": "Turn off Do not disturb",
+      "more_matches": "More matches",
+      "search_placeholder": "Search apps, actions and windows",
+      "search_short": "Search",
+      "all_results": "All results",
+      "clear": "Clear",
+      "close": "Close",
+      "still_up": "Still up, {name}?",
+      "good_morning": "Good morning, {name}",
+      "good_afternoon": "Good afternoon, {name}",
+      "good_evening": "Good evening, {name}",
+      "cosy_night": "Cosy night, {name}",
+      "what_tonight": "What are we opening tonight?",
+      "what_today": "What are we opening today?",
+      "most_used": "most used",
+      "match": {
+        "one": "{count} match",
+        "other": "{count} matches"
+      },
+      "everything_else": "Everything else",
+      "pinned": "Pinned",
+      "opened_once": "Opened once",
+      "opened_times": "Opened {count} times",
+      "open_windows": "Open windows",
+      "hide_details": "Hide details",
+      "details": "Details",
+      "last_opened": "Last opened",
+      "never": "Never",
+      "no_open_windows": "No open windows",
+      "nothing_matches": "Nothing matches",
+      "silences_popups": "Silences notification popups",
+      "category": "Category",
+      "other": "Other",
+      "runs": "Runs"
+    },
+    "clipboard": {
+      "nothing_copied": "Nothing copied yet",
+      "no_clips_match": "No clips match",
+      "empty": "Clipboard is empty",
+      "no_matches": "No matches for “{query}”",
+      "nothing_here": "Nothing here yet",
+      "copy_hint": "Copy something and it shows up here.",
+      "try_filter": "Try another search or filter.",
+      "no_text_image": "No text found in this image",
+      "copied_words": {
+        "one": "Copied {count} word from the image",
+        "other": "Copied {count} words from the image"
+      },
+      "cropped_copied": "Cropped image copied",
+      "crop_failed": "Couldn’t crop this image",
+      "drag_keep": "Drag to choose the part to keep",
+      "image": "Image",
+      "code": "Code",
+      "no_matches_short": "No matches"
+    },
+    "menu": {
+      "not_running": "Not running",
+      "windows_open": {
+        "one": "{count} window open",
+        "other": "{count} windows open"
+      },
+      "pin_dock": "Pin to dock",
+      "unpin_dock": "Unpin from dock",
+      "close_all": "Close all",
+      "close": "Close"
+    },
+    "edge_light": {
+      "test": "This is how an important notification arrives"
+    },
+    "phone_browser": {
+      "not_connected": "{name} isn't connected",
+      "opening": "Opening phone storage…",
+      "couldnt_open": "Couldn't open the phone's storage",
+      "loading": "Loading…",
+      "nothing_matches": "Nothing matches “{query}”",
+      "folder_empty": "This folder is empty"
+    },
+    "phone_panel": {
+      "quick_cant_talk": "Can't talk, I'll call you back",
+      "quick_meeting": "In a meeting",
+      "quick_on_way": "On my way",
+      "connected": "Connected",
+      "not_paired": "Not paired",
+      "waiting": "Waiting for the phone",
+      "wants_pair": "Wants to pair",
+      "looking": "Looking…",
+      "not_nearby": "Not nearby",
+      "no_phone": "No phone",
+      "full_in": ", full in {count} min",
+      "is_calling": "{name} is calling",
+      "just_now": "just now",
+      "ago": "{time} ago",
+      "notifications_muted": "Notifications muted",
+      "all_caught_up": "You're all caught up",
+      "unmute": "Unmute",
+      "mute_hour": "Mute for an hour",
+      "let_go_send": "Let go to send",
+      "drop_send": "Drop files to send",
+      "found": "{name} is on your Wi-Fi with KDE Connect open, but not paired with this PC yet.",
+      "accept": "Accept the request on {name}. Both screens should show this key:",
+      "asked": "{name} wants to pair. Check the key matches the one on the phone.",
+      "away": "Open KDE Connect on {name} and make sure it's on the same Wi-Fi. It reconnects by itself, nothing to scan.",
+      "install": "Install KDE Connect on your phone, open it, and join the same Wi-Fi as this PC. It shows up here to pair.",
+      "reconnects": "{name} reconnects by itself whenever it's on this Wi-Fi. Nothing to scan again.",
+      "look_again": "Look again"
+    },
+    "notif": {
+      "saved_to": "Saved to {name}",
+      "app_saved_to": "{app}, saved to {name}",
+      "more_waiting": {
+        "one": "{count} more waiting · open the shade",
+        "other": "{count} more waiting · open the shade"
+      }
+    },
+    "overview": {
+      "move_all": "Move all to…",
+      "cancel_move": "Cancel move",
+      "close_all": "Close all",
+      "close_count": "Close {count}?",
+      "window_open": {
+        "one": "{count} window open",
+        "other": "{count} windows open"
+      },
+      "no_windows": "No windows"
+    },
+    "pie": {
+      "hint_history": "history",
+      "stop_recording": "Stop recording",
+      "record": "Record",
+      "save_clip": "save the clip",
+      "drag_region": "drag a region",
+      "flick_release": "flick, then release",
+      "click_shortcuts": "click or 1–6"
+    },
+    "polkit": {
+      "request": "An application is requesting administrative access."
+    },
+    "screenshot": {
+      "screenshot": "Screenshot",
+      "record": "Record",
+      "this_screen": "this screen",
+      "click_copy": "Click to copy",
+      "no_text_drag": "No text found — drag to OCR a region",
+      "lines_drag": {
+        "one": "{count} line — drag to select",
+        "other": "{count} lines — drag to select"
+      },
+      "click_window": "Click a window",
+      "window_default": "Window"
+    },
+    "shutdown": {
+      "nothing_open": "Nothing else is open",
+      "one_open": "{name} is open and will close",
+      "list_close": "{names} will close",
+      "more_close": "{names} and {count} more will close",
+      "see_soon": "See you soon, {name}"
+    },
+    "tuck": {
+      "tucked_from": "{name}, tucked from workspace {workspace}"
+    },
+    "time": {
+      "just_now": "just now",
+      "min_ago": "{count} min ago",
+      "h_ago": "{count} h ago",
+      "yesterday": "yesterday",
+      "days_ago": "{count} days ago",
+      "today_at": "today {time}"
+    },
+    "services": {
+      "books": {
+        "bad_reply": "Bad reply from the books helper",
+        "cant_open": "Could not open this book",
+        "damaged_cache": "This book's cache is damaged",
+        "cant_load": "Could not load the book file"
+      },
+      "focus": {
+        "session_done": "Focus session done",
+        "long_break": "Time for a long break",
+        "short_break": "Time for a short break",
+        "start_timer": " · click the timer to start it",
+        "break_over": "Break over",
+        "start_next": "Click the timer to start the next focus session"
+      },
+      "game": {
+        "on": "Game Mode On",
+        "off": "Game Mode Off"
+      },
+      "keybinds": {
+        "scroll_down": "Scroll down",
+        "scroll_up": "Scroll up",
+        "volume_up": "Volume up",
+        "volume_down": "Volume down",
+        "brightness_up": "Brightness up",
+        "brightness_down": "Brightness down",
+        "left_drag": "Left drag",
+        "right_drag": "Right drag",
+        "mute": "Mute",
+        "mic_mute": "Mic mute",
+        "next": "Next",
+        "previous": "Previous",
+        "play": "Play",
+        "pause": "Pause"
+      },
+      "layouts": {
+        "skipped": "[nebula] Skipped: another layout was picked"
+      },
+      "polkit": {
+        "auth_failed": "Authentication failed. Please try again."
+      },
+      "profile": {
+        "still_up": "Still up,",
+        "morning": "Good morning,",
+        "afternoon": "Good afternoon,",
+        "evening": "Good evening,",
+        "night": "Good night,"
+      },
+      "scenes": {
+        "moved": "Moved {app} to workspace {ws}",
+        "opening": "Opening {app} on workspace {ws}…"
+      },
+      "soundfx": {
+        "missing": "EasyEffects is not installed",
+        "cant_start": "Could not start EasyEffects"
+      },
+      "soundscape": {
+        "rain": "Rain",
+        "window": "Rain on glass",
+        "fire": "Fireplace",
+        "cat": "Purring cat",
+        "cafe": "Café",
+        "stream": "Stream",
+        "waves": "Waves",
+        "night": "Night forest",
+        "chimes": "Wind chimes"
+      },
+      "tools": {
+        "no_text": "Nothing recognisable in that region",
+        "capture_failed": "Could not capture the screen",
+        "no_audio": "no audio"
+      },
+      "wallpaper": {
+        "busy": "Wallhaven is busy — retrying in {seconds}s",
+        "unreadable": "Wallhaven sent something unreadable — try again",
+        "unreachable": "Can't reach Wallhaven — check your connection"
+      },
+      "events": {
+        "not_calendar": "That isn't a calendar link. It should start with https:// or webcal://",
+        "already_added": "That calendar is already added"
+      },
+      "bluetooth": {
+        "paired_not_connected": "Paired, not connected",
+        "connected": "Connected",
+        "battery": "battery {percent}%",
+        "audio_output": "audio output"
+      },
+      "network": {
+        "enhanced_open": "Enhanced open"
+      },
+      "weather": {
+        "no_data": "No data"
+      }
+    },
+    "shape": {
+      "locked": "Locked to this shape",
+      "auto": "Auto"
+    },
+    "filedrop": {
+      "open_folder_failed": "Couldn't open this folder",
+      "opened_on_phone": "opened on phone"
     }
   }
 }

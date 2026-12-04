@@ -138,9 +138,9 @@ Item {
             return ""
         const n = root.nowH
         const span = m => { const t = Math.max(0, Math.round(m * 60)); const h = Math.floor(t / 60); return (h > 0 ? h + " h " : "") + (t % 60) + " m" }
-        if (n < root.riseH) return "Sunrise in " + span(root.riseH - n)
-        if (n < root.setH) return span(root.setH - n) + " of daylight left"
-        return "Sunrise in " + span(24 - n + root.riseH)
+        if (n < root.riseH) return I18n.t("ui.lock.sunrise_in", { time: span(root.riseH - n) })
+        if (n < root.setH) return I18n.t("ui.lock.daylight_left", { time: span(root.setH - n) })
+        return I18n.t("ui.lock.sunrise_in", { time: span(24 - n + root.riseH) })
     }
 
     readonly property bool _music: root.cfg.showMusic !== false && !root.greeter && ServiceMusic.activePlayer !== null && (ServiceMusic.activeTrack?.title ?? "") !== ""
@@ -585,7 +585,7 @@ Item {
             fieldWidth: 360 * root.u
             fieldHeight: 68 * root.u
             fieldColor: Colors.surfaceContainerHigh
-            placeholder: root.greeter ? "Sign in as " + LockSession.user : "Password"
+            placeholder: root.greeter ? I18n.t("ui.lock.sign_in_as", { name: LockSession.user }) : I18n.t("ui.lock.password", "Password")
             placeholderColor: Colors.surfaceVariantText
             placeholderSize: Math.round(21 * root.u)
             submitAlways: true
@@ -679,7 +679,7 @@ Item {
                 renderType: root.preview ? Text.CurveRendering : Text.NativeRendering
             }
             CustomText {
-                content: root.greeter ? "Sign in to continue" : LockSession.greeting
+                content: root.greeter ? I18n.t("ui.lock.sign_in_continue", "Sign in to continue") : LockSession.greeting
                 size: Math.round(17 * root.u)
                 customColor: Colors.surfaceVariantText
             }

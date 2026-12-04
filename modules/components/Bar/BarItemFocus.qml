@@ -101,8 +101,9 @@ Rectangle {
         CustomText {
             anchors.verticalCenter: parent.verticalCenter
             visible: root.breakTime || root.done
-            content: root.breakTime ? "break"
-                : root.phase === "focusDone" ? "Focus done · start break" : "Break over · focus"
+            content: root.breakTime ? I18n.t("ui.bar.item.focus_break", "break")
+                : root.phase === "focusDone" ? I18n.t("ui.bar.item.focus_done", "Focus done · start break")
+                : I18n.t("ui.bar.item.break_over", "Break over · focus")
             size: 12
             weight: root.done ? 700 : 500
             customColor: root.ink
@@ -143,9 +144,10 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: root.idle ? "Start a " + ServiceFocus.focusMin + " min focus session"
-            : "Click to " + (root.done ? "continue" : ServiceFocus.running ? "pause" : "resume")
-              + " · middle-click to skip · right-click to reset"
+        content: root.idle ? I18n.t("ui.bar.item.start_focus", { minutes: ServiceFocus.focusMin })
+            : root.done ? I18n.t("ui.bar.item.click_continue", "Click to continue · middle-click to skip · right-click to reset")
+            : ServiceFocus.running ? I18n.t("ui.bar.item.click_pause", "Click to pause · middle-click to skip · right-click to reset")
+            : I18n.t("ui.bar.item.click_resume", "Click to resume · middle-click to skip · right-click to reset")
         visible: hov.containsMouse
     }
 }

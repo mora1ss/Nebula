@@ -31,11 +31,11 @@ Item {
     readonly property string greeting: {
         ServiceClock.minute
         const h = new Date().getHours()
-        if (h < 5) return "Still up, " + root.userName + "?"
-        if (h < 12) return "Good morning, " + root.userName
-        if (h < 17) return "Good afternoon, " + root.userName
-        if (h < 22) return "Good evening, " + root.userName
-        return "Cosy night, " + root.userName
+        if (h < 5) return I18n.t("ui.launcher.still_up", { name: root.userName })
+        if (h < 12) return I18n.t("ui.launcher.good_morning", { name: root.userName })
+        if (h < 17) return I18n.t("ui.launcher.good_afternoon", { name: root.userName })
+        if (h < 22) return I18n.t("ui.launcher.good_evening", { name: root.userName })
+        return I18n.t("ui.launcher.cosy_night", { name: root.userName })
     }
     readonly property string dateLine: {
         ServiceClock.minute
@@ -208,7 +208,11 @@ Item {
         height: 52
         radius: 26
         color: Colors.surfaceContainerHighest
-        placeholder: root.width > 460 ? "What are we opening " + (new Date().getHours() >= 17 || new Date().getHours() < 5 ? "tonight?" : "today?") : ""
+        placeholder: root.width > 460
+            ? (new Date().getHours() >= 17 || new Date().getHours() < 5
+                ? I18n.t("ui.launcher.what_tonight", "What are we opening tonight?")
+                : I18n.t("ui.launcher.what_today", "What are we opening today?"))
+            : ""
     }
 
     ColumnLayout {
@@ -281,7 +285,7 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
-                            content: root.launcher.timeAgo(card.modelData) || "Pinned"
+                            content: root.launcher.timeAgo(card.modelData) || I18n.t("ui.launcher.pinned", "Pinned")
                             size: 10
                             elide: Text.ElideRight
                             customColor: card.active ? Qt.alpha(Colors.primaryContainerText, 0.75) : Colors.outline
@@ -309,9 +313,9 @@ Item {
         SectionLabel {
             visible: root.launcher.isApps
             label: root.launcher.searching
-                ? (root.launcher.filteredApps.length === 1 ? "1 match" : root.launcher.filteredApps.length + " matches")
-                : "Everything else"
-            detail: root.launcher.searching ? "" : (ServiceLauncher.sortMode === "used" ? "most used" : "A–Z")
+                ? I18n.tn("ui.launcher.match", root.launcher.filteredApps.length)
+                : I18n.t("ui.launcher.everything_else", "Everything else")
+            detail: root.launcher.searching ? "" : (ServiceLauncher.sortMode === "used" ? I18n.t("ui.launcher.most_used", "most used") : "A–Z")
         }
 
         LauncherGrid {

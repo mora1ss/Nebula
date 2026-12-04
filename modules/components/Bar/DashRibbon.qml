@@ -240,7 +240,7 @@ Item {
                                 CustomText { Layout.fillWidth: true; content: root.next ? root.next.title: I18n.t("bar.dash_ribbon.title_nothing_coming_up", "Nothing coming up"); size: 13; weight: 700 }
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: root.next ? root.next.when : "Your next 60 days are clear"
+                                    content: root.next ? root.next.when : I18n.t("ui.bar.dash.clear_60", "Your next 60 days are clear")
                                     size: 12
                                     weight: 500
                                     customColor: Colors.surfaceVariantText

@@ -25,8 +25,10 @@ ColumnLayout {
         tonal: false
         title: I18n.t("setting.hypr_target_row.title_saved_in", "Saved in ") + ServiceHyprConfig.prettyPath(row.file)
         subtitle: row.own
-            ? "Nebula only writes inside its marked block at the end of this file"
-            : (row.status && row.status.exists ? "A file Nebula owns, loaded from your hyprland.lua" : "Created the first time you change something here")
+            ? I18n.t("ui.settings.hypr.own_block", "Nebula only writes inside its marked block at the end of this file")
+            : (row.status && row.status.exists
+                ? I18n.t("ui.settings.hypr.owned_file", "A file Nebula owns, loaded from your hyprland.lua")
+                : I18n.t("ui.settings.hypr.created", "Created the first time you change something here"))
 
         M3Button {
             variant: "tonal"
@@ -60,8 +62,8 @@ ColumnLayout {
         danger: true
         title: I18n.t("setting.hypr_target_row.title_hyprland_doesnt_load_this_file", "Hyprland doesn't load this file")
         subtitle: row.status && row.status.module !== ""
-            ? "Add require(\"" + row.status.module + "\") to your hyprland.lua, or let Nebula add it"
-            : "Pick a file inside ~/.config/hypr so Hyprland can load it"
+            ? I18n.t("ui.settings.hypr.add_require", { module: row.status.module })
+            : I18n.t("ui.settings.hypr.pick_file", "Pick a file inside ~/.config/hypr so Hyprland can load it")
 
         M3Button {
             visible: !!row.status && row.status.module !== ""

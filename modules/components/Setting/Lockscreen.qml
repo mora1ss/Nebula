@@ -142,7 +142,7 @@ Item {
         for (const s of root.stages)
             if (root.on(s.key))
                 parts.push(s.title.toLowerCase() + " at " + root.minutes(s.key) + " min")
-        return parts.length ? parts.join(", ") : "Nothing happens when you step away"
+        return parts.length ? parts.join(", ") : I18n.t("ui.settings.lockscreen.nothing", "Nothing happens when you step away")
     }
 
     readonly property var shortNames: ({ dim: "Dim", lock: "Lock", screenOff: "Screen off", suspend: "Suspend" })
@@ -558,8 +558,8 @@ Item {
                     tonal: stepRow.key === "lock" && root.on("lock")
                     title: stepRow.modelData.title
                     subtitle: !root.on(stepRow.key) ? stepRow.modelData.subtitle: I18n.t("setting.lockscreen.subtitle_after", "After ") + root.minutes(stepRow.key) + " min"
-                            + (stepRow.key === "dim" ? " · down to " + (root.sleep.dimLevel ?? 10) + "% · any input restores it"
-                            : stepRow.key === "suspend" ? " · locks first" : "")
+                            + (stepRow.key === "dim" ? I18n.t("ui.settings.lockscreen.dim_suffix", { level: root.sleep.dimLevel ?? 10 })
+                            : stepRow.key === "suspend" ? I18n.t("ui.settings.lockscreen.locks_first", " · locks first") : "")
                     target: stepRow.key
 
                     CustomToogle {

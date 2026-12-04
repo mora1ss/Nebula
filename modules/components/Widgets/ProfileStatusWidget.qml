@@ -22,7 +22,8 @@ WidgetHost {
     readonly property color onTone: root.mode === "focus" ? Colors.primaryText
                                   : root.mode === "quiet" ? Colors.secondaryContainerText : Colors.tertiaryContainerText
 
-    readonly property string label: root.mode === "focus" ? (ServiceFocus.onBreak ? "On a break" : "Focusing")
+    readonly property string label: root.mode === "focus"
+                                  ? (ServiceFocus.onBreak ? I18n.t("ui.widgets.profile.on_break", "On a break") : "Focusing")
                                   : root.mode === "quiet" ? "Quiet" : "Available"
 
     readonly property string detail: {
@@ -34,10 +35,10 @@ WidgetHost {
             return left + " · session " + (ServiceFocus.sessionInRound + 1) + " of " + ServiceFocus.rounds
         }
         if (root.mode === "quiet")
-            return "Notifications are muted"
+            return I18n.t("ui.widgets.profile.notifications_muted", "Notifications are muted")
         if (ServiceProfile.liveApp !== "")
             return "In " + ServiceProfile.appName(ServiceProfile.liveApp) + " · " + ServiceProfile.span(ServiceProfile.liveAppMs) + " today"
-        return "On the desktop"
+        return I18n.t("ui.widgets.profile.on_desktop", "On the desktop")
     }
 
     function setMode(m) {

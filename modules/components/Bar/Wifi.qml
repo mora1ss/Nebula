@@ -119,13 +119,13 @@ Item {
         if (root.pendingNetwork !== network && root.passwordPrompt) return
         switch (reason) {
         case ConnectionFailReason.WifiAuthTimeout:
-            root.connectionError = "Wrong password"; break
+            root.connectionError = I18n.t("ui.bar.wifi.wrong_password", "Wrong password"); break
         case ConnectionFailReason.WifiNetworkLost:
-            root.connectionError = "Network out of range"; break
+            root.connectionError = I18n.t("ui.bar.wifi.out_of_range", "Network out of range"); break
         case ConnectionFailReason.WifiClientDisconnected:
-            root.connectionError = "Disconnected by the network"; break
+            root.connectionError = I18n.t("ui.bar.wifi.disconnected_by_network", "Disconnected by the network"); break
         default:
-            root.connectionError = "Connection failed"; break
+            root.connectionError = I18n.t("ui.bar.wifi.connection_failed", "Connection failed"); break
         }
         if (reason === ConnectionFailReason.WifiAuthTimeout) root.askPassword(network)
     }
@@ -496,7 +496,7 @@ Item {
                 id: netGear
                 icon: "settings"
                 iconSize: 20
-                tip: "Network settings"
+                tip: I18n.t("ui.bar.tips.network_settings", "Network settings")
                 onClicked: root.openSettings(netGear)
             }
         }
@@ -561,7 +561,9 @@ Item {
 
                     SectionLabel {
                         visible: root.wifiOn
-                        text: root.current ? "Connected" : ServiceNetwork.connectionType === "ethernet" ? "On Ethernet" : "Not connected"
+                        text: root.current ? I18n.t("ui.bar.wifi.connected", "Connected")
+                            : ServiceNetwork.connectionType === "ethernet" ? I18n.t("ui.bar.wifi.on_ethernet", "On Ethernet")
+                            : I18n.t("ui.bar.wifi.not_connected", "Not connected")
                         note: root.current ? "↓ " + ServiceSystemInfo.formatNetSpeed(ServiceSystemInfo.netDownloadBps)
                                              + "  ↑ " + ServiceSystemInfo.formatNetSpeed(ServiceSystemInfo.netUploadBps) : ""
                     }
@@ -778,8 +780,8 @@ Item {
                             CustomText {
                                 Layout.fillWidth: true
                                 content: ServiceNetwork.connectionType === "ethernet"
-                                    ? "Using " + ServiceNetwork.activeInterface + ", pick a network to switch"
-                                    : "Pick a network below"
+                                    ? I18n.t("ui.bar.wifi.using_switch", { interface: ServiceNetwork.activeInterface })
+                                    : I18n.t("ui.bar.wifi.pick_below", "Pick a network below")
                                 size: 13
                                 weight: 600
                                 customColor: Colors.surfaceVariantText
@@ -814,7 +816,8 @@ Item {
 
                         CustomText {
                             Layout.alignment: Qt.AlignHCenter
-                            content: root.hardwareOn ? "Turn Wi-Fi on to see networks" : "Wi-Fi is blocked"
+                            content: root.hardwareOn ? I18n.t("ui.bar.wifi.turn_on", "Turn Wi-Fi on to see networks")
+                                : I18n.t("ui.bar.wifi.blocked", "Wi-Fi is blocked")
                             size: 12
                             weight: 500
                             customColor: Colors.surfaceVariantText
@@ -839,7 +842,7 @@ Item {
                             visible: !root.scanning
                             icon: "refresh"
                             iconSize: 18
-                            tip: "Search again"
+                            tip: I18n.t("ui.bar.tips.search_again", "Search again")
                             onClicked: root.startScan()
                         }
                     }
@@ -969,7 +972,8 @@ Item {
 
                         CustomText {
                             anchors.centerIn: parent
-                            content: root.scanning ? "Looking for networks…" : "No other networks found"
+                            content: root.scanning ? I18n.t("ui.bar.wifi.looking", "Looking for networks…")
+                                : I18n.t("ui.bar.wifi.no_other", "No other networks found")
                             size: 12
                             weight: 500
                             customColor: Colors.surfaceVariantText

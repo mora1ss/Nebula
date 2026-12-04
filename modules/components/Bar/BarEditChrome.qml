@@ -150,13 +150,13 @@ Item {
         }
         switch (h.type) {
         case "item": return h.item === p.item || BarLayout.baseId(h.item) === p.item
-            ? "From its " + name(p.item) + " item" : "From the " + name(h.item) + " item"
-        case "sys": return "Centre of the " + BarLayout.sysEdge + " edge"
-        case "center": return "Centre of the screen"
-        case "icons": return "Over the app's dock icon"
-        case "corner": return "Screen corner"
+            ? I18n.t("ui.bar.chrome.from_its_item", { name: name(p.item) }) : I18n.t("ui.bar.chrome.from_the_item", { name: name(h.item) })
+        case "sys": return I18n.t("ui.bar.chrome.centre_of_edge", { edge: BarLayout.sysEdge })
+        case "center": return I18n.t("ui.bar.chrome.centre_of_screen", "Centre of the screen")
+        case "icons": return I18n.t("ui.bar.chrome.over_dock_icon", "Over the app's dock icon")
+        case "corner": return I18n.t("ui.bar.chrome.screen_corner", "Screen corner")
         }
-        return "Its " + name(p.item) + " item isn't placed"
+        return I18n.t("ui.bar.chrome.item_not_placed", { name: name(p.item) })
     }
 
     function dragItemOf(p) {
@@ -562,7 +562,7 @@ Item {
             { key: "peek", icon: "visibility", label: I18n.t("bar.bar_edit_chrome.label_peek_at_the_result", "Peek at the result"), keys: "hold Space", hold: true },
             { key: "settings", icon: "tune", label: I18n.t("bar.bar_edit_chrome.label_bar_settings", "Bar settings"), external: true },
             { key: "reset", icon: "restart_alt", label: I18n.t("bar.bar_edit_chrome.label_reset_layout", "Reset layout"), sub: "Puts the default bar back · asks first",
-              armedLabel: "Press again to reset the bar", danger: true, divider: true }
+              armedLabel: I18n.t("ui.bar.chrome.reset_armed", "Press again to reset the bar"), danger: true, divider: true }
         ]
         onPicked: key => {
             if (key === "keys") {
@@ -695,7 +695,7 @@ Item {
             DragGrip {
                 id: toolGrip
                 host: chrome
-                tip: "Drag to move"
+                tip: I18n.t("ui.bar.tips.drag_to_move", "Drag to move")
                 starter: () => {
                     const id = chrome.sel
                     const blk = chrome.blockOfItem(id)
@@ -826,7 +826,7 @@ Item {
                 icon: toolbar.panel ? toolbar.panel.icon : ""
                 label: toolbar.panel ? toolbar.panel.label + " panel" : ""
                 lit: true
-                tip: "Preview its panel and change how it opens"
+                tip: I18n.t("ui.bar.tips.preview_panel", "Preview its panel and change how it opens")
                 onClicked: chrome.openStage(chrome.sel)
             }
             EditKit.Pill {
@@ -834,7 +834,7 @@ Item {
                 icon: "tune"
                 label: I18n.t("bar.bar_edit_chrome.label_settings", "Settings")
                 tonal: true
-                tip: "Everything about this item · Enter"
+                tip: I18n.t("ui.bar.tips.everything_about_item", "Everything about this item · Enter")
                 onClicked: {
                     if (!chrome.editor)
                         return
@@ -846,7 +846,7 @@ Item {
                 visible: toolbar.placed
                 icon: "delete"
                 danger: true
-                tip: "Remove from the bar · Del"
+                tip: I18n.t("ui.bar.tips.remove_from_bar", "Remove from the bar · Del")
                 onClicked: {
                     const id = chrome.sel
                     chrome.editor.selectedItem = ""
@@ -940,7 +940,7 @@ Item {
 
             DragGrip {
                 id: blockGrip
-                tip: "Drag to move the block"
+                tip: I18n.t("ui.bar.tips.drag_to_move_block", "Drag to move the block")
                 host: chrome
                 starter: () => {
                     chrome.editor.beginBlock(chrome.selBlock)
@@ -979,7 +979,7 @@ Item {
                     label: I18n.t("bar.bar_edit_chrome.label_with_bar", "With bar")
                     box: 36
                     lit: edgeGapCtl.pos === "follow"
-                    tip: "Sit like the rest of the edge"
+                    tip: I18n.t("ui.bar.tips.sit_like_edge", "Sit like the rest of the edge")
                     onClicked: edgeGapCtl.pick("follow")
                 }
                 EditKit.Pill {
@@ -987,7 +987,7 @@ Item {
                     label: edgeGapCtl.pos === "lift" ? "Lifted " + Math.round(edgeGapCtl.now) : "Lifted"
                     box: 36
                     lit: edgeGapCtl.pos === "lift"
-                    tip: "Float above the rest of the bar · scroll to adjust"
+                    tip: I18n.t("ui.bar.tips.float_above_bar", "Float above the rest of the bar · scroll to adjust")
                     onClicked: edgeGapCtl.pick("lift")
                 }
                 EditKit.Pill {
@@ -995,7 +995,7 @@ Item {
                     label: I18n.t("bar.bar_edit_chrome.label_on_edge", "On edge")
                     box: 36
                     lit: edgeGapCtl.pos === "edge"
-                    tip: "Sit on the screen edge"
+                    tip: I18n.t("ui.bar.tips.sit_on_edge", "Sit on the screen edge")
                     onClicked: edgeGapCtl.pick("edge")
                 }
                 WheelStep {
@@ -1057,7 +1057,7 @@ Item {
                 label: I18n.t("bar.bar_edit_chrome.label_more", "More")
                 tonal: chrome.pop !== "block" && chrome.pop !== "corners"
                 lit: chrome.pop === "block" || chrome.pop === "corners"
-                tip: "Spacing, corners, colour and panels"
+                tip: I18n.t("ui.bar.tips.spacing_corners_colour_panels", "Spacing, corners, colour and panels")
                 onClicked: chrome.pop = chrome.pop === "block" || chrome.pop === "corners" ? "" : "block"
             }
 
@@ -1065,7 +1065,7 @@ Item {
                 visible: BarLayout.allBlocks.length > 1
                 icon: "delete"
                 danger: true
-                tip: "Remove block · its items go to the drawer"
+                tip: I18n.t("ui.bar.tips.remove_block_drawer", "Remove block · its items go to the drawer")
                 onClicked: {
                     const id = chrome.selBlock
                     chrome.editor.selectedBlock = ""
@@ -1361,7 +1361,7 @@ Item {
                     label: I18n.t("bar.bar_edit_chrome.label_match_the_edge", "Match the edge")
                     box: 34
                     usable: chrome.selBlock !== "" && BarLayout.blockHasOwnStyle(chrome.selBlock)
-                    tip: "Use the edge's spacing, corners and panel style again"
+                    tip: I18n.t("ui.bar.tips.use_edge_style", "Use the edge's spacing, corners and panel style again")
                     onClicked: BarLayout.matchEdge(chrome.selBlock)
                 }
             }
@@ -1387,7 +1387,7 @@ Item {
                     stepSize: 1
                     canAuto: true
                     isAuto: !blockCard.ownLift
-                    autoLabel: "Like the edge"
+                    autoLabel: I18n.t("ui.bar.chrome.like_edge", "Like the edge")
                     autoText: Math.round(blockCard.lift) + " px"
                     offValue: Math.round(blockCard.lift)
                     onPicked: v => {
@@ -1415,7 +1415,7 @@ Item {
                     stepSize: 1
                     canAuto: true
                     isAuto: !blockCard.hasOwnGap
-                    autoLabel: "Like the edge"
+                    autoLabel: I18n.t("ui.bar.chrome.like_edge", "Like the edge")
                     autoText: Math.round(blockCard.gapNow) + " px"
                     offValue: Math.round(blockCard.gapNow)
                     onPicked: v => BarLayout.setBlockStyle(chrome.selBlock, "gapBefore", v)
@@ -1447,7 +1447,7 @@ Item {
                 visible: !blockBar.split
                 icon: "rounded_corner"
                 label: I18n.t("bar.bar_edit_chrome.label_each_corner", "Each corner")
-                value: cornersCard.custom ? "Set one by one" : ""
+                value: cornersCard.custom ? I18n.t("ui.bar.edit.set_one_by_one", "Set one by one") : ""
                 lit: cornersCard.custom
                 onClicked: chrome.pop = "corners"
             }
@@ -1504,7 +1504,7 @@ Item {
                 model: [{
                     value: "follow",
                     label: I18n.t("bar.bar_edit_chrome.label_like_the_edge_2", "Like the edge"),
-                    desc: panelsChoice.own ? "Use the edge's style" : ((BarLayout.panelStyleInfo.find(p => p.value === blockBar.panels) ?? { label: "" }).label)
+                    desc: panelsChoice.own ? I18n.t("ui.bar.chrome.use_edge_style", "Use the edge's style") : ((BarLayout.panelStyleInfo.find(p => p.value === blockBar.panels) ?? { label: "" }).label)
                 }].concat(BarLayout.panelStyleInfo)
                 current: panelsChoice.own ? blockBar.panels : "follow"
                 onPicked: v => BarLayout.setBlockStyle(chrome.selBlock, "panels", v === "follow" ? undefined : v)
@@ -1531,7 +1531,7 @@ Item {
                     stepSize: 2
                     canAuto: true
                     isAuto: !own
-                    autoLabel: "Like the edge"
+                    autoLabel: I18n.t("ui.bar.chrome.like_edge", "Like the edge")
                     autoText: Math.round(BarLayout.blockPanelGap(chrome.selBlock)) + " px"
                     offValue: Math.round(BarLayout.blockPanelGap(chrome.selBlock))
                     onPicked: v => {
@@ -1665,7 +1665,7 @@ Item {
                 EditKit.Pill {
                     icon: "arrow_back"
                     box: 30
-                    tip: "Back to the block"
+                    tip: I18n.t("ui.bar.tips.back_to_block", "Back to the block")
                     onClicked: chrome.pop = "block"
                 }
                 CustomText {
@@ -1677,14 +1677,14 @@ Item {
                 EditKit.Pill {
                     icon: cornersCard.linked ? "link" : "link_off"
                     box: 30
-                    tip: cornersCard.linked ? "Changing one changes all" : "Corners change separately"
+                    tip: cornersCard.linked ? I18n.t("ui.bar.tips.changing_one_changes_all", "Changing one changes all") : I18n.t("ui.bar.tips.corners_change_separately", "Corners change separately")
                     lit: cornersCard.linked
                     onClicked: cornersCard.linked = !cornersCard.linked
                 }
                 EditKit.Pill {
                     icon: "restart_alt"
                     box: 30
-                    tip: "Back to the block's corners"
+                    tip: I18n.t("ui.bar.tips.back_to_block_corners", "Back to the block's corners")
                     usable: cornersCard.custom
                     onClicked: BarLayout.setBlockCorner(chrome.selBlock, "all", null)
                 }
@@ -1920,7 +1920,9 @@ Item {
             enabled: stageSide.showT > 0.99
             SpatialAnim { speed: "move" }
         }
-        title: stageCard.sidePage === "size" ? (stageCard.spec !== null ? "Size and corners" : "Corners")
+        title: stageCard.sidePage === "size" ? (stageCard.spec !== null
+                    ? I18n.t("ui.bar.stage.size_and_corners", "Size and corners")
+                    : I18n.t("ui.bar.stage.corners", "Corners"))
             : stageSide.spec ? (stageSide.spec.label ?? "") : ""
         canReset: stageCard.sidePage === "size"
         resetLabel: "Default"
@@ -1965,7 +1967,7 @@ Item {
                 stepSize: 1
                 canAuto: true
                 isAuto: stageCard.cornerOwn < 0
-                autoLabel: "Like the bar"
+                autoLabel: I18n.t("ui.bar.chrome.like_bar", "Like the bar")
                 autoText: Math.round(stageCard.cornerEdgeR) + " px"
                 onPicked: v => BarLayout.setPanelRadius(stageCard.kind, v)
                 onAutoPicked: BarLayout.setPanelRadius(stageCard.kind, -1)

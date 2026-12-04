@@ -68,7 +68,7 @@ Item {
 
         CustomToolTip {
             content: I18n.t("bar.bar_edge_compass.content_all_edges", "All edges")
-            detail: "Border, shadow, panels and pinned apps"
+            detail: I18n.t("ui.bar.edge_compass.detail", "Border, shadow, panels and pinned apps")
             visible: hubArea.containsMouse
         }
     }

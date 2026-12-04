@@ -257,7 +257,8 @@ Item {
             }
             root.entries = out
             root.listing = false
-            root.listError = code === 0 || out.length > 0 ? "" : "Couldn't open this folder"
+            root.listError = code === 0 || out.length > 0 ? ""
+                : I18n.t("ui.filedrop.open_folder_failed", "Couldn't open this folder")
         }
     }
 
@@ -649,11 +650,13 @@ Item {
 
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: !ServicePhone.ready ? ServicePhone.label + " isn't connected"
-                               : root.base === "" ? (ServicePhone.mounting ? "Opening phone storage…" : "Couldn't open the phone's storage")
-                               : root.current === "" || root.listing ? "Loading…"
+                        content: !ServicePhone.ready ? I18n.t("ui.phone_browser.not_connected", { name: ServicePhone.label })
+                               : root.base === "" ? (ServicePhone.mounting ? I18n.t("ui.phone_browser.opening", "Opening phone storage…")
+                                                                           : I18n.t("ui.phone_browser.couldnt_open", "Couldn't open the phone's storage"))
+                               : root.current === "" || root.listing ? I18n.t("ui.phone_browser.loading", "Loading…")
                                : root.listError !== "" ? root.listError
-                               : root.filter !== "" ? "Nothing matches “" + root.filter + "”" : "This folder is empty"
+                               : root.filter !== "" ? I18n.t("ui.phone_browser.nothing_matches", { query: root.filter })
+                               : I18n.t("ui.phone_browser.folder_empty", "This folder is empty")
                         size: 14
                         weight: 500
                         customColor: Colors.surfaceVariantText

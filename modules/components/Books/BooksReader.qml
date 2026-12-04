@@ -501,7 +501,7 @@ Item {
         opacity: reader.chromeT
         visible: opacity > 0.01
         icon: "chevron_left"
-        tip: "Previous page · ←"
+        tip: I18n.t("ui.books.tips.previous_page", "Previous page · ←")
         onClicked: reader.turn(-1)
         HoverHandler { id: prevHover }
     }
@@ -512,7 +512,7 @@ Item {
         opacity: reader.chromeT
         visible: opacity > 0.01
         icon: "chevron_right"
-        tip: "Next page · →"
+        tip: I18n.t("ui.books.tips.next_page", "Next page · →")
         onClicked: reader.turn(1)
         HoverHandler { id: nextHover }
     }
@@ -530,7 +530,7 @@ Item {
 
         M3IconButton {
             icon: "arrow_back"
-            tip: "Back to the library · Esc"
+            tip: I18n.t("ui.books.tips.back_to_library", "Back to the library · Esc")
             onClicked: reader.leave()
         }
 
@@ -554,7 +554,8 @@ Item {
             CustomText {
                 Layout.fillWidth: true
                 content: !reader.book ? "" : (reader.book.chapters[reader.ci]?.title ?? "")
-                    + (reader.minutesLeft > 0 ? " · " + reader.minutesLeft + " min left in chapter" : " · last page of the chapter")
+                    + (reader.minutesLeft > 0 ? I18n.t("ui.books.reader.min_left", { count: reader.minutesLeft })
+                                              : I18n.t("ui.books.reader.last_page", " · last page of the chapter"))
                 elide: Text.ElideRight
                 size: 12
                 customColor: Colors.surfaceVariantText
@@ -563,12 +564,12 @@ Item {
 
         M3IconButton {
             icon: "toc"
-            tip: "Contents · T"
+            tip: I18n.t("ui.books.tips.contents", "Contents · T")
             onClicked: reader.contentsOpen = !reader.contentsOpen
         }
         M3IconButton {
             icon: "text_fields"
-            tip: "Reading settings"
+            tip: I18n.t("ui.books.tips.reading_settings", "Reading settings")
             onClicked: reader.settingsOpen = !reader.settingsOpen
         }
     }
@@ -630,8 +631,9 @@ Item {
 
         CustomText {
             y: 22
-            content: reader.spread ? "Pages " + reader.pageNo + "–" + (reader.pageNo + 1) + " of about " + reader.pageTotal
-                : "Page " + reader.pageNo + " of about " + reader.pageTotal
+            content: reader.spread
+                ? I18n.t("ui.books.reader.pages_spread", { from: reader.pageNo, to: reader.pageNo + 1, total: reader.pageTotal })
+                : I18n.t("ui.books.reader.page", { page: reader.pageNo, total: reader.pageTotal })
             size: 12
             customColor: Colors.surfaceVariantText
         }

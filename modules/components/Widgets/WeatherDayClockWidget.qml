@@ -124,7 +124,9 @@ WidgetHost {
             }
             CustomText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                content: !root.hasData ? "no sun data" : root.night ? "until sunrise" : "until sunset"
+                content: !root.hasData ? I18n.t("ui.widgets.sun.no_data", "no sun data")
+                    : root.night ? I18n.t("ui.widgets.weather.until_sunrise", "until sunrise")
+                    : I18n.t("ui.widgets.weather.until_sunset", "until sunset")
                 size: 12
                 weight: 600
                 customColor: Colors.surfaceVariantText

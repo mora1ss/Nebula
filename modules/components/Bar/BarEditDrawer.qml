@@ -26,8 +26,11 @@ Item {
     readonly property var selMargin: BarLayout.marginsFor(drawer.selected)
     readonly property string lookSummary: {
         const t = drawer.itemTint
-        const tint = t === "none" ? "No tint" : (t === "surfaceText" ? "Neutral" : t.charAt(0).toUpperCase() + t.slice(1)) + " tint"
-        const size = drawer.iconSizable ? (drawer.itemIconSize > 0 ? Math.round(drawer.itemIconSize) + " px" : "auto size") : ""
+        const tint = t === "none" ? I18n.t("ui.bar.edit.no_tint", "No tint")
+                   : (t === "surfaceText" ? I18n.t("bar.bar_edit_drawer.label_neutral", "Neutral")
+                                          : t.charAt(0).toUpperCase() + t.slice(1)) + " tint"
+        const size = drawer.iconSizable ? (drawer.itemIconSize > 0 ? Math.round(drawer.itemIconSize) + " px"
+                                                                    : I18n.t("ui.bar.edit.auto_size", "auto size")) : ""
         return size !== "" ? tint + " · " + size : tint
     }
 
@@ -270,9 +273,9 @@ Item {
             enabled: sidePanel.showT > 0.99
             SpatialAnim { speed: "move" }
         }
-        title: drawer.sidePage === "look" ? "Look"
-            : drawer.sidePage === "space" ? "Space around it"
-            : drawer.sidePage === "itemshape" ? "Shape"
+        title: drawer.sidePage === "look" ? I18n.t("ui.bar.drawer.title_look", "Look")
+            : drawer.sidePage === "space" ? I18n.t("ui.bar.drawer.title_space", "Space around it")
+            : drawer.sidePage === "itemshape" ? I18n.t("ui.bar.drawer.title_shape", "Shape")
             : sidePanel.spec ? (sidePanel.spec.label ?? "") : ""
         canReset: drawer.sidePage === "look" ? BarLayout.itemLookChanged(drawer.selected)
             : drawer.sidePage === "space" ? (drawer.selMargin[0] > 0 || drawer.selMargin[1] > 0) : false
@@ -320,7 +323,8 @@ Item {
             }
             CustomText {
                 Layout.fillWidth: true
-                content: drawerGroup4.upright ? "Space above and below this part on the bar" : "Space to the left and right of this part on the bar"
+                content: drawerGroup4.upright ? I18n.t("ui.bar.drawer.space_vertical", "Space above and below this part on the bar")
+                    : I18n.t("ui.bar.drawer.space_horizontal", "Space to the left and right of this part on the bar")
                 size: 11
                 wrapMode: Text.WordWrap
                 customColor: Colors.outline
@@ -334,7 +338,7 @@ Item {
             centered: true
             autoLabel: "None"
             autoIcon: "crop_square"
-            autoHint: "Rounded rectangle"
+            autoHint: I18n.t("ui.bar.edit.rounded_rectangle", "Rounded rectangle")
             pickedHint: ""
             selected: drawer.itemShape === "none" ? "" : drawer.itemShape
             onPicked: name => BarLayout.setItemStyle(drawer.selected, "shape", name === "" ? "none" : name)
@@ -408,15 +412,18 @@ Item {
                                     Layout.maximumWidth: 100000
                                     spacing: 0
                                     CustomText {
-                                        content: drawer.tab === "general" ? "All edges"
-                                            : drawer.edgeSide.charAt(0).toUpperCase() + drawer.edgeSide.slice(1) + " edge"
+                                        content: drawer.tab === "general" ? I18n.t("ui.bar.drawer.all_edges", "All edges")
+                                            : drawer.edgeSide === "top" ? I18n.t("ui.bar.drawer.edge_top", "Top edge")
+                                            : drawer.edgeSide === "right" ? I18n.t("ui.bar.drawer.edge_right", "Right edge")
+                                            : drawer.edgeSide === "bottom" ? I18n.t("ui.bar.drawer.edge_bottom", "Bottom edge")
+                                            : I18n.t("ui.bar.drawer.edge_left", "Left edge")
                                         size: 18
                                         weight: 600
                                     }
                                     CustomText {
-                                        content: drawer.tab === "general" ? "Border, shadow, panels and pinned apps"
-                                            : drawer.edgeBlocks.length === 0 ? "Nothing here yet · drag an item onto this edge or add a block"
-                                            : drawer.edgeBlocks.length === 1 ? "1 block" : drawer.edgeBlocks.length + " blocks"
+                                        content: drawer.tab === "general" ? I18n.t("ui.bar.edge_compass.detail", "Border, shadow, panels and pinned apps")
+                                            : drawer.edgeBlocks.length === 0 ? I18n.t("ui.bar.drawer.nothing_here", "Nothing here yet · drag an item onto this edge or add a block")
+                                            : I18n.tn("ui.bar.drawer.blocks", drawer.edgeBlocks.length)
                                         size: 12
                                         weight: 400
                                         customColor: Colors.surfaceVariantText
@@ -424,7 +431,7 @@ Item {
                                 }
                                 M3IconButton {
                                     icon: "close"
-                                    tip: "Close · Esc"
+                                    tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                                     onClicked: if (drawer.editor) drawer.editor.drawerMode = ""
                                 }
                             }
@@ -498,9 +505,11 @@ Item {
                             CustomText {
                                 Layout.alignment: Qt.AlignHCenter
                                 content: !drawer.editor ? ""
-                                    : (drawer.hiding ? "Release to " : "Drop here to ")
-                                      + (drawer.editor.mode === "app" ? "unpin " : "hide ")
-                                      + drawer.editor.label
+                                    : drawer.editor.mode === "app"
+                                        ? (drawer.hiding ? I18n.t("ui.bar.drawer.release_unpin", { label: drawer.editor.label })
+                                                         : I18n.t("ui.bar.drawer.drop_unpin", { label: drawer.editor.label }))
+                                        : (drawer.hiding ? I18n.t("ui.bar.drawer.release_hide", { label: drawer.editor.label })
+                                                         : I18n.t("ui.bar.drawer.drop_hide", { label: drawer.editor.label }))
                                 size: 14
                                 weight: 600
                                 customColor: drawer.hiding ? Colors.primary : Colors.surfaceText

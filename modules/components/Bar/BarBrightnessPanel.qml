@@ -37,7 +37,7 @@ Item {
         CustomText {
             Layout.leftMargin: 4
             Layout.bottomMargin: 2
-            content: root.monitors.length > 1 ? "Displays" : "Display"
+            content: root.monitors.length > 1 ? I18n.t("ui.bar.brightness.displays", "Displays") : I18n.t("ui.bar.brightness.display", "Display")
             size: 12
             weight: 600
             customColor: Colors.primary
@@ -86,7 +86,7 @@ Item {
                             CustomText {
                                 Layout.fillWidth: true
                                 content: (card.modelData.screen?.model && card.modelData.screen.model !== "Unknown") ? card.modelData.screen.model
-                                    : (card.internal ? "Built-in display" : "External display")
+                                    : (card.internal ? I18n.t("ui.bar.brightness.builtin_display", "Built-in display") : I18n.t("ui.bar.brightness.external_display", "External display"))
                                 size: 12
                                 weight: 600
                                 elide: Text.ElideRight
@@ -94,7 +94,7 @@ Item {
 
                             CustomText {
                                 Layout.fillWidth: true
-                                content: (card.modelData.screen?.name ?? "") + (card.live ? "" : " · reading…")
+                                content: (card.modelData.screen?.name ?? "") + (card.live ? "" : I18n.t("ui.bar.brightness.reading_suffix", " · reading…"))
                                 size: 10
                                 customColor: Colors.outline
                             }

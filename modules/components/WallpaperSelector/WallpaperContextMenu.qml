@@ -176,7 +176,8 @@ Item {
                             }
                             CustomText {
                                 Layout.fillWidth: true
-                                content: favRow.faved ? "Remove from Favorites" : "Add to Favorites"
+                                content: favRow.faved ? I18n.t("ui.wallpaper.menu.remove_fav", "Remove from Favorites")
+                                    : I18n.t("ui.wallpaper.menu.add_fav", "Add to Favorites")
                                 size: 12
                             }
                         }

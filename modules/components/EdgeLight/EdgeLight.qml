@@ -70,7 +70,7 @@ Scope {
 
     IpcHandler {
         target: "edgelight"
-        function test(): void { edge.flash(Colors.primary, "Edge light", "This is how an important notification arrives", "") }
+        function test(): void { edge.flash(Colors.primary, "Edge light", I18n.t("ui.edge_light.test", "This is how an important notification arrives"), "") }
     }
 
     Loader {

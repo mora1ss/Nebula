@@ -149,7 +149,7 @@ EditKit.Card {
 
             EditKit.Pill {
                 icon: "close"
-                tip: "Close · Esc"
+                tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                 onClicked: shelf.host.shelfOpen = false
             }
         }
@@ -183,7 +183,7 @@ EditKit.Card {
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.left: parent.left
                             anchors.leftMargin: 16
-                            content: grp.modelData
+                            content: BarLayout.groupLabel(grp.modelData)
                             size: 13
                             weight: grp.on ? 700 : 500
                             customColor: grp.on ? Colors.secondaryContainerText : Colors.surfaceVariantText
@@ -337,7 +337,7 @@ EditKit.Card {
                                         icon: "add"
                                         box: 32
                                         lit: true
-                                        tip: "Add after the selected item"
+                                        tip: I18n.t("ui.bar.tips.add_after_selected", "Add after the selected item")
                                         onClicked: shelf.host.addItem(part.modelData)
                                     }
                                 }
@@ -379,7 +379,8 @@ EditKit.Card {
                 CustomText {
                     anchors.centerIn: parent
                     visible: shelf.parts.length === 0
-                    content: shelf.needle !== "" ? "Nothing matches that" : "Everything here is already on your bar"
+                    content: shelf.needle !== "" ? I18n.t("ui.bar.shelf.nothing_matches", "Nothing matches that")
+                        : I18n.t("ui.bar.shelf.all_on_bar", "Everything here is already on your bar")
                     size: 13
                     customColor: Colors.outline
                 }

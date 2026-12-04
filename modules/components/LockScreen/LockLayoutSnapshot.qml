@@ -117,8 +117,8 @@ Item {
                 renderType: root.preview ? Text.CurveRendering : Text.NativeRendering
             }
             CustomText {
-                content: (root._windows === 1 ? "1 window" : root._windows > 1 ? root._windows + " windows" : "Your desktop")
-                    + (root.lockedAt !== "" ? " · locked at " + root.lockedAt : "")
+                content: (root._windows > 0 ? I18n.tn("ui.lock.windows", root._windows) : I18n.t("ui.lock.your_desktop", "Your desktop"))
+                    + (root.lockedAt !== "" ? I18n.t("ui.lock.locked_at", { time: root.lockedAt }) : "")
                 size: Math.round(20 * root.u)
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -240,7 +240,8 @@ Item {
                 fieldHeight: 80 * root.u
                 fieldRadius: 40 * root.u
                 fieldColor: Qt.alpha(Colors.surfaceContainerHigh, 0.9)
-                placeholder: root.greeter ? "Sign in as " + LockSession.user : "Password for " + LockSession.user
+                placeholder: root.greeter ? I18n.t("ui.lock.sign_in_as", { name: LockSession.user })
+                                           : I18n.t("ui.lock.password_for", { name: LockSession.user })
                 placeholderColor: Colors.surfaceVariantText
                 placeholderSize: Math.round(23 * root.u)
                 submitAlways: true

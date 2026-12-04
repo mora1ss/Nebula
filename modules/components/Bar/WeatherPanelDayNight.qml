@@ -106,15 +106,15 @@ Item {
 
     function kindWord(k, night) {
         switch (k) {
-        case "storm":  return "Stormy"
-        case "snow":   return "Snowy"
-        case "ice":    return "Icy"
-        case "rain":   return "Rainy"
-        case "fog":    return "Foggy"
-        case "cloud":  return "Cloudy"
-        case "partly": return "Partly cloudy"
+        case "storm":  return I18n.t("ui.bar.weather.stormy", "Stormy")
+        case "snow":   return I18n.t("ui.bar.weather.snowy", "Snowy")
+        case "ice":    return I18n.t("ui.bar.weather.icy", "Icy")
+        case "rain":   return I18n.t("ui.bar.weather.rainy", "Rainy")
+        case "fog":    return I18n.t("ui.bar.weather.foggy", "Foggy")
+        case "cloud":  return I18n.t("ui.bar.weather.cloudy", "Cloudy")
+        case "partly": return I18n.t("ui.bar.weather.partly_cloudy", "Partly cloudy")
         }
-        return night ? "Clear" : "Sunny"
+        return night ? I18n.t("ui.bar.weather.clear", "Clear") : I18n.t("ui.bar.weather.sunny", "Sunny")
     }
 
     function kindShape(k, night) {
@@ -159,20 +159,21 @@ Item {
     }
 
     readonly property string dayLine: {
-        if (!root.cur) return "No weather yet"
+        if (!root.cur) return I18n.t("ui.bar.weather.no_weather_yet", "No weather yet")
         const w = root.kindWord(root.curKind, root.night)
         if (!root.peak) return w
         const past = root.peak.hour * 60 <= root.nowMin
-        return w + ", high " + root.peak.temp + "°" + (past ? "" : " at " + root.shortHour(root.peak.hour))
+        return I18n.t("ui.bar.weather.high", { word: w, temp: root.peak.temp })
+            + (past ? "" : I18n.t("ui.bar.weather.at_hour", { time: root.shortHour(root.peak.hour) }))
     }
 
     readonly property string sunText: {
         if (!root.sunKnown) return ""
-        if (root.nowMin < root.riseMin) return "Sunrise in " + root.span(root.riseMin - root.nowMin)
-        if (root.nowMin < root.setMin) return root.span(root.setMin - root.nowMin) + " of light left"
+        if (root.nowMin < root.riseMin) return I18n.t("ui.bar.weather.sunrise_in", { time: root.span(root.riseMin - root.nowMin) })
+        if (root.nowMin < root.setMin) return I18n.t("ui.bar.weather.light_left", { time: root.span(root.setMin - root.nowMin) })
         const a = root.astroOf(1)
         const next = a ? root.minutesOf(a.sunrise) : root.riseMin
-        return "Sunrise in " + root.span(1440 - root.nowMin + next)
+        return I18n.t("ui.bar.weather.sunrise_in", { time: root.span(1440 - root.nowMin + next) })
     }
 
     readonly property var upcoming: {
@@ -474,7 +475,9 @@ Item {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 visible: root.moons.length > 0
-                content: root.moons.length > 0 ? "Moon · " + root.moons[0].phase.toLowerCase() + ", " + root.moons[0].lit + "%" : ""
+                content: root.moons.length > 0
+                    ? I18n.t("ui.bar.weather.moon_phase", { phase: root.moons[0].phase.toLowerCase(), lit: root.moons[0].lit })
+                    : ""
                 size: 12
                 weight: 500
                 customColor: root.nightSub

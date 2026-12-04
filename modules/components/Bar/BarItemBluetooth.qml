@@ -41,8 +41,8 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: ServiceBluetooth.state ? ServiceBluetooth.connectedDevices + " connected" : "Bluetooth off"
-        detail: "Click to manage devices"
+        content: ServiceBluetooth.state ? I18n.tn("ui.bar.item.bluetooth_connected", ServiceBluetooth.connectedDevices) : I18n.t("ui.bar.item.bluetooth_off", "Bluetooth off")
+        detail: I18n.t("ui.bar.item.bluetooth_manage", "Click to manage devices")
         visible: hov.containsMouse && !(root.host && root.host.panelKind === "bluetooth")
     }
 }

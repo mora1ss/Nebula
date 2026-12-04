@@ -104,8 +104,8 @@ WidgetHost {
                     weight: 600
                     customColor: Colors.surfaceVariantText
                     content: root.preview || root.pick
-                        ? (root.count === 1 ? "1 screenshot" : root.count + " screenshots")
-                        : "Nothing from this week last year"
+                        ? I18n.tn("ui.widgets.yearago.screenshots", root.count)
+                        : I18n.t("ui.widgets.yearago.nothing", "Nothing from this week last year")
                 }
                 CustomText {
                     Layout.fillWidth: true
@@ -114,7 +114,7 @@ WidgetHost {
                     size: 11
                     weight: 500
                     customColor: Colors.outline
-                    content: (root.preview ? 469 : (ServicePersonal.photos.since ?? 0)) + " since then"
+                    content: I18n.t("ui.widgets.yearago.since_then", { count: root.preview ? 469 : (ServicePersonal.photos.since ?? 0) })
                 }
             }
         }

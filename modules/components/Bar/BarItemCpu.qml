@@ -1,5 +1,6 @@
 import QtQuick
 import qs.modules.services
+import qs.modules.settings
 
 BarStatItem {
     widthTemplate: "100%"
@@ -8,5 +9,5 @@ BarStatItem {
     panelKind: "cpu"
     value: ServiceSystemInfo.cpuUsage
     label: Math.round(ServiceSystemInfo.cpuUsage * 100) + "%"
-    tip: "CPU " + Math.round(ServiceSystemInfo.cpuUsage * 100) + "%"
+    tip: I18n.t("ui.bar.tips.cpu_usage", { value: Math.round(ServiceSystemInfo.cpuUsage * 100) })
 }

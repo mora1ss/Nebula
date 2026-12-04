@@ -587,7 +587,7 @@ Item {
                         weight: 600
                     }
                     CustomText {
-                        content: root.greeter ? "Sign in to continue" : LockSession.greeting
+                        content: root.greeter ? I18n.t("ui.lock.sign_in_continue", "Sign in to continue") : LockSession.greeting
                         size: Math.round(19 * root.u)
                         weight: 400
                         customColor: Colors.surfaceVariantText

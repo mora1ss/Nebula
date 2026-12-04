@@ -282,8 +282,8 @@ Item {
                         }
 
                         CustomToolTip {
-                            content: pin.p.tag ? pin.p.label + " appear here · click for options, drag to move"
-                                               : "Click to preview · drag onto a block to open it from there"
+                            content: pin.p.tag ? I18n.t("ui.bar.pins.pinned_appear", { tag: pin.p.label })
+                                               : I18n.t("ui.bar.pins.click_preview", "Click to preview · drag onto a block to open it from there")
                             visible: pinArea.containsMouse && !pinArea.pressed
                         }
                     }

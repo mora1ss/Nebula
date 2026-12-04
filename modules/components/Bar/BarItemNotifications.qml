@@ -25,8 +25,8 @@ Rectangle {
     readonly property string tip: {
         if (root.peeked)
             return (root.peek + 1) + "/" + root.count + "  " + (root.peeked.appName || "App") + ": " + (root.peeked.summary || root.peeked.body || "")
-        const head = root.count === 0 ? "No notifications" : root.count === 1 ? "1 notification" : root.count + " notifications"
-        return head + (root.dnd ? ", Do Not Disturb on" : "")
+        const head = root.count === 0 ? I18n.t("ui.bar.item.no_notifications", "No notifications") : I18n.tn("ui.bar.item.notifications", root.count)
+        return head + (root.dnd ? I18n.t("ui.bar.item.dnd_suffix", ", Do Not Disturb on") : "")
     }
     readonly property bool plateless: BarLayout.chipHovers(root.itemId, root.implicitWidth,
                                                            root.implicitHeight)

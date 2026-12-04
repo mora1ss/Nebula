@@ -49,11 +49,11 @@ Item {
             || ServiceKeybinds.pretty(e.key ?? "").toLowerCase().indexOf(q) >= 0).slice(0, 40)
     }
     readonly property var groupMeta: ({
-        "Nebula": { icon: "auto_awesome", sub: "Launcher, clipboard, tools, notes, pie menu" },
-        "Windows": { icon: "select_window", sub: "Close, float, focus, move, resize, swap" },
-        "Workspaces": { icon: "view_week", sub: "Go to, send to, next and previous" },
-        "Apps": { icon: "apps", sub: "Terminal, browser, files, your commands" },
-        "Media": { icon: "music_note", sub: "Volume, brightness and player keys" }
+        "Nebula": { icon: "auto_awesome", sub: I18n.t("ui.settings.input.group_nebula", "Launcher, clipboard, tools, notes, pie menu") },
+        "Windows": { icon: "select_window", sub: I18n.t("ui.settings.input.group_windows", "Close, float, focus, move, resize, swap") },
+        "Workspaces": { icon: "view_week", sub: I18n.t("ui.settings.input.group_workspaces", "Go to, send to, next and previous") },
+        "Apps": { icon: "apps", sub: I18n.t("ui.settings.input.group_apps", "Terminal, browser, files, your commands") },
+        "Media": { icon: "music_note", sub: I18n.t("ui.settings.input.group_media", "Volume, brightness and player keys") }
     })
 
     function count(g) {
@@ -439,7 +439,8 @@ Item {
                 StageHeading {
                     visible: root.bindsOn
                     text: I18n.t("setting.input_settings.text_shortcuts_on_the_keyboard", "Shortcuts on the keyboard")
-                    aside: root.keyCount + (root.changed.length > 0 ? " · " + root.changed.length + " changed by you" : "")
+                    aside: root.keyCount + (root.changed.length > 0
+                        ? I18n.t("ui.settings.input.changed_count", { count: root.changed.length }) : "")
                 }
 
                 GridLayout {
@@ -478,7 +479,7 @@ Item {
 
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: groupTile.modelData
+                                    content: ServiceKeybinds.groupLabel(groupTile.modelData)
                                     size: 12
                                     elide: Text.ElideRight
                                     customColor: groupTile.most ? Colors.primaryContainerText : Colors.outline
@@ -513,7 +514,8 @@ Item {
                         visible: root.inputOn
                         Layout.fillWidth: true
                         content: I18n.t("setting.input_settings.content_key_repeat_wait", "Key repeat: wait ") + ServiceHyprConfig.value("input.repeat_delay", 600) + " ms, then " + ServiceHyprConfig.value("input.repeat_rate", 25) + " a second"
-                            + (ServiceHyprConfig.value("input.numlock_by_default", false) ? " · Num Lock on at login" : "")
+                            + (ServiceHyprConfig.value("input.numlock_by_default", false)
+                                ? I18n.t("ui.settings.input.numlock", " · Num Lock on at login") : "")
                         size: 12
                         wrapMode: Text.WordWrap
                         customColor: Colors.outline
@@ -708,11 +710,11 @@ Item {
                             width: 190
                             height: 32
                             color: Colors.surfaceContainerHighest
-                            currentVal: "Add a layout"
+                            currentVal: I18n.t("ui.settings.input.add_layout", "Add a layout")
                             list: ServiceHyprConfig.kbLayouts.filter(l => root.layoutCodes.indexOf(l.code) < 0)
                             onListChildClicked: child => {
                                 root.setLayouts(root.layoutCodes.concat([child.code]))
-                                Qt.callLater(() => addLayout.currentVal = "Add a layout")
+                                Qt.callLater(() => addLayout.currentVal = I18n.t("ui.settings.input.add_layout", "Add a layout"))
                             }
                         }
                     }
@@ -927,7 +929,7 @@ Item {
             StagePage {
                 id: groupPage
                 stageId: "group"
-                title: root.group
+                title: ServiceKeybinds.groupLabel(root.group)
                 aside: root.fileOf(root.group)
 
                 readonly property var rows: root.entries.filter(e => e.group === root.group)
@@ -969,13 +971,15 @@ Item {
 
         StagePage {
             stageId: "edit"
-            title: editor.isNew ? "New shortcut" : "Change shortcut"
+            title: editor.isNew ? I18n.t("ui.settings.input.new_shortcut", "New shortcut")
+                                : I18n.t("ui.settings.input.change_shortcut", "Change shortcut")
 
             StageHero {
                 tone: "plain"
                 icon: editor.isNew ? "terminal" : (editor.entry?.icon ?? "keyboard")
                 title: editor.isNew ? "Run a command" : (editor.entry?.name ?? "")
-                subtitle: editor.isNew ? "Pick the keys, then the command they run" : (editor.entry?.desc ?? "")
+                subtitle: editor.isNew ? I18n.t("ui.settings.input.pick_keys", "Pick the keys, then the command they run")
+                                       : (editor.entry?.desc ?? "")
             }
 
             Rectangle {
@@ -1015,7 +1019,8 @@ Item {
                             id: placeholderText
                             anchors.centerIn: parent
                             visible: !bigCaps.visible
-                            content: editor.listening ? "Press the new keys" : "Click to record"
+                            content: editor.listening ? I18n.t("ui.settings.input.press_keys", "Press the new keys")
+                                                      : I18n.t("ui.settings.input.click_record", "Click to record")
                             size: 18
                             customColor: Colors.outline
                         }
@@ -1036,7 +1041,8 @@ Item {
                             }
                         }
                         CustomText {
-                            content: editor.listening ? "Listening · Esc stops" : "Click to record again"
+                            content: editor.listening ? "Listening · Esc stops"
+                                                      : I18n.t("ui.settings.input.click_record_again", "Click to record again")
                             size: 12
                             customColor: Colors.surfaceVariantText
                         }
@@ -1082,8 +1088,13 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
-                            content: ServiceKeybinds.pretty(editor.recorded) + " already runs " + (editor.conflict?.name ?? "") + " (" + (editor.conflict?.group ?? "") + ")."
-                                + (editor.conflictEditable ? " Pick what happens to it." : " That one can only be changed in its file.")
+                            content: I18n.t("ui.settings.input.already_runs", {
+                                    keys: ServiceKeybinds.pretty(editor.recorded),
+                                    name: editor.conflict?.name ?? "",
+                                    group: editor.conflict?.group ?? ""
+                                })
+                                + (editor.conflictEditable ? I18n.t("ui.settings.input.choose_what", " Pick what happens to it.")
+                                                           : I18n.t("ui.settings.input.only_in_file", " That one can only be changed in its file."))
                             size: 14
                             customColor: Colors.errorContainerText
                         }
@@ -1092,7 +1103,9 @@ Item {
                     Repeater {
                         model: editor.conflictEditable
                             ? [
-                                { value: "swap", label: editor.originalKey !== "" ? "Swap · " + (editor.conflict?.name ?? "") + " moves to " + ServiceKeybinds.pretty(editor.originalKey) : "Move · " + (editor.conflict?.name ?? "") + " is left without a shortcut" },
+                                { value: "swap", label: editor.originalKey !== ""
+                                    ? I18n.t("ui.settings.input.swap", { name: editor.conflict?.name ?? "", keys: ServiceKeybinds.pretty(editor.originalKey) })
+                                    : I18n.t("ui.settings.input.move", { name: editor.conflict?.name ?? "" }) },
                                 { value: "replace", label: I18n.t("setting.input_settings.label_replace", "Replace · ") + (editor.conflict?.name ?? "") + " is left without a shortcut" },
                                 { value: "both", label: I18n.t("setting.input_settings.label_keep_both_each_press_runs_both", "Keep both · each press runs both") }
                             ]

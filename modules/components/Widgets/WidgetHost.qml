@@ -373,7 +373,8 @@ Item {
             }
             CustomText {
                 anchors.verticalCenter: parent.verticalCenter
-                content: root.displayName + (root.locked ? " · locked" : " · click for options, drag to move")
+                content: root.displayName + (root.locked ? " · locked"
+                                                         : I18n.t("ui.widgets.host.options_hint", " · click for options, drag to move"))
                 size: 11
                 weight: 600
                 customColor: Colors.primaryText

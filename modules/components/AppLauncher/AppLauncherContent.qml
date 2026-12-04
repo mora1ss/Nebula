@@ -128,12 +128,12 @@ Item {
         const u = ServiceApps.usage[app?.id ?? ""]
         if (!u) return ""
         const m = Math.floor((Date.now() - u.last) / 60000)
-        if (m < 1) return "Just now"
-        if (m < 60) return m + " min ago"
+        if (m < 1) return I18n.t("ui.launcher.just_now", "Just now")
+        if (m < 60) return I18n.t("ui.launcher.min_ago", { count: m })
         const h = Math.floor(m / 60)
-        if (h < 24) return h + " h ago"
+        if (h < 24) return I18n.t("ui.launcher.h_ago", { count: h })
         const d = Math.floor(h / 24)
-        return d === 1 ? "Yesterday" : d + " days ago"
+        return d === 1 ? I18n.t("ui.launcher.yesterday", "Yesterday") : I18n.t("ui.launcher.days_ago", { count: d })
     }
 
     function iconFor(app) {
@@ -509,7 +509,8 @@ Item {
                             }
                             CustomText {
                                 Layout.fillWidth: true
-                                content: parent.parent.pinned ? "Unpin from Dock" : "Pin to Dock"
+                                content: parent.parent.pinned ? I18n.t("ui.launcher.unpin_dock", "Unpin from Dock")
+                                    : I18n.t("ui.launcher.pin_dock", "Pin to Dock")
                                 size: 13
                             }
                         }

@@ -64,7 +64,7 @@ Rectangle {
                 }
                 M3IconButton {
                     icon: "close"
-                    tip: "Close · Esc"
+                    tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                     onClicked: panel.closeRequested()
                 }
             }

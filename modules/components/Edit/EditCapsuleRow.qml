@@ -114,7 +114,9 @@ RowLayout {
                     }
 
                     CustomToolTip {
-                        content: (seg.index === 0 ? "Edit the bar and dock" : "Edit desktop widgets") + " · key " + (seg.index + 1)
+                        content: (seg.index === 0 ? I18n.t("ui.edit.bar_dock", "Edit the bar and dock")
+                                                  : I18n.t("ui.edit.widgets", "Edit desktop widgets"))
+                            + I18n.t("ui.edit.key", { key: seg.index + 1 })
                         visible: segArea.containsMouse && !seg.on
                     }
                 }
@@ -135,7 +137,7 @@ RowLayout {
         label: row.addLabel
         tonal: !row.addLit
         lit: row.addLit
-        tip: GlobalStates.editLayer === "desktop" ? "Add a widget · A" : "Add items and blocks · A"
+        tip: GlobalStates.editLayer === "desktop" ? I18n.t("ui.edit.tips.add_widget", "Add a widget · A") : I18n.t("ui.edit.tips.add_items_blocks", "Add items and blocks · A")
         onClicked: row.add()
     }
 
@@ -143,7 +145,7 @@ RowLayout {
         icon: "undo"
         usable: EditSession.canUndo
         lit: row.historyOpen
-        tip: EditSession.canUndo ? "Undo: " + EditSession.undoLabel + " · hold for the list" : ""
+        tip: EditSession.canUndo ? I18n.t("ui.edit.tips.undo_hold", { label: EditSession.undoLabel }) : ""
         onClicked: EditSession.undo()
         onHeld: row.historyOpen = !row.historyOpen
     }
@@ -151,7 +153,7 @@ RowLayout {
     EditPill {
         icon: "redo"
         usable: EditSession.canRedo
-        tip: EditSession.canRedo ? "Redo: " + EditSession.redoLabel : ""
+        tip: EditSession.canRedo ? I18n.t("ui.edit.tips.redo", { label: EditSession.redoLabel }) : ""
         onClicked: EditSession.redo()
     }
 
@@ -177,7 +179,7 @@ RowLayout {
         icon: "more_horiz"
         lit: row.moreOpen
         tonal: row.moreOpen
-        tip: "More: keys, peek, settings"
+        tip: I18n.t("ui.edit.tips.more_keys_peek_settings", "More: keys, peek, settings")
         onClicked: {
             row.historyOpen = false
             row.moreOpen = !row.moreOpen
@@ -191,7 +193,7 @@ RowLayout {
             : "Discard"
         alarm: row.discardArmed
         usable: EditSession.changes > 0 || row.discardArmed
-        tip: row.discardArmed ? "Press again to put everything back · Esc cancels" : "Put everything back as it was when you opened edit mode"
+        tip: row.discardArmed ? I18n.t("ui.edit.tips.discard_armed", "Press again to put everything back · Esc cancels") : I18n.t("ui.edit.tips.discard_idle", "Put everything back as it was when you opened edit mode")
         onClicked: {
             if (!row.discardArmed) {
                 row.discardArmed = true

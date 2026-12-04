@@ -24,9 +24,9 @@ Item {
                         { label: I18n.t("bar.dash_rail.label_cpu", "CPU"), icon: "memory", value: ServiceSystemInfo.cpuUsage, big: Math.round(ServiceSystemInfo.cpuUsage * 100) + "%",
                           ctx: Math.round(ServiceSystemInfo.cpuTemp) + " °C", hist: ServiceDashData.cpuHist },
                         { label: I18n.t("bar.dash_rail.label_memory", "Memory"), icon: "memory_alt", value: ServiceSystemInfo.memUsage, big: ServiceSystemInfo.memUsedGb.toFixed(1) + " GB",
-                          ctx: Math.round(ServiceSystemInfo.memUsage * 100) + "% of " + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB", hist: ServiceDashData.memHist },
+                          ctx: I18n.t("ui.bar.dash.mem_ctx", { percent: Math.round(ServiceSystemInfo.memUsage * 100), total: ServiceSystemInfo.memTotalGb.toFixed(1) }), hist: ServiceDashData.memHist },
                         { label: I18n.t("bar.dash_rail.label_disk", "Disk"), icon: "hard_drive", value: ServiceSystemInfo.diskUsage, big: Math.round(ServiceSystemInfo.diskUsage * 100) + "%",
-                          ctx: Math.max(0, ServiceSystemInfo.diskTotalGb - ServiceSystemInfo.diskUsedGb).toFixed(0) + " GB free", hist: null }
+                          ctx: I18n.t("ui.bar.dash.disk_free", { gb: Math.max(0, ServiceSystemInfo.diskTotalGb - ServiceSystemInfo.diskUsedGb).toFixed(0) }), hist: null }
                     ]
 
     implicitWidth: 980
@@ -137,7 +137,8 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             visible: root.wx.sunset !== ""
-                            content: (root.sunsetPast ? "Sunset was " : "Sunset at ") + root.wx.sunset
+                            content: root.sunsetPast ? I18n.t("ui.bar.dash.sunset_was", { time: root.wx.sunset })
+                                : I18n.t("ui.bar.dash.sunset_at", { time: root.wx.sunset })
                             size: 13
                             weight: 500
                             customColor: Colors.surfaceVariantText
@@ -206,7 +207,9 @@ Item {
                             CustomText { content: Math.round(root.battery * 100) + "%"; size: 15; weight: 700 }
                             CustomText {
                                 Layout.fillWidth: true
-                                content: ServiceUPower.isCharging ? "Charging" : root.battery >= 0.99 ? "Full, on AC" : "On battery"
+                                content: ServiceUPower.isCharging ? I18n.t("ui.bar.dash.charging", "Charging")
+                                    : root.battery >= 0.99 ? I18n.t("ui.bar.dash.full_on_ac", "Full, on AC")
+                                    : I18n.t("ui.bar.dash.on_battery", "On battery")
                                 size: 12
                                 weight: 500
                                 customColor: Colors.surfaceVariantText

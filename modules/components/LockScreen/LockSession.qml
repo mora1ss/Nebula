@@ -41,12 +41,13 @@ QtObject {
     readonly property string weekday: ServiceClock.day
     readonly property string month: ServiceClock.month
     readonly property int dayNum: parseInt(ServiceClock.date)
-    readonly property string timeGreeting: root.hour24 < 5 ? "Still up"
-        : root.hour24 < 12 ? "Good morning"
-        : root.hour24 < 17 ? "Good afternoon"
-        : root.hour24 < 22 ? "Good evening" : "Good night"
+    readonly property string timeGreeting: root.hour24 < 5 ? I18n.t("ui.lock.greeting_still_up", "Still up")
+        : root.hour24 < 12 ? I18n.t("ui.lock.greeting_morning", "Good morning")
+        : root.hour24 < 17 ? I18n.t("ui.lock.greeting_afternoon", "Good afternoon")
+        : root.hour24 < 22 ? I18n.t("ui.lock.greeting_evening", "Good evening")
+        : I18n.t("ui.lock.greeting_night", "Good night")
     readonly property string greetingStyle: SettingsConfig.general?.greetingStyle ?? "time"
-    readonly property string greeting: root.greetingStyle === "hello" ? "Hello"
-        : root.greetingStyle === "custom" ? ((SettingsConfig.general?.greetingText ?? "").trim() || "Hello")
+    readonly property string greeting: root.greetingStyle === "hello" ? I18n.t("ui.lock.hello", "Hello")
+        : root.greetingStyle === "custom" ? ((SettingsConfig.general?.greetingText ?? "").trim() || I18n.t("ui.lock.hello", "Hello"))
         : root.timeGreeting
 }

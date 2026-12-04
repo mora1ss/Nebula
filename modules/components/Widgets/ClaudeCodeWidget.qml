@@ -137,7 +137,8 @@ WidgetHost {
             }
             Item { Layout.fillWidth: true }
             CustomText {
-                content: lr.known ? "resets in " + ServiceClaudeCode.formatSpan(lr.limit.secondsLeft ?? 0) : "no data"
+                content: lr.known ? I18n.t("ui.widgets.claude.resets_in", { time: ServiceClaudeCode.formatSpan(lr.limit.secondsLeft ?? 0) })
+                                  : I18n.t("ui.widgets.claude.no_data", "no data")
                 size: 10
                 weight: 500
                 customColor: Colors.surfaceVariantText

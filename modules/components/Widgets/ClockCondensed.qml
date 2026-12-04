@@ -33,7 +33,7 @@ WidgetHost {
             animated: !root.preview
 
             CustomText {
-                content: ("Local time" + (t.ampm !== "" ? " · " + t.ampm : "")).toUpperCase()
+                content: (I18n.t("ui.widgets.clock.local_time", "Local time") + (t.ampm !== "" ? " · " + t.ampm : "")).toUpperCase()
                 size: 13
                 weight: 600
                 font.letterSpacing: 2.4

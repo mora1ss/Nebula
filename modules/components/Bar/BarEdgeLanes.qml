@@ -26,12 +26,19 @@ Item {
 
     function anchorName(surf, anchor) {
         if (surf && surf.vertical)
-            return anchor === "left" ? "top" : anchor === "right" ? "bottom" : "middle"
-        return anchor === "left" ? "left" : anchor === "right" ? "right" : "centre"
+            return anchor === "left" ? I18n.t("ui.bar.edges.anchor_top", "top")
+                : anchor === "right" ? I18n.t("ui.bar.edges.anchor_bottom", "bottom")
+                : I18n.t("ui.bar.edges.anchor_middle", "middle")
+        return anchor === "left" ? I18n.t("ui.bar.edges.anchor_left", "left")
+            : anchor === "right" ? I18n.t("ui.bar.edges.anchor_right", "right")
+            : I18n.t("ui.bar.edges.anchor_centre", "centre")
     }
 
     function edgeName(side) {
-        return side.charAt(0).toUpperCase() + side.slice(1)
+        if (side === "top") return I18n.t("ui.bar.edges.edge_top", "Top")
+        if (side === "right") return I18n.t("ui.bar.edges.edge_right", "Right")
+        if (side === "bottom") return I18n.t("ui.bar.edges.edge_bottom", "Bottom")
+        return I18n.t("ui.bar.edges.edge_left", "Left")
     }
 
     function laneRect(surf) {
@@ -166,8 +173,8 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.max(0, lane.width / 2 - 120 - 80)
                 elide: Text.ElideRight
-                content: lane.dragging ? "Drop here to start the " + lane.surf.edge + " edge"
-                    : lanes.edgeName(lane.surf.edge) + " edge is empty · drag an item here or add a block"
+                content: lane.dragging ? I18n.t("ui.bar.edges.drop_to_start", { edge: lanes.edgeName(lane.surf.edge) })
+                    : I18n.t("ui.bar.edges.edge_empty", { edge: lanes.edgeName(lane.surf.edge) })
                 size: 12
                 weight: 500
                 customColor: Colors.primary
@@ -217,7 +224,8 @@ Item {
                         }
                         CustomText {
                             visible: !lane.surf.vertical
-                            content: slotBtn.waiting ? "Empty block · add parts" : lanes.anchorName(lane.surf, slotBtn.anchorKey).charAt(0).toUpperCase()
+                            content: slotBtn.waiting ? I18n.t("ui.bar.edges.empty_block", "Empty block · add parts")
+                                                     : lanes.anchorName(lane.surf, slotBtn.anchorKey).charAt(0).toUpperCase()
                                 + lanes.anchorName(lane.surf, slotBtn.anchorKey).slice(1)
                             size: 12
                             weight: 600
@@ -235,8 +243,8 @@ Item {
                     }
 
                     CustomToolTip {
-                        content: slotBtn.waiting ? "Empty block · add parts"
-                            : "Add a block at the " + lanes.anchorName(lane.surf, slotBtn.anchorKey) + " of the " + lane.surf.edge + " edge"
+                        content: slotBtn.waiting ? I18n.t("ui.bar.edges.empty_block", "Empty block · add parts")
+                            : I18n.t("ui.bar.edges.add_block_at", { position: lanes.anchorName(lane.surf, slotBtn.anchorKey), edge: lanes.edgeName(lane.surf.edge) })
                         visible: btnArea.containsMouse && lane.surf.vertical
                     }
                 }
@@ -318,7 +326,7 @@ Item {
                 EditKit.Pill {
                     icon: "close"
                     box: 36
-                    tip: "Close · Esc"
+                    tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                     onClicked: lanes.closePop()
                 }
             }

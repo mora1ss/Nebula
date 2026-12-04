@@ -12,9 +12,9 @@ ColumnLayout {
     property string selected: ""
     property string autoHint: ""
     property bool showAuto: true
-    property string autoLabel: "Auto"
+    property string autoLabel: I18n.t("ui.shape.auto", "Auto")
     property string autoIcon: "autorenew"
-    property string pickedHint: "Locked to this shape"
+    property string pickedHint: I18n.t("ui.shape.locked", "Locked to this shape")
     property var names: ShapeLibrary.names
     property int columns: 8
     property bool centered: false

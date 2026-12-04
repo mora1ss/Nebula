@@ -112,15 +112,15 @@ Item {
 
     function kindWord(k, night) {
         switch (k) {
-        case "storm":  return "Stormy"
-        case "snow":   return "Snowy"
-        case "ice":    return "Icy"
-        case "rain":   return "Rainy"
-        case "fog":    return "Foggy"
-        case "cloud":  return "Cloudy"
-        case "partly": return "Partly cloudy"
+        case "storm":  return I18n.t("ui.bar.weather.stormy", "Stormy")
+        case "snow":   return I18n.t("ui.bar.weather.snowy", "Snowy")
+        case "ice":    return I18n.t("ui.bar.weather.icy", "Icy")
+        case "rain":   return I18n.t("ui.bar.weather.rainy", "Rainy")
+        case "fog":    return I18n.t("ui.bar.weather.foggy", "Foggy")
+        case "cloud":  return I18n.t("ui.bar.weather.cloudy", "Cloudy")
+        case "partly": return I18n.t("ui.bar.weather.partly_cloudy", "Partly cloudy")
         }
-        return night ? "Clear" : "Sunny"
+        return night ? I18n.t("ui.bar.weather.clear", "Clear") : I18n.t("ui.bar.weather.sunny", "Sunny")
     }
 
     function kindShape(k, night) {
@@ -157,14 +157,14 @@ Item {
 
     readonly property string updatedText: {
         root.now
-        if (ServiceWeather.isLoading) return "Updating…"
-        if (ServiceWeather.hasError && !root.cur) return "Offline"
+        if (ServiceWeather.isLoading) return I18n.t("ui.bar.weather.updating", "Updating…")
+        if (ServiceWeather.hasError && !root.cur) return I18n.t("ui.bar.weather.offline", "Offline")
         if (!ServiceWeather.lastUpdated) return ""
         const mins = Math.floor((root.now - ServiceWeather.lastUpdated) / 60000)
-        if (mins < 1) return "Just now"
-        if (mins < 60) return mins + "m ago"
-        if (mins < 1440) return Math.floor(mins / 60) + "h ago"
-        return Math.floor(mins / 1440) + "d ago"
+        if (mins < 1) return I18n.t("ui.bar.weather.just_now", "Just now")
+        if (mins < 60) return I18n.t("ui.bar.weather.mins_ago", { count: mins })
+        if (mins < 1440) return I18n.t("ui.bar.weather.hours_ago", { count: Math.floor(mins / 60) })
+        return I18n.t("ui.bar.weather.days_ago", { count: Math.floor(mins / 1440) })
     }
 
     readonly property int nowMin: root.now.getHours() * 60 + root.now.getMinutes()
@@ -219,7 +219,9 @@ Item {
         if (c) {
             const hum = root.num(c.humidity)
             out.push({ shape: "cookie4", label: I18n.t("bar.weather_panel.label_feels_like", "Feels like"),
-                       value: root.feels + "°, " + (hum < 40 ? "dry air" : hum < 65 ? "comfortable" : "humid") })
+                       value: root.feels + "°, " + (hum < 40 ? I18n.t("ui.bar.weather.feels_dry", "dry air")
+                                           : hum < 65 ? I18n.t("ui.bar.weather.feels_comfortable", "comfortable")
+                                           : I18n.t("ui.bar.weather.feels_humid", "humid")) })
         }
         if (root.upcoming.length > 0 && root.riseMin >= 0) {
             const until = root.nowMin < root.riseMin ? root.riseMin : 1440 + root.riseMin
@@ -227,8 +229,10 @@ Item {
             for (let i = 0; i < root.upcoming.length && root.upcoming[i].abs <= until; i++)
                 if (!lo || root.upcoming[i].temp < lo.temp) lo = root.upcoming[i]
             if (lo)
-                out.push({ shape: "moon", label: root.night ? "Until sunrise" : "Tonight",
-                           value: lo.temp + "° by " + root.hourLabel(lo.hour) })
+                out.push({ shape: "moon",
+                           label: root.night ? I18n.t("ui.bar.weather.until_sunrise", "Until sunrise")
+                                             : I18n.t("ui.bar.weather.tonight", "Tonight"),
+                           value: I18n.t("ui.bar.weather.by_hour", { temp: lo.temp, time: root.hourLabel(lo.hour) }) })
         }
         if (root.sunKnown) {
             const rise = root.night
@@ -437,7 +441,7 @@ Item {
                 color: root.btnBg
                 iconColor: root.btnIcon
                 iconHoverColor: root.btnIcon
-                tip: "Refresh"
+                tip: I18n.t("ui.bar.tips.refresh", "Refresh")
                 onClicked: ServiceWeather.refresh()
             }
         }
@@ -493,7 +497,7 @@ Item {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: root.cur ? root.kindWord(root.curKind, root.night) : "No weather yet"
+                            content: root.cur ? root.kindWord(root.curKind, root.night) : I18n.t("ui.bar.weather.no_weather_yet", "No weather yet")
                             size: Math.round(Math.max(20, Math.min(34, root.shapeSize * 0.17)))
                             weight: 400
                             family: root.displayFamily

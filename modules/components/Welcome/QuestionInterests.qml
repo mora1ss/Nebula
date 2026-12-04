@@ -98,7 +98,7 @@ ColumnLayout {
 
         CustomText {
             Layout.fillWidth: true
-            content: page.onCount + " of " + Features.list.length + " features on. Anything off never runs."
+            content: I18n.t("ui.welcome.interests_summary", { on: page.onCount, total: Features.list.length })
             size: 13
             weight: 400
             customColor: Colors.outline
@@ -108,7 +108,8 @@ ColumnLayout {
             size: "xsmall"
             variant: "text"
             icon: page.showAll ? "grid_view" : "list"
-            label: page.showAll ? "Back to the short list" : "Show every feature"
+            label: page.showAll ? I18n.t("ui.welcome.short_list", "Back to the short list")
+                                : I18n.t("ui.welcome.show_every", "Show every feature")
             onClicked: page.showAll = !page.showAll
         }
     }

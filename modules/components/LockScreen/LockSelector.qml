@@ -720,7 +720,7 @@ Scope {
                         spacing: 12 * root.u
                         MaterialIconSymbol { content: "check_circle"; iconSize: Math.round(24 * root.u); customColor: Colors.inversePrimary }
                         CustomText {
-                            content: root.styles[root.sel].label + " is your lock screen"
+                            content: I18n.t("ui.lock.is_your_lock", { name: root.styles[root.sel].label })
                             size: Math.round(20 * root.u)
                             weight: 600
                             customColor: Colors.inverseSurfaceText

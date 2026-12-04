@@ -302,7 +302,7 @@ Item {
                         MaterialIconSymbol { content: "upload"; iconSize: 18; customColor: Colors.surfaceVariantText }
                         CustomText { Layout.leftMargin: -12; content: root.rate(ServiceSystemInfo.netUploadBps); size: 13; weight: 600 }
                         Item { Layout.fillWidth: true }
-                        CustomText { content: ServiceSystemInfo.netInterface || "No network"; size: 13; weight: 500; customColor: Colors.surfaceVariantText }
+                        CustomText { content: ServiceSystemInfo.netInterface || I18n.t("ui.bar.item.no_network", "No network"); size: 13; weight: 500; customColor: Colors.surfaceVariantText }
                     }
                 }
             }

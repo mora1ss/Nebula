@@ -19,7 +19,7 @@ Item {
     readonly property var small: [
         { key: "caffeine", icon: "coffee", label: I18n.t("bar.dash_quick.label_stay_awake", "Stay awake"), on: ServiceIdleInhibit.active },
         { key: "game", icon: "sports_esports", label: I18n.t("bar.dash_quick.label_game_mode", "Game mode"), on: ServiceGameMode.active },
-        { key: "mic", icon: ServicePipewire.micMuted ? "mic_off" : "mic", label: ServicePipewire.micMuted ? "Microphone muted" : "Microphone on", on: !ServicePipewire.micMuted },
+        { key: "mic", icon: ServicePipewire.micMuted ? "mic_off" : "mic", label: ServicePipewire.micMuted ? I18n.t("ui.bar.dash.muted", "Microphone muted") : I18n.t("ui.bar.dash.mic_on", "Microphone on"), on: !ServicePipewire.micMuted },
         { key: "capture", icon: "screenshot_region", label: I18n.t("bar.dash_quick.label_screenshot", "Screenshot"), on: false },
         { key: "lock", icon: "lock", label: I18n.t("bar.dash_quick.label_lock", "Lock"), on: false },
         { key: "power", icon: "power_settings_new", label: I18n.t("bar.dash_quick.label_power_menu", "Power menu"), on: false }

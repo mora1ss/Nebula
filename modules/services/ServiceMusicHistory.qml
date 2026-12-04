@@ -32,9 +32,9 @@ Singleton {
     function ago(ms) {
         const m = Math.max(0, Math.round((Date.now() - ms) / 60000))
         if (m < 1)
-            return "just now"
+            return I18n.t("ui.time.just_now", "just now")
         if (m < 60)
-            return m + " min ago"
-        return Math.floor(m / 60) + " h ago"
+            return I18n.t("ui.time.min_ago", { count: m })
+        return I18n.t("ui.time.h_ago", { count: Math.floor(m / 60) })
     }
 }

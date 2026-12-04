@@ -172,7 +172,7 @@ Item {
 
             CustomText {
                 Layout.fillWidth: true
-                content: ("Now playing" + (ServiceMusic.activeTrack?.identity ? " · " + ServiceMusic.activeTrack.identity : "")).toUpperCase()
+                content: (I18n.t("ui.bar.music.now_playing", "Now playing") + (ServiceMusic.activeTrack?.identity ? " · " + ServiceMusic.activeTrack.identity : "")).toUpperCase()
                 size: 10
                 weight: 600
                 font.letterSpacing: 1.4

@@ -64,8 +64,7 @@ ColumnLayout {
                     Layout.fillWidth: true
                     visible: host.selected !== "dashboard"
                     wrapMode: Text.WordWrap
-                    content: I18n.t("bar.bar_edit_drawer_panel.content_the", "The ") + (panelSizeSection.spec ? panelSizeSection.spec.label.toLowerCase() : "")
-                        + " panel is open as a live preview. Drag its edges or use the sliders to resize it."
+                    content: I18n.t("ui.bar.drawer_panel.preview", { panel: panelSizeSection.spec ? panelSizeSection.spec.label.toLowerCase() : "" })
                     size: 12
                     customColor: Colors.outline
                 }

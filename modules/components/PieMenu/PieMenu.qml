@@ -27,9 +27,10 @@ Scope {
     readonly property var actions: [
         { icon: "screenshot_region", label: I18n.t("pie_menu.pie_menu.label_screenshot", "Screenshot"), hint: I18n.t("pie_menu.pie_menu.hint_drag_a_region", "drag a region") },
         { icon: "colorize", label: I18n.t("pie_menu.pie_menu.label_colour_picker", "Colour picker"), hint: I18n.t("pie_menu.pie_menu.hint_copies_hex", "copies hex") },
-        { icon: "content_paste", label: I18n.t("pie_menu.pie_menu.label_clipboard", "Clipboard"), hint: "history" },
+        { icon: "content_paste", label: I18n.t("pie_menu.pie_menu.label_clipboard", "Clipboard"), hint: I18n.t("ui.pie.hint_history", "history") },
         { icon: ServiceTools.isRecording ? "stop_circle" : "screen_record",
-          label: ServiceTools.isRecording ? "Stop recording" : "Record", hint: ServiceTools.isRecording ? "save the clip" : "drag a region" },
+          label: ServiceTools.isRecording ? I18n.t("ui.pie.stop_recording", "Stop recording") : I18n.t("ui.pie.record", "Record"),
+          hint: ServiceTools.isRecording ? I18n.t("ui.pie.save_clip", "save the clip") : I18n.t("ui.pie.drag_region", "drag a region") },
         { icon: "document_scanner", label: I18n.t("pie_menu.pie_menu.label_live_text", "Live Text"), hint: I18n.t("pie_menu.pie_menu.hint_copy_text_on_screen", "copy text on screen") },
         { icon: "lock", label: I18n.t("pie_menu.pie_menu.label_lock", "Lock"), hint: I18n.t("pie_menu.pie_menu.hint_lock_the_screen", "lock the screen") }
     ]
@@ -305,7 +306,9 @@ Scope {
                         CustomText {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
-                            content: pie.hot >= 0 ? pie.actions[pie.hot].hint : (pie.holding ? "flick, then release" : "click or 1–6")
+                            content: pie.hot >= 0 ? pie.actions[pie.hot].hint
+                                : (pie.holding ? I18n.t("ui.pie.flick_release", "flick, then release")
+                                               : I18n.t("ui.pie.click_shortcuts", "click or 1–6"))
                             size: 10
                             customColor: Colors.outline
                             wrapMode: Text.WordWrap

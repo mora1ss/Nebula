@@ -143,7 +143,10 @@ WidgetHost {
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 2
-                content: Math.round(ServiceProfile.dayFrac * 100) + "% of " + Qt.formatDate(new Date(ServiceProfile.now), "dddd")
+                content: I18n.t("ui.widgets.profile.percent_of", {
+                    percent: Math.round(ServiceProfile.dayFrac * 100),
+                    day: Qt.formatDate(new Date(ServiceProfile.now), "dddd")
+                })
                 size: 11
                 weight: 600
                 customColor: Colors.surfaceVariantText

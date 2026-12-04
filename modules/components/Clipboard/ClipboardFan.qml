@@ -188,12 +188,12 @@ Rectangle {
         onExited: {
             const t = ocrOut.text.replace(/\n{3,}/g, "\n\n").trim()
             if (t === "") {
-                container.say("No text found in this image")
+                container.say(I18n.t("ui.clipboard.no_text_image", "No text found in this image"))
                 return
             }
             Quickshell.execDetached(["wl-copy", "--", t])
             const words = t.split(/\s+/).length
-            container.say("Copied " + words + (words === 1 ? " word" : " words") + " from the image")
+            container.say(I18n.tn("ui.clipboard.copied_words", words))
         }
     }
 
@@ -201,7 +201,8 @@ Rectangle {
         id: cropProc
         onExited: exitCode => {
             container.cropMode = false
-            container.say(exitCode === 0 ? "Cropped image copied" : "Couldn’t crop this image")
+            container.say(exitCode === 0 ? I18n.t("ui.clipboard.cropped_copied", "Cropped image copied")
+                                         : I18n.t("ui.clipboard.crop_failed", "Couldn’t crop this image"))
             if (exitCode === 0) Qt.callLater(ServiceCliphist.refresh)
         }
     }
@@ -543,10 +544,12 @@ Rectangle {
                             spacing: 0
                             CustomText {
                                 Layout.fillWidth: true
-                                content: container.activeKind === "image" ? (container.cropMode ? "Drag to choose the part to keep" : "Image")
+                                content: container.activeKind === "image"
+                                    ? (container.cropMode ? I18n.t("ui.clipboard.drag_keep", "Drag to choose the part to keep")
+                                                          : I18n.t("ui.clipboard.image", "Image"))
                                     : container.activeKind === "link" ? container.linkDomain
                                     : container.activeKind === "color" ? container.shownText.trim()
-                                    : container.activeKind === "code" ? (container.shownText.split("\n").map(l => l.trim()).find(l => l.length > 3) ?? "Code")
+                                    : container.activeKind === "code" ? (container.shownText.split("\n").map(l => l.trim()).find(l => l.length > 3) ?? I18n.t("ui.clipboard.code", "Code"))
                                     : container.shownText.trim().split("\n")[0]
                                 size: container.activeKind === "code" || container.activeKind === "color" ? 16 : 18
                                 weight: 600
@@ -606,8 +609,9 @@ Rectangle {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: ServiceCliphist.entries.length === 0 ? "Clipboard is empty"
-                        : searchInput.text !== "" ? "No matches for “" + searchInput.text + "”" : "Nothing here yet"
+                    content: ServiceCliphist.entries.length === 0 ? I18n.t("ui.clipboard.empty", "Clipboard is empty")
+                        : searchInput.text !== "" ? I18n.t("ui.clipboard.no_matches", { query: searchInput.text })
+                        : I18n.t("ui.clipboard.nothing_here", "Nothing here yet")
                     size: 15
                     weight: 700
                 }
@@ -615,8 +619,8 @@ Rectangle {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
-                    content: ServiceCliphist.entries.length === 0 ? "Copy something and it shows up here."
-                        : "Try another search or filter."
+                    content: ServiceCliphist.entries.length === 0 ? I18n.t("ui.clipboard.copy_hint", "Copy something and it shows up here.")
+                        : I18n.t("ui.clipboard.try_filter", "Try another search or filter.")
                     size: 12
                     customColor: Colors.outline
                 }

@@ -15,7 +15,8 @@ WeatherTileHost {
     readonly property var list: wx.days.slice(0, 5)
     readonly property string trend: {
         if (root.list.length < 3) return ""
-        return root.list[2].hi > root.list[0].hi ? "Warming up" : root.list[2].hi < root.list[0].hi ? "Cooling down" : "Steady"
+        return root.list[2].hi > root.list[0].hi ? I18n.t("ui.widgets.weather.warming", "Warming up")
+            : root.list[2].hi < root.list[0].hi ? I18n.t("ui.widgets.weather.cooling", "Cooling down") : "Steady"
     }
 
     rows: [

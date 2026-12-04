@@ -73,7 +73,7 @@ Item {
                         CustomText {
                             content: {
                                 var n = root.appEntry?.toplevels.length ?? 0
-                                return n > 0 ? n + " window" + (n > 1 ? "s open" : " open") : "Not running"
+                                return n > 0 ? I18n.tn("ui.menu.windows_open", n) : I18n.t("ui.menu.not_running", "Not running")
                             }
                             size: 10
                             customColor: Colors.outline
@@ -116,7 +116,8 @@ Item {
                             CustomText {
                                 Layout.fillWidth: true
                                 content: ServiceApps.isPinnedById(root.appEntry?.appId ?? "")
-                                         ? "Unpin from dock" : "Pin to dock"
+                                         ? I18n.t("ui.menu.unpin_dock", "Unpin from dock")
+                                         : I18n.t("ui.menu.pin_dock", "Pin to dock")
                                 size: 12
                             }
                         }
@@ -150,7 +151,9 @@ Item {
                             }
                             CustomText {
                                 Layout.fillWidth: true
-                                content: (root.appEntry?.toplevels.length ?? 0) > 1 ? "Close all" : "Close"
+                                content: (root.appEntry?.toplevels.length ?? 0) > 1
+                                    ? I18n.t("ui.menu.close_all", "Close all")
+                                    : I18n.t("ui.menu.close", "Close")
                                 size: 12
                                 customColor: Colors.error
                             }

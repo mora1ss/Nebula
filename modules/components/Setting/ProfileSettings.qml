@@ -216,7 +216,8 @@ Item {
                 icon: "waving_hand"
                 title: I18n.t("setting.profile_settings.title_greeting", "Greeting")
                 subtitle: I18n.t("setting.profile_settings.subtitle_how_the_lock_and_login_screens_say_hello", "How the lock and login screens say hello")
-                value: ({ time: "Time of day", hello: "Hello", custom: "Custom" })[root.greetingStyle] ?? ""
+                value: ({ time: I18n.t("ui.settings.profile.time_of_day", "Time of day"),
+                          hello: I18n.t("ui.lock.hello", "Hello"), custom: "Custom" })[root.greetingStyle] ?? ""
                 target: "greeting"
             }
 
@@ -240,7 +241,7 @@ Item {
                 icon: "image"
                 title: I18n.t("setting.profile_settings.title_where_your_photo_shows", "Where your photo shows")
                 subtitle: I18n.t("setting.profile_settings.subtitle_lock_screen_login_screen_bar_logo_widget", "Lock screen, login screen, bar logo, widgets")
-                value: root.photoPlaces + " of 4"
+                value: I18n.t("ui.settings.profile.of_four", { count: root.photoPlaces })
                 target: "photo"
             }
         }
@@ -384,7 +385,9 @@ Item {
                     enabled: root.logoIds.length > 0
                     icon: "token"
                     title: I18n.t("setting.profile_settings.title_bar_logo", "Bar logo")
-                    subtitle: root.logoIds.length > 0 ? "Your photo instead of the Nebula logo" : "Add the Nebula logo item to your bar to use this"
+                    subtitle: root.logoIds.length > 0
+                        ? I18n.t("ui.settings.profile.photo_sub", "Your photo instead of the Nebula logo")
+                        : I18n.t("ui.settings.profile.photo_hint", "Add the Nebula logo item to your bar to use this")
                     checked: root.barAvatar
                     onToggled: on => root.setBarAvatar(on)
                 }
@@ -392,9 +395,9 @@ Item {
                 StageNavRow {
                     icon: "widgets"
                     title: I18n.t("setting.profile_settings.title_desktop_widgets", "Desktop widgets")
-                    subtitle: root.profileWidgets === 0 ? "No profile widgets on your desktop yet"
-                        : root.profileWidgets === 1 ? "1 profile widget on your desktop"
-                        : root.profileWidgets + " profile widgets on your desktop"
+                    subtitle: root.profileWidgets === 0
+                        ? I18n.t("ui.settings.profile.no_widgets", "No profile widgets on your desktop yet")
+                        : I18n.tn("ui.settings.profile.widgets", root.profileWidgets)
                     value: root.profileWidgets === 0 ? "Add" : "Manage"
                     onClicked: GlobalStates.settingsPage = 3
                 }

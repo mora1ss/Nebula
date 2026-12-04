@@ -207,15 +207,16 @@ EditKit.Card {
                 Layout.fillWidth: true
                 spacing: 0
                 CustomText {
-                    content: stageCard.panel ? stageCard.panel.label + " panel" : "Panels"
+                    content: stageCard.panel ? I18n.t("ui.bar.stage.panel_label", { panel: stageCard.panel.label }) : I18n.t("ui.bar.stage.panels", "Panels")
                     size: 15
                     weight: 600
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: stageCard.hostMissing ? "Its bar item isn't placed, so there's nothing to preview"
-                        : stageCard.momentary ? "Send a test to see where it appears"
-                        : stageCard.spec && !stageCard.spec.fitOnly ? "Open live · drag its edges to resize" : "Open live"
+                    content: stageCard.hostMissing ? I18n.t("ui.bar.stage.host_missing", "Its bar item isn't placed, so there's nothing to preview")
+                        : stageCard.momentary ? I18n.t("ui.bar.stage.send_test", "Send a test to see where it appears")
+                        : stageCard.spec && !stageCard.spec.fitOnly ? I18n.t("ui.bar.stage.open_live_resize", "Open live · drag its edges to resize")
+                        : I18n.t("ui.bar.stage.open_live", "Open live")
                     size: 12
                     weight: 400
                     customColor: Colors.surfaceVariantText
@@ -227,7 +228,7 @@ EditKit.Card {
             EditKit.Pill {
                 icon: "close"
                 box: 38
-                tip: "Close · Esc"
+                tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                 onClicked: stageCard.host.editor.panelStage = false
             }
         }
@@ -266,8 +267,8 @@ EditKit.Card {
                 Layout.fillWidth: true
                 visible: stageCard.kind === "dashboard"
                 wrapMode: Text.WordWrap
-                content: BarLayout.panelW("dashboard") >= 720 ? "Wide layouts, shown at the Wide size"
-                    : "Wide layouts. Picking one switches the panel to its Wide size"
+                content: BarLayout.panelW("dashboard") >= 720 ? I18n.t("ui.bar.stage.wide_layout_wide", "Wide layouts, shown at the Wide size")
+                    : I18n.t("ui.bar.stage.wide_layout_pick", "Wide layouts. Picking one switches the panel to its Wide size")
                 size: 11
                 customColor: Colors.surfaceVariantText
             }
@@ -277,10 +278,10 @@ EditKit.Card {
             id: sizeRow
             visible: stageCard.spec !== null || stageCard.cornerEdge !== ""
             icon: "aspect_ratio"
-            label: stageCard.spec !== null ? "Size and corners" : "Corners"
+            label: stageCard.spec !== null ? I18n.t("ui.bar.stage.size_and_corners", "Size and corners") : I18n.t("ui.bar.stage.corners", "Corners")
             value: stageCard.spec !== null
                 ? BarLayout.panelW(stageCard.kind) + " × " + (BarLayout.panelH(stageCard.kind) < 0 ? "fit" : BarLayout.panelH(stageCard.kind))
-                : (stageCard.cornerOwn >= 0 ? Math.round(stageCard.cornerOwn) + " px" : "Like the bar")
+                : (stageCard.cornerOwn >= 0 ? Math.round(stageCard.cornerOwn) + " px" : I18n.t("ui.bar.chrome.like_bar", "Like the bar"))
             lit: stageCard.sidePage === "size"
             onClicked: stageCard.openSide("size", sizeRow, null)
         }
@@ -357,14 +358,16 @@ EditKit.Card {
             M3Button {
                 Layout.fillWidth: true
                 icon: stageCard.kind === "osd" ? "volume_up" : "send"
-                label: stageCard.kind === "osd" ? "Show volume" : "Test popup"
+                label: stageCard.kind === "osd" ? I18n.t("ui.bar.edit.show_volume", "Show volume")
+                                                : I18n.t("ui.bar.edit.test_popup", "Test popup")
                 onClicked: stageCard.kind === "osd" ? BarLayout.testOsd("volume") : BarLayout.testPopup(false)
             }
             M3Button {
                 Layout.fillWidth: true
                 variant: "tonal"
                 icon: stageCard.kind === "osd" ? "brightness_6" : "priority_high"
-                label: stageCard.kind === "osd" ? "Show brightness" : "Urgent one"
+                label: stageCard.kind === "osd" ? I18n.t("ui.bar.edit.show_brightness", "Show brightness")
+                                                : I18n.t("ui.bar.edit.urgent_one", "Urgent one")
                 onClicked: stageCard.kind === "osd" ? BarLayout.testOsd("brightness") : BarLayout.testPopup(true)
             }
         }
@@ -386,7 +389,7 @@ EditKit.Card {
                 CustomText { content: I18n.t("bar.bar_edit_stage.content_opens_from_2", "Opens from"); size: 13; weight: 500; Layout.fillWidth: true }
                 CustomText {
                     Layout.fillWidth: true
-                    content: stageCard.hostMissing ? "Drag the handle onto a block to place it" : stageCard.opener
+                    content: stageCard.hostMissing ? I18n.t("ui.bar.stage.drag_handle", "Drag the handle onto a block to place it") : stageCard.opener
                     size: 11
                     customColor: Colors.surfaceVariantText
                     wrapMode: Text.WordWrap

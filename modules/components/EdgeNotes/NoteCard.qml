@@ -31,7 +31,7 @@ Item {
         card.shownId = card.note.id
         titleIn.text = card.note.title
         bodyIn.text = card.note.body
-        if (card.note.title === "New note" && card.note.body === "") {
+        if (card.note.title === I18n.t("services.service_notes.title_new_note", "New note") && card.note.body === "") {
             titleIn.forceActiveFocus()
             titleIn.selectAll()
         } else {

@@ -45,7 +45,7 @@ WidgetHost {
                 Layout.fillWidth: true
                 Layout.bottomMargin: 8
                 selected: root.shapeLock
-                autoHint: "Sun by day, ghost at night"
+                autoHint: I18n.t("ui.widgets.worldclock.hint", "Sun by day, ghost at night")
                 onPicked: name => SettingsConfig.widgets = Object.assign({}, SettingsConfig.widgets, { worldClockShapeLock: name })
             }
 
@@ -84,7 +84,8 @@ WidgetHost {
 
                     OptionField {
                         Layout.fillWidth: true
-                        placeholder: zoneRow.index === 0 ? "Local time" : "Area/City"
+                        placeholder: zoneRow.index === 0 ? I18n.t("ui.widgets.clock.local_time", "Local time")
+                                                     : I18n.t("ui.widgets.worldclock.area_city", "Area/City")
                         text: zoneRow.zone.tz ?? ""
                         onCommitted: value => root.setZone(zoneRow.index, { tz: value })
                     }

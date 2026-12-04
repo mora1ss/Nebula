@@ -132,11 +132,12 @@ Item {
 
     readonly property string status: {
         if (!root.dnd)
-            return "Popups and sounds are on"
+            return I18n.t("ui.bar.notifications.popups_on", "Popups and sounds are on")
         if (root.until <= 0)
-            return "Do Not Disturb is on until you turn it off"
+            return I18n.t("ui.bar.notifications.dnd_until_off", "Do Not Disturb is on until you turn it off")
         const sameDay = new Date(root.until).toDateString() === new Date().toDateString()
-        return "Do Not Disturb until " + root.hhmm(root.until) + (sameDay ? "" : " tomorrow")
+        return I18n.t("ui.bar.notifications.dnd_until", { time: root.hhmm(root.until) })
+            + (sameDay ? "" : I18n.t("ui.bar.notifications.tomorrow", " tomorrow"))
     }
 
     function pick(value) {
@@ -416,7 +417,8 @@ Item {
                     }
 
                     CustomText {
-                        content: root.showAllOlder ? "Show less" : (root.older.length - root.olderCap) + " more"
+                        content: root.showAllOlder ? I18n.t("ui.bar.notifications.show_less", "Show less")
+                                               : I18n.tn("ui.bar.notifications.more", root.older.length - root.olderCap)
                         size: 12
                         weight: 600
                         customColor: Colors.surfaceVariantText
@@ -463,7 +465,8 @@ Item {
 
         CustomText {
             Layout.alignment: Qt.AlignHCenter
-            content: root.dnd ? "New ones will wait here quietly" : "New notifications will show up here"
+            content: root.dnd ? I18n.t("ui.bar.notifications.new_wait", "New ones will wait here quietly")
+                : I18n.t("ui.bar.notifications.new_show", "New notifications will show up here")
             size: 11
             customColor: Colors.outline
         }

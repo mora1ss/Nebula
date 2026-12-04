@@ -31,6 +31,18 @@ Singleton {
 
     readonly property var groups: ["Core", "Stats", "Toggles", "Launchers", "Layout"]
 
+    function groupLabel(name) {
+        switch (name) {
+        case "All": return I18n.t("ui.bar.item.group_all", "All")
+        case "Core": return I18n.t("ui.bar.item.group_core", "Core")
+        case "Stats": return I18n.t("ui.bar.item.group_stats", "Stats")
+        case "Toggles": return I18n.t("ui.bar.item.group_toggles", "Toggles")
+        case "Launchers": return I18n.t("ui.bar.item.group_launchers", "Launchers")
+        case "Layout": return I18n.t("ui.bar.item.group_layout", "Layout")
+        }
+        return name
+    }
+
     function onRoleColor(name) {
         switch (name) {
         case "secondary":   return Colors.secondaryText
@@ -796,7 +808,7 @@ Singleton {
         Quickshell.execDetached(["notify-send", "-a", "Nebula", "-i", "dialog-information",
                                  "-u", urgent ? "critical" : "normal",
                                  urgent ? "Urgent test popup" : "Test popup",
-                                 "This is where your notifications appear."])
+                                 I18n.t("ui.bar.layout.test_notification", "This is where your notifications appear.")])
         editTestEnd.interval = Math.max(4000, ((SettingsConfig.notifications?.popupTimeout ?? 5) + 2) * 1000)
         editTestEnd.restart()
     }

@@ -517,7 +517,7 @@ Item {
                         Layout.preferredHeight: 36
                         icon: "content_copy"
                         iconSize: 18
-                        tip: "Copy the path"
+                        tip: I18n.t("ui.settings.tips.copy_path", "Copy the path")
                         onClicked: {
                             Quickshell.clipboardText = root.shellDir
                             root.copied = true
@@ -760,7 +760,7 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             content: ServiceStorage.entries.length > 0
-                                ? ServiceStorage.entries.length + " items  ·  click a tile to go deeper"
+                                ? I18n.tn("ui.settings.about.item_count", ServiceStorage.entries.length)
                                 : ""
                             size: 11
                             customColor: Colors.outline

@@ -22,7 +22,7 @@ Item {
     }
 
     function ago(sec) {
-        return sec < 60 ? "just now" : ServiceClaudeCode.formatSpan(sec) + " ago"
+        return sec < 60 ? I18n.t("ui.bar.claude.just_now", "just now") : I18n.t("ui.bar.claude.ago", { time: ServiceClaudeCode.formatSpan(sec) })
     }
 
     function count(n) {
@@ -85,9 +85,9 @@ Item {
 
                     CustomText {
                         Layout.fillWidth: true
-                        content: ServiceClaudeCode.live ? "Working in " + ServiceClaudeCode.project
-                            : ServiceClaudeCode.lastAgeSec > 0 ? "Idle for " + ServiceClaudeCode.formatSpan(ServiceClaudeCode.lastAgeSec)
-                            : "Idle"
+                        content: ServiceClaudeCode.live ? I18n.t("ui.bar.claude.working_in", { project: ServiceClaudeCode.project })
+                            : ServiceClaudeCode.lastAgeSec > 0 ? I18n.t("ui.bar.claude.idle_for", { time: ServiceClaudeCode.formatSpan(ServiceClaudeCode.lastAgeSec) })
+                            : I18n.t("ui.bar.claude.idle", "Idle")
                         size: 12
                         customColor: Colors.surfaceVariantText
                     }
@@ -126,7 +126,7 @@ Item {
                 spacing: 6
 
                 CustomText {
-                    content: I18n.t("bar.bar_claude_panel.content_last_prompt", "Last prompt, ") + root.ago(ServiceClaudeCode.lastAgeSec)
+                    content: I18n.t("ui.bar.claude.last_prompt", { time: root.ago(ServiceClaudeCode.lastAgeSec) })
                     size: 11
                     customColor: Colors.outline
                 }
@@ -192,8 +192,8 @@ Item {
 
                     CustomText {
                         content: meter.modelData.limit
-                            ? "Resets in " + ServiceClaudeCode.formatSpan(meter.modelData.limit.secondsLeft ?? 0)
-                            : "No data yet"
+                            ? I18n.t("ui.bar.claude.resets_in", { time: ServiceClaudeCode.formatSpan(meter.modelData.limit.secondsLeft ?? 0) })
+                            : I18n.t("ui.bar.claude.no_data_yet", "No data yet")
                         size: 11
                         customColor: Colors.surfaceVariantText
                     }
@@ -203,7 +203,7 @@ Item {
 
         CustomText {
             visible: ServiceClaudeCode.limitsStale
-            content: I18n.t("bar.bar_claude_panel.content_limits_from", "Limits from ") + ServiceClaudeCode.formatSpan(ServiceClaudeCode.limitsAgeSec) + " ago. They refresh while Claude Code is running."
+            content: I18n.t("ui.bar.claude.limits_from", { time: ServiceClaudeCode.formatSpan(ServiceClaudeCode.limitsAgeSec) })
             size: 11
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
@@ -217,10 +217,10 @@ Item {
 
             Repeater {
                 model: [
-                    { value: ServiceClaudeCode.formatTokens(root.today.tokens ?? 0), label: "tokens" },
-                    { value: ServiceClaudeCode.formatTokens(root.today.output ?? 0), label: "written" },
-                    { value: root.count(root.today.messages), label: "messages" },
-                    { value: root.count(root.today.sessions), label: "sessions" }
+                    { value: ServiceClaudeCode.formatTokens(root.today.tokens ?? 0), label: I18n.t("ui.bar.claude.stat_tokens", "tokens") },
+                    { value: ServiceClaudeCode.formatTokens(root.today.output ?? 0), label: I18n.t("ui.bar.claude.stat_written", "written") },
+                    { value: root.count(root.today.messages), label: I18n.t("ui.bar.claude.stat_messages", "messages") },
+                    { value: root.count(root.today.sessions), label: I18n.t("ui.bar.claude.stat_sessions", "sessions") }
                 ]
 
                 delegate: CustomCard {
@@ -260,13 +260,13 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: I18n.t("bar.bar_claude_panel.content_this_week", "This week")
+                    content: I18n.t("ui.bar.claude.this_week", "This week")
                     size: 12
                     weight: 500
                 }
 
                 CustomText {
-                    content: ServiceClaudeCode.formatTokens(ServiceClaudeCode.week.tokens ?? 0) + " tokens"
+                    content: I18n.t("ui.bar.claude.tokens_suffix", { count: ServiceClaudeCode.formatTokens(ServiceClaudeCode.week.tokens ?? 0) })
                     size: 12
                     customColor: Colors.surfaceVariantText
                 }

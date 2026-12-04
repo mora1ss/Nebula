@@ -43,11 +43,11 @@ Singleton {
 
     function humanAge(epochSeconds) {
         const secs = Math.max(0, Math.floor(Date.now() / 1000) - Number(epochSeconds))
-        if (secs < 60)    return "just now"
-        if (secs < 3600)  return Math.floor(secs / 60) + " min ago"
-        if (secs < 86400) return Math.floor(secs / 3600) + " h ago"
+        if (secs < 60)    return I18n.t("ui.time.just_now", "just now")
+        if (secs < 3600)  return I18n.t("ui.time.min_ago", { count: Math.floor(secs / 60) })
+        if (secs < 86400) return I18n.t("ui.time.h_ago", { count: Math.floor(secs / 3600) })
         const days = Math.floor(secs / 86400)
-        return days === 1 ? "yesterday" : days + " days ago"
+        return days === 1 ? I18n.t("ui.time.yesterday", "yesterday") : I18n.t("ui.time.days_ago", { count: days })
     }
 
     function clock(seconds) {

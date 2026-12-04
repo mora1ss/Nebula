@@ -121,7 +121,9 @@ PanelWindow {
 
                         CustomText {
                             Layout.fillWidth: true
-                            content: promptWindow.askName ? "Add network" : promptWindow.network?.name ?? "Wi-Fi network"
+                            content: promptWindow.askName
+                                ? I18n.t("ui.bar.wifi_password.add_network", "Add network")
+                                : promptWindow.network?.name ?? I18n.t("ui.bar.wifi_password.network_fallback", "Wi-Fi network")
                             size: 16
                             weight: 700
                             elide: Text.ElideRight
@@ -130,9 +132,9 @@ PanelWindow {
                         CustomText {
                             Layout.fillWidth: true
                             content: promptWindow.errorText !== "" ? promptWindow.errorText
-                                   : promptWindow.working ? "Joining…"
-                                   : promptWindow.askName ? "Join a hidden network by its name"
-                                   : "This network is password protected"
+                                   : promptWindow.working ? I18n.t("ui.bar.wifi_password.joining", "Joining…")
+                                   : promptWindow.askName ? I18n.t("ui.bar.wifi_password.hidden_name", "Join a hidden network by its name")
+                                   : I18n.t("ui.bar.wifi_password.protected", "This network is password protected")
                             size: 12
                             customColor: promptWindow.errorText !== "" ? Colors.error : Colors.outline
                             elide: Text.ElideRight
@@ -202,7 +204,8 @@ PanelWindow {
                             Layout.fillWidth: true
                             background: null
                             padding: 0
-                            placeholderText: promptWindow.askName ? "Password (leave empty if open)" : "Password"
+                            placeholderText: promptWindow.askName ? I18n.t("ui.bar.wifi_password.password_open", "Password (leave empty if open)")
+                                : I18n.t("ui.bar.wifi_password.password", "Password")
                             placeholderTextColor: Colors.outline
                             echoMode: revealToggle.revealed ? TextInput.Normal : TextInput.Password
                             inputMethodHints: Qt.ImhSensitiveData

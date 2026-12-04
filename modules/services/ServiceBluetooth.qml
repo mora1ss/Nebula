@@ -68,10 +68,12 @@ Singleton {
         if (device?.pairing) return "Pairing…"
         if (device?.state === BluetoothDeviceState.Connecting) return "Connecting…"
         if (device?.state === BluetoothDeviceState.Disconnecting) return "Disconnecting…"
-        if (device?.state !== BluetoothDeviceState.Connected) return "Paired, not connected"
-        const parts = ["Connected"]
-        if (device?.batteryAvailable) parts.push("battery " + Math.round(Math.max(0, Math.min(1, device.battery)) * 100) + "%")
-        if (root.isOutput(device)) parts.push("audio output")
+        if (device?.state !== BluetoothDeviceState.Connected) return I18n.t("ui.services.bluetooth.paired_not_connected", "Paired, not connected")
+        const parts = [I18n.t("ui.services.bluetooth.connected", "Connected")]
+        if (device?.batteryAvailable) parts.push(I18n.t("ui.services.bluetooth.battery", {
+            percent: Math.round(Math.max(0, Math.min(1, device.battery)) * 100)
+        }))
+        if (root.isOutput(device)) parts.push(I18n.t("ui.services.bluetooth.audio_output", "audio output"))
         return parts.join(", ")
     }
 

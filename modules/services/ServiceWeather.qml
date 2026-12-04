@@ -48,7 +48,8 @@ Singleton {
     readonly property string feelsLike: currentCondition ?
         (useMetric ? currentCondition.FeelsLikeC + "°" : currentCondition.FeelsLikeF + "°") : "N/A"
     readonly property real humidity: currentCondition ? currentCondition.humidity : 0
-    readonly property string description: currentCondition ? currentCondition.weatherDesc[0].value : "No data"
+    readonly property string description: currentCondition ? currentCondition.weatherDesc[0].value
+                                                           : I18n.t("ui.services.weather.no_data", "No data")
     readonly property string weatherCode: currentCondition ? currentCondition.weatherCode : "113"
     readonly property string cityName: locationData ? locationData.areaName[0].value : "Unknown"
     readonly property string windSpeed: currentCondition ? currentCondition.windspeedKmph + " km/h" : "N/A"

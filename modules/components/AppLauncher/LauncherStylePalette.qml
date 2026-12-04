@@ -40,8 +40,10 @@ Item {
           feature: "clipboard", run: () => { GlobalStates.clipboardOpen = true } },
         { title: I18n.t("app_launcher.launcher_style_palette.title_change_wallpaper", "Change wallpaper"), sub: "Opens the wallpaper picker", symbol: "wallpaper", words: "background image theme",
           run: () => { GlobalStates.wallpaperOpen = true } },
-        { title: ServiceNotification.dnd ? "Turn off Do not disturb" : "Turn on Do not disturb",
-          sub: "Silences notification popups", symbol: "do_not_disturb_on", words: "dnd quiet notifications mute",
+        { title: ServiceNotification.dnd ? I18n.t("ui.launcher.dnd_off", "Turn off Do not disturb")
+                                         : I18n.t("ui.launcher.dnd_on", "Turn on Do not disturb"),
+          sub: I18n.t("ui.launcher.silences_popups", "Silences notification popups"),
+          symbol: "do_not_disturb_on", words: "dnd quiet notifications mute",
           run: () => ServiceNotification.setDnd(!ServiceNotification.dnd, 0) },
         { title: I18n.t("app_launcher.launcher_style_palette.title_reading_filter", "Reading filter"), sub: "Warm, sepia or e-ink screen", symbol: "chrome_reader_mode", words: "eye night warm sepia eink",
           feature: "reading", run: () => ServiceReading.toggle() },
@@ -75,7 +77,8 @@ Item {
 
     function opened(app) {
         const n = root.launcher.usageCount(app)
-        return n === 1 ? "Opened once" : n > 1 ? "Opened " + n + " times" : ""
+        return n === 1 ? I18n.t("ui.launcher.opened_once", "Opened once")
+             : n > 1 ? I18n.t("ui.launcher.opened_times", { count: n }) : ""
     }
 
     function appItem(a) {
@@ -147,9 +150,9 @@ Item {
         if (f === "apps")
             return root.group(Array.prototype.map.call(apps, a => root.appItem(a)), "Apps")
         if (f === "actions")
-            return root.group(root.actionItems(200), "App actions")
+            return root.group(root.actionItems(200), I18n.t("app_launcher.launcher_style_palette.content_app_actions", "App actions"))
         if (f === "windows")
-            return root.group(root.windowItems(), "Open windows")
+            return root.group(root.windowItems(), I18n.t("ui.launcher.open_windows", "Open windows"))
         if (f === "shell")
             return root.group(root.shellItems(), "Shell")
 
@@ -169,7 +172,7 @@ Item {
         if (sorted.length === 0)
             return root.group([web], "")
         const top = Object.assign({}, sorted[0], { top: true, header: "", first: true, last: true })
-        return [top].concat(root.group(sorted.slice(1).concat([web]), "More matches"))
+        return [top].concat(root.group(sorted.slice(1).concat([web]), I18n.t("ui.launcher.more_matches", "More matches")))
     }
 
     readonly property var topChips: root.chipsFor(root.rows.length > 0 && root.rows[0].top ? root.rows[0] : null)
@@ -399,7 +402,8 @@ Item {
             radius: 29
             fontSize: 16
             color: Colors.surfaceContainerHighest
-            placeholder: root.width >= 420 ? "Search apps, actions and windows" : "Search"
+            placeholder: root.width >= 420 ? I18n.t("ui.launcher.search_placeholder", "Search apps, actions and windows")
+                : I18n.t("ui.launcher.search_short", "Search")
         }
 
         M3ButtonGroup {
@@ -950,7 +954,9 @@ Item {
                                                         }
 
                                                         CustomToolTip {
-                                                            content: root.heroOpen ? "Hide details" : "Details"
+                                                            content: root.heroOpen
+                                                                ? I18n.t("ui.launcher.hide_details", "Hide details")
+                                                                : I18n.t("ui.launcher.details", "Details")
                                                             visible: menuHover.hovered
                                                         }
 
@@ -1036,9 +1042,11 @@ Item {
 
                                                     Repeater {
                                                         model: detailsBox.app ? [
-                                                            { k: "Category", v: root.launcher.categoryOf(detailsBox.app) || "Other" },
-                                                            { k: "Last opened", v: root.launcher.timeAgo(detailsBox.app) || "Never" },
-                                                            { k: "Runs", v: detailsBox.app.execString || "" }
+                                                            { k: I18n.t("ui.launcher.category", "Category"),
+                                                              v: root.launcher.categoryOf(detailsBox.app) || I18n.t("ui.launcher.other", "Other") },
+                                                            { k: I18n.t("ui.launcher.last_opened", "Last opened"),
+                                                              v: root.launcher.timeAgo(detailsBox.app) || I18n.t("ui.launcher.never", "Never") },
+                                                            { k: I18n.t("ui.launcher.runs", "Runs"), v: detailsBox.app.execString || "" }
                                                         ].filter(d => d.v !== "") : []
 
                                                         delegate: RowLayout {
@@ -1093,7 +1101,8 @@ Item {
                                                                     customColor: Colors.primaryContainerText
                                                                 }
                                                                 CustomText {
-                                                                    content: pinBtn.pinned ? "Unpin from dock" : "Pin to dock"
+                                                                    content: pinBtn.pinned ? I18n.t("ui.launcher.unpin_dock_lower", "Unpin from dock")
+                                                                        : I18n.t("ui.launcher.pin_dock_lower", "Pin to dock")
                                                                     size: 13
                                                                     weight: 600
                                                                     customColor: Colors.primaryContainerText
@@ -1254,7 +1263,8 @@ Item {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: root.filter === "windows" ? "No open windows" : "Nothing matches"
+                    content: root.filter === "windows" ? I18n.t("ui.launcher.no_open_windows", "No open windows")
+                                                       : I18n.t("ui.launcher.nothing_matches", "Nothing matches")
                     size: 13
                     customColor: Colors.outline
                 }
@@ -1296,7 +1306,9 @@ Item {
                 LauncherKey { label: I18n.t("app_launcher.launcher_style_palette.label_esc", "Esc") }
                 CustomText {
                     anchors.verticalCenter: parent.verticalCenter
-                    content: root.filter !== "all" ? "All results" : root.launcher.searching ? "Clear" : "Close"
+                    content: root.filter !== "all" ? I18n.t("ui.launcher.all_results", "All results")
+                        : root.launcher.searching ? I18n.t("ui.launcher.clear", "Clear")
+                        : I18n.t("ui.launcher.close", "Close")
                     size: 12
                     customColor: Colors.surfaceVariantText
                 }

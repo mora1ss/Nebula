@@ -18,15 +18,23 @@ Item {
 
     readonly property var lines: [
         { icon: root.wx.icon, tint: Colors.tertiary,
-          text: !root.wx.ok ? "No weather right now"
-              : root.wx.desc + " and " + root.wx.temp + " now, " + (root.wx.night ? root.wx.lo + " by morning" : "high of " + root.wx.hi + " today") },
+          text: !root.wx.ok ? I18n.t("ui.bar.dash.no_weather", "No weather right now")
+              : I18n.t("ui.bar.dash.weather_line", {
+                    desc: root.wx.desc, temp: root.wx.temp,
+                    detail: root.wx.night ? I18n.t("ui.bar.dash.by_morning", { temp: root.wx.lo })
+                                          : I18n.t("ui.bar.dash.high_of", { temp: root.wx.hi })
+                }) },
         { icon: ServiceUPower.isCharging ? "battery_charging_full" : "battery_full", tint: Colors.primary,
-          text: ServiceUPower.isCharging ? "Charging, " + Math.round(root.battery * 100) + "%"
-              : root.battery >= 0.99 ? "Battery full and plugged in" : "Battery at " + Math.round(root.battery * 100) + "%" },
+          text: ServiceUPower.isCharging ? I18n.t("ui.bar.dash.charging_percent", { percent: Math.round(root.battery * 100) })
+              : root.battery >= 0.99 ? I18n.t("ui.bar.dash.battery_full_plugged", "Battery full and plugged in")
+              : I18n.t("ui.bar.dash.battery_at", { percent: Math.round(root.battery * 100) }) },
         { icon: "schedule", tint: Colors.primary, text: I18n.t("bar.dash_poster.text_up_for", "Up for ") + ServiceProfile.uptimeText },
         { icon: "memory", tint: Colors.primary,
-          text: I18n.t("bar.dash_poster.text_cpu_at", "CPU at ") + Math.round(ServiceSystemInfo.cpuUsage * 100) + "%, " + ServiceSystemInfo.memUsedGb.toFixed(1) + " of "
-              + ServiceSystemInfo.memTotalGb.toFixed(1) + " GB memory in use" }
+          text: I18n.t("ui.bar.dash.cpu_mem", {
+              cpu: Math.round(ServiceSystemInfo.cpuUsage * 100),
+              used: ServiceSystemInfo.memUsedGb.toFixed(1),
+              total: ServiceSystemInfo.memTotalGb.toFixed(1)
+          }) }
     ]
 
     implicitWidth: 980

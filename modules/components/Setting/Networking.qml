@@ -120,9 +120,9 @@ Item {
     function failReason(reason) {
         switch (reason) {
         case ConnectionFailReason.WifiAuthTimeout: return "Wrong password"
-        case ConnectionFailReason.WifiNetworkLost: return "Network out of range"
-        case ConnectionFailReason.WifiClientDisconnected: return "Disconnected by the network"
-        case ConnectionFailReason.NoSecrets: return "A password is needed"
+        case ConnectionFailReason.WifiNetworkLost: return I18n.t("ui.settings.networking.out_of_range", "Network out of range")
+        case ConnectionFailReason.WifiClientDisconnected: return I18n.t("ui.settings.networking.disconnected", "Disconnected by the network")
+        case ConnectionFailReason.NoSecrets: return I18n.t("ui.settings.networking.password_needed", "A password is needed")
         }
         return "Couldn't connect"
     }
@@ -346,7 +346,9 @@ Item {
                 tonal: !root.wifiFirst
                 icon: "lan"
                 title: I18n.t("setting.networking.title_ethernet", "Ethernet")
-                subtitle: ["Connected", ethLink.speed, root.wifiFirst ? "backup" : "in use"].filter(s => s !== "").join(" · ")
+                subtitle: ["Connected", ethLink.speed,
+                           root.wifiFirst ? I18n.t("ui.settings.networking.backup", "backup")
+                                          : I18n.t("ui.settings.networking.in_use", "in use")].filter(s => s !== "").join(" · ")
                 target: "eth"
             }
 
@@ -355,7 +357,10 @@ Item {
                 tonal: root.wifiFirst
                 icon: ServiceNetwork.signalIcon(root.current)
                 title: root.current?.name ?? ""
-                subtitle: ["Connected", root.wiredUp && !root.wifiFirst ? "backup" : "in use", ServiceNetwork.band(parseInt(wifiLink.freq) || 0)].filter(s => s !== "").join(" · ")
+                subtitle: ["Connected",
+                           root.wiredUp && !root.wifiFirst ? I18n.t("ui.settings.networking.backup", "backup")
+                                                           : I18n.t("ui.settings.networking.in_use", "in use"),
+                           ServiceNetwork.band(parseInt(wifiLink.freq) || 0)].filter(s => s !== "").join(" · ")
                 target: "wifi"
             }
 
@@ -363,7 +368,8 @@ Item {
                 visible: !root.wiredUp && root.current === null
                 icon: "signal_disconnected"
                 title: I18n.t("setting.networking.title_not_connected", "Not connected")
-                subtitle: root.wifiOn ? "Pick a network below" : "Turn on Wi-Fi or plug in a cable"
+                subtitle: root.wifiOn ? I18n.t("ui.bar.wifi.pick_below", "Pick a network below")
+                                      : I18n.t("ui.settings.networking.turn_on_hint", "Turn on Wi-Fi or plug in a cable")
             }
 
             StageGap {}
@@ -371,8 +377,9 @@ Item {
             StageSwitchRow {
                 icon: root.wifiOn ? "wifi" : "wifi_off"
                 title: I18n.t("setting.networking.title_wi_fi", "Wi-Fi")
-                subtitle: !root.hardwareOn ? "Blocked by the hardware switch"
-                    : root.wifiOn ? (root.current ? "On · " + root.current.name : "On · not joined") : "Off"
+                subtitle: !root.hardwareOn ? I18n.t("ui.settings.networking.blocked", "Blocked by the hardware switch")
+                    : root.wifiOn ? (root.current ? I18n.t("ui.settings.networking.on_joined", { name: root.current.name })
+                                                  : I18n.t("ui.settings.networking.on_not_joined", "On · not joined")) : "Off"
                 checked: root.wifiOn
                 onToggled: on => {
                     if (root.hardwareOn)
@@ -435,14 +442,16 @@ Item {
             StageNavRow {
                 icon: "vpn_key"
                 title: I18n.t("setting.networking.title_vpn", "VPN")
-                subtitle: root.vpns.length === 0 ? "None set up" : root.vpns.filter(v => v.active).map(v => v.name).join(", ") || root.vpns.length + " set up, off"
+                subtitle: root.vpns.length === 0 ? I18n.t("ui.settings.networking.none_vpn", "None set up")
+                                                 : root.vpns.filter(v => v.active).map(v => v.name).join(", ") || root.vpns.length + " set up, off"
                 target: "vpn"
             }
 
             StageNavRow {
                 icon: "wifi_tethering"
                 title: I18n.t("setting.networking.title_hotspot", "Hotspot")
-                subtitle: root.hotspotOn ? "Sharing as " + root.hotspotName : "Share this connection with nearby devices"
+                subtitle: root.hotspotOn ? "Sharing as " + root.hotspotName
+                                         : I18n.t("ui.settings.networking.share_hint", "Share this connection with nearby devices")
                 target: "hotspot"
             }
         }
@@ -458,7 +467,9 @@ Item {
                     tone: root.wifiFirst ? "plain" : "primary"
                     icon: "lan"
                     title: I18n.t("setting.networking.title_connected", "Connected")
-                    subtitle: ethLink.first("GENERAL.CONNECTION") + (root.wifiFirst ? " · backup" : " · in use")
+                    subtitle: ethLink.first("GENERAL.CONNECTION") + (root.wifiFirst
+                        ? I18n.t("ui.settings.networking.backup_suffix", " · backup")
+                        : I18n.t("ui.settings.networking.in_use_suffix", " · in use"))
                     value: ServiceSystemInfo.formatNetSpeed(ServiceSystemInfo.netDownloadBps)
                     valueCaption: "↑ " + ServiceSystemInfo.formatNetSpeed(ServiceSystemInfo.netUploadBps)
 
@@ -510,7 +521,9 @@ Item {
                     tone: root.wifiFirst ? "primary" : "plain"
                     icon: ServiceNetwork.signalIcon(root.current)
                     title: root.wiredUp && !root.wifiFirst ? "Connected, backup" : "Connected"
-                    subtitle: root.wiredUp && !root.wifiFirst ? "Takes over if the Ethernet cable drops" : "All traffic goes through this network"
+                    subtitle: root.wiredUp && !root.wifiFirst
+                        ? I18n.t("ui.settings.networking.takes_over", "Takes over if the Ethernet cable drops")
+                        : I18n.t("ui.settings.networking.all_traffic", "All traffic goes through this network")
 
                     M3Button {
                         variant: "tonal"
@@ -621,7 +634,7 @@ Item {
             StageFieldRow {
                 id: joinPsk
                 title: I18n.t("setting.networking.title_password", "Password")
-                subtitle: root.joinHidden ? "Leave empty for an open network" : ""
+                subtitle: root.joinHidden ? I18n.t("ui.settings.networking.leave_empty_open", "Leave empty for an open network") : ""
                 fieldWidth: 280
                 secret: true
                 allowEmpty: true
@@ -684,7 +697,8 @@ Item {
                     icon: saved.modelData.active ? "wifi" : "bookmark"
                     tonal: saved.modelData.active
                     title: saved.modelData.name
-                    subtitle: saved.modelData.active ? "Connected now" : root.ago(saved.modelData.ts)
+                    subtitle: saved.modelData.active ? I18n.t("ui.settings.networking.connected_now", "Connected now")
+                                                     : root.ago(saved.modelData.ts)
 
                     M3Button {
                         visible: !saved.modelData.active
@@ -780,12 +794,13 @@ Item {
             StageHero {
                 tone: root.hotspotOn ? "primary" : "plain"
                 icon: "wifi_tethering"
-                title: root.hotspotOn ? "Sharing" : "Hotspot is off"
-                subtitle: root.hotspotOn ? "Devices can join " + root.hotspotName : "Nearby devices join your connection over Wi-Fi"
+                title: root.hotspotOn ? "Sharing" : I18n.t("ui.settings.networking.hotspot_off", "Hotspot is off")
+                subtitle: root.hotspotOn ? I18n.t("ui.settings.networking.devices_join", { name: root.hotspotName })
+                                         : I18n.t("ui.settings.networking.nearby_join", "Nearby devices join your connection over Wi-Fi")
 
                 M3Button {
                     icon: root.hotspotOn ? "stop" : "play_arrow"
-                    label: root.hotspotOn ? "Turn off" : "Turn on"
+                    label: root.hotspotOn ? "Turn off" : I18n.t("ui.settings.networking.turn_on", "Turn on")
                     enabledButton: root.hardwareOn && wifiLink.iface !== ""
                     onClicked: root.toggleHotspot(!root.hotspotOn)
                 }
@@ -803,15 +818,17 @@ Item {
             StageFieldRow {
                 id: hotPsk
                 title: I18n.t("setting.networking.title_password_2", "Password")
-                subtitle: hotPsk.typed.length > 0 && hotPsk.typed.length < 8 ? "At least 8 characters" : "Leave empty to make one up"
+                subtitle: hotPsk.typed.length > 0 && hotPsk.typed.length < 8 ? "At least 8 characters"
+                                                                             : I18n.t("ui.settings.networking.leave_empty_make", "Leave empty to make one up")
                 text: root.hotspotPsk
                 secret: true
                 allowEmpty: true
             }
 
             StageNote {
-                content: root.wiredUp ? "The hotspot shares your Ethernet connection. While it is on, Wi-Fi can't also join a network."
-                    : "Without a cable the hotspot takes over the Wi-Fi radio, so this computer goes offline while it runs."
+                content: root.wiredUp
+                    ? I18n.t("ui.settings.networking.hotspot_wired", "The hotspot shares your Ethernet connection. While it is on, Wi-Fi can't also join a network.")
+                    : I18n.t("ui.settings.networking.hotspot_wireless", "Without a cable the hotspot takes over the Wi-Fi radio, so this computer goes offline while it runs.")
             }
         }
     }

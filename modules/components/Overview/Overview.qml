@@ -376,8 +376,7 @@ Scope {
 
                             CustomText {
                                 Layout.fillWidth: true
-                                content: win.totalWindows
-                                         + (win.totalWindows === 1 ? " window open" : " windows open")
+                                content: I18n.tn("ui.overview.window_open", win.totalWindows)
                                 size: 11
                                 customColor: Colors.outline
                             }

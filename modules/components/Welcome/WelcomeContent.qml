@@ -27,25 +27,25 @@ Item {
     readonly property var steps: [
         { shape: MaterialShapeFn.getCookie9Sided(), icon: "wallpaper",
           title: I18n.t("welcome.welcome_content.title_which_wallpaper_feels_like_home", "Which wallpaper feels like home?"),
-          sub: "Every colour in Nebula comes from it, and you can swap it any time." },
+          sub: I18n.t("ui.welcome.step_wallpaper_sub", "Every colour in Nebula comes from it, and you can swap it any time.") },
         { shape: MaterialShapeFn.getSunny(), icon: "contrast",
           title: I18n.t("welcome.welcome_content.title_light_or_dark", "Light or dark?"),
-          sub: "The shell and the apps you pick next switch together." },
+          sub: I18n.t("ui.welcome.step_contrast_sub", "The shell and the apps you pick next switch together.") },
         { shape: MaterialShapeFn.getFlower(), icon: "palette",
           title: I18n.t("welcome.welcome_content.title_how_much_colour", "How much colour?"),
-          sub: "Calm keeps things mostly grey. Vivid lets the wallpaper's colour run through everything." },
+          sub: I18n.t("ui.welcome.step_colour_sub", "Calm keeps things mostly grey. Vivid lets the wallpaper's colour run through everything.") },
         { shape: MaterialShapeFn.getClover4Leaf(), icon: "apps",
           title: I18n.t("welcome.welcome_content.title_which_apps_should_match", "Which apps should match?"),
-          sub: "Picked apps get new colours every time the wallpaper changes." },
+          sub: I18n.t("ui.welcome.step_apps_sub", "Picked apps get new colours every time the wallpaper changes.") },
         { shape: MaterialShapeFn.getBurst(), icon: "interests",
           title: I18n.t("welcome.welcome_content.title_what_do_you_do_here_most", "What do you do here most?"),
-          sub: "Pick any. Each one turns on the parts of Nebula that help with it." },
+          sub: I18n.t("ui.welcome.step_interests_sub", "Pick any. Each one turns on the parts of Nebula that help with it.") },
         { shape: MaterialShapeFn.getPuffy(), icon: "person",
           title: I18n.t("welcome.welcome_content.title_whos_this_desktop_for", "Who's this desktop for?"),
-          sub: "A picture and name for the lock screen, and a city for the weather. All optional." },
+          sub: I18n.t("ui.welcome.step_profile_sub", "A picture and name for the lock screen, and a city for the weather. All optional.") },
         { shape: MaterialShapeFn.getCookie6Sided(), icon: "keyboard",
           title: I18n.t("welcome.welcome_content.title_last_one_your_shortcuts", "Last one: your shortcuts"),
-          sub: "These four open the parts of Nebula you'll reach for every day." },
+          sub: I18n.t("ui.welcome.step_shortcuts_sub", "These four open the parts of Nebula you'll reach for every day.") },
         { shape: MaterialShapeFn.getCookie12Sided(), icon: "check",
           title: "", sub: "" }
     ]
@@ -67,22 +67,22 @@ Item {
 
     readonly property string finishTitle: {
         if (!root.appsVisited || !themeApps.scanned)
-            return "You're all set"
+            return I18n.t("ui.welcome.all_set", "You're all set")
         if (themeApps.applying || !themeApps.applied)
-            return "Applying your colours"
+            return I18n.t("ui.welcome.applying_colours", "Applying your colours")
         const n = themeApps.failed.length
         if (n > 0)
-            return themeApps.okCount + " of " + themeApps.resultList.length + " apps follow your wallpaper"
-        return "You're all set"
+            return I18n.t("ui.welcome.apps_follow_wallpaper", { ok: themeApps.okCount, total: themeApps.resultList.length })
+        return I18n.t("ui.welcome.all_set", "You're all set")
     }
 
     readonly property string finishSub: {
         if (root.appsVisited && themeApps.scanned && (themeApps.applying || !themeApps.applied))
-            return "Writing a colour file for each app you picked."
+            return I18n.t("ui.welcome.finish_writing", "Writing a colour file for each app you picked.")
         const n = themeApps.failed.length
         if (root.appsVisited && n > 0)
-            return (n === 1 ? "One app needs" : n + " apps need") + " a hand. Everything else is written and reloaded."
-        return "Change anything later in Settings, or run nebula setup to answer these again."
+            return I18n.tn("ui.welcome.finish_needs_help", n)
+        return I18n.t("ui.welcome.finish_default", "Change anything later in Settings, or run nebula setup to answer these again.")
     }
 
     readonly property var summary: {
@@ -90,15 +90,15 @@ Item {
         const on = Features.list.filter(f => Features.on(f.id)).length
         return [
             { icon: "wallpaper", text: root.fileName(Colors.sourceWallpaper || Colors.wallpaper) },
-            { icon: "contrast",  text: (mode === "light" ? "Light" : "Dark") + ", " + root.colourName.toLowerCase() + " colour" },
+            { icon: "contrast",  text: I18n.t("ui.welcome.summary_colour", { mode: mode === "light" ? I18n.t("ui.welcome.light", "Light") : I18n.t("ui.welcome.dark", "Dark"), colour: root.colourName.toLowerCase() }) },
             !root.appsVisited
                 ? { icon: "apps", text: I18n.t("welcome.welcome_content.text_apps_left_as_they_were", "Apps left as they were"), ok: false }
                 : themeApps.applied && themeApps.failed.length > 0
-                    ? { icon: "apps", text: themeApps.okCount + " of " + themeApps.resultList.length + " apps follow your colours", ok: false }
-                    : { icon: "apps", text: themeApps.pickedApps.length === 1 ? "1 app follows your colours" : themeApps.pickedApps.length + " apps follow your colours" },
-            { icon: "widgets", text: on + " of " + Features.list.length + " features on" },
+                    ? { icon: "apps", text: I18n.t("ui.welcome.apps_follow", { ok: themeApps.okCount, total: themeApps.resultList.length }), ok: false }
+                    : { icon: "apps", text: I18n.tn("ui.welcome.apps_follow_count", themeApps.pickedApps.length) },
+            { icon: "widgets", text: I18n.t("ui.welcome.features_on", { on: on, total: Features.list.length }) },
             keybindStore.active || keybindStore.coveredByUser
-                ? { icon: "keyboard", text: keybindStore.active ? "Nebula's shortcuts are on" : "Shortcuts come from your config" }
+                ? { icon: "keyboard", text: keybindStore.active ? I18n.t("ui.welcome.shortcuts_on", "Nebula's shortcuts are on") : I18n.t("ui.welcome.shortcuts_from_config", "Shortcuts come from your config") }
                 : keybindStore.adding
                     ? { icon: "keyboard", text: I18n.t("welcome.welcome_content.text_adding_nebulas_shortcuts", "Adding Nebula's shortcuts"), ok: false }
                     : { icon: "keyboard", text: I18n.t("welcome.welcome_content.text_shortcuts_left_to_your_config", "Shortcuts left to your config"), ok: false }
@@ -445,7 +445,9 @@ Item {
                         size: "medium"
                         variant: "filled"
                         icon: root.done ? "rocket_launch" : root.step === root.lastStep - 1 ? "check" : "arrow_forward"
-                        label: root.done ? "Open my desktop" : root.step === root.lastStep - 1 ? "Finish" : "Continue"
+                        label: root.done ? I18n.t("ui.welcome.open_desktop", "Open my desktop")
+                             : root.step === root.lastStep - 1 ? I18n.t("ui.welcome.finish", "Finish")
+                             : I18n.t("ui.welcome.continue", "Continue")
                         onClicked: root.done ? root.closed() : root.go(root.step + 1)
                     }
                 }

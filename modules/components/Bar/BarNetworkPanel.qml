@@ -25,10 +25,11 @@ Item {
 
     readonly property string status: {
         if (root.wiredActive)
-            return root.wifiUp ? "On Ethernet, Wi-Fi standing by" : "On Ethernet"
+            return root.wifiUp ? I18n.t("ui.bar.network.on_ethernet_wifi_standby", "On Ethernet, Wi-Fi standing by")
+                               : I18n.t("ui.bar.network.on_ethernet", "On Ethernet")
         if (root.wifiUp)
-            return "On Wi-Fi, " + ServiceNetwork.currentSSID
-        return "Not connected"
+            return I18n.t("ui.bar.network.on_wifi", { ssid: ServiceNetwork.currentSSID })
+        return I18n.t("ui.bar.network.not_connected", "Not connected")
     }
 
     readonly property int capacity: Math.max(2, Math.round(60000 / ServiceSystemInfo.netSampleIntervalMs) + 1)
@@ -170,7 +171,7 @@ Item {
                     Layout.preferredHeight: 40
                     icon: "settings"
                     iconSize: 20
-                    tip: "Network settings"
+                    tip: I18n.t("ui.bar.tips.network_settings", "Network settings")
                     onClicked: GlobalStates.openQuickSettings(4, netGear)
                 }
             }
@@ -469,8 +470,9 @@ Item {
                                 CustomText {
                                     Layout.fillWidth: true
                                     content: {
-                                        if (link.isWifi && !ServiceNetwork.wifiEnabled) return "Turned off"
-                                        if (!link.up) return link.isWifi ? "Not connected, tap to pick a network" : "Cable unplugged"
+                                        if (link.isWifi && !ServiceNetwork.wifiEnabled) return I18n.t("ui.bar.network.turned_off", "Turned off")
+                                        if (!link.up) return link.isWifi ? I18n.t("ui.bar.network.not_connected_tap", "Not connected, tap to pick a network")
+                                                                          : I18n.t("ui.bar.network.cable_unplugged", "Cable unplugged")
                                         const bits = []
                                         if (!link.isWifi) {
                                             const s = root.linkSpeed(root.speeds[link.dev.name])
@@ -488,7 +490,7 @@ Item {
                             }
 
                             CustomText {
-                                content: link.inUse ? "In use" : link.up ? "Standby" : ""
+                                content: link.inUse ? I18n.t("ui.bar.network.in_use", "In use") : link.up ? I18n.t("ui.bar.network.standby", "Standby") : ""
                                 size: 12
                                 weight: link.inUse ? 600 : 400
                                 customColor: link.inUse ? Colors.primary : Colors.surfaceVariantText

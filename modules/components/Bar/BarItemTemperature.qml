@@ -1,5 +1,6 @@
 import QtQuick
 import qs.modules.services
+import qs.modules.settings
 
 BarStatItem {
     widthTemplate: "100°"
@@ -7,5 +8,5 @@ BarStatItem {
     defaultShape: "sunny"
     value: ServiceSystemInfo.cpuTemp / 100
     label: Math.round(ServiceSystemInfo.cpuTemp) + "°"
-    tip: "CPU " + Math.round(ServiceSystemInfo.cpuTemp) + " °C"
+    tip: I18n.t("ui.bar.tips.cpu_temp", { value: Math.round(ServiceSystemInfo.cpuTemp) })
 }

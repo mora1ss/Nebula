@@ -581,7 +581,7 @@ Singleton {
     function _rateLimited() {
         onlineRetryIn = 15
         onlineErrorKind = "rate"
-        onlineError = "Wallhaven is busy — retrying in " + onlineRetryIn + "s"
+        onlineError = I18n.t("ui.services.wallpaper.busy", { seconds: onlineRetryIn })
         onlineRetry.restart()
     }
 
@@ -653,7 +653,7 @@ Singleton {
                         "wallpapers, page", meta.current_page, "/", meta.last_page)
         } catch (e) {
             onlineErrorKind = "http"
-            onlineError = "Wallhaven sent something unreadable — try again"
+            onlineError = I18n.t("ui.services.wallpaper.unreadable", "Wallhaven sent something unreadable — try again")
             console.error("[ServiceWallpaper] Wallhaven parse error:", e, "| body:", body.trim().slice(0, 200))
         }
     }
@@ -1145,7 +1145,7 @@ Singleton {
                 root._parseWallhavenResults(raw)
             } else {
                 root.onlineErrorKind = "network"
-                root.onlineError = "Can't reach Wallhaven — check your connection"
+                root.onlineError = I18n.t("ui.services.wallpaper.unreachable", "Can't reach Wallhaven — check your connection")
                 console.error("[ServiceWallpaper] Wallhaven curl failed, exit:", exitCode)
             }
         }
@@ -1158,7 +1158,7 @@ Singleton {
         onTriggered: {
             root.onlineRetryIn = Math.max(0, root.onlineRetryIn - 1)
             if (root.onlineRetryIn > 0) {
-                root.onlineError = "Wallhaven is busy — retrying in " + root.onlineRetryIn + "s"
+                root.onlineError = I18n.t("ui.services.wallpaper.busy", { seconds: root.onlineRetryIn })
                 return
             }
             stop()

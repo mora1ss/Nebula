@@ -120,12 +120,12 @@ Singleton {
 
     function ago(ms) {
         const m = Math.round((Date.now() - ms) / 60000)
-        if (m < 1) return "just now"
-        if (m < 60) return m + " min ago"
+        if (m < 1) return I18n.t("ui.time.just_now", "just now")
+        if (m < 60) return I18n.t("ui.time.min_ago", { count: m })
         const d = new Date(ms), now = new Date()
-        if (d.toDateString() === now.toDateString()) return "today " + Qt.formatTime(d, "hh:mm")
+        if (d.toDateString() === now.toDateString()) return I18n.t("ui.time.today_at", { time: Qt.formatTime(d, "hh:mm") })
         const y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
-        if (d.toDateString() === y.toDateString()) return "yesterday"
+        if (d.toDateString() === y.toDateString()) return I18n.t("ui.time.yesterday", "yesterday")
         return Qt.formatDate(d, "d MMM")
     }
 

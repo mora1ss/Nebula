@@ -51,7 +51,7 @@ Item {
         if (!m)
             return ""
         if (/^eDP|^LVDS|^DSI/.test(m.name))
-            return "Built-in display"
+            return I18n.t("ui.settings.displays.built_in", "Built-in display")
         return (m.description ?? "").replace(/\s+\S+$/, "") || m.model || m.name
     }
 
@@ -283,7 +283,10 @@ Item {
                 StageChoiceRow {
                     enabled: !root.sel?.disabled
                     title: I18n.t("setting.displays_settings.title_scale", "Scale")
-                    subtitle: root.sel ? "Apps get " + Math.round(root.sel.width / root.sel.scale) + " × " + Math.round(root.sel.height / root.sel.scale) + " of room" : ""
+                    subtitle: root.sel ? I18n.t("ui.settings.displays.apps_room", {
+                        w: Math.round(root.sel.width / root.sel.scale),
+                        h: Math.round(root.sel.height / root.sel.scale)
+                    }) : ""
                     options: [1, 1.25, 1.5, 1.75, 2].map(v => ({ value: v, label: Math.round(v * 100) + "%" }))
                     current: [1, 1.25, 1.5, 1.75, 2].find(v => Math.abs((root.sel?.scale ?? 1) - v) < 0.01)
                     onPicked: v => ServiceHyprConfig.setMonitor(root.sel.name, { scale: v })

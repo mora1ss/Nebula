@@ -112,7 +112,7 @@ Item {
                 }
                 M3IconButton {
                     icon: "close"
-                    tip: "Close · ? or Esc"
+                    tip: I18n.t("ui.edit.tips.close_q_esc", "Close · ? or Esc")
                     onClicked: GlobalStates.editKeysOpen = false
                 }
             }

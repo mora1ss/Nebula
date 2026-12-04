@@ -142,8 +142,8 @@ Item {
             dx: 48 * root.u
 
             CustomText {
-                content: root._music ? "NOW PLAYING" + ((ServiceMusic.activePlayer?.identity ?? "") !== "" ? " · " + ServiceMusic.activePlayer.identity.toUpperCase() : "")
-                       : root.greeter ? "SIGN IN" : "NOTHING PLAYING"
+                content: root._music ? I18n.t("ui.lock.now_playing", "NOW PLAYING") + ((ServiceMusic.activePlayer?.identity ?? "") !== "" ? " · " + ServiceMusic.activePlayer.identity.toUpperCase() : "")
+                       : root.greeter ? I18n.t("ui.lock.sign_in_upper", "SIGN IN") : I18n.t("ui.lock.nothing_playing", "NOTHING PLAYING")
                 size: Math.round(22 * root.u)
                 weight: 600
                 font.letterSpacing: 4.4 * root.u

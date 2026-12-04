@@ -17,7 +17,7 @@ WidgetHost {
     readonly property string display: SettingsConfig.general?.displayFont || "Titan One"
     readonly property var stats: [
         { label: I18n.t("widgets.profile_day_widget.label_screen_time", "screen time"), value: ServiceProfile.span(ServiceProfile.screenMs) },
-        { label: ServiceProfile.commitsToday === 1 ? "commit today" : "commits today", value: String(ServiceProfile.commitsToday) },
+        { label: I18n.tn("ui.widgets.profile.commits_today", ServiceProfile.commitsToday), value: String(ServiceProfile.commitsToday) },
         { label: "uptime", value: ServiceProfile.uptimeText }
     ]
 

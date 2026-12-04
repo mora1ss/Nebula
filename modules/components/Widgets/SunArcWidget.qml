@@ -63,9 +63,9 @@ WidgetHost {
     }
 
     readonly property string caption: {
-        if (!hasData) return "no sun data"
-        if (isNight)  return "until sunrise"
-        return "of daylight left"
+        if (!hasData) return I18n.t("ui.widgets.sun.no_data", "no sun data")
+        if (isNight)  return I18n.t("ui.widgets.weather.until_sunrise", "until sunrise")
+        return I18n.t("ui.widgets.sun.daylight_left", "of daylight left")
     }
 
     readonly property string dayLength: hasData ? fmtDuration(sunsetMin - sunriseMin) : "—"

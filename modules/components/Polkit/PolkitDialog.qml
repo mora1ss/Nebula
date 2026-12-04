@@ -237,7 +237,7 @@ Scope {
                                 Layout.fillWidth: true
                                 text: (ServicePolkit.flow && ServicePolkit.flow.actionId)
                                     ? ServicePolkit.flow.actionId
-                                    : "An application is requesting administrative access."
+                                    : I18n.t("ui.polkit.request", "An application is requesting administrative access.")
                                 color: Colors.surfaceVariantText
                                 font.pixelSize: 12
                                 wrapMode: Text.Wrap

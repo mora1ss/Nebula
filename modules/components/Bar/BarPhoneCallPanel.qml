@@ -13,7 +13,11 @@ Item {
     property real maxHeight: 640
     readonly property var call: ServicePhone.call
     readonly property var missed: ServicePhone.missedCalls
-    readonly property var quick: ["Can't talk, I'll call you back", "In a meeting", "On my way"]
+    readonly property var quick: [
+        I18n.t("ui.bar.phone_call.quick_cant_talk", "Can't talk, I'll call you back"),
+        I18n.t("ui.bar.phone_call.quick_meeting", "In a meeting"),
+        I18n.t("ui.bar.phone_call.quick_on_way", "On my way")
+    ]
     property real now: Date.now()
     property string sentTo: ""
     property real replyAt: -1
@@ -63,10 +67,10 @@ Item {
 
     function ago(at) {
         const m = Math.floor((root.now - at) / 60000)
-        if (m < 1) return "just now"
-        if (m < 60) return m + " min ago"
+        if (m < 1) return I18n.t("ui.bar.phone_call.just_now", "just now")
+        if (m < 60) return I18n.t("ui.bar.phone_call.min_ago", { count: m })
         const h = Math.floor(m / 60)
-        if (h < 24) return h + " h ago"
+        if (h < 24) return I18n.t("ui.bar.phone_call.h_ago", { count: h })
         return Qt.formatDateTime(new Date(at), "ddd hh:mm")
     }
 
@@ -231,8 +235,8 @@ Item {
 
             CustomText {
                 Layout.fillWidth: true
-                content: root.missed.length === 0 ? "No missed calls"
-                    : root.missed.length === 1 ? "1 missed call" : root.missed.length + " missed calls"
+                content: root.missed.length === 0 ? I18n.t("ui.bar.phone_call.no_missed", "No missed calls")
+                    : I18n.tn("ui.bar.item.missed_calls", root.missed.length)
                 size: 15
                 weight: 600
             }

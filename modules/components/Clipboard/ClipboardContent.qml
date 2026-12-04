@@ -446,9 +446,9 @@ Rectangle {
                     }
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: ServiceCliphist.entries.length === 0 ? "Clipboard is empty"
-                            : searchInput.text !== "" ? "No matches for “" + searchInput.text + "”"
-                            : "Nothing here yet"
+                        content: ServiceCliphist.entries.length === 0 ? I18n.t("ui.clipboard.empty", "Clipboard is empty")
+                            : searchInput.text !== "" ? I18n.t("ui.clipboard.no_matches", { query: searchInput.text })
+                            : I18n.t("ui.clipboard.nothing_here", "Nothing here yet")
                         size: 15
                         weight: 700
                     }
@@ -456,8 +456,8 @@ Rectangle {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
-                        content: ServiceCliphist.entries.length === 0 ? "Copy something and it shows up here."
-                            : "Try another search or filter."
+                        content: ServiceCliphist.entries.length === 0 ? I18n.t("ui.clipboard.copy_hint", "Copy something and it shows up here.")
+                            : I18n.t("ui.clipboard.try_filter", "Try another search or filter.")
                         size: 12
                         customColor: Colors.outline
                     }

@@ -41,10 +41,10 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: ServiceNetwork.connectionLabel.length > 0 ? ServiceNetwork.connectionLabel : "No network"
-        detail: ServiceNetwork.connectionType === "ethernet" ? "Wired · " + ServiceNetwork.activeInterface
-              : ServiceNetwork.connectedNetwork ? "Signal " + Math.round((ServiceNetwork.connectedNetwork.signalStrength ?? 0) * 100) + "% · click for networks"
-              : "Click to pick a network"
+        content: ServiceNetwork.connectionLabel.length > 0 ? ServiceNetwork.connectionLabel : I18n.t("ui.bar.item.no_network", "No network")
+        detail: ServiceNetwork.connectionType === "ethernet" ? I18n.t("ui.bar.item.wired", { interface: ServiceNetwork.activeInterface })
+              : ServiceNetwork.connectedNetwork ? I18n.t("ui.bar.item.wifi_signal", { percent: Math.round((ServiceNetwork.connectedNetwork.signalStrength ?? 0) * 100) })
+              : I18n.t("ui.bar.item.pick_network", "Click to pick a network")
         visible: hov.containsMouse && !(root.host && root.host.panelKind === "network")
     }
 }

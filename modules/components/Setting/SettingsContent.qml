@@ -76,15 +76,21 @@ Item {
     ].filter(g => g.indices.length > 0)
 
     readonly property var merges: [
-        { pages: [0, 9], name: "Appearance", icon: "palette", tabs: ["Wallpaper & colours", "Fonts & bar"] },
-        { pages: [3, 13], name: "Widgets", icon: "widgets", tabs: ["Widgets", "Sticky notes"] },
-        { pages: [12, 10], name: "Lock & sleep", icon: "lock", tabs: ["Lock screen", "Sleep"] },
+        { pages: [0, 9], name: I18n.t("settings_core.settings.pages.appearance", "Appearance"), icon: "palette",
+          tabs: [I18n.t("ui.settings.tabs.wallpaper_colours", "Wallpaper & colours"), I18n.t("ui.settings.tabs.fonts_bar", "Fonts & bar")] },
+        { pages: [3, 13], name: I18n.t("settings_core.settings.pages.widgets", "Widgets"), icon: "widgets",
+          tabs: [I18n.t("ui.settings.tabs.widgets", "Widgets"), I18n.t("ui.settings.tabs.sticky_notes", "Sticky notes")] },
+        { pages: [12, 10], name: I18n.t("ui.settings.merges.lock_sleep", "Lock & sleep"), icon: "lock",
+          tabs: [I18n.t("settings_core.settings.pages.lock_screen", "Lock screen"), I18n.t("settings_core.settings.pages.sleep", "Sleep")] },
         Features.hyprInput && Features.hyprBinds
-            ? { pages: [17, 18], name: "Keyboard & mouse", icon: "keyboard", tabs: ["Mouse & keyboard", "Shortcuts"] }
-            : { pages: [17], name: Features.hyprInput ? "Keyboard & mouse" : "Shortcuts", icon: "keyboard",
-                tabs: [Features.hyprInput ? "Mouse & keyboard" : "Shortcuts"] },
-        { pages: [6, 7], name: "Built-in apps", icon: "apps", tabs: ["Weather", "Screenshots & recording"] },
-        { pages: [8, 11], name: "About", icon: "info", tabs: ["Nebula", "Storage"] }
+            ? { pages: [17, 18], name: I18n.t("ui.settings.merges.keyboard_mouse", "Keyboard & mouse"), icon: "keyboard",
+                tabs: [I18n.t("ui.settings.tabs.mouse_keyboard", "Mouse & keyboard"), I18n.t("ui.settings.tabs.shortcuts", "Shortcuts")] }
+            : { pages: [17], name: Features.hyprInput ? I18n.t("ui.settings.merges.keyboard_mouse", "Keyboard & mouse") : I18n.t("ui.settings.tabs.shortcuts", "Shortcuts"), icon: "keyboard",
+                tabs: [Features.hyprInput ? I18n.t("ui.settings.tabs.mouse_keyboard", "Mouse & keyboard") : I18n.t("ui.settings.tabs.shortcuts", "Shortcuts")] },
+        { pages: [6, 7], name: I18n.t("ui.settings.merges.builtin_apps", "Built-in apps"), icon: "apps",
+          tabs: [I18n.t("settings_core.settings.pages.weather", "Weather"), I18n.t("ui.settings.tabs.screenshots_recording", "Screenshots & recording")] },
+        { pages: [8, 11], name: I18n.t("settings_core.settings.pages.about", "About"), icon: "info",
+          tabs: [I18n.t("ui.settings.tabs.nebula", "Nebula"), I18n.t("settings_core.settings.pages.storage", "Storage")] }
     ]
 
     function mergeOf(p) {
@@ -161,16 +167,19 @@ Item {
         case 1:
             return ServicePipewire.muted ? "Muted" : Math.round(ServicePipewire.volume * 100) + "%"
         case 2:
-            return ServiceNotification.dnd ? "Do not disturb" : ""
+            return ServiceNotification.dnd ? I18n.t("ui.settings.status.dnd", "Do not disturb") : ""
         case 4:
             if (ServiceNetwork.connectionType === "ethernet")
                 return ServiceNetwork.currentSSID !== "" ? "Ethernet, " + ServiceNetwork.currentSSID + " as backup" : "Ethernet"
-            return ServiceNetwork.connectionType === "wifi" ? ServiceNetwork.currentSSID : "Not connected"
+            return ServiceNetwork.connectionType === "wifi" ? ServiceNetwork.currentSSID
+                 : I18n.t("ui.bar.network.not_connected", "Not connected")
         case 5: {
             if (!ServiceBluetooth.state)
                 return "Off"
             const on = ServiceBluetooth.connectedDevicesList
-            return on.length === 0 ? "On" : ServiceBluetooth.nameOf(on[0]) + (on.length > 1 ? " +" + (on.length - 1) : "") + " connected"
+            return on.length === 0 ? I18n.t("ui.settings.bluetooth.on", "On")
+                 : ServiceBluetooth.nameOf(on[0]) + (on.length > 1 ? " +" + (on.length - 1) : "")
+                + I18n.t("ui.settings.status.connected_word", " connected")
         }
         case 6:
             return Features.weather && ServiceWeather.temperature !== "" ? ServiceWeather.location + " · " + ServiceWeather.temperature : ""
@@ -1095,7 +1104,9 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onEntered: root.showTip(sectionsToggle, root.showSections ? "Hide sections" : "Show sections", true)
+                            onEntered: root.showTip(sectionsToggle, root.showSections
+                    ? I18n.t("ui.settings.sections.hide", "Hide sections")
+                    : I18n.t("ui.settings.sections.show", "Show sections"), true)
                             onExited: root.hideTip(sectionsToggle)
                             onClicked: {
                                 SettingsConfig.general = Object.assign({}, SettingsConfig.general, { settingsSections: !root.showSections })
@@ -1124,7 +1135,7 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onEntered: root.showTip(lockButton, "Lock now", true)
+                            onEntered: root.showTip(lockButton, I18n.t("ui.settings.status.lock_now", "Lock now"), true)
                             onExited: root.hideTip(lockButton)
                             onClicked: {
                                 root.hideTip(lockButton)

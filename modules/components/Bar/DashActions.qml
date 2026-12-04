@@ -15,7 +15,8 @@ QtObject {
 
     readonly property var all: [
         { key: "wifi", icon: Networking.wifiEnabled ? "wifi" : "wifi_off", label: I18n.t("bar.dash_actions.label_wi_fi", "Wi-Fi"),
-          sub: !Networking.wifiEnabled ? "Off" : ServiceNetwork.connectionLabel || "Not connected",
+          sub: !Networking.wifiEnabled ? I18n.t("ui.bar.dash.off", "Off")
+                                       : ServiceNetwork.connectionLabel || I18n.t("ui.bar.network.not_connected", "Not connected"),
           on: Networking.wifiEnabled },
         { key: "bluetooth", icon: root.adapter?.enabled ? "bluetooth" : "bluetooth_disabled", label: I18n.t("bar.dash_actions.label_bluetooth", "Bluetooth"),
           sub: !(root.adapter?.enabled ?? false) ? "Off" : root.btCount === 1 ? "1 device" : root.btCount + " devices",

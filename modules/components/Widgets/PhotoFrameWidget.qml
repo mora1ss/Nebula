@@ -54,7 +54,7 @@ ShapeWidget {
             ShapePicker {
                 Layout.fillWidth: true
                 selected: root.shapeLock
-                autoHint: "A new shape every day"
+                autoHint: I18n.t("ui.widgets.photo_hint", "A new shape every day")
                 onPicked: name => root.setWidgetKey({ photoFrameShapeLock: name })
             }
 

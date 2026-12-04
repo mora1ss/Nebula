@@ -63,7 +63,7 @@ Item {
                     CustomText {
                         Layout.fillWidth: true
                         content: ServiceScenes.status !== "" ? ServiceScenes.status
-                               : "Bring back a whole desk of apps, each on its workspace"
+                               : I18n.t("ui.bar.scenes.desk_restore", "Bring back a whole desk of apps, each on its workspace")
                         size: 12
                         customColor: ServiceScenes.restoring ? Colors.primary : Colors.outline
                         wrapMode: Text.WordWrap
@@ -250,7 +250,9 @@ Item {
                         Layout.fillWidth: true
                         CustomText {
                             Layout.fillWidth: true
-                            content: root.liveApps.length + (root.liveApps.length === 1 ? " window" : " windows") + " on " + root.liveWs + (root.liveWs === 1 ? " workspace" : " workspaces") + " right now"
+                            content: I18n.tn("ui.bar.scenes.live", root.liveApps.length, {
+                                workspaces: I18n.tn("ui.bar.scenes.workspaces", root.liveWs)
+                            })
                             size: 11
                             customColor: Colors.outline
                         }

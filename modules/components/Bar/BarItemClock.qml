@@ -647,8 +647,9 @@ Item {
             CustomText {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.event === "charge"
-                content: (ServiceUPower.isCharging ? "Charging · " : "On battery · ")
-                         + Math.round(ServiceUPower.powerLevel * 100) + "%"
+                content: ServiceUPower.isCharging
+                         ? I18n.t("ui.bar.item.charging_percent", { percent: Math.round(ServiceUPower.powerLevel * 100) })
+                         : I18n.t("ui.bar.item.on_battery_percent", { percent: Math.round(ServiceUPower.powerLevel * 100) })
                 size: 13
                 weight: 600
                 customColor: Colors.primaryContainerText

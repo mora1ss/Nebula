@@ -30,7 +30,8 @@ Item {
     })
     readonly property var followers: {
         const ids = root.theme.themeApps
-        return Array.isArray(ids) ? ids.map(id => root.appNames[id] ?? id) : ["Every installed app"]
+        return Array.isArray(ids) ? ids.map(id => root.appNames[id] ?? id)
+                                  : [I18n.t("ui.settings.theme.every_app", "Every installed app")]
     }
 
     function prettyScheme(s) {
@@ -329,7 +330,10 @@ Item {
 
                             CustomText {
                                 Layout.fillWidth: true
-                                content: (root.general.defaultFont ?? "Rubik") + " sets every label. " + (root.general.displayFont ?? "Titan One") + " sets the big titles and numbers."
+                                content: I18n.t("ui.settings.theme.fonts", {
+                                    body: root.general.defaultFont ?? "Rubik",
+                                    display: root.general.displayFont ?? "Titan One"
+                                })
                                 size: 12
                                 wrapMode: Text.WordWrap
                                 customColor: Colors.outline
@@ -400,7 +404,8 @@ Item {
 
                             CustomText {
                                 Layout.fillWidth: true
-                                content: preview.hasWallpaper ? "Picked from the wallpaper" : Settings.activeTheme + " theme"
+                                content: preview.hasWallpaper ? I18n.t("ui.settings.theme.picked_wallpaper", "Picked from the wallpaper")
+                                                              : Settings.activeTheme + " theme"
                                 size: 12
                                 elide: Text.ElideRight
                                 customColor: Colors.outline
@@ -466,7 +471,9 @@ Item {
                 badge: "5"
                 title: I18n.t("setting.theme.title_colours", "Colours")
                 subtitle: KindleMode.active ? "Kindle greys"
-                    : root.schemeLabel + " scheme · " + (Array.isArray(root.theme.themeApps) ? root.followers.length + " apps follow it" : "every app follows it")
+                    : root.schemeLabel + " scheme · " + (Array.isArray(root.theme.themeApps)
+                        ? I18n.t("ui.settings.theme.apps_follow", { count: root.followers.length })
+                        : I18n.t("ui.settings.theme.every_follows", "every app follows it"))
                 target: "colours"
             }
 
@@ -496,7 +503,8 @@ Item {
                 icon: "toolbar"
                 badge: "2"
                 title: I18n.t("setting.theme.title_bar", "Bar")
-                subtitle: root.primary === "" ? "Full bar on every screen" : "Full bar on " + root.primary
+                subtitle: root.primary === "" ? I18n.t("ui.settings.theme.full_every", "Full bar on every screen")
+                                              : I18n.t("ui.settings.theme.full_on", { name: root.primary })
                 target: "bar"
             }
 
@@ -504,7 +512,9 @@ Item {
                 icon: "view_week"
                 badge: "3"
                 title: I18n.t("setting.theme.title_workspaces", "Workspaces")
-                subtitle: (root.general.workspaceCount ?? 10) + ((root.general.perMonitorWorkspaces ?? false) ? " · each screen has its own" : " · shared by every screen")
+                subtitle: (root.general.workspaceCount ?? 10) + ((root.general.perMonitorWorkspaces ?? false)
+                    ? I18n.t("ui.settings.theme.per_screen", " · each screen has its own")
+                    : I18n.t("ui.settings.theme.shared", " · shared by every screen"))
                 target: "workspaces"
             }
         }
@@ -540,9 +550,9 @@ Item {
 
                 StageChoiceRow {
                     title: I18n.t("setting.theme.title_fit", "Fit")
-                    subtitle: root.fill === "fill" ? "Stretched to the screen edges"
-                        : root.fill === "full" ? "The whole image, with bars where it doesn't reach"
-                        : "Covers the screen, trimming what doesn't fit"
+                    subtitle: root.fill === "fill" ? I18n.t("ui.settings.theme.stretched", "Stretched to the screen edges")
+                        : root.fill === "full" ? I18n.t("ui.settings.theme.whole_image", "The whole image, with bars where it doesn't reach")
+                        : I18n.t("ui.settings.theme.covers", "Covers the screen, trimming what doesn't fit")
                     options: Settings.wallpaperFills
                     current: root.fill
                     onPicked: v => root.patchGeneral({ wallpaperFill: v })
@@ -550,7 +560,8 @@ Item {
 
                 StageSwitchRow {
                     title: I18n.t("setting.theme.title_workspace_glide", "Workspace glide")
-                    subtitle: root.fill === "full" ? "Off while the whole wallpaper is shown" : "The wallpaper slides a little when you switch workspace"
+                    subtitle: root.fill === "full" ? I18n.t("ui.settings.theme.glide_off", "Off while the whole wallpaper is shown")
+                                                   : I18n.t("ui.settings.theme.glide_on", "The wallpaper slides a little when you switch workspace")
                     checked: SettingsConfig.general.wallpaperGlide ?? false
                     onToggled: on => root.patchGeneral({ wallpaperGlide: on })
                 }
@@ -586,7 +597,7 @@ Item {
                                 wrapMode: Text.WordWrap
                                 content: themeSeeds.seeds.length > 1
                                     ? "Other themes hiding in this wallpaper; the first is picked automatically"
-                                    : "This wallpaper has one clear colour"
+                                    : I18n.t("ui.settings.theme.one_colour", "This wallpaper has one clear colour")
                                 size: 12; customColor: Colors.outline
                             }
                         }
@@ -607,7 +618,9 @@ Item {
                         spacing: 2
                         CustomText { content: I18n.t("setting.theme.content_colour_scheme", "Colour scheme"); size: 14 }
                         CustomText {
-                            content: KindleMode.active ? "Kindle ignores the wallpaper and uses fixed greys" : "How colours are pulled from your wallpaper"
+                            content: KindleMode.active
+                                ? I18n.t("ui.settings.theme.kindle_ignores", "Kindle ignores the wallpaper and uses fixed greys")
+                                : I18n.t("ui.settings.theme.how_colours", "How colours are pulled from your wallpaper")
                             size: 12; customColor: Colors.outline
                         }
                     }
@@ -658,13 +671,14 @@ Item {
                     subtitle: {
                         const w = root.theme.kindleWallpaper ?? "blank"
                         if (w === "eink")
-                            return ServiceWallpaper.gowallAvailable ? "Your wallpaper in the Kindle's 16 greys, through gowall"
-                                                                    : "gowall isn't installed, so this falls back to greyscale"
+                            return ServiceWallpaper.gowallAvailable
+                                ? I18n.t("ui.settings.theme.kindle_eink", "Your wallpaper in the Kindle's 16 greys, through gowall")
+                                : I18n.t("ui.settings.theme.kindle_nogowall", "gowall isn't installed, so this falls back to greyscale")
                         if (w === "grey")
-                            return "Your wallpaper, in greys"
+                            return I18n.t("ui.settings.theme.kindle_grey", "Your wallpaper, in greys")
                         if (w === "keep")
-                            return "Your wallpaper, unchanged"
-                        return "A plain page behind the windows"
+                            return I18n.t("ui.settings.theme.kindle_keep", "Your wallpaper, unchanged")
+                        return I18n.t("ui.settings.theme.kindle_blank", "A plain page behind the windows")
                     }
                     options: [
                         { value: "blank", label: I18n.t("setting.theme.label_blank_page", "Blank page"), icon: "description" },
@@ -687,7 +701,8 @@ Item {
                 StageSwitchRow {
                     enabled: KindleMode.active
                     title: I18n.t("setting.theme.title_grey_terminal_colours", "Grey terminal colours")
-                    subtitle: (root.theme.kindleGreyAnsi ?? false) ? "Terminal colours become grey tones" : "Terminals keep their normal colours"
+                    subtitle: (root.theme.kindleGreyAnsi ?? false) ? "Terminal colours become grey tones"
+                        : I18n.t("ui.settings.theme.terminals_normal", "Terminals keep their normal colours")
                     checked: root.theme.kindleGreyAnsi ?? false
                     onToggled: on => {
                         root.patchTheme({ kindleGreyAnsi: on })
@@ -737,13 +752,13 @@ Item {
                     title: I18n.t("setting.theme.title_palette", "Palette")
                     subtitle: {
                         if (!ServiceWallpaper.gowallChecked)
-                            return "Checking for gowall…"
+                            return I18n.t("ui.settings.theme.gowall_checking", "Checking for gowall…")
                         if (!ServiceWallpaper.gowallAvailable)
-                            return "gowall is not installed"
+                            return I18n.t("ui.settings.theme.gowall_missing", "gowall is not installed")
                         if (root.palette === "match")
-                            return "Follows the colours the shell already uses"
+                            return I18n.t("ui.settings.theme.gowall_match", "Follows the colours the shell already uses")
                         if (root.gowallOn)
-                            return "Wallpaper and colours follow the " + root.palette + " palette"
+                            return I18n.t("ui.settings.theme.gowall_follows", { palette: root.palette })
                         return "Off; the wallpaper keeps its own colours"
                     }
                     options: ServiceWallpaper.gowallOptions
@@ -757,8 +772,10 @@ Item {
 
                 StageSwitchRow {
                     title: I18n.t("setting.theme.title_invert_colours", "Invert colours")
-                    subtitle: root.inverted ? (root.gowallOn ? "Wallpaper is flipped, then repainted" : "Wallpaper is flipped, so daylight reads as night")
-                                            : "Flip the wallpaper's colours; a day scene becomes night"
+                    subtitle: root.inverted
+                        ? (root.gowallOn ? I18n.t("ui.settings.theme.invert_painted", "Wallpaper is flipped, then repainted")
+                                         : I18n.t("ui.settings.theme.invert_day", "Wallpaper is flipped, so daylight reads as night"))
+                        : I18n.t("ui.settings.theme.invert_flip", "Flip the wallpaper")
                     checked: root.inverted
                     onToggled: on => {
                         root.patchTheme({ gowallInvert: on })
@@ -769,9 +786,9 @@ Item {
                 StageSwitchRow {
                     visible: root.gowallOn
                     title: I18n.t("setting.theme.title_use_the_palette_for_the_shell", "Use the palette for the shell")
-                    subtitle: root.palette === "match" ? "match already is the shell's palette"
-                        : root.shellOn ? "Interface colours come from " + root.palette + ", not the wallpaper"
-                        : "Colour the interface from the palette instead of the wallpaper"
+                    subtitle: root.palette === "match" ? I18n.t("ui.settings.theme.match_shell", "match already is the shell's palette")
+                        : root.shellOn ? I18n.t("ui.settings.theme.palette_from", { palette: root.palette })
+                        : I18n.t("ui.settings.theme.palette_hint", "Colour the interface from the palette instead of the wallpaper")
                     checked: root.shellOn
                     onToggled: on => {
                         root.patchTheme({ gowallShell: on })
@@ -783,9 +800,9 @@ Item {
                     visible: root.gowallOn
                     title: I18n.t("setting.theme.title_recolour_icons", "Recolour icons")
                     subtitle: ServiceWallpaper.iconBusy ? ServiceWallpaper.iconStatus
-                        : !root.iconsOn ? "Rebuild your icon theme in this palette (takes about 10 s)"
+                        : !root.iconsOn ? I18n.t("ui.settings.theme.rebuild_icons", "Rebuild your icon theme in this palette (takes about 10 s)")
                         : ServiceWallpaper.iconThemeName.length > 0 ? "Using " + ServiceWallpaper.iconThemeName
-                        : "Icon theme follows the palette"
+                        : I18n.t("ui.settings.theme.icons_follow", "Icon theme follows the palette")
                     checked: root.iconsOn
                     onToggled: on => {
                         root.patchTheme({ gowallIcons: on })
@@ -941,7 +958,8 @@ Item {
 
                 StageChoiceRow {
                     title: I18n.t("setting.theme.title_main_screen", "Main screen")
-                    subtitle: root.primary === "" ? "Every screen shows the full bar" : root.primary + " shows the full bar; the others show a minimal one"
+                    subtitle: root.primary === "" ? I18n.t("ui.settings.theme.full_bar_all", "Every screen shows the full bar")
+                                                  : root.primary + " shows the full bar; the others show a minimal one"
                     options: [{ value: "", label: I18n.t("setting.theme.label_all", "All"), icon: "devices" }].concat(ServiceDisplay.monitorList.map(m => ({ value: m.name, label: m.name })))
                     current: root.primary
                     onPicked: v => root.patch({ primaryMonitor: v })

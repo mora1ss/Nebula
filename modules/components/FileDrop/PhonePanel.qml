@@ -46,7 +46,11 @@ Item {
         }
         return out
     }
-    readonly property var quick: ["Can't talk, I'll call you back", "In a meeting", "On my way"]
+    readonly property var quick: [
+        I18n.t("ui.phone_panel.quick_cant_talk", "Can't talk, I'll call you back"),
+        I18n.t("ui.phone_panel.quick_meeting", "In a meeting"),
+        I18n.t("ui.phone_panel.quick_on_way", "On my way")
+    ]
 
     property string tab: "activity"
     property bool sawActivity: false
@@ -140,7 +144,7 @@ Item {
         switch (e.kind) {
         case "in": return "received · " + root.ago(e.at)
         case "textIn": return "text · " + root.ago(e.at)
-        case "link": return "opened on phone"
+        case "link": return I18n.t("ui.filedrop.opened_on_phone", "opened on phone")
         }
         return "sent · " + root.ago(e.at)
     }
@@ -453,13 +457,14 @@ Item {
                             content: {
                                 switch (root.mode) {
                                 case "ready":
-                                case "paired": return "Connected"
-                                case "found": return "Not paired"
-                                case "waiting": return "Waiting for the phone"
-                                case "asked": return "Wants to pair"
-                                case "away": return ServicePhone.looking ? "Looking…" : "Not nearby"
+                                case "paired": return I18n.t("ui.phone_panel.connected", "Connected")
+                                case "found": return I18n.t("ui.phone_panel.not_paired", "Not paired")
+                                case "waiting": return I18n.t("ui.phone_panel.waiting", "Waiting for the phone")
+                                case "asked": return I18n.t("ui.phone_panel.wants_pair", "Wants to pair")
+                                case "away": return ServicePhone.looking ? I18n.t("ui.phone_panel.looking", "Looking…")
+                                                                         : I18n.t("ui.phone_panel.not_nearby", "Not nearby")
                                 }
-                                return "No phone"
+                                return I18n.t("ui.phone_panel.no_phone", "No phone")
                             }
                             size: 12
                             weight: 500
@@ -479,7 +484,8 @@ Item {
                         }
                         CustomText {
                             content: ServicePhone.battery + "%"
-                                + (ServicePhone.charging && ServicePhone.minutesToFull > 0 ? ", full in " + ServicePhone.minutesToFull + " min" : "")
+                                + (ServicePhone.charging && ServicePhone.minutesToFull > 0
+                                    ? I18n.t("ui.phone_panel.full_in", { count: ServicePhone.minutesToFull }) : "")
                             size: 12
                             weight: 500
                             customColor: ServicePhone.low ? Colors.error : Colors.surfaceVariantText
@@ -622,7 +628,7 @@ Item {
                                 spacing: 1
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: root.call ? root.call.name + " is calling" : ""
+                                    content: root.call ? I18n.t("ui.phone_panel.is_calling", { name: root.call.name }) : ""
                                     size: 16
                                     weight: 700
                                     customColor: Colors.primaryText
@@ -728,7 +734,9 @@ Item {
                                     CustomText {
                                         Layout.fillWidth: true
                                         content: [miss.modelData.name !== miss.modelData.number ? miss.modelData.number : "",
-                                                  root.ago(miss.modelData.at) === "now" ? "just now" : root.ago(miss.modelData.at) + " ago"]
+                                                  root.ago(miss.modelData.at) === "now"
+                                                      ? I18n.t("ui.phone_panel.just_now", "just now")
+                                                      : I18n.t("ui.phone_panel.ago", { time: root.ago(miss.modelData.at) })]
                                                  .filter(t => t !== "").join(" · ")
                                         size: 12
                                         weight: 400
@@ -908,7 +916,8 @@ Item {
                     }
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: ServicePhone.muted ? "Notifications muted" : "You're all caught up"
+                        content: ServicePhone.muted ? I18n.t("ui.phone_panel.notifications_muted", "Notifications muted")
+                                                     : I18n.t("ui.phone_panel.all_caught_up", "You're all caught up")
                         size: 14
                         weight: 600
                     }
@@ -934,7 +943,8 @@ Item {
                 size: "xsmall"
                 variant: "text"
                 icon: ServicePhone.muted ? "notifications" : "notifications_off"
-                label: ServicePhone.muted ? "Unmute" : "Mute for an hour"
+                label: ServicePhone.muted ? I18n.t("ui.phone_panel.unmute", "Unmute")
+                                          : I18n.t("ui.phone_panel.mute_hour", "Mute for an hour")
                 onClicked: ServicePhone.mute(ServicePhone.muted ? 0 : 3600000)
             }
 
@@ -1006,7 +1016,8 @@ Item {
 
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: root.dragging ? "Let go to send" : "Drop files to send"
+                        content: root.dragging ? I18n.t("ui.phone_panel.let_go_send", "Let go to send")
+                                               : I18n.t("ui.phone_panel.drop_send", "Drop files to send")
                         size: 15
                         weight: 600
                     }
@@ -1204,12 +1215,12 @@ Item {
                 visible: root.mode !== "paired"
                 content: {
                     switch (root.mode) {
-                    case "found": return ServicePhone.label + " is on your Wi-Fi with KDE Connect open, but not paired with this PC yet."
-                    case "waiting": return "Accept the request on " + ServicePhone.label + ". Both screens should show this key:"
-                    case "asked": return ServicePhone.label + " wants to pair. Check the key matches the one on the phone."
-                    case "away": return "Open KDE Connect on " + ServicePhone.label + " and make sure it's on the same Wi-Fi. It reconnects by itself, nothing to scan."
+                    case "found": return I18n.t("ui.phone_panel.found", { name: ServicePhone.label })
+                    case "waiting": return I18n.t("ui.phone_panel.accept", { name: ServicePhone.label })
+                    case "asked": return I18n.t("ui.phone_panel.asked", { name: ServicePhone.label })
+                    case "away": return I18n.t("ui.phone_panel.away", { name: ServicePhone.label })
                     }
-                    return "Install KDE Connect on your phone, open it, and join the same Wi-Fi as this PC. It shows up here to pair."
+                    return I18n.t("ui.phone_panel.install", "Install KDE Connect on your phone, open it, and join the same Wi-Fi as this PC. It shows up here to pair.")
                 }
                 size: 13
                 weight: 400
@@ -1297,7 +1308,7 @@ Item {
                 CustomText {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    content: ServicePhone.label + " reconnects by itself whenever it's on this Wi-Fi. Nothing to scan again."
+                    content: I18n.t("ui.phone_panel.reconnects", { name: ServicePhone.label })
                     size: 13
                     weight: 400
                     customColor: Colors.surfaceVariantText
@@ -1363,7 +1374,8 @@ Item {
                     visible: root.mode === "away" || root.mode === "none"
                     variant: "filled"
                     icon: "refresh"
-                    label: ServicePhone.looking ? "Looking…" : "Look again"
+                    label: ServicePhone.looking ? I18n.t("ui.phone_panel.looking", "Looking…")
+                                                : I18n.t("ui.phone_panel.look_again", "Look again")
                     onClicked: ServicePhone.lookAgain()
                 }
 

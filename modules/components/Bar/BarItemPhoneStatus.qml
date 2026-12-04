@@ -122,10 +122,11 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: ServicePhone.label + (!ServicePhone.paired ? ", not paired"
-            : root.away ? ", not nearby"
-            : ServicePhone.battery >= 0 ? " · " + ServicePhone.battery + "%" + (ServicePhone.charging ? ", charging" : "") : "")
-        detail: ServicePhone.ready ? "Middle-click to ring it" : ""
+        content: ServicePhone.label + (!ServicePhone.paired ? I18n.t("ui.bar.item.not_paired", ", not paired")
+            : root.away ? I18n.t("ui.bar.item.not_nearby", ", not nearby")
+            : ServicePhone.battery >= 0 ? I18n.t("ui.bar.item.battery_suffix", { percent: ServicePhone.battery })
+                + (ServicePhone.charging ? I18n.t("ui.bar.item.charging_suffix", ", charging") : "") : "")
+        detail: ServicePhone.ready ? I18n.t("ui.bar.item.middle_ring", "Middle-click to ring it") : ""
         visible: hov.containsMouse && !root.open
     }
 }

@@ -82,10 +82,12 @@ Singleton {
                         if (r.target)
                             root.detected = r.target
                     } else {
-                        root.error = r.error === "missing" ? "EasyEffects is not installed" : "Could not start EasyEffects"
+                        root.error = r.error === "missing"
+                            ? I18n.t("ui.services.soundfx.missing", "EasyEffects is not installed")
+                            : I18n.t("ui.services.soundfx.cant_start", "Could not start EasyEffects")
                     }
                 } catch (e) {
-                    root.error = "Could not start EasyEffects"
+                    root.error = I18n.t("ui.services.soundfx.cant_start", "Could not start EasyEffects")
                 }
             }
         }

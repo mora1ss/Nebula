@@ -65,20 +65,38 @@ Singleton {
         return root.languageMap[c] || c
     }
 
-    function resolveKey(lang, key) {
+    function resolveNode(lang, key) {
         if (!root.translations || !root.translations[lang])
-            return null
+            return undefined
 
         const parts = key.split(".")
         let current = root.translations[lang]
 
         for (let i = 0; i < parts.length; i++) {
             if (current === null || current === undefined || current[parts[i]] === undefined)
-                return null
+                return undefined
             current = current[parts[i]]
         }
 
-        return typeof current === "string" ? current : null
+        return current
+    }
+
+    function resolveKey(lang, key) {
+        const node = root.resolveNode(lang, key)
+        return typeof node === "string" ? node : null
+    }
+
+    function interpolate(text, args) {
+        if (args && typeof args === "object") {
+            for (const k in args)
+                text = text.replace(new RegExp("\\{" + k + "\\}", "g"), String(args[k]))
+        }
+        return text
+    }
+
+    function has(key) {
+        return root.resolveNode(root.currentLang, key) !== undefined
+                || root.resolveNode("en", key) !== undefined
     }
 
     function t(key, args) {
@@ -98,12 +116,45 @@ Singleton {
         if (text === null)
             return fallback
 
-        if (args && typeof args === "object") {
-            for (const k in args)
-                text = text.replace(new RegExp("\\{" + k + "\\}", "g"), String(args[k]))
-        }
+        return root.interpolate(text, args)
+    }
 
-        return text
+    function pluralCategory(count, lang) {
+        // English and Portuguese both use "one" for exactly one and "other"
+        // for everything else (including zero).
+        return Number(count) === 1 ? "one" : "other"
+    }
+
+    // Translate a counted phrase. The catalog node is an object with
+    // "one"/"other" variants (and optionally "many" for future languages).
+    // Falls back to the "other" form when a variant is missing.
+    function tn(key, count, args) {
+        // Same reactive dependencies as t().
+        const _rev = root.revision
+        const _lang = root.currentLang
+        const _ready = root.isReady
+
+        if (!_ready)
+            return key
+
+        let node = root.resolveNode(_lang, key)
+        if (node === undefined && _lang !== "en")
+            node = root.resolveNode("en", key)
+        if (node === undefined)
+            return key
+
+        let text = null
+        if (typeof node === "string") {
+            text = node
+        } else if (node && typeof node === "object") {
+            const category = root.pluralCategory(count, _lang)
+            text = node[category] ?? node.other ?? node.one ?? null
+        }
+        if (text === null)
+            return key
+
+        const values = Object.assign({ count: count }, args ?? ({}))
+        return root.interpolate(text, values)
     }
 
     function updateTranslations() {

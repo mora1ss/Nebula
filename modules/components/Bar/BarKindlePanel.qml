@@ -12,18 +12,18 @@ Item {
 
     readonly property bool usbIn: ServiceKindle.usb !== "none"
     readonly property string pendingLabel: {
-        if (ServiceKindle.pending === "image") return "Preparing the image"
-        if (ServiceKindle.pending === "fit") return "Re-fitting"
-        if (ServiceKindle.pending === "push") return "Copying to the Kindle"
-        if (ServiceKindle.pending === "clear") return "Removing"
+        if (ServiceKindle.pending === "image") return I18n.t("ui.bar.kindle.preparing", "Preparing the image")
+        if (ServiceKindle.pending === "fit") return I18n.t("ui.bar.kindle.refitting", "Re-fitting")
+        if (ServiceKindle.pending === "push") return I18n.t("ui.bar.kindle.copying", "Copying to the Kindle")
+        if (ServiceKindle.pending === "clear") return I18n.t("ui.bar.kindle.removing", "Removing")
         return ""
     }
     readonly property string delivery: {
-        if (!ServiceKindle.hasFrame) return "Pick an image, then plug in the Kindle or turn on Wi-Fi"
-        if (ServiceKindle.onKindle) return "On the Kindle. It shows on the Frame tab and when idle"
-        if (root.usbIn) return "Kindle plugged in. Send it over USB"
-        if (ServiceKindle.serving) return "The Kindle picks it up the next time it rests"
-        return "Plug in the Kindle, or turn on Wi-Fi sending"
+        if (!ServiceKindle.hasFrame) return I18n.t("ui.bar.kindle.delivery_pick", "Pick an image, then plug in the Kindle or turn on Wi-Fi")
+        if (ServiceKindle.onKindle) return I18n.t("ui.bar.kindle.delivery_on_kindle", "On the Kindle. It shows on the Frame tab and when idle")
+        if (root.usbIn) return I18n.t("ui.bar.kindle.delivery_usb", "Kindle plugged in. Send it over USB")
+        if (ServiceKindle.serving) return I18n.t("ui.bar.kindle.delivery_serving", "The Kindle picks it up the next time it rests")
+        return I18n.t("ui.bar.kindle.delivery_plug", "Plug in the Kindle, or turn on Wi-Fi sending")
     }
 
     Component.onCompleted: ServiceKindle.retain()
@@ -165,7 +165,7 @@ Item {
                     }
                     CustomText {
                         Layout.alignment: Qt.AlignHCenter
-                        content: ServiceKindle.busy ? root.pendingLabel : "Drop to use on the Kindle"
+                        content: ServiceKindle.busy ? root.pendingLabel : I18n.t("ui.bar.kindle.drop_to_use", "Drop to use on the Kindle")
                         size: 13
                         weight: 500
                     }
@@ -278,7 +278,7 @@ Item {
                 size: "small"
                 variant: ServiceKindle.onKindle ? "tonal" : "filled"
                 icon: ServiceKindle.onKindle ? "check" : "usb"
-                label: ServiceKindle.onKindle ? "On the Kindle" : "Send over USB"
+                label: ServiceKindle.onKindle ? I18n.t("ui.bar.kindle.on_kindle", "On the Kindle") : I18n.t("ui.bar.kindle.send_over_usb", "Send over USB")
                 enabledButton: root.usbIn && ServiceKindle.hasFrame && !ServiceKindle.onKindle && !ServiceKindle.busy
                 onClicked: ServiceKindle.push()
             }
@@ -313,7 +313,8 @@ Item {
                     }
                     CustomText {
                         Layout.fillWidth: true
-                        content: ServiceKindle.serving ? "Serving from this laptop" : "Off. The Kindle can't fetch new images"
+                        content: ServiceKindle.serving ? I18n.t("ui.bar.kindle.serving_laptop", "Serving from this laptop")
+                            : I18n.t("ui.bar.kindle.off_cant_fetch", "Off. The Kindle can't fetch new images")
                         size: 12
                         weight: 400
                         customColor: Colors.surfaceVariantText

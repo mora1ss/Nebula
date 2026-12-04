@@ -97,7 +97,7 @@ Singleton {
         case WifiSecurityType.StaticWep:
         case WifiSecurityType.DynamicWep: return "WEP"
         case WifiSecurityType.Leap: return "LEAP"
-        case WifiSecurityType.Owe: return "Enhanced open"
+        case WifiSecurityType.Owe: return I18n.t("ui.services.network.enhanced_open", "Enhanced open")
         case WifiSecurityType.Open: return "Open"
         }
         return ""

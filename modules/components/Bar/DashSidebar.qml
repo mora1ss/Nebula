@@ -48,7 +48,7 @@ Item {
                     Layout.fillWidth: true
                     big: false
                     avatarSize: 44
-                    detail: Qt.formatDate(new Date(), "dddd d MMMM") + ", up " + ServiceProfile.uptimeText
+                    detail: I18n.t("ui.bar.dash.date_up", { date: Qt.formatDate(new Date(), "dddd d MMMM"), uptime: ServiceProfile.uptimeText })
                 }
                 M3IconButton { Layout.preferredWidth: 40; Layout.preferredHeight: 40; icon: "settings"; iconSize: 20; onClicked: root.actions.settings() }
                 M3IconButton { Layout.preferredWidth: 40; Layout.preferredHeight: 40; icon: "power_settings_new"; iconSize: 20; iconColor: Colors.error; onClicked: root.actions.power() }

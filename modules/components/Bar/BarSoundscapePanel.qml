@@ -64,8 +64,9 @@ Item {
                         CustomText {
                             Layout.fillWidth: true
                             content: ServiceSoundscape.playing ? ServiceSoundscape.summary
-                                   : ServiceSoundscape.active.length ? "Paused, " + ServiceSoundscape.summary.toLowerCase()
-                                   : "Pick a mix below"
+                                   : ServiceSoundscape.active.length ? I18n.t("ui.bar.soundscape.paused", "Paused, ")
+                                       + ServiceSoundscape.summary.toLowerCase()
+                                   : I18n.t("ui.bar.soundscape.pick_mix", "Pick a mix below")
                             size: 12
                             customColor: Colors.outline
                             elide: Text.ElideRight

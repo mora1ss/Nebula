@@ -29,7 +29,7 @@ Singleton{
     }
 
     readonly property string audioSourceLabel: {
-        if (!SettingsConfig.recording.audioEnabled) return "no audio"
+        if (!SettingsConfig.recording.audioEnabled) return I18n.t("ui.services.tools.no_audio", "no audio")
         const s = SettingsConfig.recording.audioSource ?? "mic"
         if (s === "system") return "system audio"
         if (s === "both")   return "mic + system"
@@ -284,7 +284,7 @@ Singleton{
             var t = (root._ocrText ?? "").trim()
             if (exitCode !== 0 || t.length === 0) {
                 ServiceNotification.sendNotification(
-                    "No text found", "Nothing recognisable in that region", "OCR", "edit-find")
+                    "No text found", I18n.t("ui.services.tools.no_text", "Nothing recognisable in that region"), "OCR", "edit-find")
                 return
             }
             Quickshell.execDetached(["sh", "-c",
@@ -307,7 +307,7 @@ Singleton{
             root.ocrImage = ""
             GlobalStates.liveTextOpen = false
             ServiceNotification.sendNotification(
-                "Live Text failed", "Could not capture the screen", "OCR", "dialog-error")
+                "Live Text failed", I18n.t("ui.services.tools.capture_failed", "Could not capture the screen"), "OCR", "dialog-error")
             return
         }
         root.ocrCaptureReady(root.ocrImage)

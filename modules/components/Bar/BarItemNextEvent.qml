@@ -34,9 +34,9 @@ Rectangle {
         if (!root.next)
             return ""
         if (root.next.days === 0)
-            return "Today"
+            return I18n.t("ui.bar.item.today", "Today")
         if (root.next.days === 1)
-            return "Tomorrow"
+            return I18n.t("ui.bar.item.tomorrow", "Tomorrow")
         if (root.next.days < 7)
             return Qt.formatDate(root.next.date, "ddd")
         return Qt.formatDate(root.next.date, "ddd d MMM")
@@ -88,8 +88,11 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: root.next ? root.next.name + " · " + Qt.formatDate(root.next.date, "dddd d MMMM")
-                             + (root.next.days > 1 ? " · in " + root.next.days + " days" : "") : ""
+        content: root.next
+            ? (root.next.days > 1
+                ? I18n.t("ui.bar.item.next_event_days", { name: root.next.name, date: Qt.formatDate(root.next.date, "dddd d MMMM"), count: root.next.days })
+                : I18n.t("ui.bar.item.next_event", { name: root.next.name, date: Qt.formatDate(root.next.date, "dddd d MMMM") }))
+            : ""
         visible: hov.containsMouse
     }
 }

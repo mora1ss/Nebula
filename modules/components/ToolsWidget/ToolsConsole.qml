@@ -108,7 +108,7 @@ ColumnLayout {
 
         ConsoleBtn {
             icon: "bookmark_add"
-            tip: "Mark this moment"
+            tip: I18n.t("ui.tools.tips.mark_moment", "Mark this moment")
             onActivated: ServiceTools.markMoment()
         }
 

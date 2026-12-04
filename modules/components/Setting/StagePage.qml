@@ -83,7 +83,7 @@ Item {
             Layout.preferredHeight: 40
             icon: "arrow_back"
             iconSize: 22
-            tip: "Back"
+            tip: I18n.t("ui.settings.tips.back", "Back")
             onClicked: if (page.view) page.view.back()
         }
 

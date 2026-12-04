@@ -655,7 +655,7 @@ Item {
                 visible: root.target !== null && root.target.turnable
                 lit: root.target !== null && root.target.turned
                 usable: !root.locked
-                tip: root.target !== null && root.target.turned ? "Turn back to landscape · T" : "Turn to portrait · T"
+                tip: root.target !== null && root.target.turned ? I18n.t("ui.widgets.tips.turn_landscape", "Turn back to landscape · T") : I18n.t("ui.widgets.tips.turn_portrait", "Turn to portrait · T")
                 onClicked: if (root.target) root.target.turn()
             }
             EditPill {
@@ -663,27 +663,27 @@ Item {
                 icon: "tune"
                 visible: root.target !== null && root.target.optionsComponent !== null
                 lit: root.pop === "options"
-                tip: "Options · Enter"
+                tip: I18n.t("ui.widgets.tips.options_enter", "Options · Enter")
                 onClicked: root.pop = root.pop === "options" ? "" : "options"
             }
             EditPill {
                 box: 40
                 icon: "restart_alt"
-                tip: "Back to its default size and spot"
+                tip: I18n.t("ui.widgets.tips.reset_size_spot", "Back to its default size and spot")
                 onClicked: if (root.target) WidgetCatalog.resetLayout(root.target.configKey)
             }
             EditPill {
                 box: 40
                 icon: root.locked ? "lock" : "lock_open"
                 lit: root.locked
-                tip: root.locked ? "Unlock so it can move · L" : "Lock in place · L"
+                tip: root.locked ? I18n.t("ui.widgets.tips.unlock_move", "Unlock so it can move · L") : I18n.t("ui.widgets.tips.lock_place", "Lock in place · L")
                 onClicked: root.toggleLock()
             }
             EditPill {
                 box: 40
                 icon: "delete"
                 danger: true
-                tip: "Remove · Del"
+                tip: I18n.t("ui.widgets.tips.remove_del", "Remove · Del")
                 onClicked: root.removeSelected()
             }
         }
@@ -900,7 +900,7 @@ Item {
                 EditPill {
                     box: 40
                     icon: "close"
-                    tip: "Close · Esc"
+                    tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                     onClicked: root.pop = ""
                 }
             }
@@ -1133,7 +1133,8 @@ Item {
                                         CustomText {
                                             id: badgeText
                                             anchors.centerIn: parent
-                                            content: trayCard.active ? "On your desk" : "Swap style"
+                                            content: trayCard.active ? I18n.t("ui.widgets.studio.on_desk", "On your desk")
+                                                                     : I18n.t("ui.widgets.studio.swap", "Swap style")
                                             size: 10
                                             weight: 700
                                             customColor: Colors.primary

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import qs.modules.utils
 import qs.modules.customComponents
 import qs.modules.components.Edit
+import qs.modules.settings
 
 RowLayout {
     id: step
@@ -12,7 +13,7 @@ RowLayout {
     EditKit.Pill {
         icon: "remove"
         box: 28
-        tip: "Less rounded"
+        tip: I18n.t("ui.bar.tips.less_rounded", "Less rounded")
         usable: step.card.valueOf(step.key) > 0
         onClicked: step.card.nudge(step.key, -1)
     }
@@ -28,7 +29,7 @@ RowLayout {
     EditKit.Pill {
         icon: "add"
         box: 28
-        tip: "More rounded"
+        tip: I18n.t("ui.bar.tips.more_rounded", "More rounded")
         usable: step.card.valueOf(step.key) < step.card.full
         onClicked: step.card.nudge(step.key, 1)
     }

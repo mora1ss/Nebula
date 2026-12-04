@@ -198,7 +198,7 @@ Singleton {
             const old = root._queued
             root._queued = { args: args, cb: cb ?? null }
             if (old && old.cb)
-                old.cb(1, "", "[nebula] Skipped: another layout was picked")
+                old.cb(1, "", I18n.t("ui.services.layouts.skipped", "[nebula] Skipped: another layout was picked"))
             return true
         }
         root._cb = cb ?? null

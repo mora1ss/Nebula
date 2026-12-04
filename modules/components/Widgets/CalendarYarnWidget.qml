@@ -194,7 +194,8 @@ WidgetHost {
                 Layout.fillWidth: true
                 visible: root.showFooter
                 content: root.todayInfo !== "" ? root.todayInfo
-                    : (root.daysLeft === 0 ? "Last day of the month" : root.daysLeft + " days left")
+                    : (root.daysLeft === 0 ? I18n.t("ui.widgets.yarn.last_day", "Last day of the month")
+                                           : I18n.tn("ui.widgets.yarn.days_left", root.daysLeft))
                       + (root.nextHoliday !== "" ? " · " + root.nextHoliday : "")
                 size: 11
                 weight: 600

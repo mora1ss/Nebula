@@ -168,7 +168,8 @@ Item {
             }
 
             CustomToolTip {
-                content: (root.keymap !== "" ? root.keymap : "Keyboard layout") + " · click to switch"
+                content: (root.keymap !== "" ? root.keymap : I18n.t("ui.bar.item.keyboard_layout", "Keyboard layout"))
+                    + I18n.t("ui.bar.item.click_to_switch", " · click to switch")
                 visible: hov.containsMouse
             }
         }

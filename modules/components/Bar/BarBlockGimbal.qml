@@ -149,26 +149,30 @@ Item {
             return ""
         if ((key === "left" || key === "right") && gimbal.sideSpec(key) && gimbal.sideSpec(key).mode === "offset") {
             if (v === undefined)
-                return "Drag to move this group along the edge · click to put it back at the end"
-            return v <= 0 ? "!At the end of the bar" : v + " px from the end of the bar"
+                return I18n.t("ui.bar.gimbal.drag_group", "Drag to move this group along the edge · click to put it back at the end")
+            return v <= 0 ? I18n.t("ui.bar.gimbal.at_end", "!At the end of the bar") : I18n.t("ui.bar.gimbal.px_from_end", { value: v })
         }
         if (key === "left" || key === "right") {
             const other = key === "left" ? f.prev : f.next
             if (v === undefined) {
                 const cur = key === "left" ? gimbal.geo.gapL : gimbal.gapAfter()
-                return (cur <= 0 ? "Merged with " : "Apart from ") + gimbal.nameOf(other) + " · drag to change · click to " + (cur <= 0 ? "separate" : "merge")
+                return cur <= 0
+                    ? I18n.t("ui.bar.gimbal.merged_hint", { name: gimbal.nameOf(other) })
+                    : I18n.t("ui.bar.gimbal.apart_hint", { name: gimbal.nameOf(other) })
             }
-            return v <= 0 ? "!Merged with " + gimbal.nameOf(other) : v + " px from " + gimbal.nameOf(other)
+            return v <= 0 ? I18n.t("ui.bar.gimbal.merged_offset", { name: gimbal.nameOf(other) }) : I18n.t("ui.bar.gimbal.px_from", { value: v, name: gimbal.nameOf(other) })
         }
         if (key === "lift") {
             if (v === undefined)
-                return "Drag away from the edge to lift this block, toward it to set it on the edge"
-            return v <= 0 ? "!On the edge" : "Lifted " + v + " px"
+                return I18n.t("ui.bar.gimbal.lift_hint", "Drag away from the edge to lift this block, toward it to set it on the edge")
+            return v <= 0 ? I18n.t("ui.bar.gimbal.on_edge", "!On the edge") : I18n.t("ui.bar.gimbal.lifted", { value: v })
         }
         if (key === "corner") {
             if (v === undefined)
-                return "Drag inward to round this block's corners"
-            return v <= 0 ? "!Square corners" : v >= gimbal.geo.full ? "!Fully round" : "Corners " + v + " px"
+                return I18n.t("ui.bar.gimbal.corner_hint", "Drag inward to round this block's corners")
+            return v <= 0 ? I18n.t("ui.bar.gimbal.square", "!Square corners")
+                : v >= gimbal.geo.full ? I18n.t("ui.bar.gimbal.fully_round", "!Fully round")
+                : I18n.t("ui.bar.gimbal.corners", { value: v })
         }
         return ""
     }

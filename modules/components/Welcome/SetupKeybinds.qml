@@ -128,7 +128,7 @@ Item {
         onExited: code => {
             root.adding = false
             if (code !== 0 && root.error === "")
-                root.error = "nebula hypr require exited with " + code
+                root.error = I18n.t("ui.welcome.setup_error", { code: code })
             ServiceKeybinds.reload()
         }
     }

@@ -47,7 +47,7 @@ Singleton {
             if (agent.flow && agent.flow.supplementaryMessage) {
                 root.errorMessage = agent.flow.supplementaryMessage;
             } else {
-                root.errorMessage = "Authentication failed. Please try again.";
+                root.errorMessage = I18n.t("ui.services.polkit.auth_failed", "Authentication failed. Please try again.");
             }
             root.authenticationFailed();
         }

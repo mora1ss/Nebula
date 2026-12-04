@@ -507,8 +507,10 @@ Item {
                 CustomText {
                     Layout.fillWidth: true
                     textFormat: Text.StyledText
-                    content: I18n.t("bar.calendar_panel_alt.content_week_b", "Week <b>") + root.isoWeek(root.todayDate) + "</b>, " + parent.nEvents + " event" + (parent.nEvents === 1 ? "" : "s")
-                             + (parent.nHolidays > 0 ? ", " + parent.nHolidays + " holiday" + (parent.nHolidays === 1 ? "" : "s") : "") + " this week"
+                    content: I18n.tn("ui.bar.calendar.week", parent.nEvents, {
+                        week: root.isoWeek(root.todayDate),
+                        holidays: parent.nHolidays > 0 ? I18n.tn("ui.bar.calendar.holiday", parent.nHolidays) : ""
+                    })
                     size: 11
                     customColor: Colors.surfaceVariantText
                     elide: Text.ElideRight
@@ -632,8 +634,10 @@ Item {
                         Layout.fillWidth: true
                         content: parent.parent.items.length
                                  ? parent.parent.items.map(i => i.title + (i.time ? " at " + i.time : "")).join(", ")
-                                 : root.dayNames[parent.parent.shown.getDay()].slice(0, 3) + " " + parent.parent.shown.getDate() + " "
-                                   + ServiceClock.getMonthName(parent.parent.shown.getMonth()) + ", nothing on"
+                                 : I18n.t("ui.bar.calendar.nothing_on", {
+                                       date: root.dayNames[parent.parent.shown.getDay()].slice(0, 3) + " " + parent.parent.shown.getDate() + " "
+                                             + ServiceClock.getMonthName(parent.parent.shown.getMonth())
+                                   })
                         size: 12
                         customColor: parent.parent.items.length ? Colors.surfaceVariantText : Colors.outline
                         elide: Text.ElideRight

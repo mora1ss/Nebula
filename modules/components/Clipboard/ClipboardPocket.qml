@@ -279,7 +279,9 @@ Scope {
                         Layout.bottomMargin: 8
                         visible: win.rows.length === 0
                         horizontalAlignment: Text.AlignHCenter
-                        content: ServiceCliphist.entries.length === 0 ? "Nothing copied yet" : "No matches"
+                        content: ServiceCliphist.entries.length === 0
+                            ? I18n.t("ui.clipboard.nothing_copied", "Nothing copied yet")
+                            : I18n.t("ui.clipboard.no_matches_short", "No matches")
                         size: 13
                         customColor: Colors.outline
                     }

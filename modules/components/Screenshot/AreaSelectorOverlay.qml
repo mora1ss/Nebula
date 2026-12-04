@@ -402,8 +402,10 @@ Scope {
                                 }
                                 CustomText {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    content: (GlobalStates.areaSelectMode === "screen-screenshot" ? "Screenshot " : "Record ")
-                                             + (overlay.screen ? overlay.screen.name : "this screen")
+                                    content: (GlobalStates.areaSelectMode === "screen-screenshot"
+                                                ? I18n.t("ui.screenshot.screenshot", "Screenshot")
+                                                : I18n.t("ui.screenshot.record", "Record"))
+                                             + " " + (overlay.screen ? overlay.screen.name : I18n.t("ui.screenshot.this_screen", "this screen"))
                                     size: 14; weight: 700
                                     color: overlay.pointerHere ? Colors.primaryContainerText : Colors.surfaceText
                                 }
@@ -453,8 +455,9 @@ Scope {
                                 content: {
                                     if (overlay.isWindowMode) {
                                         return overlay.hoveredIdx >= 0
-                                            ? (overlay.windowList[overlay.hoveredIdx]["class"] || "Window")
-                                            : "Click a window"
+                                            ? (overlay.windowList[overlay.hoveredIdx]["class"]
+                                               || I18n.t("ui.screenshot.window_default", "Window"))
+                                            : I18n.t("ui.screenshot.click_window", "Click a window")
                                     }
                                     if (GlobalStates.areaSelectMode === "ocr") return "Copy text"
                                     return GlobalStates.areaSelectMode === "screenshot" ? "Screenshot" : "Recording"

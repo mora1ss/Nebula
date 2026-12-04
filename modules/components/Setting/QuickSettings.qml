@@ -158,7 +158,7 @@ Scope {
                             Layout.preferredHeight: 40
                             icon: "close"
                             iconSize: 20
-                            tip: "Close · Esc"
+                            tip: I18n.t("ui.bar.tips.close_esc", "Close · Esc")
                             onClicked: win.close()
                         }
                     }

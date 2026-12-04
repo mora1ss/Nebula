@@ -158,9 +158,11 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: (ServiceUPower.isCharging ? "Charging · " : "")
-               + Math.round(ServiceUPower.powerLevel * 100) + "%"
-        detail: ServiceUPower.isCharging && ServiceUPower.timeToFull !== "0m" ? "Full in " + ServiceUPower.timeToFull : ""
+        content: ServiceUPower.isCharging
+               ? I18n.t("ui.bar.item.charging_percent", { percent: Math.round(ServiceUPower.powerLevel * 100) })
+               : Math.round(ServiceUPower.powerLevel * 100) + "%"
+        detail: ServiceUPower.isCharging && ServiceUPower.timeToFull !== "0m"
+               ? I18n.t("ui.bar.item.battery_full_in", { time: ServiceUPower.timeToFull }) : ""
         visible: hov.containsMouse && !(root.host && root.host.panelKind === "battery")
     }
 }

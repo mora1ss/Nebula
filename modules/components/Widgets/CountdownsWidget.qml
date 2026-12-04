@@ -180,7 +180,7 @@ WidgetHost {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: root.lead ? root.lead.name : "No dates yet"
+                    content: root.lead ? root.lead.name : I18n.t("ui.widgets.countdowns.no_dates", "No dates yet")
                     size: 15
                     weight: 800
                     elide: Text.ElideRight
@@ -189,7 +189,7 @@ WidgetHost {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 6
                     content: root.lead ? root.dayLabel(root.lead.days) + (root.lead.auto ? " · holiday" : "")
-                                       : "Add a trip, a birthday, a deadline"
+                                       : I18n.t("ui.widgets.countdowns.add_hint", "Add a trip, a birthday, a deadline")
                     size: 11
                     weight: 500
                     elide: Text.ElideRight

@@ -10,7 +10,8 @@ QtObject {
     readonly property string title: root.preview ? "Low Tide Signals"
         : root.hasTrack ? (ServiceMusic.activeTrack?.title ?? "") : "Nothing playing"
     readonly property string artist: root.preview ? "Neon Harbor"
-        : root.hasTrack ? (ServiceMusic.activeTrack?.artist ?? "") : "Start something in any player"
+        : root.hasTrack ? (ServiceMusic.activeTrack?.artist ?? "")
+                        : I18n.t("ui.widgets.music.start_player", "Start something in any player")
     readonly property string album: root.preview ? "Coastal Static"
         : root.hasTrack ? (ServiceMusic.activeTrack?.album ?? "") : ""
     readonly property string albumShown: root.album === "Unknown Album" ? "" : root.album

@@ -9,15 +9,15 @@ Singleton {
     id: root
 
     readonly property var channels: [
-        { key: "rain",   name: "Rain",          icon: "rainy" },
-        { key: "window", name: "Rain on glass", icon: "water_drop" },
-        { key: "fire",   name: "Fireplace",     icon: "fireplace" },
-        { key: "cat",    name: "Purring cat",   icon: "pets" },
-        { key: "cafe",   name: "Café",          icon: "local_cafe" },
-        { key: "stream", name: "Stream",        icon: "water" },
-        { key: "waves",  name: "Waves",         icon: "waves" },
-        { key: "night",  name: "Night forest",  icon: "forest" },
-        { key: "chimes", name: "Wind chimes",   icon: "air" }
+        { key: "rain",   name: I18n.t("ui.services.soundscape.rain", "Rain"),                   icon: "rainy" },
+        { key: "window", name: I18n.t("ui.services.soundscape.window", "Rain on glass"),       icon: "water_drop" },
+        { key: "fire",   name: I18n.t("ui.services.soundscape.fire", "Fireplace"),             icon: "fireplace" },
+        { key: "cat",    name: I18n.t("ui.services.soundscape.cat", "Purring cat"),            icon: "pets" },
+        { key: "cafe",   name: I18n.t("ui.services.soundscape.cafe", "Café"),                  icon: "local_cafe" },
+        { key: "stream", name: I18n.t("ui.services.soundscape.stream", "Stream"),              icon: "water" },
+        { key: "waves",  name: I18n.t("ui.services.soundscape.waves", "Waves"),                icon: "waves" },
+        { key: "night",  name: I18n.t("ui.services.soundscape.night", "Night forest"),         icon: "forest" },
+        { key: "chimes", name: I18n.t("ui.services.soundscape.chimes", "Wind chimes"),         icon: "air" }
     ]
 
     readonly property var saved: SettingsConfig.general?.soundscape ?? ({})

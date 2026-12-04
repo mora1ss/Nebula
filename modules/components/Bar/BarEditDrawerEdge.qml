@@ -38,7 +38,8 @@ ColumnLayout {
 
                     CustomText { content: I18n.t("bar.bar_edit_drawer_edge.content_show_this_edge", "Show this edge"); size: 13 }
                     CustomText {
-                        content: host.edgeCfg.hidden ? "Hidden. Its blocks stay saved." : "Turn off to hide every block on this edge"
+                        content: host.edgeCfg.hidden ? I18n.t("ui.bar.drawer_edge.hidden_saved", "Hidden. Its blocks stay saved.")
+                            : I18n.t("ui.bar.drawer_edge.hide_hint", "Turn off to hide every block on this edge")
                         size: 11
                         customColor: Colors.outline
                     }
@@ -134,7 +135,7 @@ ColumnLayout {
                     readonly property bool open: host.fineOpen || fineHead.custom
                     icon: "tune"
                     label: I18n.t("bar.bar_edit_drawer_edge.label_fine_tune", "Fine-tune")
-                    value: fineHead.custom ? "Your own mix" : ""
+                    value: fineHead.custom ? I18n.t("ui.bar.drawer_edge.own_mix", "Your own mix") : ""
                     trailing: fineHead.open ? "expand_less" : "expand_more"
                     onClicked: if (!fineHead.custom) host.fineOpen = !host.fineOpen
                 }
@@ -220,8 +221,7 @@ ColumnLayout {
                     CustomText {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        content: ownCorners.count + (ownCorners.count === 1 ? " block keeps its own corners" : " blocks keep their own corners")
-                            + " and won't follow this"
+                        content: I18n.tn("ui.bar.drawer_edge.own_corners", ownCorners.count)
                         size: 11
                         customColor: Colors.surfaceVariantText
                     }
@@ -341,8 +341,8 @@ ColumnLayout {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
                     content: host.panelOverrides === 0
-                        ? "Every block on this edge follows this. Select a block to give it its own style."
-                        : host.panelOverrides + (host.panelOverrides === 1 ? " block uses its own style." : " blocks use their own style.")
+                        ? I18n.t("ui.bar.drawer_edge.panel_follow", "Every block on this edge follows this. Select a block to give it its own style.")
+                        : I18n.tn("ui.bar.drawer_edge.panel_overrides", host.panelOverrides)
                     size: 11
                     customColor: Colors.outline
                 }

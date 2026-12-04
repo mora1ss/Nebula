@@ -76,8 +76,8 @@ WidgetHost {
                 }
                 Item { Layout.fillWidth: true }
                 CustomText {
-                    content: root.daysLeft === 0 ? root.today + " lit · last tonight"
-                                                 : root.today + " lit · " + root.daysLeft + " to go"
+                    content: root.daysLeft === 0 ? root.today + I18n.t("ui.widgets.calendar.last_tonight", " lit · last tonight")
+                                                 : root.today + " lit · " + I18n.tn("ui.widgets.calendar.days_to_go", root.daysLeft)
                     size: 12
                     weight: 600
                     customColor: Colors.surfaceVariantText
@@ -182,7 +182,8 @@ WidgetHost {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: root.nextHoliday ? "Next · " + root.nextHoliday.name : "No more holidays this year"
+                    content: root.nextHoliday ? I18n.t("ui.widgets.calendar.next", { name: root.nextHoliday.name })
+                                              : I18n.t("ui.widgets.calendar.no_holidays", "No more holidays this year")
                     size: 12
                     weight: 600
                     elide: Text.ElideRight

@@ -441,8 +441,8 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
         Layout.preferredHeight: 18
         content: (root.context?.failedAttempts ?? 0) > 1
-            ? "Wrong password — attempt " + (root.context?.failedAttempts ?? 0)
-            : "Wrong password — try again"
+            ? I18n.t("ui.lock.wrong_attempt", { count: root.context?.failedAttempts ?? 0 })
+            : I18n.t("ui.lock.wrong_try", "Wrong password — try again")
         size: 12
         weight: 600
         customColor: Colors.error

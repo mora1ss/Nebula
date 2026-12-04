@@ -82,7 +82,9 @@ Item {
     function apply(l) {
         const modified = !!l.current && !!l.modified
         root.busyId = l.id
-        root.runLayout(["load", l.id], (modified ? "Reverted to “" : "Applied “") + l.name + "”")
+        root.runLayout(["load", l.id], modified
+            ? I18n.t("ui.settings.layouts.reverted", { name: l.name })
+            : I18n.t("ui.settings.layouts.applied", { name: l.name }))
     }
 
     function update(l) {
@@ -133,8 +135,9 @@ Item {
         if (!l)
             return ""
         if (l.current && l.modified)
-            return "In use · edited since you saved it " + root.when(l.saved)
-        return (l.current ? "In use · saved " : "Saved ") + root.when(l.saved)
+            return I18n.t("ui.settings.layouts.in_use_edited", { when: root.when(l.saved) })
+        return l.current ? I18n.t("ui.settings.layouts.in_use_saved", { when: root.when(l.saved) })
+                         : I18n.t("ui.settings.layouts.saved", { when: root.when(l.saved) })
     }
 
     Component.onCompleted: root.refresh()
@@ -234,8 +237,9 @@ Item {
             StageHero {
                 tone: root.current ? "primary" : "plain"
                 icon: "dashboard_customize"
-                title: root.current ? root.current.name : "No saved layout in use"
-                subtitle: root.current ? root.status(root.current) : "Save what you have now to come back to it any time"
+                title: root.current ? root.current.name : I18n.t("ui.settings.layouts.none_in_use", "No saved layout in use")
+                subtitle: root.current ? root.status(root.current)
+                    : I18n.t("ui.settings.layouts.save_hint", "Save what you have now to come back to it any time")
 
                 M3Button {
                     visible: !!root.current && !!root.current.modified
@@ -325,7 +329,8 @@ Item {
             StageSwitchRow {
                 icon: "animation"
                 title: I18n.t("setting.layouts_settings.title_animate_layout_changes", "Animate layout changes")
-                subtitle: ServiceLayouts.animate ? "Items fly to their new places" : "Layouts swap instantly"
+                subtitle: ServiceLayouts.animate ? I18n.t("ui.settings.layouts.fly", "Items fly to their new places")
+                                                 : "Layouts swap instantly"
                 checked: ServiceLayouts.animate
                 onToggled: on => root.setMotion(on)
             }
@@ -348,7 +353,7 @@ Item {
             StagePage {
                 stageId: "layout"
                 title: root.selected ? root.selected.name : ""
-                aside: root.selected && root.selected.current ? "In use" : ""
+                aside: root.selected && root.selected.current ? I18n.t("ui.settings.layouts.in_use", "In use") : ""
 
                 Toast {}
 
@@ -361,7 +366,8 @@ Item {
                     M3Button {
                         visible: !!root.selected && (!root.selected.current || !!root.selected.modified)
                         icon: root.busyId === root.selectedId ? "hourglass_top" : root.selected && root.selected.modified ? "undo" : "check"
-                        label: root.selected && root.selected.modified ? "Revert" : "Switch to this"
+                        label: root.selected && root.selected.modified ? "Revert"
+                                                                       : I18n.t("ui.settings.layouts.switch", "Switch to this")
                         onClicked: root.apply(root.selected)
                     }
 
@@ -397,14 +403,16 @@ Item {
                     icon: "ios_share"
                     title: I18n.t("setting.layouts_settings.title_export", "Export")
                     subtitle: I18n.t("setting.layouts_settings.subtitle_copies_the_layout_file_to_downloads", "Copies the layout file to Downloads")
-                    onClicked: root.run(["export", root.selectedId, Quickshell.env("HOME") + "/Downloads"], "Copied to Downloads")
+                    onClicked: root.run(["export", root.selectedId, Quickshell.env("HOME") + "/Downloads"],
+                                        I18n.t("ui.settings.layouts.copied", "Copied to Downloads"))
                 }
 
                 StageRow {
                     danger: true
                     clickable: true
                     icon: root.armedDelete === root.selectedId ? "delete_forever" : "delete"
-                    title: root.armedDelete === root.selectedId ? "Click again to delete" : "Delete"
+                    title: root.armedDelete === root.selectedId
+                        ? I18n.t("ui.settings.layouts.delete_armed", "Click again to delete") : "Delete"
                     subtitle: I18n.t("setting.layouts_settings.subtitle_removes_the_saved_file_what_you_have_now", "Removes the saved file; what you have now stays")
                     onClicked: {
                         if (!root.selected)

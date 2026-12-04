@@ -11,9 +11,9 @@ Row {
     readonly property string tip: {
         const parts = []
         if (ServicePipewire.micInUse)
-            parts.push("Mic in use · " + ServicePipewire.micApps.join(", "))
+            parts.push(I18n.t("ui.bar.privacy.mic_in_use", { apps: ServicePipewire.micApps.join(", ") }))
         if (ServicePipewire.screenShared)
-            parts.push("Screen is being shared")
+            parts.push(I18n.t("ui.bar.privacy.screen_shared", "Screen is being shared"))
         return parts.join("\n")
     }
 

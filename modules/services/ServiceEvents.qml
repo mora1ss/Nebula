@@ -83,9 +83,9 @@ Singleton {
     function addFeed(raw) {
         const url = (raw ?? "").trim()
         if (!root.isUrl(url))
-            return "That isn't a calendar link. It should start with https:// or webcal://"
+            return I18n.t("ui.services.events.not_calendar", "That isn't a calendar link. It should start with https:// or webcal://")
         if (root.feeds.some(f => f.url === url))
-            return "That calendar is already added"
+            return I18n.t("ui.services.events.already_added", "That calendar is already added")
         root.saveFeeds(root.feeds.concat([{ url: url, name: "", on: true }]))
         return ""
     }

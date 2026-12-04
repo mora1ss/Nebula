@@ -95,16 +95,16 @@ Item {
             return "Hidden"
         const i = ServiceEvents.info[f.url]
         if (!i)
-            return ServiceEvents.loading ? "Loading…" : "Not loaded yet"
+            return ServiceEvents.loading ? "Loading…" : I18n.t("ui.settings.weather.not_loaded", "Not loaded yet")
         switch (i.status) {
         case "ok":
-            return i.count === 1 ? "1 event" : i.count + " events"
+            return I18n.tn("ui.settings.weather.events", i.count)
         case "cached":
-            return "Offline · showing the last copy"
+            return I18n.t("ui.settings.weather.cached", "Offline · showing the last copy")
         case "notCalendar":
-            return "This link isn't an iCal calendar"
+            return I18n.t("ui.settings.weather.not_ical", "This link isn't an iCal calendar")
         default:
-            return "Couldn't reach this link"
+            return I18n.t("ui.settings.weather.reach_link", "Couldn't reach this link")
         }
     }
 
@@ -139,7 +139,8 @@ Item {
                         icon: "refresh"
                         iconSize: 18
                         visible: Features.weather
-                        tip: Features.weather && ServiceWeather.isLoading ? "Refreshing" : "Refresh the weather"
+                        tip: Features.weather && ServiceWeather.isLoading ? "Refreshing"
+                                                                         : I18n.t("ui.settings.weather.refresh_weather", "Refresh the weather")
                         enabled: Features.weather && !ServiceWeather.isLoading
                         onClicked: ServiceWeather.refresh()
                     }
@@ -177,7 +178,9 @@ Item {
 
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: !Features.weather ? "" : ServiceWeather.hasError ? "Couldn't load the weather" : ServiceWeather.description + " in " + ServiceWeather.cityName
+                                    content: !Features.weather ? ""
+                                        : ServiceWeather.hasError ? I18n.t("ui.settings.weather.load_failed", "Couldn't load the weather")
+                                        : I18n.t("ui.settings.weather.weather_in", { desc: ServiceWeather.description, city: ServiceWeather.cityName })
                                     size: 12
                                     weight: 500
                                     elide: Text.ElideRight
@@ -302,7 +305,8 @@ Item {
 
                             CustomText {
                                 Layout.alignment: Qt.AlignHCenter
-                                content: ServiceCaptures.scanning ? "Looking…" : "No screenshots yet"
+                                content: ServiceCaptures.scanning ? I18n.t("ui.phone_panel.looking", "Looking…")
+                                                                  : I18n.t("ui.settings.weather.no_screenshots", "No screenshots yet")
                                 size: 12
                                 customColor: Colors.primaryContainerText
                             }
@@ -332,8 +336,8 @@ Item {
                             CustomText {
                                 Layout.fillWidth: true
                                 horizontalAlignment: Text.AlignHCenter
-                                content: root.clips.length === 0 ? "No clips yet"
-                                    : (root.clips.length === 1 ? "1 clip" : root.clips.length + " clips") + "\n" + ServiceCaptures.clock(root.clips[0].duration)
+                                content: root.clips.length === 0 ? I18n.t("ui.settings.weather.no_clips", "No clips yet")
+                                    : I18n.tn("ui.settings.weather.clips", root.clips.length) + "\n" + ServiceCaptures.clock(root.clips[0].duration)
                                 size: 11
                                 weight: 600
                                 wrapMode: Text.WordWrap
@@ -411,7 +415,8 @@ Item {
             StageRow {
                 tag: "Recording"; tagIcon: "screen_record"; tagColor: Colors.secondaryContainer; tagInk: Colors.secondaryContainerText; tagWidth: 118
                 title: I18n.t("setting.weather_settings.title_record_audio", "Record audio")
-                subtitle: root.audioOn ? [root.rec.audioSource, root.rec.audioCodec, root.rec.audioBitrate].join(" · ") : "Video only"
+                subtitle: root.audioOn ? [root.rec.audioSource, root.rec.audioCodec, root.rec.audioBitrate].join(" · ")
+                                       : I18n.t("ui.settings.weather.video_only", "Video only")
                 target: "audio"
 
                 CustomToogle {
@@ -500,7 +505,7 @@ Item {
                         Layout.preferredHeight: 32
                         icon: "refresh"
                         iconSize: 18
-                        tip: ServiceEvents.loading ? "Refreshing" : "Refresh now"
+                        tip: ServiceEvents.loading ? "Refreshing" : I18n.t("ui.settings.weather.refresh_now", "Refresh now")
                         enabled: !ServiceEvents.loading
                         onClicked: ServiceEvents.refresh()
                     }
@@ -540,8 +545,7 @@ Item {
                     content: I18n.t("setting.weather_settings.content_google_settings_your_calendar_integrate", "Google: Settings → your calendar → Integrate calendar → Secret address in iCal format.\n")
                         + "Outlook: Settings → Calendar → Shared calendars → Publish a calendar → ICS.\n"
                         + "iCloud: share the calendar as a Public Calendar and copy its webcal:// link.\n\n"
-                        + "Keep the link private, anyone who has it can read the calendar. Events refresh every 15 minutes "
-                        + "and show in the Day sheet, Weeks and Shapes calendar panels and on the dashboard."
+                        + I18n.t("ui.settings.weather.calendar_note", "Keep the link private, anyone who has it can read the calendar. Events refresh every 15 minutes and show in the Day sheet, Weeks and Shapes calendar panels and on the dashboard.")
                 }
             }
         }
@@ -589,7 +593,9 @@ Item {
                     icon: "delete"
                     danger: true
                     clickable: true
-                    title: root.armedRemove === root.editUrl ? "Click again to remove" : "Remove this calendar"
+                    title: root.armedRemove === root.editUrl
+                        ? I18n.t("ui.settings.weather.remove_armed", "Click again to remove")
+                        : I18n.t("ui.settings.weather.remove_calendar", "Remove this calendar")
                     subtitle: I18n.t("setting.weather_settings.subtitle_youll_need_the_link_to_add_it_back", "You'll need the link to add it back")
                     onClicked: {
                         const url = root.editUrl

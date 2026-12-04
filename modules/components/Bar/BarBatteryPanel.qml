@@ -33,23 +33,23 @@ Item {
 
     readonly property string status: {
         if (root.charging)
-            return root.dev.timeToFull > 0 ? "Charging, full in " + root.duration(root.dev.timeToFull) : "Charging"
+            return root.dev.timeToFull > 0 ? I18n.t("ui.bar.battery.charging_full_in", { time: root.duration(root.dev.timeToFull) }) : I18n.t("ui.bar.battery.charging", "Charging")
         if (root.full)
-            return "Fully charged, on AC"
+            return I18n.t("ui.bar.battery.fully_charged_ac", "Fully charged, on AC")
         if (root.plugged)
-            return "Plugged in, not charging"
-        const left = root.secondsLeft > 0 ? ", " + root.duration(root.secondsLeft) + " left" : ""
-        return (root.low ? "Battery low" : "On battery") + left
+            return I18n.t("ui.bar.battery.plugged_not_charging", "Plugged in, not charging")
+        const state = root.low ? I18n.t("ui.bar.battery.battery_low", "Battery low") : I18n.t("ui.bar.battery.on_battery", "On battery")
+        return root.secondsLeft > 0 ? I18n.t("ui.bar.battery.status_with_left", { state: state, time: root.duration(root.secondsLeft) }) : state
     }
 
     readonly property var chips: {
         const out = []
         if (ServiceUPower.health > 0)
-            out.push({ k: "Health", v: Math.round(ServiceUPower.health * 100) + "%", accent: true })
+            out.push({ k: I18n.t("ui.bar.battery.chip_health", "Health"), v: Math.round(ServiceUPower.health * 100) + "%", accent: true })
         if (root.cell.energyCapacity > 0)
             out.push({ k: "", v: root.cell.energyCapacity.toFixed(1) + " Wh", accent: false })
         if (root.rate > 0.05)
-            out.push({ k: root.charging ? "In" : "Draw", v: root.rate.toFixed(1) + " W", accent: false })
+            out.push({ k: root.charging ? I18n.t("ui.bar.battery.chip_in", "In") : I18n.t("ui.bar.battery.chip_draw", "Draw"), v: root.rate.toFixed(1) + " W", accent: false })
         return out
     }
 
@@ -96,9 +96,9 @@ Item {
 
     function kindOf(d) {
         switch (d.type) {
-        case UPowerDeviceType.GamingInput: return "Controller"
-        case UPowerDeviceType.Headphones: return "Headphones"
-        case UPowerDeviceType.Touchpad: return "Touchpad"
+        case UPowerDeviceType.GamingInput: return I18n.t("ui.bar.battery.kind_controller", "Controller")
+        case UPowerDeviceType.Headphones: return I18n.t("ui.bar.battery.kind_headphones", "Headphones")
+        case UPowerDeviceType.Touchpad: return I18n.t("ui.bar.battery.kind_touchpad", "Touchpad")
         }
         return UPowerDeviceType.toString(d.type)
     }
@@ -116,19 +116,19 @@ Item {
     function connectionOf(d) {
         const p = (d.nativePath || "").toLowerCase()
         if (p.indexOf("hidpp") >= 0)
-            return "USB receiver"
+            return I18n.t("ui.bar.battery.conn_usb_receiver", "USB receiver")
         if (p.indexOf("bluez") >= 0 || /([0-9a-f]{2}:){5}[0-9a-f]{2}/.test(p))
-            return "Bluetooth"
+            return I18n.t("ui.bar.battery.conn_bluetooth", "Bluetooth")
         if (p.indexOf("usb") >= 0)
-            return "USB"
+            return I18n.t("ui.bar.battery.conn_usb", "USB")
         return ""
     }
 
     function statusOf(d) {
-        if (d.state === UPowerDeviceState.Charging) return "Charging"
-        if (d.state === UPowerDeviceState.FullyCharged) return "Full"
-        if (root.lowDevice(d)) return "Charge soon"
-        if (d.state === UPowerDeviceState.Discharging) return "On battery"
+        if (d.state === UPowerDeviceState.Charging) return I18n.t("ui.bar.battery.charging", "Charging")
+        if (d.state === UPowerDeviceState.FullyCharged) return I18n.t("ui.bar.battery.state_full", "Full")
+        if (root.lowDevice(d)) return I18n.t("ui.bar.battery.state_charge_soon", "Charge soon")
+        if (d.state === UPowerDeviceState.Discharging) return I18n.t("ui.bar.battery.on_battery", "On battery")
         return root.kindOf(d)
     }
 
@@ -138,11 +138,11 @@ Item {
         if (link !== "")
             out.push(link)
         if (d.state === UPowerDeviceState.Charging && d.timeToFull > 0)
-            out.push("full in " + root.duration(d.timeToFull))
+            out.push(I18n.t("ui.bar.battery.detail_full_in", { time: root.duration(d.timeToFull) }))
         else if (d.timeToEmpty > 0)
-            out.push("about " + root.duration(d.timeToEmpty) + " left")
+            out.push(I18n.t("ui.bar.battery.detail_about_left", { time: root.duration(d.timeToEmpty) }))
         if (d.healthSupported && d.healthPercentage > 0)
-            out.push("health " + Math.round(d.healthPercentage > 1 ? d.healthPercentage : d.healthPercentage * 100) + "%")
+            out.push(I18n.t("ui.bar.battery.detail_health", { percent: Math.round(d.healthPercentage > 1 ? d.healthPercentage : d.healthPercentage * 100) }))
         return out.join(", ")
     }
 
@@ -166,7 +166,7 @@ Item {
             CustomText {
                 Layout.fillWidth: true
                 readonly property int count: root.devices.length + 1
-                content: count + (count === 1 ? " device" : " devices") + " with a battery"
+                content: I18n.tn("ui.bar.battery.devices_with_battery", count)
                 size: 13
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -415,7 +415,7 @@ Item {
                     spacing: 1
                     CustomText {
                         Layout.fillWidth: true
-                        content: root.lowest ? root.nameOf(root.lowest) + " at " + Math.round(root.lowest.percentage * 100) + "%" : ""
+                        content: root.lowest ? I18n.t("ui.bar.battery.lowest_at", { name: root.nameOf(root.lowest), percent: Math.round(root.lowest.percentage * 100) }) : ""
                         size: 14
                         weight: 600
                         elide: Text.ElideRight

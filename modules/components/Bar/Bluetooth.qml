@@ -25,7 +25,7 @@ Item {
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property bool bluetoothOn: root.adapter?.enabled ?? false
     readonly property string displayFamily: SettingsConfig.general?.displayFont || "Titan One"
-    readonly property string adapterName: root.adapter?.name || "this laptop"
+    readonly property string adapterName: root.adapter?.name || I18n.t("ui.bar.bluetooth.this_laptop", "this laptop")
 
     readonly property var connected: root.bluetoothOn ? ServiceBluetooth.connectedDevicesList : []
     readonly property var paired: root.bluetoothOn ? ServiceBluetooth.pairedDevices : []
@@ -574,7 +574,8 @@ Item {
                 }
 
                 CustomToolTip {
-                    content: root.scanning ? "Stop searching" : "Pair new device"
+                    content: root.scanning ? I18n.t("ui.bar.bluetooth.stop_searching", "Stop searching")
+                                   : I18n.t("ui.bar.bluetooth.pair_new", "Pair new device")
                     visible: pairTip.hovered
                 }
 
@@ -587,7 +588,7 @@ Item {
                 id: btGear
                 icon: "settings"
                 iconSize: 20
-                tip: "Bluetooth settings"
+                tip: I18n.t("ui.bar.tips.bluetooth_settings", "Bluetooth settings")
                 onClicked: root.openSettings(btGear)
             }
         }
@@ -622,7 +623,8 @@ Item {
 
                             CustomText {
                                 Layout.fillWidth: true
-                                content: root.adapter ? "Use Bluetooth" : "No Bluetooth adapter"
+                                content: root.adapter ? I18n.t("ui.bar.bluetooth.use", "Use Bluetooth")
+                                          : I18n.t("ui.bar.bluetooth.no_adapter", "No Bluetooth adapter found")
                                 size: 15
                                 weight: 800
                                 customColor: root.bluetoothOn ? Colors.primaryContainerText : Colors.surfaceText
@@ -682,8 +684,8 @@ Item {
                                 CustomText { Layout.fillWidth: true; content: I18n.t("bar.bluetooth.content_visible_to_nearby_devices", "Visible to nearby devices"); size: 14; weight: 700 }
                                 CustomText {
                                     Layout.fillWidth: true
-                                    content: root.adapter?.discoverable ? "On, others can find " + root.adapterName
-                                                                        : "Off, others can't find " + root.adapterName
+                                    content: root.adapter?.discoverable ? I18n.t("ui.bar.bluetooth.discoverable_on", { name: root.adapterName })
+                                                                        : I18n.t("ui.bar.bluetooth.discoverable_off", { name: root.adapterName })
                                     size: 12
                                     weight: 500
                                     customColor: Colors.surfaceVariantText
@@ -727,7 +729,8 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
                             horizontalAlignment: Text.AlignHCenter
                             wrapMode: Text.WordWrap
-                            content: root.adapter ? "Turn Bluetooth on to see your devices" : "No Bluetooth adapter found"
+                            content: root.adapter ? I18n.t("ui.bar.bluetooth.turn_on_devices", "Turn Bluetooth on to see your devices")
+                                : I18n.t("ui.bar.bluetooth.no_adapter", "No Bluetooth adapter found")
                             size: 12
                             weight: 500
                             customColor: Colors.surfaceVariantText
@@ -780,7 +783,8 @@ Item {
 
                         CustomText {
                             anchors.centerIn: parent
-                            content: root.scanning ? "Looking for devices…" : "Nothing found yet"
+                            content: root.scanning ? I18n.t("ui.bar.bluetooth.looking", "Looking for devices…")
+                                : I18n.t("ui.bar.bluetooth.nothing_found", "Nothing found yet")
                             size: 12
                             weight: 500
                             customColor: Colors.surfaceVariantText

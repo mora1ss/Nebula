@@ -89,7 +89,7 @@ WidgetHost {
                 }
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: root.uptime === "" ? "CPU" : "CPU · UP " + root.uptime
+                    content: root.uptime === "" ? "CPU" : I18n.t("ui.widgets.orbit.cpu_up", { uptime: root.uptime })
                     size: 10
                     weight: 600
                     font.letterSpacing: 0.6

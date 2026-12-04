@@ -63,7 +63,7 @@ Item {
     readonly property string playingSummary: {
         const list = ServicePipewire.playbacks
         if (list.length === 0)
-            return "Nothing is playing"
+            return I18n.t("ui.settings.sound.nothing_playing", "Nothing is playing")
         return list.map(s => root.appName(s)).join(", ")
     }
 
@@ -74,7 +74,7 @@ Item {
             StageSliderRow {
                 icon: "volume_up"
                 title: I18n.t("setting.sound.title_volume", "Volume")
-                subtitle: ServicePipewire.sink?.description ?? "No output"
+                subtitle: ServicePipewire.sink?.description ?? I18n.t("ui.settings.sound.no_output", "No output")
                 from: 0
                 to: 1
                 current: ServicePipewire.volume
@@ -85,7 +85,7 @@ Item {
             StageSliderRow {
                 icon: "mic"
                 title: I18n.t("setting.sound.title_microphone", "Microphone")
-                subtitle: ServicePipewire.source?.description ?? "No input"
+                subtitle: ServicePipewire.source?.description ?? I18n.t("ui.settings.sound.no_input", "No input")
                 from: 0
                 to: 1
                 current: ServicePipewire.micVolume
@@ -100,7 +100,7 @@ Item {
             StageNavRow {
                 icon: "speaker"
                 title: I18n.t("setting.sound.title_output", "Output")
-                subtitle: ServicePipewire.sink?.description ?? "No output"
+                subtitle: ServicePipewire.sink?.description ?? I18n.t("ui.settings.sound.no_output", "No output")
                 value: ServicePipewire.sinks.length + (ServicePipewire.sinks.length === 1 ? " device" : " devices")
                 target: "output"
             }
@@ -108,7 +108,7 @@ Item {
             StageNavRow {
                 icon: "mic"
                 title: I18n.t("setting.sound.title_input", "Input")
-                subtitle: ServicePipewire.source?.description ?? "No input"
+                subtitle: ServicePipewire.source?.description ?? I18n.t("ui.settings.sound.no_input", "No input")
                 value: ServicePipewire.sources.length + (ServicePipewire.sources.length === 1 ? " device" : " devices")
                 target: "input"
             }
@@ -212,8 +212,8 @@ Item {
                     enabled: ServiceSoundFx.enabled
                     title: I18n.t("setting.sound.title_listening_on", "Listening on")
                     subtitle: ServiceSoundFx.target === "auto" && ServiceSoundFx.detected !== ""
-                        ? "Detected: " + ServiceSoundFx.detected + ". Speakers get harmonic bass instead of a deep boost they can't play."
-                        : "Speakers get harmonic bass instead of a deep boost they can't play"
+                        ? I18n.t("ui.settings.sound.detected", { name: ServiceSoundFx.detected })
+                        : I18n.t("ui.settings.sound.harmonic", "Speakers get harmonic bass instead of a deep boost they can't play")
                     options: [
                         { value: "auto", label: I18n.t("setting.sound.label_auto", "Auto"), icon: "auto_mode" },
                         { value: "speakers", label: I18n.t("setting.sound.label_speakers", "Speakers"), icon: "laptop" },
@@ -279,7 +279,7 @@ Item {
                 clickable: !current
                 title: modelData.description ?? modelData.name ?? ""
                 subtitle: root.details(modelData)
-                value: current ? "In use" : ""
+                value: current ? I18n.t("ui.settings.sound.in_use", "In use") : ""
                 onClicked: devicePage.chosen(modelData)
             }
         }

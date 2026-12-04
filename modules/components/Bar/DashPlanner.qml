@@ -135,7 +135,8 @@ Item {
                         Layout.rightMargin: 4
                         CustomText { Layout.fillWidth: true; content: I18n.t("bar.dash_planner.content_next_seven_days", "Next seven days"); size: 14; weight: 700 }
                         CustomText {
-                            content: root.maxRain < 20 ? "Dry all week" : "Up to " + root.maxRain + "% chance of rain"
+                            content: root.maxRain < 20 ? I18n.t("ui.bar.dash.dry_week", "Dry all week")
+                                : I18n.t("ui.bar.dash.rain_chance", { percent: root.maxRain })
                             size: 12
                             weight: 500
                             customColor: Colors.surfaceVariantText

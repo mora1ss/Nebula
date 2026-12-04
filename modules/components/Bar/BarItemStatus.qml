@@ -99,7 +99,8 @@ Rectangle {
             tipOff: !!root.host && root.host.panelKind === "network"
             onActivated: if (root.host) root.host.openPanel("network", netGlyph)
             icon: ServiceNetwork.icon
-            tip: ServiceNetwork.connectionLabel.length > 0 ? ServiceNetwork.connectionLabel : "No network"
+            tip: ServiceNetwork.connectionLabel.length > 0 ? ServiceNetwork.connectionLabel
+                                                          : I18n.t("ui.bar.item.no_network", "No network")
         }
 
         Glyph {
@@ -159,7 +160,7 @@ Rectangle {
             }
 
             CustomToolTip {
-                content: (ServiceUPower.isCharging ? "Charging · " : "")
+                content: (ServiceUPower.isCharging ? I18n.t("ui.bar.item.charging_prefix", "Charging · ") : "")
                        + Math.round(ServiceUPower.powerLevel * 100) + "%"
                 visible: battHov.containsMouse
             }

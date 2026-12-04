@@ -21,11 +21,13 @@ Item {
     readonly property string sub: {
         if (ServicePhone.charging && ServicePhone.minutesToFull > 0) {
             const m = ServicePhone.minutesToFull
-            return "Full in about " + (m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " minutes")
+            const span = m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : I18n.tn("ui.bar.phone_status.minutes", m)
+            return I18n.t("ui.bar.phone_status.full_in_about", { time: span })
         }
-        if (ServicePhone.charging) return ServicePhone.battery >= 100 ? "Fully charged" : "Charging"
-        if (ServicePhone.low) return "Battery low, plug it in"
-        return "On battery"
+        if (ServicePhone.charging) return ServicePhone.battery >= 100
+            ? I18n.t("ui.bar.phone_status.fully_charged", "Fully charged") : I18n.t("ui.bar.phone_status.charging", "Charging")
+        if (ServicePhone.low) return I18n.t("ui.bar.phone_status.battery_low_plug", "Battery low, plug it in")
+        return I18n.t("ui.bar.phone_status.on_battery", "On battery")
     }
 
     readonly property var actions: [
@@ -117,7 +119,9 @@ Item {
                     }
                     CustomText {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        content: !root.ready ? "last seen" : ServicePhone.charging ? "charging" : "left"
+                        content: !root.ready ? I18n.t("ui.bar.phone_status.last_seen", "last seen")
+                               : ServicePhone.charging ? I18n.t("ui.bar.phone_status.charging", "charging")
+                               : I18n.t("ui.bar.phone_status.left", "left")
                         size: 10
                         weight: 500
                         customColor: Colors.surfaceVariantText
@@ -138,8 +142,9 @@ Item {
                 }
                 CustomText {
                     Layout.fillWidth: true
-                    content: !ServicePhone.paired ? "Not paired yet"
-                        : !root.ready ? (ServicePhone.looking ? "Looking for it…" : "Not on this Wi-Fi")
+                    content: !ServicePhone.paired ? I18n.t("ui.bar.phone_status.not_paired", "Not paired yet")
+                        : !root.ready ? (ServicePhone.looking ? I18n.t("ui.bar.phone_status.looking", "Looking for it…")
+                                                              : I18n.t("ui.bar.phone_status.not_on_wifi", "Not on this Wi-Fi"))
                         : root.sub
                     size: 12
                     weight: 400
@@ -177,7 +182,8 @@ Item {
                         size: "xsmall"
                         variant: "tonal"
                         icon: ServicePhone.paired ? "refresh" : "smartphone"
-                        label: ServicePhone.paired ? "Look again" : "Pair a phone"
+                        label: ServicePhone.paired ? I18n.t("ui.bar.phone_status.look_again", "Look again")
+                            : I18n.t("ui.bar.phone_status.pair_phone", "Pair a phone")
                         onClicked: {
                             if (ServicePhone.paired) {
                                 ServicePhone.lookAgain()
@@ -282,7 +288,9 @@ Item {
                         maximumLineCount: 1
                     }
                     CustomText {
-                        content: tr.modelData.ok === false ? "failed" : tr.incoming ? "from phone" : "to phone"
+                        content: tr.modelData.ok === false ? I18n.t("ui.bar.phone_status.failed", "failed")
+                            : tr.incoming ? I18n.t("ui.bar.phone_status.from_phone", "from phone")
+                            : I18n.t("ui.bar.phone_status.to_phone", "to phone")
                         size: 12
                         weight: 400
                         customColor: tr.modelData.ok === false ? Colors.error : Colors.outline

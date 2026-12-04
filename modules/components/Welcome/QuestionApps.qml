@@ -105,7 +105,7 @@ ColumnLayout {
         M3Button {
             size: "xsmall"
             variant: "tonal"
-            label: page.allPicked ? "Pick none" : "Pick all " + page.store.installedApps.length
+            label: page.allPicked ? I18n.t("ui.apps.pick_none", "Pick none") : I18n.t("ui.apps.pick_all", { count: page.store.installedApps.length })
             onClicked: page.allPicked ? page.store.pickNone() : page.store.pickAll()
         }
 
@@ -119,8 +119,8 @@ ColumnLayout {
         CustomText {
             Layout.fillWidth: true
             content: page.store.replaceCount > 0
-                ? (page.store.replaceCount === 1 ? "1 pick replaces a file" : page.store.replaceCount + " picks replace files") + " you already have. Nebula keeps a .bak copy first."
-                : "Files Nebula writes are rewritten each time the wallpaper changes."
+                ? I18n.tn("ui.apps.replace", page.store.replaceCount)
+                : I18n.t("ui.apps.rewritten", "Files Nebula writes are rewritten each time the wallpaper changes.")
             size: 13
             weight: 400
             customColor: Colors.outline

@@ -120,9 +120,12 @@ Rectangle {
     }
 
     CustomToolTip {
-        content: (root.count === 0 ? "Nothing new from " : root.count === 1 ? "1 notification from " : root.count + " notifications from ")
-            + ServicePhone.label + (ServicePhone.muted ? ", muted" : ServicePhone.unread > 0 ? ", " + ServicePhone.unread + " new" : "")
-        detail: ServicePhone.muted ? "Right-click to unmute" : "Right-click to mute for an hour"
+        content: (root.count === 0 ? I18n.t("ui.bar.item.nothing_new_from", "Nothing new from ")
+                                   : I18n.tn("ui.bar.item.notification_from", root.count))
+            + ServicePhone.label + (ServicePhone.muted ? I18n.t("ui.bar.item.muted_suffix", ", muted")
+                                                       : ServicePhone.unread > 0 ? I18n.t("ui.bar.item.new_suffix", { count: ServicePhone.unread }) : "")
+        detail: ServicePhone.muted ? I18n.t("ui.bar.item.right_unmute", "Right-click to unmute")
+                                   : I18n.t("ui.bar.item.right_mute_hour", "Right-click to mute for an hour")
         visible: hov.containsMouse && !root.open
     }
 }

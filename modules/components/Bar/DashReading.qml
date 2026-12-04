@@ -49,7 +49,9 @@ Item {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: ServiceReading.active ? ServiceReading.filterName + " on every app" : "Off"
+                    content: ServiceReading.active
+                        ? I18n.t("ui.bar.dash.on_every_app", { filter: ServiceReading.filterName })
+                        : I18n.t("ui.bar.dash.off", "Off")
                     size: 12
                     weight: 400
                     customColor: Colors.surfaceVariantText

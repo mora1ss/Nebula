@@ -182,7 +182,9 @@ Scope {
                         }
                         CustomText {
                             Layout.fillWidth: true
-                            content: card.entry ? scope.nameFor(card.entry.cls) + ", tucked from workspace " + card.entry.from : ""
+                            content: card.entry
+                                ? I18n.t("ui.tuck.tucked_from", { name: scope.nameFor(card.entry.cls), workspace: card.entry.from })
+                                : ""
                             size: 11
                             customColor: Colors.outline
                             elide: Text.ElideRight

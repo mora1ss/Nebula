@@ -44,7 +44,9 @@ Item {
     }
     readonly property int untilNext: root.day ? root.set - root.now
         : (root.now < root.rise ? root.rise - root.now : root.rise + 1440 - root.now)
-    readonly property string label: (root.day ? "sunset in " : "sunrise in ") + root.span(root.untilNext)
+    readonly property string label: root.day
+        ? I18n.t("ui.bar.item.sunset_in", { time: root.span(root.untilNext) })
+        : I18n.t("ui.bar.item.sunrise_in", { time: root.span(root.untilNext) })
 
     implicitWidth: row.implicitWidth + 8
     implicitHeight: 28

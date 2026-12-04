@@ -37,11 +37,11 @@ Singleton {
 
     readonly property string greeting: {
         const h = new Date(root.now).getHours()
-        if (h < 5) return "Still up,"
-        if (h < 12) return "Good morning,"
-        if (h < 17) return "Good afternoon,"
-        if (h < 21) return "Good evening,"
-        return "Good night,"
+        if (h < 5) return I18n.t("ui.services.profile.still_up", "Still up,")
+        if (h < 12) return I18n.t("ui.services.profile.morning", "Good morning,")
+        if (h < 17) return I18n.t("ui.services.profile.afternoon", "Good afternoon,")
+        if (h < 21) return I18n.t("ui.services.profile.evening", "Good evening,")
+        return I18n.t("ui.services.profile.night", "Good night,")
     }
 
     readonly property var segments: ((Features.screenTime ? ServiceScreenTime.segments : []) ?? []).filter(s => s[2] > root.midnight)

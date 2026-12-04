@@ -160,7 +160,9 @@ Item {
                     }
 
                     CustomToolTip {
-                        content: root.otherOccupied + " workspace" + (root.otherOccupied !== 1 ? "s" : "") + " on other monitor" + (root.otherActive > 0 ? " (active)" : "")
+                        content: root.otherActive > 0
+                            ? I18n.tn("ui.bar.item.other_monitor_active", root.otherOccupied)
+                            : I18n.tn("ui.bar.item.other_monitor", root.otherOccupied)
                         visible: secOtherHov.containsMouse
                     }
                     MouseArea { id: secOtherHov; anchors.fill: parent; hoverEnabled: true }
@@ -214,7 +216,7 @@ Item {
                     }
                     CustomToolTip {
                         content: ServiceNetwork.connectionLabel.length > 0
-                               ? ServiceNetwork.connectionLabel : "No network"
+                               ? ServiceNetwork.connectionLabel : I18n.t("ui.bar.item.no_network", "No network")
                         visible: netHov.containsMouse
                     }
                     MouseArea { id: netHov; anchors.fill: parent; hoverEnabled: true }

@@ -138,7 +138,7 @@ Singleton {
         try {
             return JSON.parse(text)
         } catch (e) {
-            return { ok: false, error: "Bad reply from the books helper" }
+            return { ok: false, error: I18n.t("ui.services.books.bad_reply", "Bad reply from the books helper") }
         }
     }
 
@@ -223,7 +223,7 @@ Singleton {
                 const d = root.parse(text)
                 if (!d.ok) {
                     root.opening = false
-                    root.error = d.error ?? "Could not open this book"
+                    root.error = d.error ?? I18n.t("ui.services.books.cant_open", "Could not open this book")
                     return
                 }
                 bookFile.path = ""
@@ -241,7 +241,7 @@ Singleton {
                 b = JSON.parse(text())
             } catch (e) {
                 root.opening = false
-                root.error = "This book's cache is damaged"
+                root.error = I18n.t("ui.services.books.damaged_cache", "This book's cache is damaged")
                 return
             }
             const it = root.openItem ?? {}
@@ -262,7 +262,7 @@ Singleton {
         }
         onLoadFailed: {
             root.opening = false
-            root.error = "Could not load the book file"
+            root.error = I18n.t("ui.services.books.cant_load", "Could not load the book file")
         }
     }
 

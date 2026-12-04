@@ -26,7 +26,7 @@ WidgetHost {
     optionsComponent: Component {
         ShapePicker {
             selected: root.shapeLock
-            autoHint: "The classic 12-sided cookie"
+            autoHint: I18n.t("ui.widgets.analog_hint", "The classic 12-sided cookie")
             onPicked: name => SettingsConfig.widgets = Object.assign({}, SettingsConfig.widgets, { analogShapeLock: name })
         }
     }

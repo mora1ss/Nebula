@@ -110,11 +110,11 @@ Singleton {
         if (existing) {
             root.claimed = root.claimed.concat([root.addr(existing.t.address)])
             root.place(existing.t.address, app)
-            root.status = "Moved " + app.cls + " to workspace " + app.ws
+            root.status = I18n.t("ui.services.scenes.moved", { app: app.cls, ws: app.ws })
         } else {
             root.pending = root.pending.concat([Object.assign({ deadline: Date.now() + 25000 }, app)])
             Quickshell.execDetached(app.cmd)
-            root.status = "Opening " + app.cls + " on workspace " + app.ws + "…"
+            root.status = I18n.t("ui.services.scenes.opening", { app: app.cls, ws: app.ws })
         }
         step.restart()
     }

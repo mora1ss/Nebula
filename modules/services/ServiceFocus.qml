@@ -91,12 +91,15 @@ Singleton {
         if (root.phase === "focus") {
             root.done += 1
             root.phase = "focusDone"
-            ServiceNotification.sendNotification("Focus session done",
-                (root.longBreakNext ? "Time for a long break" : "Time for a short break") + " · click the timer to start it",
+            ServiceNotification.sendNotification(I18n.t("ui.services.focus.session_done", "Focus session done"),
+                (root.longBreakNext ? I18n.t("ui.services.focus.long_break", "Time for a long break")
+                                    : I18n.t("ui.services.focus.short_break", "Time for a short break"))
+                    + I18n.t("ui.services.focus.start_timer", " · click the timer to start it"),
                 "Focus", "alarm")
         } else if (root.phase === "break") {
             root.phase = "breakDone"
-            ServiceNotification.sendNotification("Break over", "Click the timer to start the next focus session",
+            ServiceNotification.sendNotification(I18n.t("ui.services.focus.break_over", "Break over"),
+                I18n.t("ui.services.focus.start_next", "Click the timer to start the next focus session"),
                 "Focus", "alarm")
         }
     }

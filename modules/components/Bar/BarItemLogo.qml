@@ -112,11 +112,11 @@ Item {
     CustomToolTip {
         content: {
             switch (root.action) {
-            case "power":     return "Power menu"
-            case "launcher":  return "Apps"
-            case "overview":  return "Overview"
-            case "settings":  return "Nebula settings"
-            case "pie":       return "Quick actions"
+            case "power":     return I18n.t("ui.bar.item.power_menu", "Power menu")
+            case "launcher":  return I18n.t("ui.bar.item.apps", "Apps")
+            case "overview":  return I18n.t("ui.bar.item.overview", "Overview")
+            case "settings":  return I18n.t("ui.bar.item.nebula_settings", "Nebula settings")
+            case "pie":       return I18n.t("ui.bar.item.quick_actions", "Quick actions")
             }
             return "Nebula"
         }

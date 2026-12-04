@@ -104,7 +104,8 @@ WidgetHost {
         CustomText {
             anchors.centerIn: parent
             visible: !root.ready
-            content: ServiceWeather.hasError ? "No weather" : "Loading…"
+            content: ServiceWeather.hasError ? I18n.t("ui.widgets.weather.none", "No weather")
+                                             : I18n.t("ui.widgets.weather.loading", "Loading…")
             size: 13
             weight: 600
             customColor: Colors.outline

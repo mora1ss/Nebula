@@ -92,7 +92,8 @@ ColumnLayout {
                         visible: tile.entry === null
                         content: {
                             const d = page.keybinds.defaults.find(x => x.action === tile.modelData)
-                            return d ? "Not bound yet · Nebula's key is " + ServiceKeybinds.pretty(d.key) : "Not bound yet"
+                            return d ? I18n.t("ui.welcome.shortcuts.not_bound_key", { key: ServiceKeybinds.pretty(d.key) })
+                                     : I18n.t("ui.welcome.shortcuts.not_bound", "Not bound yet")
                         }
                         size: 13
                         weight: 400
@@ -210,10 +211,10 @@ ColumnLayout {
 
                 CustomText {
                     Layout.fillWidth: true
-                    content: page.keybinds.active ? "Nebula's shortcuts are on"
-                           : page.keybinds.coveredByUser ? "Your config already binds them"
-                           : page.keybinds.adding ? "Adding Nebula's shortcuts"
-                           : "Add Nebula's shortcuts to hyprland.lua"
+                    content: page.keybinds.active ? I18n.t("ui.welcome.shortcuts.on", "Nebula's shortcuts are on")
+                           : page.keybinds.coveredByUser ? I18n.t("ui.welcome.shortcuts.covered", "Your config already binds them")
+                           : page.keybinds.adding ? I18n.t("ui.welcome.shortcuts.adding", "Adding Nebula's shortcuts")
+                           : I18n.t("ui.welcome.shortcuts.add", "Add Nebula's shortcuts to hyprland.lua")
                     size: 15
                     weight: 600
                     customColor: Colors.tertiaryContainerText
@@ -223,18 +224,19 @@ ColumnLayout {
                     Layout.fillWidth: true
                     content: {
                         if (page.keybinds.error !== "")
-                            return "That didn't work: " + page.keybinds.error
+                            return I18n.t("ui.shortcuts.error_prefix", { error: page.keybinds.error })
                         if (page.keybinds.active)
-                            return "They load from hypr/nebula/keybinds.lua. Change any of them in Settings › Shortcuts."
+                            return I18n.t("ui.shortcuts.active_hint", "They load from hypr/nebula/keybinds.lua. Change any of them in Settings › Shortcuts.")
                         if (page.keybinds.coveredByUser)
-                            return "Every Nebula action already has a key in your own config, so nothing needs adding. Change them in Settings › Shortcuts."
+                            return I18n.t("ui.shortcuts.covered_hint", "Every Nebula action already has a key in your own config, so nothing needs adding. Change them in Settings › Shortcuts.")
                         const u = page.keybinds.unbound.length
-                        const base = (u === 1 ? "1 Nebula action has" : u + " Nebula actions have") + " no key yet. This copies nebula/keybinds.lua next to your config and adds one require line when you finish."
+                        const base = I18n.tn("ui.shortcuts.unbound", u)
                         const n = page.keybinds.conflicts.length
                         if (n === 0)
-                            return base + " None of its keys are taken."
+                            return base + " " + I18n.t("ui.shortcuts.none_taken", "None of its keys are taken.")
                         const keys = page.keybinds.conflicts.slice(0, 3).map(c => ServiceKeybinds.pretty(c.key)).join(", ")
-                        return base + " " + n + (n === 1 ? " of its keys is" : " of its keys are") + " already bound in your config (" + keys + (n > 3 ? " and more" : "") + "), and Hyprland would run both."
+                            + (n > 3 ? ", " + I18n.t("ui.shortcuts.and_more", "and more") : "")
+                        return base + " " + I18n.tn("ui.shortcuts.conflicts", n, { keys: keys })
                     }
                     size: 13
                     weight: 400
@@ -270,7 +272,8 @@ ColumnLayout {
             size: "xsmall"
             variant: "text"
             icon: page.showAll ? "grid_view" : "list"
-            label: page.showAll ? "Just the four" : "Show all " + page.nebulaEntries.length
+            label: page.showAll ? I18n.t("ui.welcome.shortcuts.just_four", "Just the four")
+                                : I18n.t("ui.welcome.shortcuts.show_all", { count: page.nebulaEntries.length })
             onClicked: page.showAll = !page.showAll
         }
     }

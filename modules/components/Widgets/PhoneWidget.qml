@@ -136,9 +136,10 @@ WidgetHost {
                     }
                     CustomText {
                         Layout.fillWidth: true
-                        content: !root.paired ? "Pair with KDE Connect"
-                               : !root.near ? "Not nearby"
-                               : root.charging ? "Charging · nearby" : "Nearby"
+                        content: !root.paired ? I18n.t("ui.widgets.phone.pair_connect", "Pair with KDE Connect")
+                               : !root.near ? I18n.t("ui.widgets.phone.not_nearby", "Not nearby")
+                               : root.charging ? I18n.t("ui.widgets.phone.charging_nearby", "Charging · nearby")
+                               : I18n.t("ui.widgets.phone.nearby", "Nearby")
                         size: 11
                         weight: 500
                         customColor: Colors.surfaceVariantText
@@ -175,9 +176,9 @@ WidgetHost {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                GroupButton { icon: "ring_volume"; tip: "Ring phone"; startR: 20; onActivated: ServicePhone.ring() }
-                GroupButton { icon: "upload_file"; tip: "Send a file"; onActivated: GlobalStates.phoneOpen = true }
-                GroupButton { icon: "content_paste_go"; tip: "Send clipboard"; endR: 20; onActivated: ServicePhone.sendClipboard() }
+                GroupButton { icon: "ring_volume"; tip: I18n.t("ui.phone.tips.ring_phone", "Ring phone"); startR: 20; onActivated: ServicePhone.ring() }
+                GroupButton { icon: "upload_file"; tip: I18n.t("ui.phone.tips.send_file", "Send a file"); onActivated: GlobalStates.phoneOpen = true }
+                GroupButton { icon: "content_paste_go"; tip: I18n.t("ui.phone.tips.send_clipboard", "Send clipboard"); endR: 20; onActivated: ServicePhone.sendClipboard() }
             }
         }
     }

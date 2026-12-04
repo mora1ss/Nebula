@@ -23,17 +23,20 @@ Item {
         const host = BarLayout.popupHostItem
         if (mode === "island") {
             if (host === "")
-                return "An island under the clock"
-            return root.popupItemPlaced ? "An island beside the Popups item" : "An island beside the bell"
+                return I18n.t("ui.settings.notifications.island_clock", "An island under the clock")
+            return root.popupItemPlaced ? I18n.t("ui.settings.notifications.island_item", "An island beside the Popups item")
+                                        : I18n.t("ui.settings.notifications.island_bell", "An island beside the bell")
         }
         if (mode === "item") {
             const b = BarLayout.allBlocks.find(x => x.items.indexOf(host) >= 0)
-            const where = b && b.edge === "bottom" ? "the dock" : "the bar"
-            return root.popupItemPlaced ? "The Popups item on " + where : "The bell on " + where
+            const where = b && b.edge === "bottom" ? I18n.t("ui.settings.notifications.dock", "the dock")
+                                                   : I18n.t("ui.settings.notifications.bar", "the bar")
+            return root.popupItemPlaced ? I18n.t("ui.settings.notifications.item_placed", { where: where })
+                                        : I18n.t("ui.settings.notifications.bell_on", { where: where })
         }
         if (mode === "icon")
             return "Dock icons"
-        return "The screen corner"
+        return I18n.t("ui.settings.notifications.screen_corner", "The screen corner")
     }
 
     function patch(p) {
@@ -108,7 +111,10 @@ Item {
                 icon: "light_mode"
                 title: I18n.t("setting.notifications.title_edge_light", "Edge light")
                 subtitle: I18n.t("setting.notifications.subtitle_glow_the_screen_edge_when_something_arri", "Glow the screen edge when something arrives")
-                value: ({ off: "Off", important: "Important", all: "All" })[root.edgeMode] ?? "Off"
+                value: ({ off: I18n.t("ui.settings.notifications.edge_off", "Off"),
+                          important: I18n.t("ui.settings.notifications.edge_important", "Important"),
+                          all: I18n.t("ui.settings.notifications.edge_all", "All") })[root.edgeMode]
+                    ?? I18n.t("ui.settings.notifications.edge_off", "Off")
                 target: "edge"
             }
         }
@@ -134,7 +140,8 @@ Item {
 
                     M3Button {
                         icon: "edit"
-                        label: root.popupItemPlaced ? "Move it" : "Place it"
+                        label: root.popupItemPlaced ? I18n.t("ui.settings.notifications.move_it", "Move it")
+                                                    : I18n.t("ui.settings.notifications.place_it", "Place it")
                         onClicked: {
                             GlobalStates.settingsOpen = false
                             GlobalStates.openEdit("edges")
@@ -290,12 +297,13 @@ Item {
                 StageHero {
                     tone: ServiceGameMode.active ? "primary" : "plain"
                     icon: "sports_esports"
-                    title: ServiceGameMode.active ? "Game mode is on" : "Game mode is off"
+                    title: ServiceGameMode.active ? I18n.t("ui.settings.notifications.game_on", "Game mode is on")
+                                                  : I18n.t("ui.settings.notifications.game_off", "Game mode is off")
                     subtitle: I18n.t("setting.notifications.subtitle_turn_it_off_again_with_your_settings_sho", "Turn it off again with your settings shortcut")
 
                     M3Button {
                         icon: ServiceGameMode.active ? "stop" : "play_arrow"
-                        label: ServiceGameMode.active ? "Turn off" : "Turn on"
+                        label: ServiceGameMode.active ? "Turn off" : I18n.t("ui.settings.notifications.turn_on", "Turn on")
                         onClicked: ServiceGameMode.active = !ServiceGameMode.active
                     }
                 }

@@ -99,7 +99,7 @@ Rectangle {
         CustomText {
             anchors.verticalCenter: parent.verticalCenter
             visible: !root.vertical
-            content: root.call ? root.call.name + " is calling" : ""
+            content: root.call ? I18n.t("ui.bar.item.is_calling", { name: root.call.name }) : ""
             size: root.labelPx
             weight: 600
             customColor: root.ink
@@ -175,9 +175,10 @@ Rectangle {
 
     CustomToolTip {
         content: root.ringing ? (root.call.name + (root.call.name !== root.call.number ? ", " + root.call.number : ""))
-            : root.missed === 1 ? "1 missed call" : root.missed + " missed calls"
-        detail: root.ringing ? (ServicePhone.ringerMuted ? "Ringer silenced" : "Middle-click to silence the ringer")
-            : "Right-click to clear"
+            : I18n.tn("ui.bar.item.missed_calls", root.missed)
+        detail: root.ringing ? (ServicePhone.ringerMuted ? I18n.t("ui.bar.item.ringer_silenced", "Ringer silenced")
+                                                          : I18n.t("ui.bar.item.middle_silence", "Middle-click to silence the ringer"))
+            : I18n.t("ui.bar.item.right_clear", "Right-click to clear")
         visible: hov.containsMouse && !root.open
     }
 }

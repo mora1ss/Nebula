@@ -106,7 +106,8 @@ ColumnLayout {
                         }
 
                         CustomToolTip {
-                            content: chip.multi ? "Drag onto the bar or dock to add another" : "Drag onto the bar or dock"
+                            content: chip.multi ? I18n.t("ui.bar.drawer_add.add_another", "Drag onto the bar or dock to add another")
+                                : I18n.t("ui.bar.drawer_add.add", "Drag onto the bar or dock")
                             visible: chipArea.containsMouse && !chipArea.pressed
                         }
                     }

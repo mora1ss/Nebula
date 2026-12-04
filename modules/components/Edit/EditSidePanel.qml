@@ -45,7 +45,7 @@ Rectangle {
         EditPill {
             box: 32
             icon: "arrow_back"
-            tip: "Back · Esc"
+            tip: I18n.t("ui.edit.tips.back_esc", "Back · Esc")
             onClicked: side.back()
         }
         CustomText {
@@ -60,7 +60,7 @@ Rectangle {
             box: 32
             icon: "restart_alt"
             label: side.resetLabel
-            tip: "Put just this group back"
+            tip: I18n.t("ui.edit.tips.put_group_back", "Put just this group back")
             onClicked: side.reset()
         }
     }

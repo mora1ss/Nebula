@@ -96,7 +96,8 @@ Item {
         dy: -16 * root.u
 
         CustomText {
-            content: root.greeter ? "Sign in, " + LockSession.user : LockSession.greeting + ", " + LockSession.user
+            content: root.greeter ? I18n.t("ui.lock.sign_in_name", { name: LockSession.user })
+                                  : LockSession.greeting + ", " + LockSession.user
             size: Math.round(30 * root.u)
             renderType: root.preview ? Text.CurveRendering : Text.NativeRendering
             weight: 500

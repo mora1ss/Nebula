@@ -211,7 +211,7 @@ Item {
             CustomText {
                 visible: root.host.live.length > 1
                 Layout.leftMargin: 52
-                content: (root.host.live.length - 1) + " more waiting · open the shade"
+                content: I18n.tn("ui.notif.more_waiting", root.host.live.length - 1)
                 size: 11
                 customColor: Colors.outline
                 MouseArea {

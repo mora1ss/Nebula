@@ -40,7 +40,7 @@ WidgetHost {
             ShapePicker {
                 Layout.fillWidth: true
                 selected: root.shapeLock
-                autoHint: "A different shape for each digit"
+                autoHint: I18n.t("ui.widgets.bloom_hint", "A different shape for each digit")
                 onPicked: name => SettingsConfig.widgets = Object.assign({}, SettingsConfig.widgets, { clockShapeLock: name })
             }
             ClockOptions {

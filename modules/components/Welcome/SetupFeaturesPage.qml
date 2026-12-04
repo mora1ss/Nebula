@@ -34,7 +34,7 @@ SetupScroll {
 
                     CustomText {
                         Layout.fillWidth: true
-                        content: group.modelData.toUpperCase()
+                        content: Features.groupLabel(group.modelData).toUpperCase()
                         size: 12
                         weight: 700
                         font.letterSpacing: 0.6

@@ -215,7 +215,7 @@ Item {
                         anchors.top: coverBox.top
                         anchors.margins: 6
                         icon: "close"
-                        tip: "Remove from your shelf"
+                        tip: I18n.t("ui.books.tips.remove_from_shelf", "Remove from your shelf")
                         onClicked: ServiceBooks.forget(tile.modelData.key)
                     }
                 }
@@ -298,7 +298,9 @@ Item {
                             CustomText { content: I18n.t("books.books_library.content_eye_comfort", "Eye comfort"); size: 13; weight: 600 }
                             CustomText {
                                 Layout.fillWidth: true
-                                content: Features.reading && (ServiceBooks.cfg.eyeComfort ?? true) ? ServiceReading.filterName + " while reading" : "Off while reading"
+                                content: Features.reading && (ServiceBooks.cfg.eyeComfort ?? true)
+                                    ? ServiceReading.filterName + " " + I18n.t("ui.books.library.while_reading", "while reading")
+                                    : I18n.t("ui.books.library.eye_off", "Off while reading")
                                 elide: Text.ElideRight
                                 size: 11
                                 customColor: Colors.surfaceVariantText
@@ -374,7 +376,9 @@ Item {
                         CustomText {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: searchInput.text === ""
-                            content: lib.page === "asura" ? "Search Fantasy Novels by title or author" : "Search Project Gutenberg by title, author or subject"
+                            content: lib.page === "asura"
+                                ? I18n.t("ui.books.library.search_asura", "Search Fantasy Novels by title or author")
+                                : I18n.t("ui.books.library.search_gutenberg", "Search Project Gutenberg by title, author or subject")
                             size: 15
                             customColor: Colors.surfaceVariantText
                         }
@@ -387,7 +391,7 @@ Item {
                     M3IconButton {
                         visible: searchInput.text !== ""
                         icon: "close"
-                        tip: "Clear search"
+                        tip: I18n.t("ui.books.tips.clear_search", "Clear search")
                         onClicked: searchInput.text = ""
                     }
                 }
@@ -395,7 +399,7 @@ Item {
 
             M3IconButton {
                 icon: "close"
-                tip: "Close reading mode · Esc"
+                tip: I18n.t("ui.books.tips.close_reading_esc", "Close reading mode · Esc")
                 onClicked: lib.closeRequested()
             }
         }
@@ -603,8 +607,8 @@ Item {
                     spacing: 14
                     Heading {
                         title: I18n.t("books.books_library.title_popular_on_project_gutenberg", "Popular on Project Gutenberg")
-                        sub: "Free, public domain · downloads when you open one"
-                        link: lib.page === "home" ? "See all" : ""
+                        sub: I18n.t("ui.books.library.popular_gutenberg_sub", "Free, public domain · downloads when you open one")
+                        link: lib.page === "home" ? I18n.t("ui.books.library.see_all", "See all") : ""
                         onLinkClicked: lib.page = "discover"
                     }
                     Grid7 {
@@ -637,8 +641,8 @@ Item {
                     spacing: 14
                     Heading {
                         title: I18n.t("books.books_library.title_popular_fantasy_novels", "Popular fantasy novels")
-                        sub: "Web novels · free chapters only, downloads when you open one"
-                        link: lib.page === "home" ? "See all" : ""
+                        sub: I18n.t("ui.books.library.popular_fantasy_sub", "Web novels · free chapters only, downloads when you open one")
+                        link: lib.page === "home" ? I18n.t("ui.books.library.see_all", "See all") : ""
                         onLinkClicked: lib.page = "asura"
                     }
                     Grid7 {
@@ -671,8 +675,8 @@ Item {
                     spacing: 14
                     Heading {
                         title: I18n.t("books.books_library.title_my_shelf", "My shelf")
-                        sub: ServiceBooks.shelf.length + (ServiceBooks.shelf.length === 1 ? " book" : " books") + " · kept for offline reading"
-                        link: lib.page === "home" ? "Open shelf" : ""
+                        sub: I18n.tn("ui.books.library.shelf_count", ServiceBooks.shelf.length)
+                        link: lib.page === "home" ? I18n.t("ui.books.open_shelf", "Open shelf") : ""
                         onLinkClicked: lib.page = "shelf"
                     }
                     Grid7 {
@@ -695,8 +699,8 @@ Item {
                     spacing: 14
                     Heading {
                         title: I18n.t("books.books_library.title_on_this_computer", "On this computer")
-                        sub: "EPUB files in ~/Books"
-                        link: "Scan again"
+                        sub: I18n.t("ui.books.library.local_sub", "EPUB files in ~/Books")
+                        link: I18n.t("ui.books.library.scan_again", "Scan again")
                         onLinkClicked: ServiceBooks.scanLocal()
                     }
                     Grid7 { items: ServiceBooks.local }
@@ -769,7 +773,9 @@ Item {
                     CustomText {
                         Layout.fillWidth: true
                         wrapMode: Text.WordWrap
-                        content: ServiceBooks.entry(ServiceBooks.keyOf(ServiceBooks.openItem)) ? "From your shelf" : "Downloading it the first time, then it stays offline"
+                        content: ServiceBooks.entry(ServiceBooks.keyOf(ServiceBooks.openItem))
+                            ? I18n.t("ui.books.library.from_shelf", "From your shelf")
+                            : I18n.t("ui.books.library.download_first", "Downloading it the first time, then it stays offline")
                         size: 12
                         customColor: Colors.surfaceVariantText
                     }
@@ -793,7 +799,7 @@ Item {
             spacing: 10
             MaterialIconSymbol { content: "error"; iconSize: 18; customColor: Colors.errorContainerText }
             CustomText { content: ServiceBooks.error; size: 13; customColor: Colors.errorContainerText }
-            M3IconButton { icon: "close"; tip: "Dismiss"; onClicked: ServiceBooks.error = "" }
+            M3IconButton { icon: "close"; tip: I18n.t("ui.books.tips.dismiss", "Dismiss"); onClicked: ServiceBooks.error = "" }
         }
     }
 }

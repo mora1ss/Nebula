@@ -598,7 +598,9 @@ Rectangle {
 
                 CustomText {
                     Layout.alignment: Qt.AlignHCenter
-                    content: ServiceCliphist.entries.length === 0 ? "Nothing copied yet" : "No clips match"
+                    content: ServiceCliphist.entries.length === 0
+                        ? I18n.t("ui.clipboard.nothing_copied", "Nothing copied yet")
+                        : I18n.t("ui.clipboard.no_clips_match", "No clips match")
                     size: 13
                     customColor: Colors.outline
                 }

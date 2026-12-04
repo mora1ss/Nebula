@@ -129,7 +129,7 @@ Item {
                 action: "lock"
                 icon: "lock"
                 label: I18n.t("bar.bar_power_panel.label_lock", "Lock")
-                detail: "Keeps everything open"
+                detail: I18n.t("ui.bar.power.keeps_open", "Keeps everything open")
                 key: "L"
                 tone: Colors.primaryContainer
                 ink: Colors.primaryContainerText
@@ -138,7 +138,7 @@ Item {
                 action: "sleep"
                 icon: "bedtime"
                 label: I18n.t("bar.bar_power_panel.label_sleep", "Sleep")
-                detail: "Suspend to RAM"
+                detail: I18n.t("ui.bar.power.suspend_ram", "Suspend to RAM")
                 key: "S"
                 tone: Colors.secondaryContainer
                 ink: Colors.secondaryContainerText
@@ -158,7 +158,7 @@ Item {
             id: logoutTrack
             action: "logout"
             icon: "logout"
-            verb: "log out"
+            verb: I18n.t("ui.bar.power.log_out", "log out")
             key: "E"
             shape: "cookie9"
             trackColor: Colors.surfaceContainer
@@ -171,7 +171,7 @@ Item {
             id: restartTrack
             action: "restart"
             icon: "restart_alt"
-            verb: "restart"
+            verb: I18n.t("ui.bar.power.restart", "restart")
             key: "R"
             shape: "cookie9"
             trackColor: Colors.surfaceContainer
@@ -186,7 +186,7 @@ Item {
             id: shutdownTrack
             action: "shutdown"
             icon: "power_settings_new"
-            verb: "shut down"
+            verb: I18n.t("ui.bar.power.shut_down", "shut down")
             key: "P"
             shape: "cookie9"
             trackColor: Qt.tint(Colors.surfaceContainer, Qt.alpha(Colors.errorContainer, 0.35))
@@ -210,7 +210,8 @@ Item {
             }
             CustomText {
                 Layout.fillWidth: true
-                content: root.sliding ? "Press Esc to stop" : "Let go before the end to cancel"
+                content: root.sliding ? I18n.t("ui.bar.power.press_esc_stop", "Press Esc to stop")
+                    : I18n.t("ui.bar.power.let_go_cancel", "Let go before the end to cancel")
                 size: 12
                 weight: 400
                 customColor: Colors.surfaceVariantText
@@ -239,7 +240,8 @@ Item {
                 }
                 CustomText {
                     anchors.verticalCenter: parent.verticalCenter
-                    content: root.firmwareAsk ? "Click again to restart to firmware" : "Restart to firmware"
+                    content: root.firmwareAsk ? I18n.t("ui.bar.power.click_again_firmware", "Click again to restart to firmware")
+                        : I18n.t("ui.bar.power.restart_firmware", "Restart to firmware")
                     size: 13
                     weight: 500
                     customColor: root.firmwareAsk ? Colors.errorContainerText : Colors.surfaceVariantText
@@ -410,7 +412,7 @@ Item {
 
             CustomText {
                 anchors.verticalCenter: parent.verticalCenter
-                content: st.done ? "Let go to " + st.verb : "Slide to " + st.verb
+                content: st.done ? I18n.t("ui.bar.power.let_go_to", { verb: st.verb }) : I18n.t("ui.bar.power.slide_to", { verb: st.verb })
                 size: 14
                 weight: 500
                 customColor: st.textColor
