@@ -41,21 +41,28 @@ A Material You desktop shell for Hyprland, built with [Quickshell](https://quick
 > commands in Lua, which a `.conf` setup rejects. The installer's `hyprland.lua` is
 > built from Hyprland's own defaults, so a `.conf` user starts from a working Lua config.
 
-Arch Linux and CachyOS might work on other Arch derivatives, but there’s no guarantee..
-If you intend to perform an automatic installation, install the AUR before running the installer.
-```bash
+Arch Linux and CachyOS might work on other Arch derivatives, but there’s no guarantee.
 
+```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
 ```
 
-The installer takes care of the main setup:
+The installer clones itself into `~/.cache/nebula-installer`, makes sure an AUR helper
+is available (`yay-bin` is installed when none is found), then opens an interactive TUI:
 
-- Pulls packages, builds plugins, and sets up Python.
-- Compiles the `nebula` command and installs it to `/usr/local/bin`.
-- Adds `~/.config/hypr/nebula/` with the Hyprland files the shell needs (shortcuts, layer rules, environment and `nebula start`) and one `require` line per file in your `hyprland.lua`.
-- If you already have your own `hyprland.lua`, it leaves it alone and does not add Nebula shortcuts, so they cannot clash with yours; `nebula setup` can check and add them.
-- Without a `hyprland.lua`, it copies a starter config (`hyprland.lua` plus `lua/` with monitors, settings, animations, rules and keybinds), offering to back up the folder first.
-- Sets up kitty (`~/.config/kitty/kitty.conf`), Starship and Fastfetch (`~/.config/fastfetch/config.jsonc` and `imgs/`), offering a backup first.
+- **Package Overview** — inspect required, optional and AUR packages, with installed/missing tabs and search.
+- **SDDM login manager** — `Enabled` installs the Nebula theme and enables SDDM for the next boot; `Disabled` leaves SDDM and your current display manager untouched.
+- **Wallpaper pack** — `Full` copies every wallpaper, while `3 random + default` copies three random images plus the fallback.
+- **System update** — choose whether to run `pacman -Syu` before installing.
+
+Press **Install** (or **Update**/**Reinstall** when Nebula is already present), enter your
+sudo password once, and the installer runs its steps with live output. Existing Hyprland,
+kitty, Fastfetch and Starship configs are backed up automatically with a timestamp;
+existing `hyprland.lua` files are kept and only get Nebula's `require` lines and
+`~/.config/hypr/nebula/` files.
+
+For a plain, non-interactive run use `install.sh --no-tui` (add `--skip-sysupdate` to skip
+the system update).
 
 > **Note**
 > The Displays, Windows, Keyboard & mouse and Shortcuts pages in Settings are off until you

@@ -1,0 +1,84 @@
+# Nebula installer package manifest.
+# Format: group|package
+#   base       always installed with pacman
+#   opt        optional pacman packages (failure is a warning)
+#   sddm       installed only when the SDDM toggle is enabled
+#   quickshell installed only when quickshell-git is not present
+#   aur        required AUR packages
+#   auropt     optional AUR packages (failure is a warning)
+base|hyprland
+base|hypridle
+base|hyprpicker
+base|pipewire
+base|pipewire-pulse
+base|wireplumber
+base|libpipewire
+base|libpulse
+base|networkmanager
+base|bluez
+base|bluez-utils
+base|upower
+base|python
+base|grim
+base|slurp
+base|wf-recorder
+base|swappy
+base|wl-clipboard
+base|wtype
+base|ffmpeg
+base|ffmpegthumbnailer
+base|cava
+base|brightnessctl
+base|playerctl
+base|curl
+base|unzip
+base|jq
+base|xdg-utils
+base|xdg-user-dirs
+base|libnotify
+base|qrencode
+base|sound-theme-freedesktop
+base|imagemagick
+base|kdeconnect
+base|sshfs
+base|mpv
+base|swayimg
+base|zed
+base|tesseract
+base|tesseract-data-eng
+base|gperftools
+base|qt6-base
+base|qt6-declarative
+base|qt6-wayland
+base|qt6-svg
+base|qt6-multimedia
+base|qt6-shadertools
+base|libqalculate
+base|noto-fonts
+base|noto-fonts-cjk
+base|noto-fonts-emoji
+base|ttf-fira-sans
+base|ttf-fira-code
+base|ttf-jetbrains-mono
+base|ttf-firacode-nerd
+base|kitty
+base|fastfetch
+base|librsvg
+base|starship
+base|gcc
+base|cmake
+base|extra-cmake-modules
+base|hicolor-icon-theme
+base|papirus-icon-theme
+base|qt6ct
+opt|ddcutil
+opt|yt-dlp
+opt|easyeffects
+opt|adw-gtk-theme
+sddm|sddm
+quickshell|quickshell
+aur|grimblast-git
+aur|cliphist
+aur|matugen-bin
+aur|ttf-material-symbols-variable-git
+auropt|gowall
