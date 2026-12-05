@@ -1,129 +1,58 @@
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/nebula-dark.svg">
+    <img src="assets/logo/nebula-light.svg" alt="Nebula logo" width="96">
+  </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/nebula-dark.svg">
-  <img src="assets/logo/nebula-light.svg" alt="Nebula logo" width="96">
-</picture>
+  <h1>Nebula</h1>
 
-# Nebula
+  <p>A Material You desktop shell for Hyprland, built with <a href="https://quickshell.outfoxxed.me">Quickshell</a>.</p>
 
-A Material You desktop shell for Hyprland, built with [Quickshell](https://quickshell.outfoxxed.me).
+  <br>
 
-[![Stars](https://img.shields.io/github/stars/mora1ss/Nebula?style=flat-square&color=9ed49d&labelColor=1a1c19)](https://github.com/mora1ss/Nebula/stargazers)
-[![License](https://img.shields.io/badge/license-GPL%20v3-9ed49d?style=flat-square&labelColor=1a1c19)](LICENSE)
-
-[Install](#installation) · [Command line](#command-line)
-
-<br>
-
-<img src="assets/showcase/desktop.jpg" alt="Nebula on Hyprland: the top bar and desktop widgets for a clock, system load, the moon, the weather and the music player, over a green willow wallpaper" width="100%">
-
+  <img src="assets/showcase/desktop.jpg" alt="Nebula on Hyprland: top bar and desktop widgets over a green willow wallpaper" width="850">
 </div>
 
-<details open>
-<summary><h2>Showcase</h2></summary>
+## Previews
 
-<table>
-  <tr>
-    <td width="33%"><a href="assets/showcase/dashboard.png"><img src="assets/showcase/dashboard.png" alt="Nebula dashboard"></a></td>
-    <td width="33%"><a href="assets/showcase/power.png"><img src="assets/showcase/power.png" alt="Nebula power menu"></a></td>
-    <td width="33%"><a href="assets/showcase/widgets.png"><img src="assets/showcase/widgets.png" alt="Nebula widgets"></a></td>
-  </tr>
-</table>
+| | |
+|---|---|
+| <a href="assets/showcase/dashboard.png"><img src="assets/showcase/dashboard.png" alt="Nebula dashboard"></a> | <a href="assets/showcase/power.png"><img src="assets/showcase/power.png" alt="Nebula power menu"></a> |
+| <a href="assets/showcase/widgets.png"><img src="assets/showcase/widgets.png" alt="Nebula widgets"></a> | <a href="assets/showcase/desktop.jpg"><img src="assets/showcase/desktop.jpg" alt="Nebula desktop"></a> |
 
-</details>
-<details>
-<summary><h2>Installation</h2></summary>
+---
 
-> **Important**
-> Nebula needs **Hyprland 0.56 or newer with a Lua config** (`~/.config/hypr/hyprland.lua`).
-> The classic `hyprland.conf` format is not supported: the shell sends Hyprland its
-> commands in Lua, which a `.conf` setup rejects. The installer's `hyprland.lua` is
-> built from Hyprland's own defaults, so a `.conf` user starts from a working Lua config.
+## Installation
 
-Arch Linux and CachyOS might work on other Arch derivatives, but there’s no guarantee.
+Arch Linux and CachyOS are supported (other Arch derivatives may work, with no guarantee).
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
 ```
 
-The installer clones itself into `~/.cache/nebula-installer`, makes sure an AUR helper
-is available (`yay-bin` is installed when none is found), then opens an interactive TUI:
+The installer clones into `~/.cache/nebula-installer`, installs `yay-bin` if no AUR helper is present, and opens an interactive TUI:
 
-- **Package Overview** — inspect required, optional and AUR packages, with installed/missing tabs and search.
-- **SDDM login manager** — `Enabled` installs the Nebula theme and enables SDDM for the next boot; `Disabled` leaves SDDM and your current display manager untouched.
-- **Wallpaper pack** — `Full` copies every wallpaper, while `3 random + default` copies three random images plus the fallback.
-- **System update** — choose whether to run `pacman -Syu` before installing.
+- **Package Overview** — inspect required, optional, and AUR packages with installed/missing filters and search.
+- **SDDM login manager** — `Enabled` installs the Nebula theme and enables SDDM for the next boot; `Disabled` leaves your current display manager untouched.
+- **Wallpaper pack** — `Full` copies all wallpapers; `3 random + default` copies three random images plus the fallback.
+- **System update** — toggle whether to run `pacman -Syu` before installing.
 
-Press **Install** (or **Update**/**Reinstall** when Nebula is already present), enter your
-sudo password once, and the installer runs its steps with live output. Existing Hyprland,
-kitty, Fastfetch and Starship configs are backed up automatically with a timestamp;
-existing `hyprland.lua` files are kept and only get Nebula's `require` lines and
-`~/.config/hypr/nebula/` files.
+Press **Install** (or **Update** / **Reinstall** when already installed) and enter `sudo` once. Existing Hyprland, kitty, Fastfetch, and Starship configs are backed up with a timestamp; existing `hyprland.lua` files are kept and only receive Nebula's `require` lines and `~/.config/hypr/nebula/` files.
 
-For a plain, non-interactive run use `install.sh --no-tui` (add `--skip-sysupdate` to skip
-the system update).
+For non-interactive runs, use `install.sh --no-tui` (add `--skip-sysupdate` to skip `pacman -Syu`).
 
-> **Note**
-> The Displays, Windows, Keyboard & mouse and Shortcuts pages in Settings are off until you
-> turn them on in **Settings › Features**. Each one saves either to a file Nebula owns in
-> `~/.config/hypr/nebula/`, or into a marked block at the end of a file of yours that you
-> pick. Nebula never rewrites anything outside that block.
+> [!NOTE]
+> **Displays**, **Windows**, **Keyboard & mouse**, and **Shortcuts** in Settings stay off until enabled under **Settings › Features**. Each writes to a Nebula-owned file in `~/.config/hypr/nebula/` or a marked block at the end of a file you choose. Re-running the installer overwrites files in `~/.config/hypr/nebula/`, so keep custom edits in your own file.
 
-After installing, log in again and run:
+## Running & CLI
+
+After logging back in, run the initial setup wizard:
 
 ```bash
 nebula setup
 ```
 
-`nebula setup` walks you through wallpaper, colours, and which apps follow them. Running the installer again replaces the files in `~/.config/hypr/nebula/` that it ships, so keep your own changes in a file of your own.
-
-</details>
-<details>
-<summary><h2>What's inside</h2></summary>
-
-### Desktop & layout
-
-| Feature | What it does | Where |
-|---|---|---|
-| **Editable bar and dock** | Place the bar or dock on any screen edge, drag items around, and undo changes in place | Bar / dock |
-| **Dashboard and desktop widgets** | Build your own layouts on grids with the widgets you want | Dashboard, desktop |
-| **Wallpaper browser** | Browse local wallpapers and search Wallhaven from inside the shell | Wallpaper selector |
-
-### Launcher & search
-
-| Feature | What it does | Where |
-|---|---|---|
-| **App launcher** | Launch apps, do maths with `=`, run shell commands with `>`, pick emoji with `:`, and switch open windows with `w` | Launcher |
-
-### Lock screen & session
-
-| Feature | What it does | Where |
-|---|---|---|
-| **Animated lock screen** | Lock your session with seven animated layouts | Lock screen |
-| **Session controls** | Power, lock and session actions integrated into the shell | Session / shutdown UI |
-
-### Everyday tools
-
-| Feature | What it does | Where |
-|---|---|---|
-| **Notifications and clipboard** | Keep track of notifications and clipboard history without leaving the desktop | Notifications, clipboard |
-| **Screenshots and recording** | Capture screenshots and screen recordings from the shell | Screenshot tools |
-| **Phone integration** | Connect your phone over KDE Connect for files, links, clipboard, battery, notifications and calls | Phone panel / bar items |
-
-### Theming & personalization
-
-| Feature | What it does | Where |
-|---|---|---|
-| **Material You colours** | Generate a shell palette from your wallpaper | `nebula setup`, `nebula scheme` |
-| **App theming** | Optionally write the palette into supported apps with matugen-style templates | `nebula apps`, `nebula setup` |
-| **Wallpaper-driven workflow** | Set or randomize wallpapers and recolour the shell from the CLI | `nebula wallpaper`, `nebula scheme` |
-
-</details>
-<details>
-<summary><h2>Command line</h2></summary>
-
-The shell does its background work through one command, and you can use it too:
+Manage the shell and workflow from the terminal:
 
 ```bash
 nebula start                          # or stop, restart
@@ -131,38 +60,52 @@ nebula setup                          # wallpaper, colours and apps, step by ste
 nebula wallpaper set ~/Pictures/Wallpapers/forest.png
 nebula scheme set --mode light        # or --variant vibrant
 nebula apps                           # which apps follow the palette
-nebula doctor                         # anything missing?
-nebula uninstall                      # take Nebula out again (--purge deletes settings too)
+nebula doctor                         # check dependencies and environment
+nebula uninstall                      # remove Nebula (--purge deletes settings too)
 ```
 
-`nebula help` lists everything else.
+Run `nebula help` for all subcommands.
 
-### Theming other apps
+### App Theming
 
-The palette is always written to `~/.cache/quickshell/colors.json`. Nebula can also
-write it into kitty, tmux, Starship, btop, Hyprland, GTK, Qt, Papirus folders, Firefox and Zen
-(through Pywalfox), Obsidian, Waybar and nwg-dock, using matugen-style templates in
-`~/.config/matugen/templates/`. Pick the apps in `nebula setup` or with
-`nebula apps enable|disable <id>`. If a file is one you wrote yourself, Nebula keeps
-it as `<file>.bak` before replacing it the first time.
+Palettes are written to `~/.cache/quickshell/colors.json` and can be applied to kitty, tmux, Starship, btop, Hyprland, GTK, Qt, Papirus folders, Firefox and Zen (via Pywalfox), Obsidian, Waybar, and nwg-dock using matugen-style templates in `~/.config/matugen/templates/`. Toggle targets via `nebula setup` or `nebula apps enable|disable <id>`; existing custom files are backed up as `<file>.bak` on first write.
 
-</details>
+## Features
 
-## Credits
+| Area | Capabilities | Location |
+|---|---|---|
+| **Desktop & layout** | Edge-selectable bar/dock with drag-and-drop items and in-place undo; grid dashboards and desktop widgets; local & Wallhaven wallpaper browser | Bar, dock, dashboard, desktop, wallpaper selector |
+| **Launcher & search** | App launch, math (`=`), shell commands (`>`), emojis (`:`), and open window switching (`w`) | Launcher |
+| **Lock & session** | Seven animated lock screen layouts; integrated power, lock, and session controls | Lock screen, session / shutdown UI |
+| **Everyday tools** | Notifications, clipboard history, screenshots/screen recording, and KDE Connect phone integration (files, links, clipboard, battery, notifications, calls) | Notifications, clipboard, screenshot tools, phone panel |
+| **Theming** | Wallpaper-driven Material You palettes, CLI wallpaper/scheme controls, and app template sync | `nebula setup`, `nebula scheme`, `nebula wallpaper`, `nebula apps` |
 
-[end_4](https://github.com/end-4) for inspiration, Quickshell patterns and
-[rounded-polygon-qmljs](https://github.com/end-4/rounded-polygon-qmljs) ·
-[soramane](https://github.com/soramanew) for design inspiration ·
-[outfoxxed](https://outfoxxed.me/) for [Quickshell](https://quickshell.outfoxxed.me)
+<br><br><br>
+
+<div align="center">
+  <h3>Credits &amp; Acknowledgements</h3>
+  <br>
+
+  <a href="https://github.com/end-4"><img src="https://avatars.githubusercontent.com/u/97237370?v=4&s=48" width="48" height="48" alt="end-4"></a>
+  <a href="https://github.com/soramanew"><img src="https://avatars.githubusercontent.com/u/61896496?v=4&s=48" width="48" height="48" alt="soramanew"></a>
+  <a href="https://github.com/outfoxxed"><img src="https://avatars.githubusercontent.com/u/83010835?v=4&s=48" width="48" height="48" alt="outfoxxed"></a>
+
+  <p>
+    <a href="https://github.com/end-4">end_4</a> (inspiration, Quickshell patterns &amp; <a href="https://github.com/end-4/rounded-polygon-qmljs">rounded-polygon-qmljs</a>) ·
+    <a href="https://github.com/soramanew">soramane</a> (design inspiration) ·
+    <a href="https://github.com/outfoxxed">outfoxxed</a> (<a href="https://quickshell.outfoxxed.me">Quickshell</a>)
+  </p>
+</div>
+
+<br><br>
+
 
 ## License
 
-[GNU GPL v3.0](LICENSE) · © 2026 mora1ss
+Copyright (C) 2026 mora1ss
 
-The material shape geometry in `plugins/Nebula/shapes.cpp` is a C++ port of
-rounded-polygon-qmljs by end_4, used under its original
-[Apache License 2.0](modules/MatrialShapes/LICENSE).
+Licensed under the [GNU GPL v3.0](LICENSE). Material shape geometry in `plugins/Nebula/shapes.cpp` is a C++ port of `rounded-polygon-qmljs` by end_4 under the [Apache License 2.0](modules/MatrialShapes/LICENSE).
 
-## Star history
+## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=mora1ss/Nebula&type=Date)](https://star-history.com/#mora1ss/Nebula&Date)
