@@ -2514,7 +2514,10 @@
       "label_more": "Mais"
     },
     "bar_item_osd": {
-      "label_volume": "Volume "
+      "label_volume": "Volume ",
+      "caps_lock": "Caps Lock",
+      "caps_on": "ON",
+      "caps_off": "OFF"
     },
     "bar_sound_panel": {
       "content_output": "Saída",

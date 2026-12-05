@@ -80,13 +80,13 @@ Item {
             }
             CustomText {
                 Layout.fillWidth: true
-                content: I18n.t("osd.caps_lock", "Caps Lock")
+                content: I18n.t("bar.bar_item_osd.caps_lock", "Caps Lock")
                 size: 14
                 weight: 500
                 customColor: Colors.surfaceText
             }
             CustomText {
-                content: cap.on ? I18n.t("osd.caps_on", "ON") : I18n.t("osd.caps_off", "OFF")
+                content: cap.on ? I18n.t("bar.bar_item_osd.caps_on", "ON") : I18n.t("bar.bar_item_osd.caps_off", "OFF")
                 size: 16
                 weight: 700
                 customColor: cap.on ? Colors.primary : Colors.outline
@@ -102,7 +102,7 @@ Item {
 
             CustomText {
                 Layout.alignment: Qt.AlignHCenter
-                content: cap.on ? I18n.t("osd.caps_on", "ON") : I18n.t("osd.caps_off", "OFF")
+                content: cap.on ? I18n.t("bar.bar_item_osd.caps_on", "ON") : I18n.t("bar.bar_item_osd.caps_off", "OFF")
                 size: 13
                 weight: 700
                 customColor: cap.on ? Colors.primary : Colors.outline
