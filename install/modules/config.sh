@@ -150,6 +150,16 @@ step_terminal() {
             ok "Starship added to $rc"
         fi
     done
+
+    local fish_rc="$HOME/.config/fish/config.fish"
+    if [[ -f "$fish_rc" ]]; then
+        if grep -Eq '^[[:space:]]*function[[:space:]]+fish_greeting([[:space:]]|$)' "$fish_rc"; then
+            ok "fish_greeting already defined in $fish_rc (leaving as-is)"
+        else
+            printf '\n# Nebula: disable fastfetch greeting on terminal startup (run `fastfetch` manually)\nfunction fish_greeting\nend\n' >>"$fish_rc"
+            ok "Disabled fastfetch greeting in $fish_rc"
+        fi
+    fi
 }
 
 step_icons() {
