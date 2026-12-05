@@ -200,7 +200,7 @@ Item {
         && barBlock.frame.fusedCovers(barBlock, barBlock.tabTargetX, barBlock.tabNaturalW)
     readonly property real floatGap: barBlock.floating ? barBlock.panelGapSetting
         : barBlock.fusedHost ? 0
-        : barBlock.merged ? Math.max(barBlock.panelGapSetting, barBlock.crowded || barBlock.fusedAttach ? 8 : 0) * Math.max(0, Math.min(1, (barBlock.tabH - barBlock.barH) / 24)) : 0
+        : barBlock.merged ? Math.max(barBlock.panelGapSetting, barBlock.crowded || barBlock.fusedAttach ? 8 : 0) * Math.max(0, Math.min(1, (barBlock.tabH - barBlock.dockH) / 24)) : 0
     readonly property bool sharedMotion: (SettingsConfig.general.panelMorph ?? "default") === "shared"
     readonly property bool morphFloat: barBlock.sharedMotion && barBlock.floating && !barBlock.quickMotion && !barBlock.vertical
     function bezAt(x1, y1, x2, y2, x) {
@@ -242,7 +242,7 @@ Item {
             return
         barBlock.gooX = barBlock.tabX
         barBlock.gooW = barBlock.tabW
-        barBlock.gooH = Math.max(0, barBlock.tabH - barBlock.barH)
+        barBlock.gooH = Math.max(0, barBlock.tabH - barBlock.dockH)
     }
     property int openSeq: 0
     property real heroT: 0
@@ -361,12 +361,12 @@ Item {
         if (barBlock.morphFloat) {
             const p = barBlock.emph(g)
             const x0 = barBlock.srcX, w0 = Math.max(2, barBlock.srcW)
-            const fx = barBlock.gooX, fw = barBlock.gooW, fy = barBlock.barH + barBlock.floatGap, fh = barBlock.gooH
+            const fx = barBlock.gooX, fw = barBlock.gooW, fy = barBlock.dockH + barBlock.floatGap, fh = barBlock.gooH
             return {
                 x: x0 + (fx - x0) * p,
                 y: fy * p,
                 w: w0 + (fw - w0) * p,
-                h: barBlock.barH + (fh - barBlock.barH) * p,
+                h: barBlock.dockH + (fh - barBlock.dockH) * p,
                 k: 18 * (1 - p)
             }
         }
@@ -375,17 +375,17 @@ Item {
         const fw = barBlock.gooW
         const fh = barBlock.gooH
         const fx = barBlock.gooX
-        const fy = barBlock.barH + barBlock.floatGap
+        const fy = barBlock.dockH + barBlock.floatGap
         const host = barBlock.split && barBlock.plateW > 0
         const cx = barBlock.srcX + barBlock.srcW / 2
         const w0 = host ? Math.max(2, barBlock.plateW - 32) : Math.min(Math.max(barBlock.srcW, 24), 44)
-        const h0 = host ? Math.max(2, barBlock.plateH - 32) : Math.max(8, barBlock.barH - 12)
+        const h0 = host ? Math.max(2, barBlock.plateH - 32) : Math.max(8, barBlock.dockH - 12)
         const x0 = host ? barBlock.plateX + (barBlock.plateW - w0) / 2 : cx - w0 / 2
-        const y0 = (barBlock.barH - h0) / 2
+        const y0 = (barBlock.dockH - h0) / 2
         const mw = fw * 0.8
         const mh = fh * 0.76
         const mx = fx + (fw - mw) / 2
-        const my = barBlock.barH + barBlock.floatGap * 0.5
+        const my = barBlock.dockH + barBlock.floatGap * 0.5
         const early = g < 0.45
         return {
             x: early ? x0 + (mx - x0) * s1 : mx + (fx - mx) * s2,
@@ -398,10 +398,12 @@ Item {
     readonly property bool bumpHiding: !!barBlock.frame && barBlock.frame.bumpMode === true
     readonly property real hideT: !barBlock.bumpHiding ? 1
         : Math.max(0, Math.min(1, barBlock.isPill ? barBlock.frame.reveal : barBlock.frame.bumpDepth))
-    readonly property real hideLift: !barBlock.bumpHiding ? 0 : barBlock.isPill ? barBlock.frame.slide
-        : (1 - barBlock.frame.bumpDepth) * (barBlock.barH + barBlock.frame.edgeInset)
-    y: barBlock.far ? -barBlock.drop + barBlock.hideLift : barBlock.drop - barBlock.hideLift
+    readonly property bool barPresent: barBlock.frame ? barBlock.frame.present : true
     readonly property real barH: barBlock.edgeCfg.height
+    readonly property real dockH: barBlock.barPresent ? barBlock.barH : 0
+    readonly property real hideLift: !barBlock.bumpHiding ? 0 : barBlock.isPill ? barBlock.frame.slide
+        : (1 - barBlock.frame.bumpDepth) * (barBlock.dockH + (barBlock.frame ? barBlock.frame.edgeInset : 0))
+    y: barBlock.far ? -barBlock.drop + barBlock.hideLift : barBlock.drop - barBlock.hideLift
     property real lineUp: barBlock.frame && barBlock.frame.lineUpDepth ? barBlock.frame.lineUpDepth * barBlock.stepT : 0
     Behavior on lineUp { enabled: BarLayout.settled; SpatialAnim { speed: "default" } }
     readonly property real basePad: barBlock.anchorSide === "center" ? 15 : 10
@@ -495,9 +497,9 @@ Item {
         return BarLayout.panelItemHost(k) ? layout.isPrimary && !barBlock.leaving && barBlock.hasItem(k) : barBlock.sysHost
     }
     readonly property string sysKind: GlobalStates.clipboardOpen && (SettingsConfig.general.clipboardPanelMode ?? "dock") !== "center"
-            && barBlock.hostsSys("clipboard") ? "clipboard"
+            && BarLayout.presentEdges.length > 0 && barBlock.hostsSys("clipboard") ? "clipboard"
         : GlobalStates.wallpaperOpen && (SettingsConfig.general.wallpaperPanelMode ?? "dock") !== "center"
-            && barBlock.hostsSys("wallpaper") ? "wallpaper"
+            && BarLayout.presentEdges.length > 0 && barBlock.hostsSys("wallpaper") ? "wallpaper"
         : barBlock.sysHost && GlobalStates.osdOpen && BarLayout.osdHostItem === "" ? "osd" : ""
     function isSys(k) {
         return k === "clipboard" || k === "wallpaper" || k === "osd"

@@ -2,14 +2,18 @@ import Quickshell
 import QtQuick
 import qs.modules.settings
 import qs.modules.services
+import qs.modules.components.Bar
 import qs.modules.components.Clipboard
 import qs.modules.components.WallpaperSelector
 import qs.modules.components.FileDrop
 
 Scope {
+    id: root
+    readonly property bool dockAnchorAvailable: BarLayout.presentEdges.length > 0
+
     CenterPanel {
         name: "wallpaperCenter"
-        open: GlobalStates.wallpaperOpen && (SettingsConfig.general.wallpaperPanelMode ?? "dock") === "center"
+        open: GlobalStates.wallpaperOpen && (((SettingsConfig.general.wallpaperPanelMode ?? "dock") === "center") || !root.dockAnchorAvailable)
         panelWidth: ServiceWallpaper.panelWidth
         panelHeight: ServiceWallpaper.panelHeight
         content: Component { WallpaperContent {} }
@@ -18,7 +22,7 @@ Scope {
 
     CenterPanel {
         name: "clipboardCenter"
-        open: Features.clipboard && GlobalStates.clipboardOpen && (SettingsConfig.general.clipboardPanelMode ?? "dock") === "center"
+        open: Features.clipboard && GlobalStates.clipboardOpen && (((SettingsConfig.general.clipboardPanelMode ?? "dock") === "center") || !root.dockAnchorAvailable)
         panelWidth: Appearance.size.wallpaperPanelWidth
         panelHeight: Appearance.size.wallpaperPanelHeight
         content: (SettingsConfig.general.clipboardStyle ?? "list") === "fan" ? fanComp

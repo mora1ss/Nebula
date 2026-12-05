@@ -73,7 +73,8 @@ Singleton {
     function secondaryFor(side) {
         if (root.zeroed)
             return 0
-        const onBar = side === root.secondaryEdge
+        const edgeCfg = BarOps.edgeCfg(SettingsConfig.bar, SettingsConfig.general, side)
+        const onBar = side === root.secondaryEdge && BarOps.edgePresent(SettingsConfig.bar, side) && !edgeCfg.hidden
         return Math.max(onBar ? Appearance.size.barHeight : 0, root.borderFor(side)) + root.gapFor(side)
     }
     readonly property string secondaryKey: ["top", "right", "bottom", "left"].map(s => root.secondaryFor(s)).join(",")

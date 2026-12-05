@@ -346,7 +346,15 @@ Singleton {
         return root.presentEdges.indexOf(side) >= 0
     }
 
-    readonly property string sysEdge: BarOps.sysEdge(SettingsConfig.bar, SettingsConfig.general)
+    readonly property string sysEdgeConfigured: BarOps.sysEdge(SettingsConfig.bar, SettingsConfig.general)
+    readonly property string sysEdge: {
+        const cfg = root.sysEdgeConfigured
+        if (root.edgeShown(cfg))
+            return cfg
+        const withCenter = root.presentEdges.find(s => root.allBlocks.some(b => b.edge === s && b.anchor === "center"))
+        return withCenter ?? root.presentEdges[0] ?? cfg
+    }
+    readonly property bool sysDockAvailable: root.presentEdges.length > 0
 
     function _v2Base() {
         if (root.edgeV2)
@@ -421,11 +429,12 @@ Singleton {
             && !root.panelItemHost(GlobalStates.panelPreview))
         || (GlobalStates.osdOpen && root.osdHostItem === "")
     readonly property bool needSysHost: root.sysPanelOpen
-        && (root.edge(root.sysEdge).hidden || !root.allBlocks.some(b => b.edge === root.sysEdge && b.anchor === "center"))
+        && (root.edgeShown(root.sysEdge) || root.presentEdges.length === 0)
+        && !root.allBlocks.some(b => b.edge === root.sysEdge && b.anchor === "center")
     readonly property string sysHostId: {
         if (root.needSysHost)
             return "__sys"
-        const c = root.allBlocks.find(b => b.edge === root.sysEdge && b.anchor === "center")
+        const c = root.allBlocks.find(b => b.edge === root.sysEdge && b.anchor === "center" && root.edgeShown(b.edge))
         return c ? c.id : ""
     }
     readonly property var sysHostBlock: ({ id: "__sys", anchor: "center", edge: root.sysEdge, items: [] })
@@ -447,9 +456,9 @@ Singleton {
     }
 
     function idsFor(anchor, edge) {
-        const ids = root.edge(edge).hidden ? []
+        const ids = !root.edgeShown(edge) ? []
             : root.allBlocks.filter(b => b.anchor === anchor && b.edge === edge).map(b => b.id)
-        if (edge === root.sysEdge && anchor === "center" && root.needSysHost)
+        if ((root.edgeShown(edge) || root.presentEdges.length === 0) && edge === root.sysEdge && anchor === "center" && root.needSysHost)
             ids.push("__sys")
         return ids
     }

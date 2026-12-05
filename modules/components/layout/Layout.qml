@@ -198,8 +198,8 @@ PanelWindow{
     WlrLayershell.namespace: "quickshell:bar"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.keyboardFocus: layout.barEditing ? WlrKeyboardFocus.Exclusive
-                               : isPrimary && ((GlobalStates.clipboardOpen && (SettingsConfig.general.clipboardPanelMode ?? "dock") !== "center")
-                                               || (GlobalStates.wallpaperOpen && (SettingsConfig.general.wallpaperPanelMode ?? "dock") !== "center")
+                               : isPrimary && ((GlobalStates.clipboardOpen && (SettingsConfig.general.clipboardPanelMode ?? "dock") !== "center" && BarLayout.presentEdges.length > 0)
+                                               || (GlobalStates.wallpaperOpen && (SettingsConfig.general.wallpaperPanelMode ?? "dock") !== "center" && BarLayout.presentEdges.length > 0)
                                                || GlobalStates.powerPanelOpen
                                                || GlobalStates.phoneNotifsPanelOpen
                                                || GlobalStates.phoneCallPanelOpen
@@ -356,8 +356,8 @@ PanelWindow{
         Region{
             x: 0
             y: ServiceGaps.secondaryEdge === "bottom" ? layout.height - Appearance.size.barHeight : 0
-            width:  isPrimary ? 0 : layout.width
-            height: isPrimary ? 0 : Appearance.size.barHeight
+            width:  (!isPrimary && BarLayout.presentEdges.length > 0) ? layout.width : 0
+            height: (!isPrimary && BarLayout.presentEdges.length > 0) ? Appearance.size.barHeight : 0
             intersection: Intersection.Subtract
         }
 
@@ -386,7 +386,7 @@ PanelWindow{
     }
 
     SecondaryBar {
-        visible: !isPrimary
+        visible: !isPrimary && BarLayout.presentEdges.length > 0
     }
 
     Item{
