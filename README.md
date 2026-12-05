@@ -10,7 +10,7 @@
 
   <br>
 
-  <img src="assets/showcase/desktop.jpg" alt="Nebula on Hyprland: top bar and desktop widgets over a green willow wallpaper" width="850">
+  <img src="assets/showcase/desktop.png" alt="Nebula on Hyprland: top bar and desktop widgets over a white wallpaper" width="850">
 </div>
 
 ## Previews
