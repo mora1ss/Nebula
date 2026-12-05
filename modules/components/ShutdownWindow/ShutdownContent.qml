@@ -16,6 +16,8 @@ Item {
     anchors.fill: parent
     focus: true
 
+    Component.onCompleted: forceActiveFocus()
+
     readonly property real u: Math.min(width / 1920, height / 1080)
     readonly property string shownName: SettingsConfig.profileName || Quickshell.env("USER") || "you"
 

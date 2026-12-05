@@ -42,8 +42,10 @@ Scope {
                 id: child
                 anchors.fill: parent
                 active: false
+                focus: true
                 sourceComponent: ShutdownContent{
                 }
+                onLoaded: if (item) item.forceActiveFocus()
             }
 
         }
