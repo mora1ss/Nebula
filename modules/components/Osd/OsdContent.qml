@@ -40,8 +40,8 @@ Item {
                 required property string modelData
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                sourceComponent: osdRoot.expressive ? expressiveComp : fillComp
-                onLoaded: item.kind = modelData
+                sourceComponent: modelData === "capslock" ? capsComp : (osdRoot.expressive ? expressiveComp : fillComp)
+                onLoaded: if (item && item.hasOwnProperty("kind")) item.kind = modelData
             }
         }
     }
@@ -54,6 +54,67 @@ Item {
     Component {
         id: expressiveComp
         ExpressivePill {}
+    }
+
+    Component {
+        id: capsComp
+        CapsLockPill {}
+    }
+
+    component CapsLockPill: Item {
+        id: cap
+        readonly property bool on: ServiceCapsLock.capsLock
+        readonly property string glyph: "keyboard_capslock"
+
+        RowLayout {
+            visible: !osdRoot.vertical
+            anchors.fill: parent
+            anchors.leftMargin: 14
+            anchors.rightMargin: 16
+            spacing: 10
+
+            MaterialIconSymbol {
+                content: cap.glyph
+                iconSize: 22
+                customColor: cap.on ? Colors.primary : Colors.outline
+            }
+            CustomText {
+                Layout.fillWidth: true
+                content: I18n.t("osd.caps_lock", "Caps Lock")
+                size: 14
+                weight: 500
+                customColor: Colors.surfaceText
+            }
+            CustomText {
+                content: cap.on ? I18n.t("osd.caps_on", "ON") : I18n.t("osd.caps_off", "OFF")
+                size: 16
+                weight: 700
+                customColor: cap.on ? Colors.primary : Colors.outline
+            }
+        }
+
+        ColumnLayout {
+            visible: osdRoot.vertical
+            anchors.fill: parent
+            anchors.topMargin: 12
+            anchors.bottomMargin: 12
+            spacing: 0
+
+            CustomText {
+                Layout.alignment: Qt.AlignHCenter
+                content: cap.on ? I18n.t("osd.caps_on", "ON") : I18n.t("osd.caps_off", "OFF")
+                size: 13
+                weight: 700
+                customColor: cap.on ? Colors.primary : Colors.outline
+            }
+            Item { Layout.fillHeight: true }
+            MaterialIconSymbol {
+                Layout.alignment: Qt.AlignHCenter
+                content: cap.glyph
+                iconSize: 20
+                customColor: cap.on ? Colors.primary : Colors.outline
+            }
+        }
     }
 
     component ExpressivePill: Item {

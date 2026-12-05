@@ -53,6 +53,13 @@ Scope {
     }
 
     Connections {
+        target: ServiceCapsLock
+        function onCapsLockChanged() {
+            root.showOsd("capslock")
+        }
+    }
+
+    Connections {
         target: GlobalStates
         function onBarEditModeChanged() {
             if (!GlobalStates.barEditMode)
