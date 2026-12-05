@@ -20,7 +20,7 @@ var catalogs = {
         "ui.sddm.wrong_password_attempt": "Wrong password — attempt {count}",
         "ui.sddm.wrong_password_try_again": "Wrong password — try again"
     },
-    "pt": {
+    "pt-br": {
         "ui.sddm.session": "Sessão",
         "ui.sddm.greeting_still_up": "Ainda acordado",
         "ui.sddm.greeting_morning": "Bom dia",
@@ -40,14 +40,31 @@ var catalogs = {
     }
 };
 
+var languages = ["en", "pt-br"];
+
+var aliases = {
+    "pt": "pt-br"
+};
+
+var defaultLang = "en";
+
+function normalizeCode(raw) {
+    return String(raw || "").toLowerCase().replace(/_/g, "-");
+}
+
 function detectLang() {
     try {
-        var locale = (typeof Qt !== "undefined") ? Qt.locale() : null;
-        var name = String((locale && locale.name) || "").toLowerCase();
-        return name.indexOf("pt") === 0 ? "pt" : "en";
+        var name = normalizeCode((typeof Qt !== "undefined" && Qt.locale()) ? Qt.locale().name : "");
+        if (languages.indexOf(name) !== -1)
+            return name;
+        if (Object.prototype.hasOwnProperty.call(aliases, name))
+            return aliases[name];
+        var short = name.split("-")[0];
+        if (languages.indexOf(short) !== -1)
+            return short;
     } catch (e) {
-        return "en";
     }
+    return defaultLang;
 }
 
 function lookup(lang, key) {
@@ -68,8 +85,8 @@ function format(text, args) {
 function tr(key, fallback) {
     var lang = detectLang();
     var text = lookup(lang, key);
-    if (text === null && lang !== "en")
-        text = lookup("en", key);
+    if (text === null && lang !== defaultLang)
+        text = lookup(defaultLang, key);
     return text === null ? (fallback === undefined ? key : fallback) : text;
 }
 

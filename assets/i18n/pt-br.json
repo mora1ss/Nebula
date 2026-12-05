@@ -5,9 +5,7 @@
     },
     "language": {
       "title": "Idioma",
-      "subtitle": "Escolha o idioma usado no shell",
-      "english": "English",
-      "portuguese": "Português"
+      "subtitle": "Escolha o idioma usado no shell"
     }
   },
   "custom": {

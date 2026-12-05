@@ -307,9 +307,7 @@ Item {
                         readonly property bool current: I18n.resolvedLanguage(SettingsConfig.general.language) === code
                         icon: "language"
                         title: I18n.languageName(code)
-                        subtitle: code === "en" ? I18n.t("settings.language.english", "English")
-                                 : code === "pt" ? I18n.t("settings.language.portuguese", "Português")
-                                 : code
+                        subtitle: I18n.languageEnglishName(code)
                         tonal: current
                         clickable: !current
                         value: current ? "✓" : ""

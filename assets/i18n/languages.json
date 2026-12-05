@@ -1,0 +1,19 @@
+{
+  "default": "en",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "englishName": "English"
+    },
+    {
+      "code": "pt-br",
+      "name": "Português (Brasil)",
+      "englishName": "Portuguese (Brazil)",
+      "aliases": [
+        "pt_BR",
+        "pt"
+      ]
+    }
+  ]
+}

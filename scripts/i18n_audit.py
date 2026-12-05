@@ -2,16 +2,18 @@
 """Audit the Nebula translation catalogs.
 
 Checks:
-  * en.json / pt.json key parity
+  * key parity across every catalog listed in assets/i18n/languages.json
   * duplicate keys (JSON silently keeps the last one)
   * keys used in QML that do not exist in the catalogs
   * catalog keys that are never referenced
   * placeholder ({name}) mismatches between languages
+  * plural nodes that lack "one"/"other" (or "_one"/"_other")
   * user-facing prose left hardcoded outside I18n.t()
 
-Exit status is non-zero on errors (parity, duplicates, unknown keys,
-placeholder mismatches). Hardcoded prose and orphan keys are warnings,
-unless --strict is given.
+The first language in the manifest is the canonical fallback. Exit status is
+non-zero on errors (parity, duplicates, unknown keys, placeholder or structure
+mismatches). Hardcoded prose and orphan keys are warnings, unless --strict is
+given.
 
 Usage:
     scripts/i18n_audit.py
@@ -25,16 +27,20 @@ import argparse
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 I18N_DIR = REPO / "assets" / "i18n"
+MANIFEST = I18N_DIR / "languages.json"
 QML_DIR = REPO / "modules"
 EXTRA_SCAN = [REPO / "config" / "sddm"]
 
 USED_KEY = re.compile(r"I18n\.(?:t|tn|tr|trArgs)\s*\(\s*[\"']([^\"']+)[\"']")
 PLACEHOLDER = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
+PLURAL_VARIANTS = {
+    "zero", "one", "two", "few", "many", "other",
+}
 
 # Lines that are not user-facing prose even when they contain quoted text.
 SKIP_LINE = re.compile(
@@ -59,6 +65,20 @@ COMMON_WORD = re.compile(
 QUOTED = re.compile(r"""["']([^"']{5,})["']""")
 
 
+def normalize_code(value: object) -> str:
+    return str(value or "").strip().lower().replace("_", "-")
+
+
+def load_languages() -> tuple[str, list[str]]:
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    entries = [item for item in data.get("languages", []) if isinstance(item, dict) and item.get("code")]
+    codes = [normalize_code(item["code"]) for item in entries]
+    default = normalize_code(data.get("default") or (codes[0] if codes else "en"))
+    if default not in codes:
+        default = codes[0] if codes else "en"
+    return default, codes
+
+
 def load_catalog(path: Path) -> tuple[dict, list[str]]:
     """Load a catalog, reporting duplicate object keys."""
     duplicates: list[str] = []
@@ -74,20 +94,35 @@ def load_catalog(path: Path) -> tuple[dict, list[str]]:
         return json.load(fh, object_pairs_hook=hook), duplicates
 
 
-def flatten(data: dict, prefix: str = "") -> dict[str, object]:
+def flatten(value: dict, prefix: str = "") -> dict[str, object]:
     out: dict[str, object] = {}
-    for key, value in data.items():
+    for key, item in value.items():
         path = f"{prefix}.{key}" if prefix else key
-        if isinstance(value, dict):
-            out[path] = value  # keep intermediate nodes so tn("key") resolves
-            out.update(flatten(value, path))
+        if isinstance(item, dict):
+            out[path] = item  # keep intermediate nodes so tn("key") resolves
+            out.update(flatten(item, path))
         else:
-            out[path] = value
+            out[path] = item
     return out
 
 
 def leaf_strings(flat: dict[str, object]) -> dict[str, str]:
     return {key: value for key, value in flat.items() if isinstance(value, str)}
+
+
+def node_shapes(value: dict, prefix: str = "") -> dict[str, tuple[str, ...]]:
+    """Map every object node to its child keys.
+
+    A leading underscore is ignored so "one" and "_one" describe the same
+    plural shape.
+    """
+    out: dict[str, tuple[str, ...]] = {}
+    for key, item in value.items():
+        path = f"{prefix}.{key}" if prefix else key
+        if isinstance(item, dict):
+            out[path] = tuple(sorted(child.lstrip("_") for child in item.keys()))
+            out.update(node_shapes(item, path))
+    return out
 
 
 def qml_files() -> list[Path]:
@@ -134,36 +169,76 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="machine-readable output")
     args = parser.parse_args()
 
-    en_raw, en_dups = load_catalog(I18N_DIR / "en.json")
-    pt_raw, pt_dups = load_catalog(I18N_DIR / "pt.json")
-    en_flat, pt_flat = flatten(en_raw), flatten(pt_raw)
-    en, pt = leaf_strings(en_flat), leaf_strings(pt_flat)
-
+    default_code, codes = load_languages()
     errors: list[str] = []
     warnings: list[str] = []
 
-    for name, dups in (("en", en_dups), ("pt", pt_dups)):
+    catalogs: dict[str, dict] = {}
+    for code in codes:
+        path = I18N_DIR / f"{code}.json"
+        if not path.exists():
+            errors.append(f"missing catalog {path.name}")
+            continue
+        raw, dups = load_catalog(path)
+        catalogs[code] = raw
         for dup in sorted(set(dups)):
-            errors.append(f"{name}.json: duplicate key {dup!r}")
+            errors.append(f"{code}.json: duplicate key {dup!r}")
 
-    only_en = sorted(set(en) - set(pt))
-    only_pt = sorted(set(pt) - set(en))
-    for key in only_en:
-        errors.append(f"missing in pt.json: {key}")
-    for key in only_pt:
-        errors.append(f"missing in en.json: {key}")
+    if default_code not in catalogs and catalogs:
+        warnings.append(f"default language {default_code!r} has no catalog; using {next(iter(catalogs))}")
+        default_code = next(iter(catalogs))
 
-    for key in sorted(set(en) & set(pt)):
-        want, got = placeholders(en[key]), placeholders(pt[key])
-        if want != got:
-            errors.append(
-                f"placeholder mismatch {key}: en={sorted(want)} pt={sorted(got)}"
-            )
+    base = catalogs.get(default_code, {})
+    base_flat = flatten(base)
+    base_leaves = leaf_strings(base_flat)
+    base_shapes = node_shapes(base)
+
+    for code in codes:
+        raw = catalogs.get(code)
+        if raw is None or code == default_code:
+            continue
+        flat = flatten(raw)
+        leaves = leaf_strings(flat)
+
+        for key in sorted(set(base_leaves) - set(leaves)):
+            errors.append(f"missing in {code}.json: {key}")
+        for key in sorted(set(leaves) - set(base_leaves)):
+            errors.append(f"not in {default_code}.json (found in {code}.json): {key}")
+
+        for key in sorted(set(base_leaves) & set(leaves)):
+            want, got = placeholders(base_leaves[key]), placeholders(leaves[key])
+            if want != got:
+                errors.append(
+                    f"placeholder mismatch {key} ({default_code} vs {code}): "
+                    f"{sorted(want)} != {sorted(got)}"
+                )
+
+        shapes = node_shapes(raw)
+        for key in sorted(set(base_shapes) - set(shapes)):
+            errors.append(f"missing node in {code}.json: {key}")
+        for key in sorted(set(shapes) - set(base_shapes)):
+            errors.append(f"extra node in {code}.json: {key}")
+        for key in sorted(set(base_shapes) & set(shapes)):
+            if base_shapes[key] != shapes[key]:
+                errors.append(
+                    f"structure mismatch {key} ({default_code} vs {code}): "
+                    f"{list(base_shapes[key])} != {list(shapes[key])}"
+                )
+
+    for code, raw in catalogs.items():
+        for key, children in node_shapes(raw).items():
+            if not children or not set(children) <= PLURAL_VARIANTS:
+                continue
+            if "one" not in children or "other" not in children:
+                errors.append(
+                    f"{code}.json: plural node {key} needs one/other "
+                    f"(found {list(children)})"
+                )
 
     files = qml_files()
     used = used_keys(files)
-    en_all, pt_all = set(en_flat), set(pt_flat)
-    unknown = sorted(key for key in used if key not in en_all)
+    base_all = set(base_flat)
+    unknown = sorted(key for key in used if key not in base_all)
     for key in unknown:
         errors.append(f"used but missing from catalogs: {key} ({used[key]}x)")
 
@@ -171,18 +246,18 @@ def main() -> int:
         # A plural node is referenced through its parent key (tn("ns.key")).
         return any(key == parent or key.startswith(parent + ".") for parent in used)
 
-    orphans = sorted(key for key in en if not referenced(key))
-    for key in orphans:
+    for key in sorted(key for key in base_leaves if not referenced(key)):
         warnings.append(f"never referenced in QML: {key}")
 
     prose = hardcoded_prose(files)
     for path, number, text in prose:
         warnings.append(f"hardcoded? {path}:{number}: {text!r}")
 
+    counts = {code: len(leaf_strings(flatten(raw))) for code, raw in catalogs.items()}
     if args.json:
         json.dump(
             {
-                "keys": {"en": len(en), "pt": len(pt), "used": len(used)},
+                "keys": {**counts, "used": len(used)},
                 "errors": errors,
                 "warnings": warnings,
                 "hardcoded": len(prose),
@@ -193,7 +268,8 @@ def main() -> int:
         )
         print()
     else:
-        print(f"catalogs: en={len(en)} pt={len(pt)} | used in QML: {len(used)}")
+        listing = " ".join(f"{code}={count}" for code, count in counts.items())
+        print(f"catalogs: {listing or 'none'} | used in QML: {len(used)}")
         for label, items in (("ERROR", errors), ("WARN", warnings)):
             for item in items:
                 print(f"{label}: {item}")
