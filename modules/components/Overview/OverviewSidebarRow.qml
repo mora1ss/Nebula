@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
@@ -32,7 +33,8 @@ Rectangle {
         const list = root.toplevels
         for (var i = 0; i < list.length && out.length < 6; i++) {
             const id = list[i]?.wayland?.appId ?? ""
-            out.push(IconUtil.themeIcon(DesktopEntries.heuristicLookup(id)?.icon, "image-missing"))
+            const entry = DesktopEntries.heuristicLookup(id)
+            out.push(IconUtil.resolveIconSource(entry?.icon ?? "", id, "application-x-executable"))
         }
         return out
     }
@@ -94,13 +96,27 @@ Rectangle {
                 Repeater {
                     model: root.iconSources
 
-                    delegate: Image {
+                    delegate: Item {
                         required property var modelData
                         Layout.preferredWidth: 18
                         Layout.preferredHeight: 18
-                        source: modelData
-                        sourceSize: Qt.size(18, 18)
-                        fillMode: Image.PreserveAspectFit
+
+                        IconImage {
+                            id: sideIcon
+                            anchors.fill: parent
+                            implicitSize: 18
+                            source: modelData
+                            asynchronous: true
+                            visible: status === Image.Ready
+                        }
+
+                        MaterialIconSymbol {
+                            anchors.centerIn: parent
+                            visible: sideIcon.status !== Image.Ready
+                            content: "apps"
+                            iconSize: 13
+                            customColor: Colors.outline
+                        }
                     }
                 }
 

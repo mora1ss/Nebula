@@ -100,7 +100,7 @@ Item {
             for (const act of root.actionsOf(a)) {
                 if (root.searching && !root.matches(act.name + " " + a.name)) continue
                 out.push({ key: "act:" + (a.id ?? a.name) + ":" + act.name, kind: "action", title: act.name, sub: a.name, label: I18n.t("app_launcher.launcher_style_palette.label_app_action", "App action"), app: a, action: act,
-                           iconPath: IconUtil.getDesktopIconPath(act.icon || a.icon || ""),
+                           iconPath: IconUtil.resolveIconSource(act.icon || a.icon || "", a.name ?? "", "application-x-executable"),
                            rank: root.searching ? Math.min(root.rank(act.name), root.rank(a.name) + 1) : 0 })
                 if (out.length >= cap) return out
             }
@@ -116,7 +116,7 @@ Item {
             const title = (t.title ?? "").length > 0 ? t.title : t.appId
             if (root.searching && !root.matches(title + " " + t.appId + " " + (entry?.name ?? ""))) continue
             out.push({ key: "win:" + t.appId + ":" + title, kind: "window", title: title, sub: (entry?.name ?? t.appId) + ", open window", label: I18n.t("app_launcher.launcher_style_palette.label_window", "Window"),
-                       win: t, iconPath: IconUtil.getDesktopIconPath(entry?.icon ?? t.appId),
+                       win: t, iconPath: IconUtil.resolveIconSource(entry?.icon ?? t.appId, entry?.name ?? t.appId ?? "", "application-x-executable"),
                        rank: root.searching ? Math.min(root.rank(title), root.rank(entry?.name ?? t.appId)) : 0 })
         }
         return out

@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Services.Pipewire
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -300,6 +301,10 @@ Item {
 
                     readonly property string appName:
                         stream.modelData.properties?.["application.name"] || stream.modelData.name || "Unknown"
+                    readonly property string appIconName:
+                        stream.modelData.properties?.["application.icon-name"] ?? ""
+                    readonly property string iconSource:
+                        IconUtil.resolveIconSource(stream.appIconName, stream.appName, "application-x-executable")
                     readonly property string mediaName: {
                         const m = String(stream.modelData.properties?.["media.name"] ?? "")
                         return m === stream.appName || /^(playback|audio ?stream|output|stream|audio)$/i.test(m) ? "" : m
@@ -328,15 +333,12 @@ Item {
                             color: muteArea.containsMouse ? Colors.primaryContainer : Colors.surfaceContainerHighest
                             Behavior on radius { SpatialAnim { speed: "fast" } }
 
-                            Image {
+                            IconImage {
                                 id: streamIcon
                                 anchors.centerIn: parent
-                                width: 20
-                                height: 20
-                                source: IconUtil.getIconPath(stream.modelData.name)
-                                sourceSize.width: 40
-                                sourceSize.height: 40
-                                fillMode: Image.PreserveAspectFit
+                                implicitSize: 20
+                                source: stream.iconSource
+                                asynchronous: true
                                 visible: status === Image.Ready && !stream.muted
                             }
 

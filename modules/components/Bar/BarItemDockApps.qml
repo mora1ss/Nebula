@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Widgets
 import QtQuick
 import qs.modules.utils
 import qs.modules.services
@@ -164,21 +165,29 @@ Item {
                 Behavior on color { ColorAnimation { duration: 150 } }
             }
 
-            Image {
+            IconImage {
+                id: dockAppIcon
                 anchors.centerIn: parent
-                width: root.icon
-                height: width
-                source: root.entriesVersion >= 0
-                    ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(dockItem.modelData.appId)?.icon, "image-missing")
-                    : ""
-                sourceSize.width: 96
-                sourceSize.height: 96
-                smooth: true
-                mipmap: true
-                fillMode: Image.PreserveAspectFit
+                implicitSize: root.icon
+                source: {
+                    root.entriesVersion
+                    const entry = DesktopEntries.heuristicLookup(dockItem.modelData.appId)
+                    return IconUtil.resolveIconSource(entry?.icon ?? "", dockItem.modelData.appId ?? "", "application-x-executable")
+                }
+                asynchronous: true
+                visible: status === Image.Ready
                 opacity: dockItem.offer ? 0.5 : 1
                 Behavior on opacity { EffectsAnim { speed: "fast" } }
+            }
 
+            MaterialIconSymbol {
+                anchors.centerIn: parent
+                visible: dockAppIcon.status !== Image.Ready
+                content: "apps"
+                iconSize: Math.round(root.icon * 0.56)
+                customColor: Qt.alpha(Colors.surfaceText, 0.55)
+                opacity: dockItem.offer ? 0.5 : 1
+                Behavior on opacity { EffectsAnim { speed: "fast" } }
             }
 
             Rectangle {

@@ -20,7 +20,7 @@ Scope {
 
     function iconFor(cls) {
         const e = DesktopEntries.heuristicLookup(cls)
-        return IconUtil.themeIcon(e?.icon ?? "", true)
+        return IconUtil.resolveIconSource(e?.icon ?? "", cls ?? "", "application-x-executable")
     }
     function nameFor(cls) {
         return DesktopEntries.heuristicLookup(cls)?.name ?? (cls || "Window")
@@ -81,14 +81,16 @@ Scope {
                         anchors.horizontalCenterOffset: 1
                         spacing: 7
                         IconImage {
+                            id: tuckTabIcon
                             anchors.horizontalCenter: parent.horizontalCenter
                             implicitSize: 18
                             source: scope.iconFor(tab.modelData.cls)
-                            visible: source != ""
+                            asynchronous: true
+                            visible: status === Image.Ready
                         }
                         MaterialIconSymbol {
                             anchors.horizontalCenter: parent.horizontalCenter
-                            visible: scope.iconFor(tab.modelData.cls) === ""
+                            visible: tuckTabIcon.status !== Image.Ready
                             content: "web_asset"
                             iconSize: 17
                             customColor: Colors.primary
@@ -165,9 +167,19 @@ Scope {
                         radius: 12
                         color: Colors.surfaceContainerHighest
                         IconImage {
+                            id: tuckCardIcon
                             anchors.centerIn: parent
                             implicitSize: 22
                             source: card.entry ? scope.iconFor(card.entry.cls) : ""
+                            asynchronous: true
+                            visible: status === Image.Ready
+                        }
+                        MaterialIconSymbol {
+                            anchors.centerIn: parent
+                            visible: tuckCardIcon.status !== Image.Ready
+                            content: "web_asset"
+                            iconSize: 18
+                            customColor: Colors.primary
                         }
                     }
                     ColumnLayout {

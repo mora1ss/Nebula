@@ -19,7 +19,7 @@ Item {
     width: root.size
     height: root.size
 
-    readonly property string iconSource: IconUtil.getDesktopIconPath(root.app?.icon ?? "")
+    readonly property string iconSource: IconUtil.resolveIconSource(root.app?.icon ?? "", root.app?.name ?? "", "application-x-executable")
 
     onSizeChanged: ServiceLauncher.noteIconSize(root.size)
     Component.onCompleted: ServiceLauncher.noteIconSize(root.size)

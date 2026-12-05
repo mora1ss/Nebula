@@ -28,7 +28,8 @@ Item {
     onVisibleChanged: GlobalStates.scenesPanelOpen = root.visible
 
     function iconFor(cls) {
-        return IconUtil.themeIcon(DesktopEntries.heuristicLookup(cls)?.icon ?? "", true)
+        const entry = DesktopEntries.heuristicLookup(cls)
+        return IconUtil.resolveIconSource(entry?.icon ?? "", cls ?? "", "application-x-executable")
     }
 
     component SectionTitle: CustomText {
@@ -179,6 +180,8 @@ Item {
                                             anchors.verticalCenter: parent.verticalCenter
                                             implicitSize: 14
                                             source: root.iconFor(chip.modelData.cls)
+                                            asynchronous: true
+                                            visible: status === Image.Ready
                                         }
                                     }
                                 }

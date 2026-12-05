@@ -23,8 +23,14 @@ Item {
     readonly property real fixedPart: root.tint ? 36 : 40
     readonly property bool appIcon: BarLayout.opt(root.itemId, "icon") !== "generic"
     readonly property string appId: ToplevelManager.activeToplevel ? (ToplevelManager.activeToplevel.appId ?? "") : ""
-    readonly property string iconSrc: root.appIcon && root.appId !== "" && ServiceApps.list.length >= 0
-        ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(root.appId)?.icon ?? "", true) : ""
+    readonly property string iconSrc: {
+        if (!root.appIcon || root.appId === "")
+            return ""
+        root.entriesVersion
+        const entry = DesktopEntries.heuristicLookup(root.appId)
+        return IconUtil.resolveIconSource(entry?.icon ?? "", root.appId, "application-x-executable")
+    }
+    readonly property int entriesVersion: ServiceApps.list.length
     readonly property color ink: root.tint ? Colors.secondaryContainerText : Colors.surfaceText
     readonly property color subInk: root.tint ? Qt.alpha(Colors.secondaryContainerText, 0.75) : Colors.outline
 
@@ -57,15 +63,17 @@ Item {
         color: root.tint ? Colors.surfaceContainerLowest : Colors.surfaceContainer
 
         IconImage {
+            id: titleAppIcon
             anchors.centerIn: parent
-            visible: root.iconSrc !== ""
+            visible: root.iconSrc !== "" && status === Image.Ready
             implicitSize: root.tint ? 16 : 20
             source: root.iconSrc
+            asynchronous: true
         }
 
         MaterialIconSymbol {
             anchors.centerIn: parent
-            visible: root.iconSrc === ""
+            visible: !titleAppIcon.visible
             content: Hyprland.activeToplevel ? "web_asset" : "desktop_windows"
             iconSize: root.tint ? 15 : 18
             customColor: root.ink

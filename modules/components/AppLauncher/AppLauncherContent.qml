@@ -137,7 +137,7 @@ Item {
     }
 
     function iconFor(app) {
-        return IconUtil.getDesktopIconPath(app?.icon ?? "")
+        return IconUtil.resolveIconSource(app?.icon ?? "", app?.name ?? "", "application-x-executable")
     }
 
     function launch(app, from) {
@@ -402,16 +402,12 @@ Item {
                         width: 36; height: 36; radius: 10
                         color: Qt.alpha(Colors.primary, 0.1)
 
-                        Image {
+                        IconImage {
                             id: ctxMenuIcon
                             anchors.centerIn: parent
-                            width: 26; height: 26
-                            source: IconUtil.getDesktopIconPath(ctxMenu.targetApp?.icon ?? "")
-                            sourceSize.width: 26
-                            sourceSize.height: 26
-                            fillMode: Image.PreserveAspectFit
+                            implicitSize: 26
+                            source: IconUtil.resolveIconSource(ctxMenu.targetApp?.icon ?? "", ctxMenu.targetApp?.name ?? "", "application-x-executable")
                             asynchronous: true
-                            smooth: true
                             visible: status === Image.Ready
                         }
 

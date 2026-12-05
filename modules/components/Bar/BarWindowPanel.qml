@@ -36,8 +36,14 @@ Item {
     readonly property bool floating: root.ipc.floating === true
     readonly property bool pinned: root.ipc.pinned === true
     readonly property bool fullscreen: (root.ipc.fullscreen ?? 0) > 0
-    readonly property string iconSrc: root.appClass !== "" && ServiceApps.list.length >= 0
-        ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(root.appClass)?.icon ?? "", true) : ""
+    readonly property int entriesVersion: ServiceApps.list.length
+    readonly property string iconSrc: {
+        if (root.appClass === "")
+            return ""
+        root.entriesVersion
+        const entry = DesktopEntries.heuristicLookup(root.appClass)
+        return IconUtil.resolveIconSource(entry?.icon ?? "", root.appClass, "application-x-executable")
+    }
 
     readonly property var wsModel: {
         let n = Math.max(5, root.wsId)
@@ -157,9 +163,10 @@ Item {
 
             IconImage {
                 id: winIcon
-                visible: root.iconSrc !== ""
+                visible: root.iconSrc !== "" && status === Image.Ready
                 implicitSize: 20
                 source: root.iconSrc
+                asynchronous: true
             }
             CustomText {
                 Layout.fillWidth: true

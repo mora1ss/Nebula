@@ -61,8 +61,9 @@ Scope {
         function onArrived(item) {
             if (!edge.wants(item))
                 return
-            const icon = item.image && item.image !== "" ? item.image
-                       : item.appIcon ? IconUtil.themeIcon(item.appIcon, true) : ""
+            const icon = item.image && item.image !== ""
+                ? item.image
+                : IconUtil.resolveIconSource(item.appIcon ?? "", item.appName ?? "", "application-x-executable")
             edge.flash(item.isCritical ? Colors.error : Qt.hsla(edge.hueFor(item.appName), 0.62, 0.72, 1),
                        item.summary || item.appName || "Notification", item.body ?? "", icon)
         }
@@ -167,14 +168,16 @@ Scope {
                     Behavior on opacity { EffectsAnim {} }
 
                     IconImage {
+                        id: edgeIcon
                         anchors.centerIn: parent
-                        visible: edge.icon !== ""
+                        visible: edge.icon !== "" && status === Image.Ready
                         implicitSize: 22
                         source: edge.icon
+                        asynchronous: true
                     }
                     MaterialIconSymbol {
                         anchors.centerIn: parent
-                        visible: edge.icon === ""
+                        visible: !edgeIcon.visible
                         content: "notifications"
                         iconSize: 20
                         fill: 1

@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.customComponents
@@ -40,15 +41,29 @@ Item {
             Layout.rightMargin: 4
             spacing: 8
 
-            Image {
+            Item {
                 Layout.preferredWidth: 18
                 Layout.preferredHeight: 18
-                source: IconUtil.themeIcon(
-                    DesktopEntries.heuristicLookup(root.appEntry?.appId ?? "")?.icon,
-                    "image-missing")
-                sourceSize.width: 18
-                sourceSize.height: 18
-                fillMode: Image.PreserveAspectFit
+
+                IconImage {
+                    id: dockPreviewIcon
+                    anchors.fill: parent
+                    implicitSize: 18
+                    asynchronous: true
+                    source: {
+                        const entry = DesktopEntries.heuristicLookup(root.appEntry?.appId ?? "")
+                        return IconUtil.resolveIconSource(entry?.icon ?? "", root.appEntry?.appId ?? "", "application-x-executable")
+                    }
+                    visible: status === Image.Ready
+                }
+
+                MaterialIconSymbol {
+                    anchors.centerIn: parent
+                    visible: dockPreviewIcon.status !== Image.Ready
+                    content: "apps"
+                    iconSize: 14
+                    customColor: Colors.outline
+                }
             }
 
             CustomText {

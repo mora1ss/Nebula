@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.modules.utils
 import qs.modules.services
 import Quickshell.Widgets
+import qs.modules.customComponents
 
 Item{
     id: toplevels
@@ -49,9 +50,21 @@ Item{
                 id: icon
                 anchors.centerIn: parent
                 implicitSize: 16 * toplevels.k
-                //source: modelData && modelData.lastIpcObject ? IconUtil.getIconPath(modelData.lastIpcObject.class) : ""
-                source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(modelData.wayland?.appId)?.icon, "image-missing")
+                asynchronous: true
+                source: {
+                    const appId = modelData?.wayland?.appId ?? ""
+                    const entry = DesktopEntries.heuristicLookup(appId)
+                    return IconUtil.resolveIconSource(entry?.icon ?? "", appId, "application-x-executable")
+                }
+                visible: status === Image.Ready
+            }
 
+            MaterialIconSymbol {
+                anchors.centerIn: parent
+                visible: icon.status !== Image.Ready
+                content: "apps"
+                iconSize: Math.round(12 * toplevels.k)
+                customColor: Colors.outline
             }
 
             //Drag.active: dragArea.drag.active

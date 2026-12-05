@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
@@ -94,8 +95,10 @@ Item {
         if (s === "")
             return ""
         if (s.indexOf("image://icon/") === 0)
-            return IconUtil.themeIcon(s.slice(13).split("?")[0], true)
-        return s
+            return IconUtil.resolveIconSource(s.slice(13).split("?")[0], "", "application-x-executable")
+        if (s.indexOf("/") !== -1 || s.indexOf("://") !== -1)
+            return s
+        return IconUtil.resolveIconSource(s, "", "application-x-executable")
     }
 
     Flickable {
@@ -200,16 +203,15 @@ Item {
                                     anchors.rightMargin: 8
                                     spacing: 10
 
-                                    Image {
+                                    IconImage {
                                         id: entryIcon
                                         readonly property string src: root.iconSource(row.entry.icon)
-                                        visible: entryIcon.src !== "" && entryIcon.status !== Image.Error
+                                        visible: entryIcon.src !== "" && entryIcon.status === Image.Ready
                                         Layout.preferredWidth: 16
                                         Layout.preferredHeight: 16
+                                        implicitSize: 16
                                         source: entryIcon.src
-                                        sourceSize.width: 32
-                                        sourceSize.height: 32
-                                        fillMode: Image.PreserveAspectFit
+                                        asynchronous: true
                                     }
 
                                     CustomText {

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Widgets
 import qs.modules.utils
 import qs.modules.settings
 import qs.modules.services
@@ -58,8 +59,11 @@ Item {
 
     function iconFor(comm) {
         if (!comm) return ""
-        const e = DesktopEntries.heuristicLookup(root.lookupId[comm] ?? comm)
-        return e ? IconUtil.getDesktopIconPath(e.icon) : ""
+        const key = root.lookupId[comm] ?? comm
+        const e = DesktopEntries.heuristicLookup(key)
+        if (e)
+            return IconUtil.resolveIconSource(e.icon ?? "", e.name ?? key, "application-x-executable")
+        return IconUtil.resolveIconSource(key, comm, "application-x-executable")
     }
 
     implicitWidth: 380
@@ -229,18 +233,18 @@ Item {
                             Layout.preferredWidth: 34
                             Layout.preferredHeight: 34
 
-                            Image {
+                            IconImage {
+                                id: memAppIcon
                                 anchors.fill: parent
-                                visible: app.iconPath !== ""
+                                visible: app.iconPath !== "" && status === Image.Ready
                                 source: app.iconPath
-                                sourceSize.width: 34
-                                sourceSize.height: 34
-                                fillMode: Image.PreserveAspectFit
+                                implicitSize: 34
+                                asynchronous: true
                             }
 
                             Rectangle {
                                 anchors.fill: parent
-                                visible: app.iconPath === ""
+                                visible: !memAppIcon.visible
                                 radius: 11
                                 color: app.modelData.color
 

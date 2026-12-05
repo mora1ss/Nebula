@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
@@ -467,13 +468,29 @@ Scope {
                         anchors.rightMargin: 12
                         spacing: 8
 
-                        Image {
+                        Item {
                             Layout.preferredWidth: 18
                             Layout.preferredHeight: 18
-                            source: IconUtil.themeIcon(
-                                DesktopEntries.heuristicLookup(ghost.appId)?.icon, "image-missing")
-                            sourceSize: Qt.size(18, 18)
-                            fillMode: Image.PreserveAspectFit
+
+                            IconImage {
+                                id: overviewGhostIcon
+                                anchors.fill: parent
+                                implicitSize: 18
+                                asynchronous: true
+                                source: {
+                                    const entry = DesktopEntries.heuristicLookup(ghost.appId)
+                                    return IconUtil.resolveIconSource(entry?.icon ?? "", ghost.appId ?? "", "application-x-executable")
+                                }
+                                visible: status === Image.Ready
+                            }
+
+                            MaterialIconSymbol {
+                                anchors.centerIn: parent
+                                visible: overviewGhostIcon.status !== Image.Ready
+                                content: "apps"
+                                iconSize: 13
+                                customColor: Colors.primaryContainerText
+                            }
                         }
 
                         CustomText {

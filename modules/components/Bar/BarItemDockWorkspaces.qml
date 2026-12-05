@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Widgets
 import QtQuick
 import qs.modules.utils
 import qs.modules.services
@@ -131,21 +132,25 @@ Item {
                                 Behavior on color { ColorAnimation { duration: 150 } }
                             }
 
-                            Image {
+                            IconImage {
                                 id: appIcon
                                 anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: (root.icon - 2 - height) / 2 }
-                                width: root.icon - 2
-                                height: width
-                                smooth: true
-                                mipmap: true
-                                source: root.entriesVersion >= 0
-                                    ? IconUtil.themeIcon(
-                                        DesktopEntries.heuristicLookup(app.modelData.appId)?.icon, "image-missing")
-                                    : ""
-                                sourceSize.width: 96
-                                sourceSize.height: 96
-                                fillMode: Image.PreserveAspectFit
+                                implicitSize: root.icon - 2
+                                asynchronous: true
+                                source: {
+                                    root.entriesVersion
+                                    const entry = DesktopEntries.heuristicLookup(app.modelData.appId)
+                                    return IconUtil.resolveIconSource(entry?.icon ?? "", app.modelData.appId ?? "", "application-x-executable")
+                                }
+                                visible: status === Image.Ready
+                            }
 
+                            MaterialIconSymbol {
+                                anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: (root.icon - 2 - height) / 2 }
+                                visible: appIcon.status !== Image.Ready
+                                content: "apps"
+                                iconSize: Math.round((root.icon - 2) * 0.56)
+                                customColor: Qt.alpha(Colors.surfaceText, 0.55)
                             }
 
                             Rectangle {

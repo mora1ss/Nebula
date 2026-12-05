@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
@@ -67,15 +68,31 @@ Rectangle {
 
             // Until the first frame lands, a bare surface colour reads as a
             // broken tile; the app icon at least identifies it.
-            Image {
+            Item {
                 anchors.centerIn: parent
                 width: 34
                 height: 34
                 visible: !capture.hasContent
-                source: IconUtil.themeIcon(
-                    DesktopEntries.heuristicLookup(root.appId)?.icon, "image-missing")
-                sourceSize: Qt.size(34, 34)
-                fillMode: Image.PreserveAspectFit
+
+                IconImage {
+                    id: overviewTileIcon
+                    anchors.fill: parent
+                    implicitSize: 34
+                    asynchronous: true
+                    source: {
+                        const entry = DesktopEntries.heuristicLookup(root.appId)
+                        return IconUtil.resolveIconSource(entry?.icon ?? "", root.appId ?? "", "application-x-executable")
+                    }
+                    visible: status === Image.Ready
+                }
+
+                MaterialIconSymbol {
+                    anchors.centerIn: parent
+                    visible: overviewTileIcon.status !== Image.Ready
+                    content: "apps"
+                    iconSize: 22
+                    customColor: Colors.outline
+                }
             }
         }
 
@@ -86,13 +103,29 @@ Rectangle {
             Layout.topMargin: 2
             spacing: 6
 
-            Image {
+            Item {
                 Layout.preferredWidth: 14
                 Layout.preferredHeight: 14
-                source: IconUtil.themeIcon(
-                    DesktopEntries.heuristicLookup(root.appId)?.icon, "image-missing")
-                sourceSize: Qt.size(14, 14)
-                fillMode: Image.PreserveAspectFit
+
+                IconImage {
+                    id: overviewTileFooterIcon
+                    anchors.fill: parent
+                    implicitSize: 14
+                    asynchronous: true
+                    source: {
+                        const entry = DesktopEntries.heuristicLookup(root.appId)
+                        return IconUtil.resolveIconSource(entry?.icon ?? "", root.appId ?? "", "application-x-executable")
+                    }
+                    visible: status === Image.Ready
+                }
+
+                MaterialIconSymbol {
+                    anchors.centerIn: parent
+                    visible: overviewTileFooterIcon.status !== Image.Ready
+                    content: "apps"
+                    iconSize: 11
+                    customColor: Colors.outline
+                }
             }
 
             CustomText {

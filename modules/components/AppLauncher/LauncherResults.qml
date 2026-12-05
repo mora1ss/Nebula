@@ -64,9 +64,16 @@ ListView {
                     width: 26; height: 26
                     sourceSize.width: 26
                     sourceSize.height: 26
-                    source: (item.modelData.iconName ?? "").length > 0
-                        ? IconUtil.getIconPath(item.modelData.iconName)
-                        : ""
+                    source: {
+                        const iconName = item.modelData.iconName ?? ""
+                        const icon = item.modelData.icon ?? ""
+                        const name = item.modelData.name ?? ""
+                        if (iconName.length > 0)
+                            return IconUtil.resolveIconSource(iconName, name, "application-x-executable")
+                        if (icon.length > 0)
+                            return IconUtil.resolveIconSource(icon, name, "application-x-executable")
+                        return ""
+                    }
                     fillMode: Image.PreserveAspectFit
                     asynchronous: true
                     smooth: true

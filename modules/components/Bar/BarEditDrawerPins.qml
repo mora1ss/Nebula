@@ -1,3 +1,4 @@
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.utils
@@ -113,13 +114,26 @@ ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 10
 
-                        Image {
+                        Item {
                             Layout.preferredWidth: 22
                             Layout.preferredHeight: 22
-                            source: IconUtil.themeIcon(pinRow.modelData.icon, "image-missing")
-                            sourceSize.width: 44
-                            sourceSize.height: 44
-                            fillMode: Image.PreserveAspectFit
+
+                            IconImage {
+                                id: pinIcon
+                                anchors.fill: parent
+                                implicitSize: 22
+                                asynchronous: true
+                                source: IconUtil.resolveIconSource(pinRow.modelData.icon ?? "", pinRow.modelData.name ?? "", "application-x-executable")
+                                visible: status === Image.Ready
+                            }
+
+                            MaterialIconSymbol {
+                                anchors.centerIn: parent
+                                visible: pinIcon.status !== Image.Ready
+                                content: "apps"
+                                iconSize: 16
+                                customColor: Colors.outline
+                            }
                         }
                         CustomText {
                             Layout.fillWidth: true

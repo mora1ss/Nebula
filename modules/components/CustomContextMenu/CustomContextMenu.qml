@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.modules.customComponents
@@ -42,21 +43,30 @@ Item {
                     anchors.rightMargin: 12
                     spacing: 10
 
-                    Image {
-                        // Request the icon at the dock's larger source size:
-                        // icon themes serve different (padded, legacy) art at
-                        // 32px, which renders off-centre inside the tile.
+                    Item {
                         width: 32; height: 32
                         Layout.preferredWidth: 32
                         Layout.preferredHeight: 32
-                        source: IconUtil.themeIcon(
-                            DesktopEntries.heuristicLookup(root.appEntry?.appId ?? "")?.icon,
-                            "image-missing")
-                        sourceSize.width: 96
-                        sourceSize.height: 96
-                        fillMode: Image.PreserveAspectFit
-                        smooth: true
-                        mipmap: true
+
+                        IconImage {
+                            id: ctxAppIcon
+                            anchors.fill: parent
+                            implicitSize: 32
+                            asynchronous: true
+                            source: {
+                                const entry = DesktopEntries.heuristicLookup(root.appEntry?.appId ?? "")
+                                return IconUtil.resolveIconSource(entry?.icon ?? "", root.appEntry?.appId ?? "", "application-x-executable")
+                            }
+                            visible: status === Image.Ready
+                        }
+
+                        MaterialIconSymbol {
+                            anchors.centerIn: parent
+                            visible: ctxAppIcon.status !== Image.Ready
+                            content: "apps"
+                            iconSize: 20
+                            customColor: Colors.outline
+                        }
                     }
 
                     ColumnLayout {
