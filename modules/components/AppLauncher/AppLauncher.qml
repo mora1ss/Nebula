@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Shapes
 import qs.modules.utils
 import qs.modules.services
 import qs.modules.settings
@@ -103,6 +104,12 @@ Scope{
             readonly property real screenW: panelWindow.screen ? panelWindow.screen.width : panelWindow.width
             readonly property real insetL: root.preview ? GlobalStates.previewInsetLeft : 0
             readonly property real insetR: root.preview ? GlobalStates.previewInsetRight : 0
+            readonly property bool bottomMode: ServiceLauncher.position !== "center"
+            readonly property real bottomBorder: (ServiceGaps.borderOn && ServiceGaps.borderFor("bottom") > 0) ? ServiceGaps.borderFor("bottom") : 0
+            readonly property real bottomOffset: panelWindow.bottomMode ? panelWindow.bottomBorder : 0
+            readonly property real joinR: (panelWindow.bottomMode && panelWindow.bottomBorder <= 0)
+                ? Math.max(10, Math.min(ServiceLauncher.radius, 32))
+                : 0
 
             function beginResize() {
                 panelWindow.resizing = true
@@ -158,15 +165,22 @@ Scope{
                 height: Math.max(100, child.height)
                 x: Math.max(16, Math.min(panelWindow.width - container.width - 16,
                     panelWindow.insetL + (panelWindow.width - panelWindow.insetL - panelWindow.insetR - container.width) / 2))
-                y: (panelWindow.height - container.height) / 2
+                y: panelWindow.bottomMode
+                    ? Math.max(8, panelWindow.height - container.height - panelWindow.bottomOffset)
+                    : (panelWindow.height - container.height) / 2
 
                 Item {
                     id: card
                     readonly property real t: !panelWindow.resizing ? panelWindow.openT : 1
                     readonly property real pillW: Math.min(container.width, Math.max(240, container.width * 0.6))
                     readonly property real pillH: 56
-                    anchors.centerIn: parent
-                    anchors.verticalCenterOffset: (1 - card.t) * 36
+                    readonly property real baseR: Math.min(card.height / 2, card.pillH / 2 + (ServiceLauncher.radius - card.pillH / 2) * card.t)
+                    readonly property real topR: panelWindow.bottomMode ? Math.min(ServiceLauncher.radius, baseR) : baseR
+                    readonly property real bottomR: panelWindow.bottomMode ? 0 : baseR
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: panelWindow.bottomMode
+                        ? (container.height - height) + (1 - card.t) * 18
+                        : (container.height - height) / 2 + (1 - card.t) * 36
                     width: card.pillW + (container.width - card.pillW) * card.t
                     height: card.pillH + (container.height - card.pillH) * card.t
                     opacity: Math.min(1, card.t * 5)
@@ -174,7 +188,10 @@ Scope{
 
                     Rectangle {
                         anchors.fill: parent
-                        radius: Math.min(card.height / 2, card.pillH / 2 + (ServiceLauncher.radius - card.pillH / 2) * card.t)
+                        topLeftRadius: card.topR
+                        topRightRadius: card.topR
+                        bottomLeftRadius: card.bottomR
+                        bottomRightRadius: card.bottomR
                         color: Settings.layoutColor
                     }
 
@@ -182,7 +199,7 @@ Scope{
                         id: child
                         anchors.centerIn: parent
                         width: ServiceLauncher.panelWidth
-                        height: Math.min(ServiceLauncher.panelHeight, panelWindow.height - 32)
+                        height: Math.min(ServiceLauncher.panelHeight, panelWindow.height - 32 - panelWindow.bottomOffset)
                         clip: true
 
                         AppLauncherContent{
@@ -195,6 +212,56 @@ Scope{
                                 GlobalStates.appLauncherOpen = false
                             }
                         }
+                    }
+                }
+
+                // Concave corner "ears" joining the bottom-attached launcher to the screen edge.
+                Shape {
+                    id: joinCorners
+                    visible: panelWindow.bottomMode && panelWindow.joinR > 0 && card.t > 0.95
+                    anchors.fill: parent
+                    preferredRendererType: Shape.CurveRenderer
+                    antialiasing: true
+
+                    readonly property real r: panelWindow.joinR
+                    readonly property real lx: card.x
+                    readonly property real rx: card.x + card.width
+                    readonly property real ty: card.y
+
+                    // Top-left ear (concave scoop): connects screen/edge side to the card top edge.
+                    ShapePath {
+                        strokeWidth: 0
+                        strokeColor: "transparent"
+                        fillColor: Settings.layoutColor
+                        startX: joinCorners.lx
+                        startY: joinCorners.ty
+
+                        PathLine { x: joinCorners.lx; y: joinCorners.ty - joinCorners.r }
+                        PathQuad {
+                            controlX: joinCorners.lx
+                            controlY: joinCorners.ty
+                            x: joinCorners.lx + joinCorners.r
+                            y: joinCorners.ty
+                        }
+                        PathLine { x: joinCorners.lx; y: joinCorners.ty }
+                    }
+
+                    // Top-right ear.
+                    ShapePath {
+                        strokeWidth: 0
+                        strokeColor: "transparent"
+                        fillColor: Settings.layoutColor
+                        startX: joinCorners.rx
+                        startY: joinCorners.ty
+
+                        PathLine { x: joinCorners.rx; y: joinCorners.ty - joinCorners.r }
+                        PathQuad {
+                            controlX: joinCorners.rx
+                            controlY: joinCorners.ty
+                            x: joinCorners.rx - joinCorners.r
+                            y: joinCorners.ty
+                        }
+                        PathLine { x: joinCorners.rx; y: joinCorners.ty }
                     }
                 }
             }

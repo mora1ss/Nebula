@@ -46,7 +46,7 @@ function sanitize(blocks, legacy, entryOf, anchors) {
         })
     }
     const lg = legacy ?? {}
-    if (!lg.migrated && !out.some(b => b.edge === "bottom")) {
+    if (lg.seedDock !== false && !lg.migrated && !out.some(b => b.edge === "bottom")) {
         const items = []
         for (const i of (lg.dockItems ?? defaultDock(lg.musicOn ?? true))) {
             if (seen[i] || !entryOf(i))

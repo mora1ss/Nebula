@@ -282,8 +282,10 @@ Singleton {
 
     readonly property var storedBlocks: {
         const saved = root._list(SettingsConfig.bar?.blocks)
+        const fresh = (!saved || !saved.length) && !root.edgeV2 && root.dockConfig.edgeModel !== true
         const clean = BarOps.sanitize((saved && saved.length) ? saved : root.defaultBlocks(), {
             migrated: root.edgeV2 || root.dockConfig.edgeModel === true,
+            seedDock: !fresh,
             dockItems: root._list(root.dockConfig.items),
             musicOn: (SettingsConfig.general ?? {}).dockMusicPlayer ?? true
         }, id => root.entry(id), root.anchorNames)
