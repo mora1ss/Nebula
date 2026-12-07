@@ -76,7 +76,12 @@ EditKit.Card {
         switch (stageCard.kind) {
         case "launcher":
             BarLayout.setOption("launcher", "position", v)
-            if (v !== "center" && v !== "bottom" && !BarLayout.isPlaced("launcher"))
+            if (v === "center" || v === "bottom") {
+                if (BarLayout.isPlaced("launcher"))
+                    Qt.callLater(() => BarLayout.hideItem("launcher"))
+                return
+            }
+            if (!BarLayout.isPlaced("launcher"))
                 stageCard.placeNear("launcher", "dockApps")
             return
         case "wallpaper":
