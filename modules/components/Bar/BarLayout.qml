@@ -203,17 +203,17 @@ Singleton {
     }
 
     readonly property var gapPresets: ({
-        pill:    { edge: 8, block: 10, end: 10, fill: 0, radius: 20 },
-        stepped: { edge: 0, block: 10, end: 0,  fill: 0, radius: -1 },
-        merged:  { edge: 8, block: 0,  end: 10, fill: 0, radius: 20 },
-        full:    { edge: 0, block: 0,  end: 0,  fill: 1, radius: -1 }
+        pill:     { edge: 8, block: 10, end: 10, fill: 0, radius: 20 },
+        stepped:  { edge: 0, block: 10, end: 0,  fill: 0, radius: -1 },
+        inverted: { edge: 0, block: 0,  end: 0,  fill: 1, radius: 20 },
+        full:     { edge: 0, block: 0,  end: 0,  fill: 1, radius: -1 }
     })
 
     readonly property var gapPresetInfo: [
-        { value: "pill",    label: I18n.t("bar.bar_layout.label_pill", "Pill"),    desc: "Each block floats on its own" },
-        { value: "stepped", label: I18n.t("bar.bar_layout.label_stepped", "Stepped"), desc: "Blocks hang from the screen edge" },
-        { value: "merged",  label: I18n.t("bar.bar_layout.label_merged", "Merged"),  desc: "Blocks in a group join into one piece" },
-        { value: "full",    label: I18n.t("bar.bar_layout.label_full", "Full"),    desc: "One strip from side to side" }
+        { value: "pill",     label: I18n.t("bar.bar_layout.label_pill", "Pill"),         desc: "Each block floats on its own" },
+        { value: "stepped",  label: I18n.t("bar.bar_layout.label_stepped", "Stepped"),   desc: "Blocks hang from the screen edge" },
+        { value: "inverted", label: I18n.t("bar.bar_layout.label_inverted", "Inverted"), desc: "Full bar with concave corners flowing into the screen edges" },
+        { value: "full",     label: I18n.t("bar.bar_layout.label_full", "Full"),         desc: "One strip from side to side" }
     ]
 
     readonly property var panelStyleInfo: [
@@ -222,10 +222,20 @@ Singleton {
         { value: "floating", label: I18n.t("bar.bar_layout.label_floating", "Floating"), desc: "Hangs free with a gap" }
     ]
 
+    function edgeShape(side) {
+        return root.edge(side).shape ?? ""
+    }
+
+    function isInverted(side) {
+        return root.edgeShape(side) === "inverted"
+    }
+
     function applyGapPreset(side, name) {
         const p = root.gapPresets[name]
-        if (p)
-            root.setEdgeGaps(side, p)
+        if (!p)
+            return
+        root.setEdge(side, "shape", name === "inverted" ? "inverted" : undefined)
+        root.setEdgeGaps(side, p)
     }
 
     readonly property var edgeFollowKeys: ["edgeGap", "radius", "corners", "panels", "panelGap", "gapBefore"]
@@ -257,8 +267,12 @@ Singleton {
     }
 
     function gapPresetOf(side) {
+        if (root.edgeShape(side) === "inverted")
+            return "inverted"
         const g = root.edgeGaps(side)
         for (const name in root.gapPresets) {
+            if (name === "inverted")
+                continue
             const p = root.gapPresets[name]
             if (Object.keys(p).every(k => Math.abs((g[k] ?? 0) - p[k]) < 0.01))
                 return name

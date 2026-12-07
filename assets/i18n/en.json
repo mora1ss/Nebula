@@ -2134,7 +2134,7 @@
     "bar_layout": {
       "label_pill": "Pill",
       "label_stepped": "Stepped",
-      "label_merged": "Merged",
+      "label_inverted": "Inverted",
       "label_full": "Full",
       "label_attached": "Attached",
       "label_joined": "Joined",

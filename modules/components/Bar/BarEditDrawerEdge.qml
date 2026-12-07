@@ -146,7 +146,14 @@ ColumnLayout {
                         { key: "block",  label: I18n.t("bar.bar_edit_drawer_edge.label_space_between_blocks", "Space between blocks"),          sub: "Gap between neighbours in a group", min: 0, max: 60,  step: 1 },
                         { key: "end",    label: I18n.t("bar.bar_edit_drawer_edge.label_space_at_the_ends", "Space at the ends"),             sub: "Inset of the first and last block", min: 0, max: 120, step: 2 },
                         { key: "fill",   label: I18n.t("bar.bar_edit_drawer_edge.label_fill_between_groups", "Fill between groups"),           sub: "How much the gaps between groups fill in", min: 0, max: 100, step: 5, scale: 100 },
-                        { key: "radius", label: I18n.t("bar.bar_edit_drawer_edge.label_corner_roundness", "Corner roundness"),              sub: "Shared by blocks that follow the edge", min: 0, max: 28,  step: 1, auto: -1 }
+                        { key: "radius",
+                          label: BarLayout.isInverted(host.edgeSide)
+                              ? I18n.t("bar.bar_edit_drawer_edge.label_inverted_corner_size", "Inverted corner size")
+                              : I18n.t("bar.bar_edit_drawer_edge.label_corner_roundness", "Corner roundness"),
+                          sub: BarLayout.isInverted(host.edgeSide)
+                              ? "Size of the concave corners at the screen edges"
+                              : "Shared by blocks that follow the edge",
+                          min: 0, max: 48, step: 1, auto: -1 }
                     ] : []
                     delegate: RowLayout {
                         id: gapRow

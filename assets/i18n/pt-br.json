@@ -2134,7 +2134,7 @@
     "bar_layout": {
       "label_pill": "Pílula",
       "label_stepped": "Escalonado",
-      "label_merged": "Mesclado",
+      "label_inverted": "Invertido",
       "label_full": "Cheia",
       "label_attached": "Anexado",
       "label_joined": "Unido",
