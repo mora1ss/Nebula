@@ -2000,6 +2000,7 @@
       "label_space_at_the_ends": "Space at the ends",
       "label_fill_between_groups": "Fill between groups",
       "label_corner_roundness": "Corner roundness",
+      "label_inverted_corner_size": "Inverted corner size",
       "label_make_all_follow": "Make all follow",
       "content_size": "Size",
       "label_thickness": "Thickness",

@@ -2000,6 +2000,7 @@
       "label_space_at_the_ends": "Espaço nas extremidades",
       "label_fill_between_groups": "Preencher entre grupos",
       "label_corner_roundness": "Arredondamento dos cantos",
+      "label_inverted_corner_size": "Tamanho do canto invertido",
       "label_make_all_follow": "Fazer todos seguirem",
       "content_size": "Tamanho",
       "label_thickness": "Espessura",
