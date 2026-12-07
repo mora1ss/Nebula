@@ -27,7 +27,7 @@
 Arch Linux and CachyOS are supported (other Arch derivatives may work, with no guarantee).
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install/install.sh)"
 ```
 
 The installer clones into `~/.cache/nebula-installer`, installs `yay-bin` if no AUR helper is present, and opens an interactive TUI:
@@ -39,7 +39,7 @@ The installer clones into `~/.cache/nebula-installer`, installs `yay-bin` if no 
 
 Press **Install** (or **Update** / **Reinstall** when already installed) and enter `sudo` once. Existing Hyprland, kitty, Fastfetch, and Starship configs are backed up with a timestamp; existing `hyprland.lua` files are kept and only receive Nebula's `require` lines and `~/.config/hypr/nebula/` files.
 
-For non-interactive runs, use `install.sh --no-tui` (add `--skip-sysupdate` to skip `pacman -Syu`).
+For non-interactive runs, use `install/install.sh --no-tui` (add `--skip-sysupdate` to skip `pacman -Syu`).
 
 > [!NOTE]
 > **Displays**, **Windows**, **Keyboard & mouse**, and **Shortcuts** in Settings stay off until enabled under **Settings › Features**. Each writes to a Nebula-owned file in `~/.config/hypr/nebula/` or a marked block at the end of a file you choose. Re-running the installer overwrites files in `~/.config/hypr/nebula/`, so keep custom edits in your own file.

@@ -2018,7 +2018,7 @@ def main():
         app = App(installer_dir, preview=args.preview)
     except RuntimeError:
         print("nebula-installer: this interface needs an interactive terminal.", file=sys.stderr)
-        print("Run it from a terminal, or use `install.sh --no-tui` for the plain installer.", file=sys.stderr)
+        print("Run it from a terminal, or use `install/install.sh --no-tui` for the plain installer.", file=sys.stderr)
         return 2
     try:
         app.run()

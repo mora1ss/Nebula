@@ -2,8 +2,8 @@
 # Nebula Shell — installer bootstrap
 #
 # Usage:
-#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install.sh)"
-#   bash install.sh [--no-tui] [--skip-sysupdate]
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/master/install/install.sh)"
+#   bash install/install.sh [--no-tui] [--skip-sysupdate]
 #
 # The bootstrap clones the installer into ~/.cache/nebula-installer, makes sure
 # an AUR helper exists (yay-bin when none is found), then starts the TUI.
@@ -30,7 +30,7 @@ usage() {
     cat <<EOF
 Nebula installer
 
-Usage: install.sh [options]
+Usage: install/install.sh [options]
 
   --no-tui, -f          Run the plain, non-interactive installer
   --skip-sysupdate, -s  Do not run pacman -Syu
@@ -74,9 +74,11 @@ fi
 PROJECT_ROOT=""
 self="${BASH_SOURCE[0]:-}"
 if [[ -n "$self" && -f "$self" ]]; then
-    candidate="$(cd "$(dirname "$(realpath "$self")")" && pwd)"
-    if [[ -f "$candidate/install/tui.py" && -f "$candidate/install/modules/runner.sh" ]]; then
-        PROJECT_ROOT="$candidate"
+    self_dir="$(cd "$(dirname "$(realpath "$self")")" && pwd)"
+    if [[ -f "$self_dir/install/tui.py" && -f "$self_dir/install/modules/runner.sh" ]]; then
+        PROJECT_ROOT="$self_dir"
+    elif [[ -f "$self_dir/tui.py" && -f "$self_dir/modules/runner.sh" ]]; then
+        PROJECT_ROOT="$(cd "$self_dir/.." && pwd)"
     fi
 fi
 
