@@ -52,7 +52,10 @@ EditKit.Card {
     readonly property string placeValue: {
         const gen = SettingsConfig.general ?? {}
         switch (stageCard.kind) {
-        case "launcher": return ServiceLauncher.position
+        case "launcher":
+            if (ServiceLauncher.position === "center" || ServiceLauncher.position === "bottom")
+                return ServiceLauncher.position
+            return BarLayout.launcherItemHost ? ServiceLauncher.position : "bottom"
         case "wallpaper": return (gen.wallpaperPanelMode ?? "dock") === "center" ? "center" : "dock"
         case "clipboard": return (gen.clipboardPanelMode ?? "dock") === "center" ? "center" : "dock"
         case "notifPopup":

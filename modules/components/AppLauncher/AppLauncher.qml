@@ -107,7 +107,7 @@ Scope{
             readonly property bool bottomMode: ServiceLauncher.position !== "center"
             readonly property real bottomBorder: (ServiceGaps.borderOn && ServiceGaps.borderFor("bottom") > 0) ? ServiceGaps.borderFor("bottom") : 0
             readonly property real bottomOffset: panelWindow.bottomMode ? panelWindow.bottomBorder : 0
-            readonly property real joinR: (panelWindow.bottomMode && panelWindow.bottomBorder <= 0)
+            readonly property real joinR: panelWindow.bottomMode
                 ? Math.max(10, Math.min(ServiceLauncher.radius, 32))
                 : 0
 
