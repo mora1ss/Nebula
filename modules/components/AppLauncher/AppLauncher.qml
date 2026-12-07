@@ -102,8 +102,8 @@ Scope{
             property real anchorY: 0
 
             readonly property real screenW: panelWindow.screen ? panelWindow.screen.width : panelWindow.width
-            readonly property real insetL: root.preview ? GlobalStates.previewInsetLeft : 0
-            readonly property real insetR: root.preview ? GlobalStates.previewInsetRight : 0
+            readonly property real insetL: 0
+            readonly property real insetR: 0
             readonly property bool bottomMode: ServiceLauncher.position !== "center"
             readonly property real bottomBorder: (ServiceGaps.borderOn && ServiceGaps.borderFor("bottom") > 0) ? ServiceGaps.borderFor("bottom") : 0
             readonly property real bottomOffset: panelWindow.bottomMode ? panelWindow.bottomBorder : 0
@@ -219,49 +219,52 @@ Scope{
                 Shape {
                     id: joinCorners
                     visible: panelWindow.bottomMode && panelWindow.joinR > 0 && card.t > 0.95
-                    anchors.fill: parent
+                    x: card.x - joinCorners.r - 2
+                    y: card.y + card.height - joinCorners.r - 2
+                    width: card.width + (joinCorners.r + 2) * 2
+                    height: joinCorners.r + 4
                     preferredRendererType: Shape.CurveRenderer
                     antialiasing: true
 
                     readonly property real r: panelWindow.joinR
-                    readonly property real lx: card.x
-                    readonly property real rx: card.x + card.width
-                    readonly property real ty: card.y
+                    readonly property real lx: r + 2
+                    readonly property real rx: width - (r + 2)
+                    readonly property real by: r + 2
 
-                    // Top-left ear (concave scoop): connects screen/edge side to the card top edge.
+                    // Bottom-left ear: extends outward along the screen edge and curves up to the card side.
                     ShapePath {
                         strokeWidth: 0
                         strokeColor: "transparent"
                         fillColor: Settings.layoutColor
                         startX: joinCorners.lx
-                        startY: joinCorners.ty
+                        startY: joinCorners.by
 
-                        PathLine { x: joinCorners.lx; y: joinCorners.ty - joinCorners.r }
+                        PathLine { x: joinCorners.lx - joinCorners.r; y: joinCorners.by }
                         PathQuad {
                             controlX: joinCorners.lx
-                            controlY: joinCorners.ty
-                            x: joinCorners.lx + joinCorners.r
-                            y: joinCorners.ty
+                            controlY: joinCorners.by
+                            x: joinCorners.lx
+                            y: joinCorners.by - joinCorners.r
                         }
-                        PathLine { x: joinCorners.lx; y: joinCorners.ty }
+                        PathLine { x: joinCorners.lx; y: joinCorners.by }
                     }
 
-                    // Top-right ear.
+                    // Bottom-right ear.
                     ShapePath {
                         strokeWidth: 0
                         strokeColor: "transparent"
                         fillColor: Settings.layoutColor
                         startX: joinCorners.rx
-                        startY: joinCorners.ty
+                        startY: joinCorners.by
 
-                        PathLine { x: joinCorners.rx; y: joinCorners.ty - joinCorners.r }
+                        PathLine { x: joinCorners.rx + joinCorners.r; y: joinCorners.by }
                         PathQuad {
                             controlX: joinCorners.rx
-                            controlY: joinCorners.ty
-                            x: joinCorners.rx - joinCorners.r
-                            y: joinCorners.ty
+                            controlY: joinCorners.by
+                            x: joinCorners.rx
+                            y: joinCorners.by - joinCorners.r
                         }
-                        PathLine { x: joinCorners.rx; y: joinCorners.ty }
+                        PathLine { x: joinCorners.rx; y: joinCorners.by }
                     }
                 }
             }

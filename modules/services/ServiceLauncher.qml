@@ -31,7 +31,7 @@ Singleton {
     readonly property var _g: SettingsConfig.general ?? ({})
     readonly property string position: {
         const p = root._g.launcherPosition ?? "item"
-        return p === "center" || p === "block" ? p : "item"
+        return p === "center" || p === "bottom" || p === "block" ? p : "item"
     }
     readonly property var styles: [
         { value: "palette",    label: I18n.t("services.service_launcher.label_palette", "Palette"),    icon: "bolt",              w: 560, h: 560 },

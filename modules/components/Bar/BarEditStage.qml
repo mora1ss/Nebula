@@ -35,7 +35,8 @@ EditKit.Card {
         switch (stageCard.kind) {
         case "launcher":
             return [{ value: "item", label: I18n.t("bar.bar_edit_stage.label_apps_item", "Apps item"), icon: "apps" }, { value: "block", label: I18n.t("bar.bar_edit_stage.label_apps_widget", "Apps widget"), icon: "view_column" },
-                    { value: "center", label: I18n.t("bar.bar_edit_stage.label_centre", "Centre"), icon: "center_focus_strong" }]
+                    { value: "center", label: I18n.t("bar.bar_edit_stage.label_centre", "Centre"), icon: "center_focus_strong" },
+                    { value: "bottom", label: I18n.t("bar.bar_edit_stage.label_bottom", "Bottom"), icon: "vertical_align_bottom" }]
         case "wallpaper":
         case "clipboard":
             return [{ value: "dock", label: I18n.t("bar.bar_edit_stage.label_item_or_edge", "Item or edge"), icon: "dock_to_bottom" }, { value: "center", label: I18n.t("bar.bar_edit_stage.label_centre_panel", "Centre panel"), icon: "center_focus_strong" }]
@@ -75,7 +76,7 @@ EditKit.Card {
         switch (stageCard.kind) {
         case "launcher":
             BarLayout.setOption("launcher", "position", v)
-            if (v !== "center" && !BarLayout.isPlaced("launcher"))
+            if (v !== "center" && v !== "bottom" && !BarLayout.isPlaced("launcher"))
                 stageCard.placeNear("launcher", "dockApps")
             return
         case "wallpaper":

@@ -315,14 +315,14 @@ PanelWindow{
         target: GlobalStates
         property: "previewInsetRight"
         value: (barEditor.drawerMode !== "" && drawerHost ? drawerHost.width : 400) + 48
-        when: layout.isPrimary && layout.launcherPreview && !layout.previewRight
+        when: layout.isPrimary && layout.launcherPreview && BarLayout.launcherItemHost && !layout.previewRight
     }
 
     Binding {
         target: GlobalStates
         property: "previewInsetLeft"
         value: (barEditor.drawerMode !== "" && drawerHost ? drawerHost.width : 400) + 48
-        when: layout.isPrimary && layout.launcherPreview && layout.previewRight
+        when: layout.isPrimary && layout.launcherPreview && BarLayout.launcherItemHost && layout.previewRight
     }
 
     Binding {
