@@ -44,7 +44,7 @@ step_venv() {
     export PATH="$HOME/.local/bin:$PATH"
 
     mkdir -p "$(dirname "$VENV_DIR")"
-    uv venv --prompt nebula "$VENV_DIR" -p 3.12
+    uv venv --clear --prompt nebula "$VENV_DIR" -p 3.12
     uv pip install materialyoucolor Pillow fonttools skia-pathops --python "$VENV_DIR/bin/python"
     ok "Python venv ready at $VENV_DIR"
 

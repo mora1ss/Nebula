@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 # Step 3 — pacman packages and the uv toolchain.
 
+pacman_progress_monitor() {
+    local total="$1"; shift
+    local -a pkgs=("$@")
+    while true; do
+        local done_count
+        done_count="$( { pacman -Qq -- "${pkgs[@]}" 2>/dev/null || true; } | wc -l | tr -d ' ')"
+        printf '[PROGRESS] %s/%s\n' "${done_count:-0}" "$total"
+        sleep 1
+    done
+}
+
 step_packages() {
     step_banner "Pacman packages"
 
@@ -22,12 +33,18 @@ step_packages() {
     mapfile -t opt < <(list_group opt)
     mapfile -t pkgs < <(printf '%s\n' "${pkgs[@]}" | awk 'NF && !seen[$0]++')
 
-    local total="${#pkgs[@]}" idx=0
+    local total="${#pkgs[@]}" idx=0 monitor_pid=""
     progress 0 "$total"
     info "Installing ${total} packages…"
+    pacman_progress_monitor "$total" "${pkgs[@]}" &
+    monitor_pid=$!
     if ! sudo pacman -S --needed --noconfirm "${pkgs[@]}"; then
+        kill "$monitor_pid" 2>/dev/null || true
+        wait "$monitor_pid" 2>/dev/null || true
         die "pacman failed to install the required packages."
     fi
+    kill "$monitor_pid" 2>/dev/null || true
+    wait "$monitor_pid" 2>/dev/null || true
     idx=$total
     progress "$idx" "$total"
     ok "Required packages installed."

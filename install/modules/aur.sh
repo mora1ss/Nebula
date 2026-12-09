@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 # Step 4 — AUR packages.
 
+aur_progress_monitor() {
+    local total="$1"; shift
+    local -a pkgs=("$@")
+    while true; do
+        local done_count
+        done_count="$( { pacman -Qq -- "${pkgs[@]}" 2>/dev/null || true; } | wc -l | tr -d ' ')"
+        printf '[PROGRESS] %s/%s\n' "${done_count:-0}" "$total"
+        sleep 1
+    done
+}
+
 step_aur() {
     step_banner "AUR packages"
 
@@ -17,13 +28,25 @@ step_aur() {
     mapfile -t opt < <(list_group auropt)
 
     if [[ "${#pkgs[@]}" -gt 0 ]]; then
+        local total="${#pkgs[@]}" monitor_pid=""
+        progress 0 "$total"
         info "Installing AUR packages (${pkgs[*]})…"
+        aur_progress_monitor "$total" "${pkgs[@]}" &
+        monitor_pid=$!
         if ! "$helper" -S --needed --noconfirm "${pkgs[@]}"; then
+            kill "$monitor_pid" 2>/dev/null || true
+            wait "$monitor_pid" 2>/dev/null || true
             warn "Batch AUR install failed — retrying one package at a time."
-            local pkg
+            local pkg done_count=0
             for pkg in "${pkgs[@]}"; do
                 "$helper" -S --needed --noconfirm "$pkg" || warn "Failed AUR package: $pkg"
+                done_count=$((done_count + 1))
+                progress "$done_count" "$total"
             done
+        else
+            kill "$monitor_pid" 2>/dev/null || true
+            wait "$monitor_pid" 2>/dev/null || true
+            progress "$total" "$total"
         fi
         ok "AUR packages finished."
     fi
