@@ -83,6 +83,11 @@ def strip_ansi(text):
     return ANSI_RE.sub("", text)
 
 
+def sanitize_log_text(text):
+    text = text.replace("\t", "    ")
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cc" or ch == "\n")
+
+
 def char_width(ch):
     if unicodedata.combining(ch):
         return 0
@@ -650,7 +655,8 @@ class App:
             if line == "__SEP__":
                 out.append(th.style("├" + ("─" * inner) + "┤", fg=color))
             else:
-                out.append(vbar + pad_right(line, inner) + vbar)
+                line = pad_right(fit_styled(line, inner), inner)
+                out.append(vbar + line + vbar)
         out.append(bottom)
         return out
 
@@ -1087,9 +1093,10 @@ class App:
         tail = list(self.log_history)[-log_h:]
         while len(tail) < log_h:
             tail.insert(0, "")
+        inner = max(2, width - 2)
         body = []
         for line in tail:
-            body.append("  " + th.style(truncate(line, width - 6), fg=th.subtext if line else th.muted))
+            body.append("  " + th.style(truncate(line, inner - 2), fg=th.subtext if line else th.muted))
         log_border = th.border_hi if self.log_expanded else th.border
         lines.extend(
             self.frame(
@@ -1891,6 +1898,7 @@ class App:
         return partial
 
     def append_log(self, line):
+        line = sanitize_log_text(line)
         for segment in line.split("\n"):
             segment = segment.rstrip()
             if not segment:
