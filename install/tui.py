@@ -1848,9 +1848,7 @@ class App:
     def consume_output(self, chunk, step, partial, master):
         text = chunk.decode("utf-8", errors="replace")
         text = partial + text
-        # Progress bars redraw with bare carriage returns; treat them as line
-        # breaks so the log never accumulates one enormous line.
-        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        text = text.replace("\r\n", "\n")
         # Keep a trailing partial line for the next read.
         if not text.endswith("\n"):
             cut = text.rfind("\n")
@@ -1862,8 +1860,16 @@ class App:
                 text = text[:cut + 1]
         else:
             partial = ""
+        # Progress bars redraw in place with bare carriage returns; keep only
+        # the latest visible state so redraws do not spam the log.
+        if "\r" in partial:
+            partial = partial.rsplit("\r", 1)[-1]
 
-        for line in text.splitlines():
+        for line in text.split("\n"):
+            if not line:
+                continue
+            if "\r" in line:
+                line = line.rsplit("\r", 1)[-1]
             match = PROGRESS_RE.search(strip_ansi(line))
             if match:
                 done = int(match.group(1))
