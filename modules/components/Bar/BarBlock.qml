@@ -945,9 +945,13 @@ Item {
                 return
             }
             const id = BarLayout.panelHostItem(kind)
-            if (!layout.isPrimary || !barBlock.hasItem(id) || barBlock.clickedKind === kind)
+            if (!layout.isPrimary || barBlock.clickedKind === kind)
                 return
-            const it = barBlock.itemFor(id)
+            let it = barBlock.hasItem(id) ? barBlock.itemFor(id) : null
+            if (!it) {
+                const ids = BarLayout.shownItemIds()
+                it = ids.length > 0 ? barBlock.itemFor(ids[ids.length - 1]) : null
+            }
             if (it)
                 barBlock.openPanel(kind, it)
         }
