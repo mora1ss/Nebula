@@ -2312,7 +2312,7 @@ Item {
                         }
 
                         CustomToogle {
-                            isToggleOn: SettingsConfig.general.wallpaperGlide ?? true
+                            isToggleOn: SettingsConfig.general.wallpaperGlide ?? false
                             onToggled: state => {
                                 SettingsConfig.general = Object.assign({}, SettingsConfig.general, { wallpaperGlide: state })
                             }

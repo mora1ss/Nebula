@@ -145,7 +145,7 @@ Singleton {
             readonly property var _generalDefaults: ({
                 dock: true,
                 dockAutoHide: true,
-                wallpaperGlide: true,
+                wallpaperGlide: false,
                 wallpaperCamera: true,
                 wallpaperFill: "crop",
                 videoWallpaper: true,
@@ -222,7 +222,7 @@ Singleton {
             property var general: ({
                 dock: true,
                 dockAutoHide: true,
-                wallpaperGlide: true,
+                wallpaperGlide: false,
                 wallpaperCamera: true,
                 wallpaperFill: "crop",
                 videoWallpaper: true,
