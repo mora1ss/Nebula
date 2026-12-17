@@ -8,6 +8,7 @@ import QtQuick
 import Quickshell.Wayland
 import qs.modules.components.layout
 import qs.modules.components.LockScreen
+import qs.modules.components.Polkit
 import qs.modules.components.AppLauncher
 import qs.modules.components.Clipboard
 import qs.modules.components.Setting
@@ -124,6 +125,8 @@ ShellRoot{
     property bool updatesReady: ServiceUpdates.ready
     property bool configNoticeReady: ServiceConfigNotice.ready
     property bool readingOn: Features.reading && ServiceReading.active
+
+    PolkitDialog {}
 
     // Lock screen - responds to `loginctl lock-session`
     LockScreen {}
