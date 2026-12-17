@@ -18,7 +18,9 @@ QtObject {
 
     readonly property string user: root.identity !== ""
         ? root.identity
-        : (SettingsConfig.profileName || Quickshell.env("USER") || "user")
+        : root.greeter
+            ? "user"
+            : (SettingsConfig.profileName || Quickshell.env("USER") || "user")
 
     readonly property string host: Quickshell.env("HOSTNAME")
         || Quickshell.env("HOST")

@@ -128,8 +128,8 @@
             "items": [
               "rec",
               "battery",
-              "notifications",
-              "power"
+              "power",
+              "notifications"
             ]
           },
           {

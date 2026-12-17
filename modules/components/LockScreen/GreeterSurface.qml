@@ -14,8 +14,14 @@ Item {
 
     Component.onCompleted: {
         SettingsConfig.greeterMode = true
-        LockSession.identity = root.context.currentUser
         root.ready = true
+    }
+
+    Binding {
+        target: LockSession
+        property: "identity"
+        value: root.context ? (root.context.currentUser ?? "") : ""
+        restoreMode: Binding.RestoreNone
     }
 
     readonly property var _cfg: SettingsConfig.greeter ?? ({})
