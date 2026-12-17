@@ -558,6 +558,7 @@ Item {
                     spacing: 2
 
                     GroupRow {
+                        visible: !!root.adapter
                         first: true
                         last: !root.bluetoothOn
                         color: root.bluetoothOn ? Colors.primaryContainer : Colors.surfaceContainer
