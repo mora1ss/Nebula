@@ -12,7 +12,7 @@ pragma ComponentBehavior: Bound
 Singleton {
     id: root
 
-    property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Paths.home + "/wallpaper")
+    property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Paths.home + "/Pictures/Wallpapers")
 
     onWallpaperDirChanged: {
         if (folderModel.folder.toString() !== "") {

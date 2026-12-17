@@ -21,7 +21,7 @@ Item {
     readonly property string presetName: ({ catppuccin: "Catppuccin", dracula: "Dracula", nord: "Nord", gruvbox: "Gruvbox",
         tokyonight: "Tokyo Night", rosepine: "Rosé Pine", everforest: "Everforest", kanagawa: "Kanagawa", onedark: "One",
         solarized: "Solarized" })[root.theme.preset ?? "catppuccin"] ?? "Catppuccin"
-    readonly property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Paths.home + "/wallpaper")
+    readonly property string wallpaperDir: SettingsConfig.general.wallpaperDir ?? (Paths.home + "/Pictures/Wallpapers")
     readonly property string fill: Settings.wallpaperFillOrDefault(SettingsConfig.general.wallpaperFill)
     readonly property var appNames: ({
         kitty: "kitty", tmux: "tmux", starship: "Starship", btop: "btop", hyprland: "Hyprland borders",

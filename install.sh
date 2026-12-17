@@ -580,11 +580,30 @@ MIGRATED="$("$INSTALL_DIR/bin/nebula" migrate --quiet 2>/dev/null)"
 
 # ── wallpaper directory ───────────────────────────────────────────────────────
 step "Wallpaper directory"
-WALLPAPER_DIR="$HOME/wallpaper"
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
 [[ -d "$WALLPAPER_DIR" ]] || { mkdir -p "$WALLPAPER_DIR"; ok "Created $WALLPAPER_DIR"; }
-if [[ -z "$(ls -A "$WALLPAPER_DIR" 2>/dev/null)" ]]; then
-  cp "$INSTALL_DIR/assets/wallpapers/nebula-default.jpg" "$WALLPAPER_DIR/" && ok "Added a starter wallpaper"
+if [[ ! -f "$WALLPAPER_DIR/nebula-default.jpg" ]]; then
+  cp "$INSTALL_DIR/assets/wallpapers/nebula-default.jpg" "$WALLPAPER_DIR/" && ok "Added default wallpaper"
 fi
+WALL_REPO="https://github.com/mora1ss/shell-wallpapers.git"
+WALL_TMP="$(mktemp -d)"
+if git clone --depth 1 --filter=blob:none --sparse "$WALL_REPO" "$WALL_TMP" >/dev/null 2>&1; then
+  git -C "$WALL_TMP" sparse-checkout set images >/dev/null 2>&1
+  if [[ -d "$WALL_TMP/images" ]]; then
+    cp -rn "$WALL_TMP/images/." "$WALLPAPER_DIR/" 2>/dev/null && ok "Wallpapers downloaded from shell-wallpapers" || ok "Wallpapers already present"
+  else
+    warn "Could not find images/ in shell-wallpapers repo"
+  fi
+elif git clone --depth 1 "$WALL_REPO" "$WALL_TMP" >/dev/null 2>&1; then
+  if [[ -d "$WALL_TMP/images" ]]; then
+    cp -rn "$WALL_TMP/images/." "$WALLPAPER_DIR/" 2>/dev/null && ok "Wallpapers downloaded from shell-wallpapers" || ok "Wallpapers already present"
+  else
+    warn "Could not find images/ in shell-wallpapers repo"
+  fi
+else
+  warn "Could not clone shell-wallpapers (wallpapers not downloaded)"
+fi
+rm -rf "$WALL_TMP"
 ok "Wallpapers → $WALLPAPER_DIR"
 
 # ── services ──────────────────────────────────────────────────────────────────
@@ -837,7 +856,7 @@ echo -e "${GREEN}${BOLD}  ✓  Nebula installed${RESET}  ${DIM}in $((ELAPSED / 6
 echo -e "${DIM}  ${RULE}${RESET}"
 echo ""
 echo -e "  ${BOLD}launch${RESET}      ${CYAN}nebula start${RESET}"
-echo -e "  ${BOLD}wallpapers${RESET}  ${CYAN}~/wallpaper/${RESET}"
+echo -e "  ${BOLD}wallpapers${RESET}  ${CYAN}~/Pictures/Wallpapers/${RESET}"
 echo -e "  ${BOLD}remove${RESET}      ${CYAN}nebula uninstall${RESET}"
 echo ""
 echo -e "  ${DIM}Reload your shell (or log out and back in) to pick up NEBULA_VENV${RESET}"

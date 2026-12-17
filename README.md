@@ -101,7 +101,7 @@ The shell does its background work through one command, and you can use it too:
 nebula start                          # or stop, restart
 nebula setup                          # the setup window again
 nebula update                         # get the latest Nebula (check: only look)
-nebula wallpaper set ~/wallpaper/forest.png
+nebula wallpaper set ~/Pictures/Wallpapers/forest.png
 nebula scheme set --mode light        # or --variant vibrant
 nebula apps                           # which apps follow the palette
 nebula doctor                         # anything missing?

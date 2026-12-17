@@ -10,7 +10,7 @@ SetupSection {
 
     required property SetupState setup
 
-    readonly property string folder: (SettingsConfig.general.wallpaperDir ?? (root.setup.home + "/wallpaper")).replace(/^~/, root.setup.home)
+    readonly property string folder: (SettingsConfig.general.wallpaperDir ?? (root.setup.home + "/Pictures/Wallpapers")).replace(/^~/, root.setup.home)
     readonly property bool useStarter: userWalls.status === FolderListModel.Ready && userWalls.count === 0
 
     title: "Look"
