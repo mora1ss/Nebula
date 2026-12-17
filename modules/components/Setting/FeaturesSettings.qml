@@ -180,7 +180,7 @@ Item {
                 StageSwitchRow {
                     title: "Hide the bar"
                     subtitle: "Window gaps drop to zero too"
-                    checked: root.game.hideBar ?? true
+                    checked: root.game.hideBar ?? false
                     onToggled: on => root.patchGame({ hideBar: on })
                 }
 
