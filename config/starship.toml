@@ -12,8 +12,8 @@ $character"""
 right_format = """$cmd_duration$nodejs${custom.pnpm}$python$java$php"""
 
 [directory]
-format = "[$path]($style)[$read_only](fg:#fe8989) "
-style = "fg:#f8b6b6 bold"
+format = "[$path]($style)[$read_only](fg:#fe8a7d) "
+style = "fg:#ffb4a4 bold"
 truncation_length = 3
 truncate_to_repo = false
 truncation_symbol = "…/"
@@ -21,26 +21,26 @@ read_only = " ro"
 
 [git_branch]
 format = "[$branch]($style)"
-style = "fg:#e1bebe"
+style = "fg:#ffb4a4"
 symbol = ""
 
 [git_status]
 format = "[ $all_status$ahead_behind]($style)"
-style = "fg:#9e8d8c"
+style = "fg:#a68b85"
 ahead = "[↑${count}](fg:#2eb9e4)"
 behind = "[↓${count}](fg:#2eb9e4)"
 diverged = "[↕${ahead_count}/${behind_count}](fg:#ea8cce)"
 staged = "[+${count}](fg:#87b95b)"
 modified = "[~${count}](fg:#ffb226)"
 untracked = "[?${count}](fg:#9ea3ff)"
-deleted = "[-${count}](fg:#fe8989)"
+deleted = "[-${count}](fg:#fe8a7d)"
 stashed = "*${count}"
-conflicted = "[!${count}](bold fg:#fe8989)"
+conflicted = "[!${count}](bold fg:#fe8a7d)"
 
 [character]
-success_symbol = "[❯](bold fg:#f8b6b6)"
-error_symbol = "[❯](bold fg:#fe8989)"
-vimcmd_symbol = "[❮](bold fg:#e7c188)"
+success_symbol = "[❯](bold fg:#ffb4a4)"
+error_symbol = "[❯](bold fg:#fe8a7d)"
+vimcmd_symbol = "[❮](bold fg:#edc062)"
 
 [cmd_duration]
 min_time = 2000
@@ -49,7 +49,7 @@ style = "fg:#ffb226"
 
 [nodejs]
 format = "[node $version]($style) "
-style = "fg:#9e8d8c"
+style = "fg:#a68b85"
 symbol = ""
 version_format = "${raw}"
 
@@ -57,24 +57,24 @@ version_format = "${raw}"
 command = "pnpm --version"
 when = "test -f pnpm-lock.yaml"
 format = "[pnpm $output]($style) "
-style = "fg:#9e8d8c"
+style = "fg:#a68b85"
 shell = ["sh", "-c"]
 
 [python]
 format = "[py $version]($style) "
-style = "fg:#9e8d8c"
+style = "fg:#a68b85"
 symbol = ""
 version_format = "${raw}"
 detect_files = ["requirements.txt", "setup.py", "setup.cfg", "pyproject.toml", "Pipfile", ".python-version"]
 
 [java]
 format = "[java $version]($style) "
-style = "fg:#9e8d8c"
+style = "fg:#a68b85"
 symbol = ""
 version_format = "${raw}"
 
 [php]
 format = "[php $version]($style) "
-style = "fg:#9e8d8c"
+style = "fg:#a68b85"
 symbol = ""
 version_format = "${raw}"

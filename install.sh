@@ -748,9 +748,10 @@ if $T_KITTY; then
   ok "kitty.conf → $KITTY_DIR"
 fi
 if $T_GREET; then
-  mkdir -p "$FETCH_DIR"
-  install -m755 "$INSTALL_DIR/config/fastfetch/nebula-fetch" "$FETCH_DIR/nebula-fetch"
-  ok "nebula-fetch → $FETCH_DIR"
+  mkdir -p "$FETCH_DIR/imgs"
+  cp "$INSTALL_DIR/config/fastfetch/config.jsonc" "$FETCH_DIR/config.jsonc"
+  cp -a "$INSTALL_DIR/config/fastfetch/imgs/." "$FETCH_DIR/imgs/"
+  ok "fastfetch config → $FETCH_DIR"
 fi
 if $T_STAR; then
   cp "$INSTALL_DIR/config/starship.toml" "$XDG_CONFIG_HOME/starship.toml"
@@ -758,20 +759,19 @@ if $T_STAR; then
 fi
 
 FISH_CONF="$XDG_CONFIG_HOME/fish/config.fish"
-GREETER="$FETCH_DIR/nebula-fetch"
 if $T_GREET; then
 for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
   [[ -f "$rc" ]] || continue
   extra=(); [[ "$rc" == *zshrc ]] && extra=("$XDG_CONFIG_HOME/zshrc")
-  if grep -rqs "nebula-fetch" "$rc" "${extra[@]}"; then
+  if grep -rqs "fastfetch" "$rc" "${extra[@]}"; then
     ok "Greeter already in $rc"
   else
-    printf '\n# Nebula greeter\n[[ $- == *i* && -x "%s" ]] && "%s"\n' "$GREETER" "$GREETER" >> "$rc"
+    printf '\n# Nebula greeter\n[[ $- == *i* ]] && command -v fastfetch >/dev/null && fastfetch\n' >> "$rc"
     ok "Greeter added to $rc"
   fi
 done
-if [[ -f "$FISH_CONF" ]] && ! grep -q "nebula-fetch" "$FISH_CONF"; then
-  printf '\n# Nebula greeter\nstatus is-interactive; and test -x "%s"; and "%s"\n' "$GREETER" "$GREETER" >> "$FISH_CONF"
+if [[ -f "$FISH_CONF" ]] && ! grep -q "fastfetch" "$FISH_CONF"; then
+  printf '\n# Nebula greeter\nstatus is-interactive; and command -q fastfetch; and fastfetch\n' >> "$FISH_CONF"
   ok "Greeter added to $FISH_CONF"
 fi
 
