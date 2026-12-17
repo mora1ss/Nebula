@@ -589,6 +589,7 @@ PACMAN_PKGS=(
   cava brightnessctl playerctl curl unzip jq xdg-utils xdg-user-dirs libnotify qrencode sound-theme-freedesktop
   imagemagick kdeconnect sshfs mpv tesseract tesseract-data-eng gperftools
   qt6-base qt6-declarative qt6-wayland qt6-svg qt6-multimedia qt6-shadertools
+  qt6ct papirus-icon-theme
   libqalculate
   noto-fonts noto-fonts-cjk noto-fonts-emoji ttf-fira-sans ttf-fira-code ttf-jetbrains-mono ttf-firacode-nerd
   kitty fastfetch librsvg starship
@@ -610,7 +611,7 @@ for comp in "${SELECTED_COMPONENTS[@]}"; do
 done
 (( ${#COMPONENT_PACMAN_PKGS[@]} )) && PACMAN_PKGS+=("${COMPONENT_PACMAN_PKGS[@]}")
 
-PACMAN_PKGS_OPT=(ddcutil papirus-icon-theme yt-dlp easyeffects qt6ct adw-gtk-theme)
+PACMAN_PKGS_OPT=(ddcutil yt-dlp easyeffects adw-gtk-theme)
 v sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
 sudo pacman -S --needed --noconfirm "${PACMAN_PKGS_OPT[@]}" \
   || warn "Optional packages failed (${PACMAN_PKGS_OPT[*]})"
@@ -857,6 +858,42 @@ if [[ -f "$FISH_CONF" ]] && ! grep -q "NEBULA_VENV" "$FISH_CONF"; then
     echo "set -gx QML_IMPORT_PATH \"\$HOME/.local/lib/qt6/qml\" \$QML_IMPORT_PATH"
   } >> "$FISH_CONF"
   ok "Patched: $FISH_CONF"
+fi
+
+# Qt's icon theme must be pinned in qt6ct.conf (Quickshell resolves app icons
+# through QIcon) and the platform theme must be set for every session, not only
+# Hyprland's environment.lua hooks.
+ICON_THEME="Papirus-Dark"
+[[ -d "/usr/share/icons/$ICON_THEME" ]] || ICON_THEME="Papirus"
+[[ -d "/usr/share/icons/$ICON_THEME" ]] || ICON_THEME="Adwaita"
+QT_CONF_DIR="$XDG_CONFIG_HOME/qt6ct"
+QT_CONF="$QT_CONF_DIR/qt6ct.conf"
+mkdir -p "$QT_CONF_DIR"
+if [[ ! -f "$QT_CONF" ]]; then
+  printf '[Appearance]\nicon_theme=%s\n' "$ICON_THEME" > "$QT_CONF"
+  ok "Qt icon theme → $ICON_THEME"
+elif grep -q '^icon_theme=.\+' "$QT_CONF"; then
+  ok "Qt icon theme already set in qt6ct.conf"
+elif grep -q '^icon_theme=' "$QT_CONF"; then
+  sed -i "s|^icon_theme=.*|icon_theme=$ICON_THEME|" "$QT_CONF"
+  ok "Qt icon theme → $ICON_THEME"
+elif grep -q '^\[Appearance\]' "$QT_CONF"; then
+  sed -i "/^\[Appearance\]/a icon_theme=$ICON_THEME" "$QT_CONF"
+  ok "Qt icon theme → $ICON_THEME"
+else
+  printf '\n[Appearance]\nicon_theme=%s\n' "$ICON_THEME" >> "$QT_CONF"
+  ok "Qt icon theme → $ICON_THEME"
+fi
+
+ENV_DIR="$XDG_CONFIG_HOME/environment.d"
+mkdir -p "$ENV_DIR"
+if grep -qs '^QT_QPA_PLATFORMTHEME=' "$ENV_DIR"/*.conf; then
+  ok "QT_QPA_PLATFORMTHEME already set in environment.d"
+elif [[ -f /usr/lib/qt6/plugins/platformthemes/libqt6ct.so ]] || command -v qt6ct >/dev/null 2>&1; then
+  printf 'QT_QPA_PLATFORMTHEME=qt6ct\n' > "$ENV_DIR/nebula-qt.conf"
+  ok "QT_QPA_PLATFORMTHEME=qt6ct → $ENV_DIR/nebula-qt.conf"
+else
+  warn "qt6ct not installed — Qt apps and the shell may fall back to hicolor icons"
 fi
 
 # ── colour templates ──────────────────────────────────────────────────────────

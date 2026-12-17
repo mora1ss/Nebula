@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import sys
+from pathlib import Path
 
 from nebula.paths import HOME
 
@@ -64,6 +65,18 @@ def check():
     templates = HOME / ".config" / "matugen" / "templates"
     rows.append({"kind": "file", "name": str(templates).replace(str(HOME), "~", 1),
                  "package": "", "what": "App colour templates", "ok": templates.is_dir()})
+    qt_conf = HOME / ".config" / "qt6ct" / "qt6ct.conf"
+    icon_theme = ""
+    if qt_conf.is_file():
+        for line in qt_conf.read_text(errors="ignore").splitlines():
+            if line.strip().startswith("icon_theme="):
+                icon_theme = line.split("=", 1)[1].strip().strip("'\"")
+                break
+    icon_bases = [HOME / ".local/share/icons", HOME / ".icons", Path("/usr/share/icons")]
+    icon_ok = bool(icon_theme) and any((base / icon_theme / "index.theme").is_file() for base in icon_bases)
+    rows.append({"kind": "file", "name": "qt6ct icon theme", "package": "" if icon_theme else "papirus-icon-theme",
+                 "what": f"Qt/shell icons: {icon_theme}" if icon_ok else "Qt/shell icon theme not configured (run `nebula scheme apply`)",
+                 "ok": icon_ok})
     return rows
 
 

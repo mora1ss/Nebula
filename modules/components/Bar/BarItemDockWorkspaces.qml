@@ -139,8 +139,7 @@ Item {
                                 smooth: true
                                 mipmap: true
                                 source: root.entriesVersion >= 0
-                                    ? IconUtil.themeIcon(
-                                        DesktopEntries.heuristicLookup(app.modelData.appId)?.icon, "image-missing")
+                                    ? IconUtil.getIconPath(app.modelData.appId, "image-missing")
                                     : ""
                                 sourceSize.width: 96
                                 sourceSize.height: 96

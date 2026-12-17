@@ -100,7 +100,7 @@ EditPage {
                 Image {
                     Layout.preferredWidth: 22
                     Layout.preferredHeight: 22
-                    source: IconUtil.themeIcon(pinRow.modelData.icon, "image-missing")
+                    source: IconUtil.getDesktopIconPath(pinRow.modelData.icon || pinRow.modelData.id || "", "image-missing")
                     sourceSize.width: 44
                     sourceSize.height: 44
                     fillMode: Image.PreserveAspectFit

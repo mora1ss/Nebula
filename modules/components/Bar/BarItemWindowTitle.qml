@@ -24,7 +24,7 @@ Item {
     readonly property bool appIcon: BarLayout.opt(root.itemId, "icon") !== "generic"
     readonly property string appId: ToplevelManager.activeToplevel ? (ToplevelManager.activeToplevel.appId ?? "") : ""
     readonly property string iconSrc: root.appIcon && root.appId !== "" && ServiceApps.list.length >= 0
-        ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(root.appId)?.icon ?? "", true) : ""
+        ? IconUtil.getIconPath(root.appId, true) : ""
     readonly property color ink: root.tint ? Colors.secondaryContainerText : Colors.surfaceText
     readonly property color subInk: root.tint ? Qt.alpha(Colors.secondaryContainerText, 0.75) : Colors.outline
 

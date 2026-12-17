@@ -49,7 +49,7 @@ Item{
                 id: icon
                 anchors.centerIn: parent
                 implicitSize: 16 * toplevels.k
-                source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(modelData.wayland?.appId)?.icon, "image-missing")
+                source: IconUtil.getIconPath(modelData.wayland?.appId ?? "", "image-missing")
 
             }
 

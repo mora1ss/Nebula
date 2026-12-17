@@ -332,6 +332,7 @@ Item {
                     StageSliderRow {
                         required property var modelData
                         icon: "graphic_eq"
+                        iconSource: IconUtil.appIconForStream(modelData)
                         title: root.appName(modelData)
                         subtitle: modelData.properties?.["media.name"] ?? ""
                         from: 0

@@ -164,7 +164,7 @@ Item {
             width: Math.min(64 * tile.u, parent.width * 0.4, parent.height * 0.4)
             height: width
             visible: !capture.hasContent
-            source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(tile.appId)?.icon, "image-missing")
+            source: IconUtil.getIconPath(tile.appId, "image-missing")
             sourceSize: Qt.size(96, 96)
             fillMode: Image.PreserveAspectFit
             mipmap: true
@@ -204,7 +204,7 @@ Item {
             Image {
                 Layout.preferredWidth: 20 * tile.u
                 Layout.preferredHeight: 20 * tile.u
-                source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(tile.appId)?.icon, "image-missing")
+                source: IconUtil.getIconPath(tile.appId, "image-missing")
                 sourceSize: Qt.size(32, 32)
                 fillMode: Image.PreserveAspectFit
                 mipmap: true

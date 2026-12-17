@@ -1220,7 +1220,7 @@ Scope {
                         Image {
                             Layout.preferredWidth: 20 * win.u
                             Layout.preferredHeight: 20 * win.u
-                            source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(ghost.appId)?.icon, "image-missing")
+                            source: IconUtil.getIconPath(ghost.appId, "image-missing")
                             sourceSize: Qt.size(24, 24)
                             fillMode: Image.PreserveAspectFit
                         }

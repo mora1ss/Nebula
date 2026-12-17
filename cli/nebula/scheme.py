@@ -678,10 +678,61 @@ def _map_to_papirus_color(hex_color: str) -> str:
         return _determine_papirus_hue(r, g, b, brightness, use_pale=False)
 
 
-def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = False, enabled=None) -> None:
-    """Recolor Papirus folder icons and switch GTK icon theme to Papirus."""
-    if enabled is not None and "papirus" not in enabled:
+_ICON_THEME_CONF_KEYS = [
+    (Path.home() / ".config/qt6ct/qt6ct.conf", "icon_theme", "Appearance"),
+    (Path.home() / ".config/qt5ct/qt5ct.conf", "icon_theme", "Appearance"),
+    (Path.home() / ".config/gtk-3.0/settings.ini", "gtk-icon-theme-name", "Settings"),
+    (Path.home() / ".config/gtk-4.0/settings.ini", "gtk-icon-theme-name", "Settings"),
+]
+
+
+def _write_conf_key(path: Path, key: str, value: str, section: str) -> None:
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"[{section}]\n{key}={value}\n")
         return
+    lines = path.read_text(errors="ignore").splitlines()
+    for i, line in enumerate(lines):
+        if line.strip().startswith(key + "="):
+            lines[i] = f"{key}={value}"
+            break
+    else:
+        header = f"[{section}]"
+        sec = next((i for i, l in enumerate(lines) if l.strip() == header), -1)
+        if sec >= 0:
+            end = next((i for i in range(sec + 1, len(lines)) if lines[i].strip().startswith("[")), len(lines))
+            lines.insert(end, f"{key}={value}")
+        elif any(l.strip().startswith("[") for l in lines):
+            insert = next(i for i, l in enumerate(lines) if l.strip().startswith("["))
+            lines.insert(insert, header)
+            lines.insert(insert + 1, f"{key}={value}")
+        else:
+            if lines and lines[-1].strip() != "":
+                lines.append("")
+            lines.append(header)
+            lines.append(f"{key}={value}")
+    path.write_text("\n".join(lines) + "\n")
+
+
+def _set_icon_theme(name: str) -> None:
+    for path, key, section in _ICON_THEME_CONF_KEYS:
+        try:
+            _write_conf_key(path, key, name, section)
+        except OSError as e:
+            print(f"[gen_colors] icon theme config ERROR ({path}): {e}", file=sys.stderr)
+    try:
+        subprocess.Popen(
+            ["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", name],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        pass
+    print(f"[gen_colors] icon theme → {name} (qt6ct/qt5ct/gtk)", flush=True)
+
+
+def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = False, enabled=None) -> None:
+    """Recolor Papirus folder icons and switch Qt/GTK icon theme to Papirus."""
     if keep_icon_theme:
         # A generated grey icon theme is active. Switching back to Papirus would undo it,
         # and papirus-folders rewriting the source icons would make the generated
@@ -689,15 +740,25 @@ def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = Fa
         print("[gen_colors] grey icons active — leaving the icon theme alone", flush=True)
         return
 
-    if not any(p.exists() for p in _PAPIRUS_PATHS):
+    available = {p.name for p in _PAPIRUS_PATHS if p.exists()}
+    if not available:
         return
 
-    if subprocess.run(["which", "papirus-folders"], capture_output=True).returncode != 0:
-        print("[gen_colors] papirus-folders not found — skipping icon sync", flush=True)
+    icon_theme = "Papirus-Dark" if mode == "dark" else "Papirus-Light"
+    if icon_theme not in available:
+        icon_theme = "Papirus" if "Papirus" in available else ""
+    if icon_theme:
+        _set_icon_theme(icon_theme)
+
+    papirus_enabled = enabled is None or "papirus" in enabled
+    has_folders = subprocess.run(["which", "papirus-folders"], capture_output=True).returncode == 0
+    if not papirus_enabled:
+        return
+    if not has_folders:
+        print("[gen_colors] papirus-folders not found — skipping folder recolor", flush=True)
         return
 
     color = _map_to_papirus_color(primary_hex)
-    icon_theme = "Papirus-Dark" if mode == "dark" else "Papirus-Light"
     if enabled is not None:
         _report("papirus", "ok", f"Folders set to {color}")
     print(f"[gen_colors] papirus-folders → {color} ({icon_theme})", flush=True)
@@ -712,11 +773,6 @@ def _sync_papirus_colors(primary_hex: str, mode: str, keep_icon_theme: bool = Fa
                 stderr=subprocess.DEVNULL,
                 start_new_session=True,
             )
-        subprocess.Popen(
-            ["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", icon_theme],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
     except Exception as e:
         print(f"[gen_colors] papirus-folders ERROR: {e}", file=sys.stderr)
 

@@ -187,7 +187,7 @@ ClippingRectangle {
                     height: width
                     visible: !capture.hasContent
                     opacity: root.ui
-                    source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(tile.appId)?.icon, "image-missing")
+                    source: IconUtil.getIconPath(tile.appId, "image-missing")
                     sourceSize: Qt.size(48, 48)
                     fillMode: Image.PreserveAspectFit
                 }
@@ -218,7 +218,7 @@ ClippingRectangle {
                     anchors.centerIn: parent
                     width: parent.width * 0.72
                     height: width
-                    source: IconUtil.themeIcon(DesktopEntries.heuristicLookup(tile.appId)?.icon, "image-missing")
+                    source: IconUtil.getIconPath(tile.appId, "image-missing")
                     sourceSize: Qt.size(48, 48)
                     fillMode: Image.PreserveAspectFit
                 }

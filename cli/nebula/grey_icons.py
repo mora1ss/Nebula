@@ -39,10 +39,10 @@ CACHE       = Path.home() / ".cache" / "quickshell" / "grey-icons"
 # purpose: with QT_QPA_PLATFORMTHEME=qt6ct nothing reads it, so trusting it means
 # recoloring a theme no application is using.
 _THEME_KEYS = [
-    (Path.home() / ".config/qt6ct/qt6ct.conf",    "icon_theme"),
-    (Path.home() / ".config/qt5ct/qt5ct.conf",    "icon_theme"),
-    (Path.home() / ".config/gtk-3.0/settings.ini", "gtk-icon-theme-name"),
-    (Path.home() / ".config/gtk-4.0/settings.ini", "gtk-icon-theme-name"),
+    (Path.home() / ".config/qt6ct/qt6ct.conf",    "icon_theme",          "Appearance"),
+    (Path.home() / ".config/qt5ct/qt5ct.conf",    "icon_theme",          "Appearance"),
+    (Path.home() / ".config/gtk-3.0/settings.ini", "gtk-icon-theme-name", "Settings"),
+    (Path.home() / ".config/gtk-4.0/settings.ini", "gtk-icon-theme-name", "Settings"),
 ]
 HEX         = re.compile(r"#([0-9a-fA-F]{6})\b|#([0-9a-fA-F]{3})\b")
 RGB         = re.compile(r"rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)")
@@ -63,27 +63,39 @@ def _read_key(path, key):
     return ""
 
 
-def _write_key(path, key, value):
-    """Replaces the key in place, or adds it under the file's first section.
-    Never creates a config file that isn't already there."""
+def _write_key(path, key, value, section="Appearance"):
+    """Replaces the key in place, or adds it under the matching section.
+    Creates the config file (and its parent directory) if it doesn't exist."""
     if not path.is_file():
-        return False
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"[{section}]\n{key}={value}\n")
+        return True
     lines = path.read_text(errors="ignore").splitlines()
     for i, line in enumerate(lines):
         if line.strip().startswith(key + "="):
             lines[i] = f"{key}={value}"
             break
     else:
-        insert = next((i for i, l in enumerate(lines) if l.strip().startswith("[")), -1)
-        if insert < 0:
-            return False
-        lines.insert(insert + 1, f"{key}={value}")
+        header = f"[{section}]"
+        sec = next((i for i, l in enumerate(lines) if l.strip() == header), -1)
+        if sec >= 0:
+            end = next((i for i in range(sec + 1, len(lines)) if lines[i].strip().startswith("[")), len(lines))
+            lines.insert(end, f"{key}={value}")
+        elif any(l.strip().startswith("[") for l in lines):
+            insert = next(i for i, l in enumerate(lines) if l.strip().startswith("["))
+            lines.insert(insert, header)
+            lines.insert(insert + 1, f"{key}={value}")
+        else:
+            if lines and lines[-1].strip() != "":
+                lines.append("")
+            lines.append(header)
+            lines.append(f"{key}={value}")
     path.write_text("\n".join(lines) + "\n")
     return True
 
 
 def _current_icon_theme():
-    for path, key in _THEME_KEYS:
+    for path, key, _section in _THEME_KEYS:
         value = _read_key(path, key)
         if value:
             return value
@@ -98,12 +110,18 @@ def _current_icon_theme():
 
 def _apply_icon_theme(name):
     applied = []
-    for path, key in _THEME_KEYS:
-        if _write_key(path, key, name):
-            applied.append(path.name)
-    subprocess.run(["gsettings", "set", "org.gnome.desktop.interface",
-                    "icon-theme", name], capture_output=True)
-    applied.append("gsettings")
+    for path, key, section in _THEME_KEYS:
+        try:
+            if _write_key(path, key, name, section):
+                applied.append(path.name)
+        except OSError as e:
+            _log(f"could not write {path}: {e}")
+    try:
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface",
+                        "icon-theme", name], capture_output=True, timeout=10)
+        applied.append("gsettings")
+    except Exception:
+        pass
     _log(f"icon-theme → {name} ({', '.join(applied)})")
 
 

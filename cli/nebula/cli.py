@@ -367,6 +367,9 @@ def _display_drivers() -> set:
 def _shell_env() -> dict:
     env = dict(os.environ)
     env.setdefault("QSG_RENDER_LOOP", "threaded")
+    if "QT_QPA_PLATFORMTHEME" not in env and (
+            shutil.which("qt6ct") or os.path.exists("/usr/lib/qt6/plugins/platformthemes/libqt6ct.so")):
+        env["QT_QPA_PLATFORMTHEME"] = "qt6ct"
     qml = str(HOME / ".local/lib/qt6/qml")
     paths = [p for p in env.get("QML_IMPORT_PATH", "").split(":") if p]
     if qml not in paths:

@@ -36,7 +36,7 @@ Item {
     readonly property bool pinned: root.ipc.pinned === true
     readonly property bool fullscreen: (root.ipc.fullscreen ?? 0) > 0
     readonly property string iconSrc: root.appClass !== "" && ServiceApps.list.length >= 0
-        ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(root.appClass)?.icon ?? "", true) : ""
+        ? IconUtil.getIconPath(root.appClass, true) : ""
 
     readonly property var wsModel: {
         let n = Math.max(5, root.wsId)

@@ -356,7 +356,7 @@ Item {
 
                     readonly property string cls: chip.modelData.lastIpcObject?.["class"] ?? chip.modelData.wayland?.appId ?? ""
                     readonly property string iconSrc: chip.cls !== "" && ServiceApps.list.length >= 0
-                        ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(chip.cls)?.icon ?? "", true) : ""
+                        ? IconUtil.getIconPath(chip.cls, true) : ""
 
                     width: Math.min(chips.width, label.implicitWidth + 50)
                     height: 36

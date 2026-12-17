@@ -525,7 +525,7 @@ Item {
                                             anchors.centerIn: parent
                                             width: 24
                                             height: 24
-                                            source: IconUtil.getIconPath(app.modelData.name)
+                                            source: IconUtil.appIconForStream(app.modelData)
                                             sourceSize.width: 48
                                             sourceSize.height: 48
                                             fillMode: Image.PreserveAspectFit
@@ -663,7 +663,7 @@ Item {
                                                 anchors.centerIn: parent
                                                 width: 26
                                                 height: 26
-                                                source: IconUtil.getIconPath(dial.modelData.name)
+                                                source: IconUtil.appIconForStream(dial.modelData)
                                                 sourceSize.width: 52
                                                 sourceSize.height: 52
                                                 fillMode: Image.PreserveAspectFit

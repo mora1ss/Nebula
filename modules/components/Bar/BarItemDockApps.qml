@@ -289,7 +289,7 @@ Item {
                 width: root.icon * dockItem.pulse
                 height: width
                 source: root.entriesVersion >= 0
-                    ? IconUtil.themeIcon(DesktopEntries.heuristicLookup(dockItem.modelData.appId)?.icon, "image-missing")
+                    ? IconUtil.getIconPath(dockItem.modelData.appId, "image-missing")
                     : ""
                 sourceSize.width: 96
                 sourceSize.height: 96

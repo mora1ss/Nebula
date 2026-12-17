@@ -1,4 +1,5 @@
 //@ pragma UseQApplication
+//@ pragma DefaultEnv QT_QPA_PLATFORMTHEME=qt6ct
 //@ pragma Env QSG_ATLAS_WIDTH=512
 //@ pragma Env QSG_ATLAS_HEIGHT=512
 //@ pragma Env QSG_DISTANCEFIELD_ANTIALIASING=gray

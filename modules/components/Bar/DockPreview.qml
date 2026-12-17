@@ -52,9 +52,7 @@ Item {
                 id: previewIcon
                 Layout.preferredWidth: 20
                 Layout.preferredHeight: 20
-                source: IconUtil.themeIcon(
-                    DesktopEntries.heuristicLookup(root.appEntry?.appId ?? "")?.icon,
-                    "image-missing")
+                source: IconUtil.getIconPath(root.appEntry?.appId ?? "", "image-missing")
                 sourceSize.width: 40
                 sourceSize.height: 40
                 fillMode: Image.PreserveAspectFit

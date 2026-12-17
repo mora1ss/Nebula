@@ -7,6 +7,7 @@ CustomCard {
     id: row
 
     property string icon: ""
+    property string iconSource: ""
     property string title: ""
     property string subtitle: ""
     property string value: ""
@@ -69,17 +70,30 @@ CustomCard {
 
             Rectangle {
                 Behavior on color { enabled: Colors.shifting; ColorAnimation { duration: Colors.shiftMs; easing.type: Easing.OutCubic } }
-                visible: row.icon !== ""
+                visible: row.icon !== "" || row.iconSource !== ""
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
                 radius: 14
                 color: row.tonal ? Colors.primary : Colors.surfaceContainerHighest
+
+                Image {
+                    id: stageIconImage
+                    anchors.centerIn: parent
+                    width: 24
+                    height: 24
+                    source: row.iconSource
+                    sourceSize.width: 48
+                    sourceSize.height: 48
+                    fillMode: Image.PreserveAspectFit
+                    visible: row.iconSource !== "" && status === Image.Ready
+                }
 
                 MaterialIconSymbol {
                     anchors.centerIn: parent
                     content: row.icon
                     iconSize: 21
                     fill: 1
+                    visible: row.iconSource === "" || stageIconImage.status !== Image.Ready
                     customColor: row.tonal ? Colors.primaryText
                         : row.danger ? Colors.error : Colors.primary
                 }

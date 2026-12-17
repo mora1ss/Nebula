@@ -62,7 +62,7 @@ Item {
                 readonly property var entry: cell.app ? nav.entryOf(cell.app.appId) : null
                 readonly property string name: cell.entry?.name ?? (cell.app ? cell.app.appId : "")
                 readonly property string label: cell.name !== "" ? cell.name : "Empty"
-                readonly property string iconSrc: cell.entry?.icon ? IconUtil.themeIcon(cell.entry.icon, "") : ""
+                readonly property string iconSrc: cell.app ? IconUtil.getIconPath(cell.app.appId, "") : ""
                 readonly property real gap: 4 * nav.k
                 readonly property real labelW: Math.min(120, labelMetrics.advanceWidth + 1)
                 property real reveal: nav.tall ? 0 : cell.active ? 1 : 0

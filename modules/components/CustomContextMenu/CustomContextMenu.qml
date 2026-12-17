@@ -36,7 +36,7 @@ MenuBody {
                 ? " · workspace" + (root.workspaceIds.length > 1 ? "s " : " ") + root.workspaceIds.join(", ")
                 : "")
         : "Not running"
-    iconSource: IconUtil.themeIcon(root.desktopEntry?.icon, "image-missing")
+    iconSource: IconUtil.getDesktopIconPath(root.desktopEntry?.icon || root.appId || "", "image-missing")
 
     actions: [
         { icon: root.windowCount > 0 ? "add" : "play_arrow", tone: "primary",

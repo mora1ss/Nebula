@@ -137,7 +137,7 @@ Item {
     }
 
     function iconFor(app) {
-        return IconUtil.getDesktopIconPath(app?.icon ?? "")
+        return IconUtil.getDesktopIconPath(app?.icon || app?.id || "")
     }
 
     function launch(app, from) {
@@ -353,7 +353,7 @@ Item {
         menuWidth: 220
         title: ctxMenu.targetApp?.name ?? ""
         subtitle: ctxMenu.targetApp?.genericName || ctxMenu.targetApp?.comment || ""
-        iconSource: IconUtil.getDesktopIconPath(ctxMenu.targetApp?.icon ?? "")
+        iconSource: IconUtil.getDesktopIconPath(ctxMenu.targetApp?.icon || ctxMenu.targetApp?.id || "")
         actions: [
             { icon: "rocket_launch", tone: "primary", label: "Launch",
               run: () => {
