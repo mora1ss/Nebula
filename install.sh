@@ -15,7 +15,7 @@ RULE='────────────────────────�
 WIZARD_RUN=false
 
 STEP_N=0
-TOTAL_STEPS=21
+TOTAL_STEPS=23
 WARNINGS=()
 START_TS=$SECONDS
 
@@ -47,6 +47,9 @@ NEBULA_PLUGIN_DIR="$INSTALL_DIR/plugins/Nebula"
 VIDEOWALL_DIR="$INSTALL_DIR/plugins/VideoWall"
 LAUNCHER_DIR="$INSTALL_DIR/cli/launcher"
 NEBULA_CMD="nebula"
+SKI_REPO="ilyamiro/Ski"
+SKI_PREFIX="/usr/local"
+SKI_STAMP="$XDG_STATE_HOME/nebula/ski-version"
 
 # ── option defaults ───────────────────────────────────────────────────────────
 ask=true
@@ -59,6 +62,7 @@ W_KEYS=0
 T_KITTY=true
 T_STAR=true
 T_GREET=true
+SELECTED_COMPONENTS=()
 
 # ── parse flags ───────────────────────────────────────────────────────────────
 while [[ $# -gt 0 ]]; do
@@ -99,7 +103,7 @@ want() {
   case $MODE in
     full) return 0 ;;
     boot) [[ ",base,aur,source,fonts," == *",$1,"* ]] ;;
-    update) [[ "${W_STEPS:-,base,aur,packages,fonts,python,plugins,system,hypr,}" == *",$1,"* ]] ;;
+    update) [[ "${W_STEPS:-,base,aur,packages,ski,fonts,python,plugins,system,hypr,}" == *",$1,"* ]] ;;
     run)  [[ "$W_STEPS" == *",$1,"* ]] ;;
   esac
 }
@@ -127,6 +131,9 @@ if $WIZARD_RUN; then
 fi
 
 $SKIP_SYSUPDATE && TOTAL_STEPS=$((TOTAL_STEPS - 1))
+if $WIZARD_RUN || ! $ask || [[ "$MODE" != "full" ]]; then
+  TOTAL_STEPS=$((TOTAL_STEPS - 1))
+fi
 
 # ── interactive wrapper (mirrors dots-hyprland's v()) ─────────────────────────
 # Shows the command, optionally waits for confirmation, and handles failures.
@@ -179,6 +186,126 @@ x() {
 
 legacy_install() {
   [[ ! -e "$INSTALL_DIR" && -d "$LEGACY_DIR/.git" && -f "$LEGACY_DIR/cli/nebula/__main__.py" ]]
+}
+
+component_pkg() {
+  case "$1" in
+    zed)   echo "zed" ;;
+    uwsm)  echo "uwsm" ;;
+    zen)   echo "zen-browser-bin" ;;
+    brave) echo "brave-bin" ;;
+  esac
+}
+
+# ── Ski file manager (ported from Nebula 1.0) ─────────────────────────────────
+ski_stage_install() {
+  local stage="$1" prefix="$2" name
+
+  sudo install -Dm755 "$stage/usr/bin/ski" "$prefix/bin/ski" || return 1
+  sudo install -Dm644 "$stage/usr/share/applications/ski.desktop" "$prefix/share/applications/ski.desktop" || return 1
+  sudo install -Dm644 "$stage/usr/share/icons/hicolor/scalable/apps/ski.svg" "$prefix/share/icons/hicolor/scalable/apps/ski.svg" || return 1
+  sudo install -Dm644 "$stage/usr/share/xdg-desktop-portal/portals/ski.portal" "$prefix/share/xdg-desktop-portal/portals/ski.portal" || return 1
+  sudo mkdir -p -m 755 "$prefix/share/dbus-1/services" || return 1
+  for name in org.freedesktop.impl.portal.desktop.ski org.freedesktop.FileManager1; do
+    sed "s|/usr/bin/ski|$prefix/bin/ski|" "$stage/usr/share/dbus-1/services/$name.service" \
+      | sudo tee "$prefix/share/dbus-1/services/$name.service" >/dev/null || return 1
+  done
+  sudo install -Dm644 "$stage/usr/share/licenses/ski/LICENSE" "$prefix/share/licenses/ski/LICENSE" || return 1
+}
+
+ski_configure_defaults() {
+  command -v ski >/dev/null 2>&1 || return 0
+
+  if command -v xdg-mime >/dev/null 2>&1; then
+    xdg-mime default ski.desktop inode/directory 2>/dev/null || true
+    ok "Default file manager set to Ski (inode/directory)"
+  fi
+
+  local conf_dir="$XDG_CONFIG_HOME/xdg-desktop-portal"
+  local conf="$conf_dir/portals.conf"
+  local key="org.freedesktop.impl.portal.FileChooser"
+  mkdir -p "$conf_dir"
+  if [[ ! -f "$conf" ]]; then
+    printf '[preferred]\n%s=ski\n' "$key" >"$conf"
+  elif grep -q "^$key=" "$conf"; then
+    sed -i "s|^$key=.*|$key=ski|" "$conf"
+  elif grep -q '^\[preferred\]' "$conf"; then
+    sed -i "/^\[preferred\]/a $key=ski" "$conf"
+  else
+    printf '\n[preferred]\n%s=ski\n' "$key" >>"$conf"
+  fi
+  ok "XDG portal FileChooser set to Ski"
+
+  local env_dir="$XDG_CONFIG_HOME/environment.d"
+  mkdir -p "$env_dir"
+  printf 'GTK_USE_PORTAL=1\n' >"$env_dir/nebula-portal.conf"
+  ok "GTK_USE_PORTAL=1 written to $env_dir/nebula-portal.conf"
+}
+
+step_ski() {
+  if [[ "$(uname -m)" != "x86_64" ]]; then
+    warn "Ski prebuilt packages are x86_64 only — skipping."
+    return 0
+  fi
+
+  if ! has jq; then
+    warn "jq not found — skipping Ski installation."
+    return 0
+  fi
+
+  local current=""
+  [[ -x "$(command -v ski 2>/dev/null)" && -f "$SKI_STAMP" ]] && current="$(cat "$SKI_STAMP" 2>/dev/null || true)"
+
+  local json tag url sums
+  json="$(curl -fsSL --connect-timeout 15 --retry 3 "https://api.github.com/repos/$SKI_REPO/releases/latest" 2>/dev/null || true)"
+  tag="$(jq -r '.tag_name // empty' <<<"$json" 2>/dev/null || true)"
+  url="$(jq -r '[.assets[] | select(.name | test("x86_64-linux\\.tar\\.gz$"))][0].browser_download_url // empty' <<<"$json" 2>/dev/null || true)"
+  sums="$(jq -r '[.assets[] | select(.name == "SHA256SUMS")][0].browser_download_url // empty' <<<"$json" 2>/dev/null || true)"
+
+  if [[ -z "$tag" || -z "$url" ]]; then
+    warn "Could not resolve the Ski release from GitHub — skipping."
+    return 0
+  fi
+  if [[ -n "$current" && "${tag#v}" == "$current" ]]; then
+    ok "Ski ${current} already installed."
+    ski_configure_defaults
+    return 0
+  fi
+
+  info "Installing Ski ${tag#v} from $SKI_REPO…"
+  mkdir -p "$XDG_CACHE_HOME"
+  local work archive
+  work="$(mktemp -d "$XDG_CACHE_HOME/nebula-ski.XXXXXX")"
+  archive="$work/${url##*/}"
+
+  if ! curl -fL# --connect-timeout 15 --retry 3 "$url" -o "$archive"; then
+    warn "Could not download Ski — skipping."
+    rm -rf "$work"
+    return 0
+  fi
+
+  local verified=true
+  if [[ -n "$sums" ]] && curl -fsSL --connect-timeout 15 --retry 3 "$sums" -o "$work/SHA256SUMS"; then
+    if ! ( cd "$work" && grep -F " ${archive##*/}" SHA256SUMS | sha256sum -c --quiet - ); then
+      warn "Ski checksum verification failed — skipping."
+      verified=false
+    fi
+  fi
+
+  if [[ "$verified" == true ]]; then
+    mkdir -p "$work/stage"
+    if tar -xzf "$archive" -C "$work/stage" && ski_stage_install "$work/stage" "$SKI_PREFIX"; then
+      mkdir -p "$(dirname "$SKI_STAMP")"
+      printf '%s\n' "${tag#v}" >"$SKI_STAMP"
+      ok "Ski ${tag#v} installed."
+      command -v update-desktop-database >/dev/null 2>&1 && sudo update-desktop-database "$SKI_PREFIX/share/applications" >/dev/null 2>&1 || true
+      command -v gtk-update-icon-cache >/dev/null 2>&1 && sudo gtk-update-icon-cache -qf "$SKI_PREFIX/share/icons/hicolor" >/dev/null 2>&1 || true
+      ski_configure_defaults
+    else
+      warn "Ski installation failed."
+    fi
+  fi
+  rm -rf "$work"
 }
 
 # ── guard: no sudo / root ─────────────────────────────────────────────────────
@@ -278,6 +405,62 @@ case $bk in
   *) info "Skipping backup" ;;
 esac
 
+fi
+
+# ── optional components (interactive terminal only) ───────────────────────────
+if ! $WIZARD_RUN && $ask && [[ "$MODE" == "full" ]] && want components; then
+group components
+step "Components (optional)"
+COMPONENT_KEYS=(zed uwsm zen brave)
+COMPONENT_LABELS=("Zed" "UWSM" "Zen browser" "Brave browser")
+echo -e "  Available optional components:"
+for comp_idx in "${!COMPONENT_KEYS[@]}"; do
+  printf '    %d) %s\n' "$((comp_idx + 1))" "${COMPONENT_LABELS[$comp_idx]}"
+done
+echo ""
+while true; do
+  read -rp "   ❯ Which ones to enable? (numbers/names separated by commas, 'all', or Enter for none): " comp_answer || comp_answer="none"
+  comp_answer="${comp_answer:-none}"
+  SELECTED_COMPONENTS=()
+  comp_valid=1
+  IFS=',' read -r -a comp_tokens <<<"$comp_answer"
+  for comp_token in "${comp_tokens[@]}"; do
+    comp_token="${comp_token//[[:space:]]/}"
+    comp_token="${comp_token,,}"
+    [[ -z "$comp_token" ]] && continue
+    if [[ "$comp_token" == "none" ]]; then
+      SELECTED_COMPONENTS=()
+      break
+    elif [[ "$comp_token" == "all" ]]; then
+      SELECTED_COMPONENTS=("${COMPONENT_KEYS[@]}")
+      break
+    elif [[ "$comp_token" =~ ^[0-9]+$ ]]; then
+      comp_idx=$((comp_token - 1))
+      if (( comp_idx >= 0 && comp_idx < ${#COMPONENT_KEYS[@]} )); then
+        SELECTED_COMPONENTS+=("${COMPONENT_KEYS[$comp_idx]}")
+      else
+        echo -e "   ${YELLOW}▲${RESET} invalid number: $comp_token"
+        comp_valid=0
+      fi
+    elif [[ " ${COMPONENT_KEYS[*]} " == *" $comp_token "* ]]; then
+      SELECTED_COMPONENTS+=("$comp_token")
+    else
+      echo -e "   ${YELLOW}▲${RESET} unknown component: $comp_token"
+      comp_valid=0
+    fi
+  done
+  (( comp_valid )) && break
+done
+COMPONENT_UNIQUE=()
+for comp in "${SELECTED_COMPONENTS[@]}"; do
+  [[ " ${COMPONENT_UNIQUE[*]:-} " == *" $comp "* ]] || COMPONENT_UNIQUE+=("$comp")
+done
+SELECTED_COMPONENTS=("${COMPONENT_UNIQUE[@]}")
+if (( ${#SELECTED_COMPONENTS[@]} )); then
+  info "optional components: ${SELECTED_COMPONENTS[*]}"
+else
+  info "optional components: none"
+fi
 fi
 
 # ── base tools ────────────────────────────────────────────────────────────────
@@ -413,6 +596,20 @@ PACMAN_PKGS=(
   libva wayland-protocols
 )
 pacman -Qq quickshell-git &>/dev/null || PACMAN_PKGS+=(quickshell)
+
+COMPONENT_PACMAN_PKGS=()
+COMPONENT_AUR_PKGS=()
+for comp in "${SELECTED_COMPONENTS[@]}"; do
+  comp_pkg="$(component_pkg "$comp")"
+  [[ -n "$comp_pkg" ]] || continue
+  if pacman -Si "$comp_pkg" &>/dev/null; then
+    COMPONENT_PACMAN_PKGS+=("$comp_pkg")
+  else
+    COMPONENT_AUR_PKGS+=("$comp_pkg")
+  fi
+done
+(( ${#COMPONENT_PACMAN_PKGS[@]} )) && PACMAN_PKGS+=("${COMPONENT_PACMAN_PKGS[@]}")
+
 PACMAN_PKGS_OPT=(ddcutil papirus-icon-theme yt-dlp easyeffects qt6ct adw-gtk-theme)
 v sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
 sudo pacman -S --needed --noconfirm "${PACMAN_PKGS_OPT[@]}" \
@@ -443,6 +640,7 @@ AUR_PKGS=(
   matugen-bin
   ttf-material-symbols-variable-git
 )
+(( ${#COMPONENT_AUR_PKGS[@]} )) && AUR_PKGS+=("${COMPONENT_AUR_PKGS[@]}")
 
 if $ask; then
   for pkg in "${AUR_PKGS[@]}"; do v "$AUR_HELPER" -S --needed "$pkg"; done
@@ -450,6 +648,13 @@ else
   v "$AUR_HELPER" -S --needed --noconfirm "${AUR_PKGS[@]}"
 fi
 
+fi
+
+# ── Ski file manager ──────────────────────────────────────────────────────────
+if want ski; then
+group ski
+step "Ski file manager"
+step_ski
 fi
 
 # Rubik (UI), Titan One and Google Sans Flex (display) and Literata (reading)

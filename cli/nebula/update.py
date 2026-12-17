@@ -7,7 +7,7 @@ import sys
 from nebula import __version__
 from nebula.paths import SHELL_DIR
 
-ALL_STEPS = ["base", "aur", "packages", "fonts", "python", "plugins", "system", "hypr"]
+ALL_STEPS = ["base", "aur", "packages", "ski", "fonts", "python", "plugins", "system", "hypr"]
 RULES = [
     ("plugins/", ["plugins"]),
     ("cli/launcher/", ["system"]),
