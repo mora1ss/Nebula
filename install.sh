@@ -994,9 +994,13 @@ for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
     ok "Greeter added to $rc"
   fi
 done
-if [[ -f "$FISH_CONF" ]] && ! grep -q "fastfetch" "$FISH_CONF"; then
-  printf '\n# Nebula greeter\nstatus is-interactive; and command -q fastfetch; and fastfetch\n' >> "$FISH_CONF"
-  ok "Greeter added to $FISH_CONF"
+if [[ -f "$FISH_CONF" ]]; then
+  if grep -Eq '^[[:space:]]*function[[:space:]]+fish_greeting([[:space:]]|$)' "$FISH_CONF"; then
+    ok "fish_greeting already defined in $FISH_CONF"
+  else
+    printf '\n# Nebula: disable fastfetch greeting on terminal startup (run `fastfetch` manually)\nfunction fish_greeting\nend\n' >> "$FISH_CONF"
+    ok "Disabled fastfetch greeting in $FISH_CONF"
+  fi
 fi
 
 fi
