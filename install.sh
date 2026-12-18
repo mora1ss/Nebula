@@ -242,6 +242,54 @@ ski_configure_defaults() {
   ok "GTK_USE_PORTAL=1 written to $env_dir/nebula-portal.conf"
 }
 
+# ── Swayimg image viewer (ported from Nebula 1.0) ─────────────────────────────
+image_viewer_configure_defaults() {
+  local desktop="swayimg.desktop"
+  local apps_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+  local src="$INSTALL_DIR/assets/applications/swayimg.desktop"
+  local cfg_src="$INSTALL_DIR/config/swayimg/init.lua"
+  local cfg_dir="$XDG_CONFIG_HOME/swayimg"
+
+  # A local entry without NoDisplay so Swayimg shows in "Open With" and the launcher.
+  if [[ -f "$src" ]]; then
+    mkdir -p "$apps_dir"
+    install -Dm644 "$src" "$apps_dir/$desktop"
+    ok "Swayimg desktop entry installed ($apps_dir/$desktop)"
+  else
+    warn "Swayimg desktop entry not found at $src"
+  fi
+
+  # init.lua hides the info overlay. Keep the user's first file as .bak
+  # (then .bak.1, ...) so `nebula uninstall` can put it back.
+  if [[ -f "$cfg_src" ]]; then
+    mkdir -p "$cfg_dir"
+    if [[ -f "$cfg_dir/init.lua" ]] && ! cmp -s "$cfg_dir/init.lua" "$cfg_src"; then
+      local bak="$cfg_dir/init.lua.bak" n=1
+      while [[ -e "$bak" ]]; do bak="$cfg_dir/init.lua.bak.$n"; n=$((n + 1)); done
+      cp -a "$cfg_dir/init.lua" "$bak"
+    fi
+    install -Dm644 "$cfg_src" "$cfg_dir/init.lua"
+    ok "Swayimg config installed ($cfg_dir/init.lua)"
+  else
+    warn "Swayimg config not found at $cfg_src"
+  fi
+
+  if command -v xdg-mime >/dev/null 2>&1; then
+    local mimes=(
+      image/avif image/bmp image/gif image/heif image/jpeg image/jpg image/jxl
+      image/pbm image/pjpeg image/png image/svg+xml image/tiff image/webp
+      image/x-bmp image/x-exr image/x-png image/x-portable-anymap
+      image/x-portable-bitmap image/x-portable-graymap image/x-portable-pixmap
+      image/x-targa image/x-tga
+    )
+    xdg-mime default "$desktop" "${mimes[@]}" 2>/dev/null || true
+    ok "Default image viewer set to Swayimg"
+  fi
+
+  command -v update-desktop-database >/dev/null 2>&1 \
+    && update-desktop-database -q "$apps_dir" 2>/dev/null || true
+}
+
 step_ski() {
   if [[ "$(uname -m)" != "x86_64" ]]; then
     warn "Ski prebuilt packages are x86_64 only — skipping."
@@ -587,7 +635,7 @@ PACMAN_PKGS=(
   networkmanager bluez bluez-utils upower
   python grim slurp wf-recorder swappy wl-clipboard wtype ffmpeg ffmpegthumbnailer
   cava brightnessctl playerctl curl unzip jq xdg-utils xdg-user-dirs libnotify qrencode sound-theme-freedesktop
-  imagemagick kdeconnect sshfs mpv tesseract tesseract-data-eng gperftools
+  imagemagick swayimg kdeconnect sshfs mpv tesseract tesseract-data-eng gperftools
   qt6-base qt6-declarative qt6-wayland qt6-svg qt6-multimedia qt6-shadertools
   qt6ct papirus-icon-theme
   libqalculate
@@ -615,6 +663,7 @@ PACMAN_PKGS_OPT=(ddcutil yt-dlp easyeffects adw-gtk-theme)
 v sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
 sudo pacman -S --needed --noconfirm "${PACMAN_PKGS_OPT[@]}" \
   || warn "Optional packages failed (${PACMAN_PKGS_OPT[*]})"
+image_viewer_configure_defaults
 
 # ── uv (fast Python package manager) ─────────────────────────────────────────
 step "uv (Python toolchain)"

@@ -15,6 +15,9 @@ LOCAL_BIN = HOME / ".local/bin/nebula"
 DATA_DIR = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
 APP_FILES = (DATA_DIR / "applications/nebula-settings.desktop",
              DATA_DIR / "icons/hicolor/scalable/apps/nebula-settings.svg")
+CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+SWAYIMG_DIR = CONFIG_HOME / "swayimg"
+SWAYIMG_DESKTOP = DATA_DIR / "applications/swayimg.desktop"
 SYSTEM_BIN = Path("/usr/local/bin/nebula")
 RC_FILES = [HOME / ".bashrc", HOME / ".zshrc", HOME / ".profile",
             Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config") / "fish" / "config.fish"]
@@ -93,6 +96,16 @@ def _restores() -> list:
     return out
 
 
+def _swayimg() -> tuple:
+    """The Swayimg files the installer wrote: (init.lua, its .bak, desktop entry)."""
+    cfg = SWAYIMG_DIR / "init.lua"
+    baks = sorted(SWAYIMG_DIR.glob("init.lua.bak*"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not cfg.is_file():
+        return None, None, None
+    desktop = SWAYIMG_DESKTOP if SWAYIMG_DESKTOP.is_file() else None
+    return cfg, (baks[0] if baks else None), desktop
+
+
 def _greetd_uses_us() -> bool:
     try:
         for f in Path("/etc/greetd").rglob("*"):
@@ -127,6 +140,7 @@ def run(purge: bool = False, assume_yes: bool = False) -> int:
     plugins = [p for p in PLUGINS if p.exists()]
     local_bin = LOCAL_BIN.is_symlink() and str(SHELL_DIR) in os.path.realpath(LOCAL_BIN)
     app_files = [f for f in APP_FILES if f.exists()]
+    swayimg_cfg, swayimg_bak, swayimg_desktop = _swayimg()
     purge_dirs = [d for d in (CONFIG_DIR, STATE_DIR, CACHE_DIR, VENV_DIR, hypr.HYPR / "nebula", SHELL_DIR)
                   if d.exists()] if purge else []
     keep_code = purge and _has_local_changes(SHELL_DIR)
@@ -150,6 +164,12 @@ def run(purge: bool = False, assume_yes: bool = False) -> int:
         print(f"  · delete {_short(LOCAL_BIN)}")
     for f in app_files:
         print(f"  · delete {_short(f)}")
+    if swayimg_bak:
+        print(f"  · put back your own {_short(swayimg_cfg)} from {swayimg_bak.name}")
+    elif swayimg_cfg:
+        print(f"  · delete {_short(swayimg_cfg)}")
+    if swayimg_desktop:
+        print(f"  · delete {_short(swayimg_desktop)}")
     for d in purge_dirs:
         print(f"  · delete {_short(d)}")
     if keep_code:
@@ -182,7 +202,13 @@ def run(purge: bool = False, assume_yes: bool = False) -> int:
         LOCAL_BIN.unlink()
     for f in app_files:
         f.unlink(missing_ok=True)
-    if app_files and shutil.which("update-desktop-database"):
+    if swayimg_bak:
+        os.replace(swayimg_bak, swayimg_cfg)
+    elif swayimg_cfg:
+        swayimg_cfg.unlink(missing_ok=True)
+    if swayimg_desktop:
+        swayimg_desktop.unlink(missing_ok=True)
+    if (app_files or swayimg_desktop) and shutil.which("update-desktop-database"):
         subprocess.run(["update-desktop-database", "-q", str(DATA_DIR / "applications")],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     for d in purge_dirs:
