@@ -9,12 +9,7 @@
 
 A Material You desktop shell for Hyprland, built with [Quickshell](https://quickshell.outfoxxed.me).
 
-[![Stars](https://img.shields.io/github/stars/mora1ss/Nebula?style=flat-square&color=9ed49d&labelColor=1a1c19)](https://github.com/mora1ss/Nebula/stargazers)
-[![License](https://img.shields.io/badge/license-GPL%20v3-9ed49d?style=flat-square&labelColor=1a1c19)](LICENSE)
-[![Tour](https://img.shields.io/badge/watch-the%20tour-9ed49d?style=flat-square&logo=youtube&logoColor=white&labelColor=1a1c19)](https://youtu.be/aURS79IFEs8)
-[![Website](https://img.shields.io/badge/website-mora1ss.github.io%2FNebula-9ed49d?style=flat-square&labelColor=1a1c19)](https://mora1ss.github.io/Nebula/)
-
-**[Website](https://mora1ss.github.io/Nebula/)** · [Install](#install) · [Command line](#command-line) · [Theming apps](#theming-other-apps)
+[Install](#install) · [Command line](#command-line) · [Theming apps](#theming-other-apps)
 
 <br>
 
