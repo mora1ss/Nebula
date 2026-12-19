@@ -25,7 +25,7 @@ ASURA_REFRESH = 6 * 3600
 ASURA_SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 ASURA_PARA = re.compile(r'<p data-para="\d+"[^>]*>(.*?)</p>', re.S)
 ASURA_INLINE = {"em": "i", "i": "i", "strong": "b", "b": "b"}
-UA = {"User-Agent": "nebula-reading/1.0 (+https://github.com/iamSt3el)"}
+UA = {"User-Agent": "nebula-reading/1.0 (+https://github.com/mora1ss)"}
 TIMEOUT = 40
 LIST_TTL = 24 * 3600
 SKIP_TITLES = re.compile(r"project gutenberg|license|^contents$|table of contents|^the full project", re.I)
