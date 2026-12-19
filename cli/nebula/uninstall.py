@@ -26,7 +26,7 @@ REQUIRE = re.compile(r"""^\s*require\s*\(?\s*["']nebula\.[\w.]+["']\s*\)?\s*$"""
 BLOCK = re.compile(r"-- >>> Nebula: (\w+) >>>")
 RC_BODY = {
     "# Nebula shell": ("export NEBULA_VENV", "export QML_IMPORT_PATH", "set -gx NEBULA_VENV", "set -gx QML_IMPORT_PATH"),
-    "# Nebula greeter": ("nebula-fetch",),
+    "# Nebula greeter": ("fastfetch",),
 }
 
 

@@ -270,7 +270,7 @@ Item {
             'echo "free=$(df -h --output=avail "$HOME" 2>/dev/null | tail -n1 | tr -d " ")"',
             '[ -f "$h/kitty/kitty.conf" ] && echo kitty=1',
             '[ -f "$h/starship.toml" ] && echo star=1',
-            'grep -qs nebula-fetch "$HOME/.bashrc" "$HOME/.zshrc" && echo greet=1',
+            'grep -qs fastfetch "$HOME/.bashrc" "$HOME/.zshrc" && echo greet=1',
             'dm=/etc/systemd/system/display-manager.service; [ -e "$dm" ] && echo "dm=$(basename "$(readlink -f "$dm")" .service)"',
             'grep -qs nebula-sway /etc/greetd/config.toml && echo login=1',
             '"$1" hypr status "$h/hypr/nebula/keybinds.lua" 2>/dev/null | grep -q \'"required": true\' && echo keys=1',
