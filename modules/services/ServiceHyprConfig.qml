@@ -183,7 +183,9 @@ Singleton {
             transform: m.transform,
             vrr: m.vrr ? 1 : 0,
             mirror: m.mirrorOf && m.mirrorOf !== "none" ? m.mirrorOf : "",
-            disabled: !!m.disabled
+            disabled: !!m.disabled,
+            supports_wide_color: -1,
+            supports_hdr: -1
         }, saved, patch ?? {})
         return r
     }
@@ -348,7 +350,11 @@ Singleton {
 
     function _monitorLua(name, r) {
         if (r.disabled) return "hl.monitor(" + root.toLua({ output: name, disabled: true }) + ")"
-        const spec = { output: name, mode: r.mode, position: r.position, scale: r.scale, transform: r.transform, vrr: r.vrr }
+        const spec = {
+            output: name, mode: r.mode, position: r.position, scale: r.scale, transform: r.transform, vrr: r.vrr,
+            supports_wide_color: r.supports_wide_color ?? -1,
+            supports_hdr: r.supports_hdr ?? -1
+        }
         if (r.mirror) spec.mirror = r.mirror
         return "hl.monitor(" + root.toLua(spec) + ")"
     }

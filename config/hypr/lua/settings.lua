@@ -70,6 +70,11 @@ hl.config({
         disable_hyprland_logo   = true,
     },
 
+    render = {
+        -- Do not auto-switch a monitor to HDR for fullscreen video.
+        cm_auto_hdr = 0,
+    },
+
     input = {
         kb_layout  = "us",
         kb_variant = "",
