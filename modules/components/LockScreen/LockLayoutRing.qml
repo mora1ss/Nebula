@@ -520,6 +520,7 @@ Item {
             visible: root.cfg.showDate !== false
             opacity: root.handoffDate ? root.handoffReveal : root.centerIn
             content: (clock.weekday + "  " + clock.day + " " + clock.month).toUpperCase()
+            family: root.greeter ? "Titan One" : Appearance.fontFamily
             size: Math.round(22 * root.u)
             weight: 600
             font.letterSpacing: 4 * root.u

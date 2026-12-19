@@ -167,6 +167,7 @@ Item {
             CustomText {
                 id: dateText
                 content: (LockSession.weekday + ", " + LockSession.dayNum + " " + LockSession.month).toUpperCase()
+                family: root.greeter ? "Titan One" : Appearance.fontFamily
                 size: Math.round(30 * root.u)
                 renderType: root.preview ? Text.CurveRendering : Text.NativeRendering
                 weight: 500
@@ -187,7 +188,7 @@ Item {
             LockTimeText {
                 id: clockText
                 color: Colors.surfaceText
-                family: root._family
+                family: root.greeter ? "Titan One" : root._family
                 pixelSize: Math.round(300 * root.u)
                 weight: 600
                 letterSpacing: -13 * root.u

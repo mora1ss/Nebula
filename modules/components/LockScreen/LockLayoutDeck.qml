@@ -298,7 +298,7 @@ Item {
                 anchors.right: parent.right
                 text: LockSession.hourPad
                 color: Colors.surfaceText
-                font.family: root._family
+                font.family: root.greeter ? "Titan One" : root._family
                 font.pixelSize: Math.round(170 * root.u)
                 font.weight: 700
                 font.letterSpacing: -8 * root.u
@@ -310,7 +310,7 @@ Item {
                 anchors.right: parent.right
                 text: LockSession.minute
                 color: Colors.primary
-                font.family: root._family
+                font.family: root.greeter ? "Titan One" : root._family
                 font.pixelSize: Math.round(170 * root.u)
                 font.weight: 700
                 font.letterSpacing: -8 * root.u
@@ -322,6 +322,7 @@ Item {
                 anchors.right: parent.right
                 topPadding: 24 * root.u
                 content: LockSession.weekday + ", " + LockSession.dayNum + " " + LockSession.month
+                family: root.greeter ? "Titan One" : Appearance.fontFamily
                 size: Math.round(28 * root.u)
                 weight: 500
                 customColor: Colors.surfaceVariantText

@@ -547,6 +547,7 @@ Item {
                 id: dateText
                 opacity: root.handoffDate ? root.handoffReveal : 1
                 content: (clock.weekday + "  " + clock.day + " " + clock.month).toUpperCase()
+                family: root.greeter ? "Titan One" : Appearance.fontFamily
                 size: Math.round(28 * root.u)
                 renderType: root.preview ? Text.CurveRendering : Text.NativeRendering
                 weight: 600

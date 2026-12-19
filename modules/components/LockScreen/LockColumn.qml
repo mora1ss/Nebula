@@ -39,6 +39,7 @@ Column {
 
             CustomText {
                 content: LockSession.weekday + ", " + LockSession.dayNum + " " + LockSession.month
+                family: root.greeter ? "Titan One" : Appearance.fontFamily
                 size: Math.round(30 * root.u)
                 weight: 500
                 customColor: Colors.primary
@@ -57,7 +58,7 @@ Column {
                 hour: clock.hourPad
                 minute: clock.minute
                 color: Colors.surfaceText
-                family: SettingsConfig.general.displayFont ?? "Titan One"
+                family: root.greeter ? "Titan One" : (SettingsConfig.general.displayFont ?? "Titan One")
                 pixelSize: Math.round(root.timePx * root.u)
                 weight: 400
                 renderType: root.preview ? Text.CurveRendering : Text.NativeRendering

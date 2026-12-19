@@ -11,7 +11,7 @@ Item {
     property int px: 300
     property color ink: Colors.surfaceText
     property color accent: Colors.primary
-    property string family: SettingsConfig.general.displayFont ?? "Titan One"
+    property string family: LockSession.greeter ? "Titan One" : (SettingsConfig.general.displayFont ?? "Titan One")
     property bool animated: false
     property bool handoff: false
     property real reveal: 1
