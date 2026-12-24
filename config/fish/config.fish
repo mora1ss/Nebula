@@ -1,5 +1,19 @@
 # Fish Config
 
+# CachyOS ships its own fish config (the done notifications plugin and its settings) in a system
+# path; the distro default put that source in ~/.config/fish/config.fish. This file replaces
+# ~/.config/fish, so source it here to keep the distro's fish setup (its aliases, the done
+# plugin and the __done_min_cmd_duration it sets).
+if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
+    source /usr/share/cachyos-fish-config/cachyos-config.fish
+    # Ninomae doesn't want a greeting (below); the CachyOS config defines a fastfetch one
+    functions -e fish_greeting
+    # The done plugin needs this; the distro config sets it, but a default if it didn't
+    if not set -q __done_min_cmd_duration
+        set -g __done_min_cmd_duration 5000
+    end
+end
+
 ## Aliases
 
 # Package manager aliases: Fedora (dnf) or CachyOS (pacman)
