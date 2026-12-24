@@ -843,7 +843,11 @@ LauncherTopPanel {
         property string description
         property string setting: "" // While it's on, in a disc before the switch
         property string pkg: "" // A program to install (the tools); Proton's switches need none
-        property string missing: pkg ? Translation.tr("Not installed: sudo dnf install %1").arg(pkg) : ""
+        property string missing: pkg ? (SystemInfo.distroId === "cachyos"
+            ? Translation.tr("Not installed: sudo pacman -S %1")
+            : SystemInfo.distroId === "fedora"
+                ? Translation.tr("Not installed: sudo dnf install %1")
+                : Translation.tr("Not installed: %1")).arg(pkg) : ""
         readonly property bool isOn: root.toolsOn[tool]
         readonly property bool available: pkg ? (root.info?.tools?.[tool] ?? false) : tool === "ntsync" ? (root.info?.ntsync ?? false) : true
         readonly property bool settingsRow: true

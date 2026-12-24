@@ -4,7 +4,7 @@ set -euo pipefail
 
 MODE="${1:-type}"
 
-emoji="$(sed '1,/^### DATA ###$/d' "$0" | fuzzel --match-mode fzf --dmenu | cut -d ' ' -f 1 | tr -d '\n')"
+emoji="$(sed '1,/^### DATA ###$/d; /^NINOMAE_EMOJI_DATA$/d' "$0" | fuzzel --match-mode fzf --dmenu | cut -d ' ' -f 1 | tr -d '\n')"
 
 case "$MODE" in
     type)
@@ -23,6 +23,9 @@ case "$MODE" in
         ;;
 esac
 exit
+# Embedded emoji list (read by sed above). Wrapped as a heredoc so bash -n/shellcheck
+# don't parse data lines that contain characters like ')' in emoji keywords.
+cat >/dev/null <<'NINOMAE_EMOJI_DATA'
 ### DATA ###
 😀 grinning face · face smile happy joy :D grin
 😃 grinning face with big eyes · face happy joy haha :D :) smile funny
@@ -1887,3 +1890,4 @@ AH↗️HA↘️HA↗️HA↘️ pekora arrows hahaha rabbit
 𝕏  twitter x logo
 👉👈 etou ughhhhhhh shy
 👉👌 put it in imagination perv
+NINOMAE_EMOJI_DATA

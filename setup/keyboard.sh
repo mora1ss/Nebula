@@ -10,7 +10,7 @@ keyboard_field() { # keyboard_field FILE layout|variant
     sed -n "s/^[[:space:]]*$2[[:space:]]*=[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$1" 2>/dev/null | head -n1
 }
 keyboard_join() { [[ -n $2 ]] && echo "$1:$2" || echo "$1"; }
-keyboard_current() { # Yours if set, else this computer's (what Fedora's setup picked), else US
+keyboard_current() { # Yours if set, else this computer's (what the installer picked), else US
     if [[ -f $KEYBOARD_LUA ]]; then keyboard_join "$(keyboard_field "$KEYBOARD_LUA" layout)" "$(keyboard_field "$KEYBOARD_LUA" variant)"; return; fi
     local status layout variant
     status=$(localectl status 2>/dev/null)

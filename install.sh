@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-#  Ninomae dotfiles installer (Fedora)
+#  Ninomae dotfiles installer (Fedora and CachyOS)
 #
 #  Usage:  ./install.sh [mode] [options]
 #
@@ -52,10 +52,11 @@ usage() { # The comment header at the top of this file
 [[ " $* " == *" -h "* || " $* " == *" --help "* ]] && { usage; exit 0; } # Before the library starts a log
 
 source "$DOTFILES/setup/lib.sh"
+# The distribution is identified after the arguments are parsed (below), so common.sh only loads the
+# detection, manifest and adapter interface here; the adapter and components follow the parse.
+NINOMAE_DEFER_DISTRO=1
 # shellcheck source=/dev/null
 for f in progress common keyboard news; do source "$DOTFILES/setup/$f.sh"; done
-# shellcheck source=/dev/null
-for f in "$DOTFILES"/setup/components/*.sh; do source "$f"; done
 
 while (( $# )); do
     case "$1" in
@@ -91,6 +92,15 @@ while (( $# )); do
     esac
     shift
 done
+
+# Identify the distribution after argument parsing and before any lock, banner or package action.
+# --news only reads the news feed, so it is still allowed on an unsupported distribution.
+if ! distro_load; then
+    if [[ $MODE == news ]]; then news_show all; rm -f "$LOG"; exit 0; fi
+    die "$DISTRO_UNSUPPORTED_MSG"
+fi
+# shellcheck source=/dev/null
+for f in "$DOTFILES"/setup/components/*.sh; do source "$f"; done
 log "install.sh $MODE ${ORIG_ARGS[*]}"
 
 if [[ $MODE == news ]]; then news_show all; rm -f "$LOG"; exit 0; fi # Only reads: no checks, no lock, no log kept
@@ -100,15 +110,13 @@ exec 8>"$LOG_DIR/install.lock"
 flock -n 8 || die "The installer is already running in another terminal."
 
 # ── Welcome ─────────────────────────────────────────────────────────────────
-fedora_version="$(rpm -E %fedora 2>/dev/null || echo '?')"
 RESTARTED=0; [[ -n ${NINOMAE_PULLED:-} && $MODE == update ]] && RESTARTED=1 # By update, after its pull
-(( RESTARTED )) || banner "${MODE/#install/installer}" "Fedora $fedora_version · $USER"
+(( RESTARTED )) || banner "${MODE/#install/installer}" "$(distro_banner_info)"
 (( DRY_RUN && ! RESTARTED )) && printf '  %sDry run: nothing will be changed%s\n' "$c_warn" "$c_off"
 
 # ── Checks ──────────────────────────────────────────────────────────────────
 (( EUID != 0 )) || die "Run this as your normal user, not root (sudo is used where needed)."
-grep -q '^ID=fedora' /etc/os-release 2>/dev/null || die "This installer is written for Fedora."
-command -v dnf >/dev/null || die "dnf not found."
+distro_check_prereqs
 if (( ! INTERACTIVE && ! ASSUME_YES )) && [[ $MODE != check ]]; then die "Not running in a terminal: add -y to install with the defaults."; fi
 if [[ $MODE == install ]]; then
     free_gb=$(( $(df --output=avail -k "$HOME" | tail -1) / 1024 / 1024 ))
@@ -151,11 +159,10 @@ if (( INTERACTIVE && ! ASSUME_YES && ! MODE_GIVEN && ! ${#FORCE[@]} && ! REDO ))
     esac
 fi
 
-# The nicer interface: offer gum (small, from Fedora's own repos) if it's missing
+# The nicer interface: offer gum (small, from the distro's repositories) if it's missing
 if (( INTERACTIVE && ! ASSUME_YES && ! DRY_RUN )) && [[ $MODE == install ]] && ! command -v gum >/dev/null; then
-    if (( ! ONLY )) && confirm "Install gum for the nicer installer menus? (small, from Fedora's repos)"; then
-        # shellcheck disable=SC2024 # The log is yours: written by this shell, not by sudo
-        sudo dnf install -y gum >>"$LOG" 2>&1 && ok "gum installed" || warn "Couldn't install gum, using plain menus"
+    if (( ! ONLY )) && confirm "Install gum for the nicer installer menus? ($(distro_gum_description))"; then
+        distro_install_gum && ok "gum installed" || warn "Couldn't install gum, using plain menus"
     fi
 fi
 
@@ -220,7 +227,7 @@ install)
     printf '\n  %sAnything replaced is backed up to %s%s\n' "$c_dim" "${BACKUP_DIR/#$HOME/\~}" "$( (( needs_sudo )) && echo '. You are asked for your password once')$c_off"
     confirm "Start?" || die "Cancelled; nothing was changed."
     if (( needs_sudo )); then
-        curl -fsS --max-time 5 -o /dev/null https://repos.fyralabs.com 2>/dev/null || warn "Couldn't reach the package servers, package steps may fail"
+        distro_package_system_check
         sudo_keepalive
     fi
 
@@ -311,7 +318,7 @@ uninstall)
     uninstall_links; uninstall_steam_plugin
     (( keep_fish )) || uninstall_shell
     report "Log out to leave this desktop; the packages are still installed if you come back" \
-           "Remove packages yourself if you like, e.g. ${c_bold}sudo dnf remove hyprland quickshell${c_off}"
+           "Remove packages yourself if you like, e.g. ${c_bold}$(distro_remove_hint)${c_off}"
     ;;
 esac
 exit $(( REPORT_FAILED > 0 ))

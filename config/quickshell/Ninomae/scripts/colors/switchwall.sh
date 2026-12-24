@@ -11,6 +11,8 @@ XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_DIR="$XDG_STATE_HOME/quickshell"
 GENERATED="$STATE_DIR/user/generated"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+. "$SCRIPT_DIR/../lib/distro.sh"
 SHELL_CONFIG_FILE="$XDG_CONFIG_HOME/ninomae-shell/config.json"
 PYTHON="${NINOMAE_SHELL_VIRTUAL_ENV:-$STATE_DIR/.venv}/bin/python"
 [[ -x $PYTHON ]] || PYTHON=python3
@@ -53,12 +55,17 @@ is_video() {
     case "${1,,}" in *.mp4|*.webm|*.mkv|*.avi|*.mov) return 0 ;; *) return 1 ;; esac # ,,: also .MP4
 }
 
-# Offers a terminal that installs what's missing (dnf resolves /usr/bin/x to whichever package has it)
+# Offers a terminal that installs what's missing, using this distribution's package manager
 offer_install() {
     local title=$1 body=$2; shift 2
-    local action
+    local action cmd
     action=$(notify-send -a "Wallpaper switcher" -c "im.error" -A "install=Install" "$title" "$body")
-    [[ $action == install ]] && kitty -1 sudo dnf install "$@"
+    [[ $action == install ]] || return 0
+    cmd=$(ninomae_pkg_install_command "$@") || {
+        notify-send -a "Wallpaper switcher" -c "im.error" "Can't install automatically" "Install these packages with your package manager: $*"
+        return 0
+    }
+    kitty -1 bash -c "$cmd"
 }
 
 check_and_prompt_upscale() {
@@ -192,9 +199,9 @@ switch() {
 
         if is_video "$imgpath"; then
             local missing=() dep
-            for dep in mpvpaper ffmpeg; do command -v "$dep" &>/dev/null || missing+=("/usr/bin/$dep"); done
+            for dep in mpvpaper ffmpeg; do command -v "$dep" &>/dev/null || missing+=("$dep"); done
             if (( ${#missing[@]} )); then
-                offer_install "Can't switch to video wallpaper" "Missing: ${missing[*]##*/}" "${missing[@]}"
+                offer_install "Can't switch to video wallpaper" "Missing: ${missing[*]}" "${missing[@]}"
                 exit 0
             fi
             if [[ -z $keep_wallpaper ]] || ! pgrep -x mpvpaper >/dev/null; then

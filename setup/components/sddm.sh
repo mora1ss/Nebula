@@ -23,7 +23,7 @@ SDDM_INSTALLED=/usr/share/sddm/themes/Ninomae
 login_theme_outdated() {
     [[ -f $SDDM_INSTALLED/Main.qml ]] || return 1
     local f
-    for f in Main.qml metadata.desktop fedora-symbolic.svg; do
+    for f in Main.qml metadata.desktop fedora-symbolic.svg cachyos-symbolic.svg; do
         cmp -s "$DOTFILES/themes/sddm/Ninomae/$f" "$SDDM_INSTALLED/$f" || return 0
     done
     cmp -s "$DOTFILES/themes/sddm/99-ninomae-theme.conf" /etc/sddm.conf.d/99-ninomae-theme.conf || return 0

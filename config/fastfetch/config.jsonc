@@ -51,8 +51,7 @@
     },
     {
       "type": "packages",
-      "key": "{#90}│ ├{#green} ",
-      "format": "{all} ({rpm} rpm, {flatpak-all} flatpak)"
+      "key": "{#90}│ ├{#green} "
     },
     {
       "type": "shell",

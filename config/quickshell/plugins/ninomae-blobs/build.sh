@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds Ninomae.Blobs (and Ninomae.Particles, when Qt's GPU headers are there) into ~/.local/lib/qt6/qml/Ninomae.
-# Needs: sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtshadertools-devel qt6-qtbase-private-devel
+# Needs the Qt build packages from the installer (setup/packages.sh maps them per distribution).
 set -euo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 build="${XDG_CACHE_HOME:-$HOME/.cache}/ninomae-blobs-build"

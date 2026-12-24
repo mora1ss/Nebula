@@ -9,7 +9,7 @@ DOTFILES="$(cd "$HERE/../.." && pwd)"
 APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/YouTube Music/config.json" # Pear kept the old app's settings folder
 
-command -v pear-desktop >/dev/null || { echo "Pear Desktop isn't installed (sudo dnf install pear-desktop)"; exit 1; }
+command -v pear-desktop >/dev/null || { echo "Pear Desktop isn't installed (keep it up to date with: ninomae update, or install it with ./install.sh --only music)"; exit 1; }
 mkdir -p "$APPS"
 install -m644 "$HERE/com.github.th-ch.youtube-music.desktop" "$APPS/"
 update-desktop-database "$APPS" 2>/dev/null || true

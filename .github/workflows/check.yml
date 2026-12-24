@@ -1,4 +1,5 @@
-# setup/check.sh on Fedora, as the installer expects it. Read-only: it can't write to the repository
+# setup/check.sh on Fedora, as the installer expects it. The installer tests run the Fedora
+# behaviour and the mocked CachyOS adapter. Read-only: it can't write to the repository
 name: Check
 on:
   push:
@@ -13,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   scripts:
-    name: Scripts and installer
+    name: Scripts and installer (Fedora + mocked CachyOS)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
@@ -21,7 +22,7 @@ jobs:
       options: --privileged # bubblewrap makes its sandbox inside the container
     steps:
       - name: Programs
-        run: dnf install -y -q --setopt=install_weak_deps=False git-core ShellCheck ruff fish jq lua bubblewrap python3 findutils diffutils procps-ng util-linux
+        run: dnf install -y -q --setopt=install_weak_deps=False git-core ShellCheck ruff fish jq lua bubblewrap python3 findutils diffutils procps-ng util-linux ImageMagick
       - uses: actions/checkout@v7
       - name: A normal user (the installer refuses root)
         run: |

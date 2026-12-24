@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner-3.webp" alt="Ninomae: a Fedora + Hyprland desktop that colours itself from your wallpaper" width="100%">
+<img src="assets/readme/banner-3.webp" alt="Ninomae: a Fedora / CachyOS + Hyprland desktop that colours itself from your wallpaper" width="100%">
 
 <br>
 
@@ -8,6 +8,7 @@ A frosted-glass shell built on [Quickshell](https://quickshell.org), a game laun
 and settings that apply the moment you change them.
 
 ![Fedora](https://img.shields.io/badge/Fedora-8b5cf6?style=flat-square&logo=fedora&logoColor=white)
+![CachyOS](https://img.shields.io/badge/CachyOS-8b5cf6?style=flat-square&logo=archlinux&logoColor=white)
 ![Hyprland 0.57](https://img.shields.io/badge/Hyprland-0.57-8b5cf6?style=flat-square&logo=hyprland&logoColor=white)
 ![Quickshell 0.3](https://img.shields.io/badge/Quickshell-0.3-8b5cf6?style=flat-square&logo=qt&logoColor=white)
 ![kitty + fish](https://img.shields.io/badge/kitty-fish-8b5cf6?style=flat-square&logo=gnometerminal&logoColor=white)
@@ -180,16 +181,20 @@ hidden, and each machine keeps its own settings.
 
 ## Install
 
-Made for **Fedora**. The installer brings Hyprland, Quickshell and the rest, and shows a checklist first so you
-choose what it sets up.
+Made for **Fedora** and **CachyOS Linux** (explicitly these two; other distributions, including plain Arch
+Linux, are detected from `/etc/os-release` and refused with a clear message before any installer action).
+The installer brings Hyprland, Quickshell and the rest, and shows a checklist first so you choose what it sets
+up. The same configs, shell and components are shared on both distributions; only package management and
+system integration differ.
 
 > [!IMPORTANT]
-> On an NVIDIA card, install [its driver](https://rpmfusion.org/Howto/NVIDIA) first. AMD and Intel need nothing.
+> On an NVIDIA card, install your driver first: [RPM Fusion](https://rpmfusion.org/Howto/NVIDIA) on Fedora,
+> or your CachyOS NVIDIA package/driver setup. AMD and Intel need nothing.
 
 **1.** Clone it and run the installer.
 
 ```sh
-git clone https://github.com/Doctoena/Ninomae-Shell.git ~/Ninomae-Shell
+git clone https://github.com/mora1ss/Ninomae-Shell.git ~/Ninomae-Shell
 ~/Ninomae-Shell/install.sh
 ```
 
@@ -197,10 +202,25 @@ git clone https://github.com/Doctoena/Ninomae-Shell.git ~/Ninomae-Shell
 
 **3.** A welcome window walks you through the look, screens, input, layout, weather, gaming and shortcuts.
 
-**What it changes.** It adds the [Terra](https://terra.fyralabs.com) and
-[lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/) repositories, and links its
-configs into `~/.config`. Anything in the way is moved to `~/.dotfiles-backup-<date>` first. To see it all
-without changing anything, run `./install.sh --dry-run`.
+**What it changes.** On **Fedora** it adds the [Terra](https://terra.fyralabs.com) and
+[lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/) repositories; on
+**CachyOS** it uses the configured official Arch/CachyOS repositories (and warns if `multilib` is needed for
+Steam but not enabled). It links the shared configs into `~/.config`, and anything in the way is moved to
+`~/.dotfiles-backup-<date>` first.
+
+**CachyOS packages.** Official Arch/CachyOS repositories are always preferred. AUR is never assumed: no
+helper (`paru`/`yay`) is installed automatically, and AUR-only optional packages are never installed with
+`-y` or without an explicit confirmation. They are skipped with a warning and a manual command, never
+blocking the shell or main setup. If you confirm interactively and a helper is already installed, it is used
+only for that optional package.
+
+**Boot splash** is off by default (`--boot` or `--only boot`). On Fedora it uses the existing Plymouth
+implementation. On CachyOS it verifies Plymouth, the initramfs generator (`mkinitcpio`/`dracut`) and the
+bootloader (Limine, GRUB or systemd-boot) before changing anything, and aborts with manual instructions if no
+safe procedure can be identified.
+
+To see everything without changing anything, run `./install.sh --dry-run`. More details for both
+distributions and how to add another one: [`docs/distribution-support.md`](docs/distribution-support.md).
 
 ### Afterwards
 
@@ -228,8 +248,10 @@ without changing anything, run `./install.sh --dry-run`.
 | `--music` | Also installs [Pear Desktop](https://github.com/pear-devs/pear-desktop) (YouTube Music), themed |
 | `--keyboard LAYOUT` | `us`, `de`, `fr`, `us:dvorak`, `de:nodeadkeys`… |
 
-**Codecs** are on by default. They enable [RPM Fusion](https://rpmfusion.org) for full ffmpeg and video
-drivers, which clips need on AMD. **Steam** gets themed once you've signed in: a notification offers it, or run
+**Codecs** are on by default. On Fedora they enable [RPM Fusion](https://rpmfusion.org) for full ffmpeg and
+video drivers (AMD clips need its VA-API driver). On CachyOS full ffmpeg and Mesa VA-API already come from the
+official repositories, and the full Intel driver (`intel-media-driver`) is installed when an Intel GPU is
+present. **Steam** gets themed once you've signed in: a notification offers it, or run
 `themes/steam/install-theme.sh`. **Zen** themes itself, and Tuta Mail and your Immich server in it.
 
 </details>
@@ -395,7 +417,7 @@ desktop follows.
 | A setup step failed | `ninomae update`, or run `./install.sh` again |
 | Colours didn't update | **Settings → Appearance → Apply theming changes** |
 
-Still stuck? [Open an issue](https://github.com/Doctoena/Ninomae-Shell/issues) with what `ninomae check` says.
+Still stuck? [Open an issue](https://github.com/mora1ss/Ninomae-Shell/issues) with what `ninomae check` says.
 
 <details>
 <summary><b>Where things are</b></summary>
@@ -405,6 +427,8 @@ Still stuck? [Open an issue](https://github.com/Doctoena/Ninomae-Shell/issues) w
 ```text
 ~/Ninomae-Shell
 ├── install.sh, setup/          the installer and its checks
+│   ├── distro/                 Fedora and CachyOS adapters (shared interface)
+│   └── packages.sh             central package manifest per role and distribution
 ├── config/                     app configs, linked into ~/.config
 │   ├── hypr/                   Hyprland
 │   ├── matugen/                colour templates

@@ -2,13 +2,22 @@
 
 ## Aliases
 
-# DNF Package Manager Aliases
-alias install="sudo dnf install"
-alias update="sudo dnf update"
-alias remove="sudo dnf remove"
-alias search="dnf search"
-alias clean="sudo dnf clean all"
-alias autoremove="sudo dnf autoremove"
+# Package manager aliases: Fedora (dnf) or CachyOS (pacman)
+if type -q dnf
+    alias install="sudo dnf install"
+    alias update="sudo dnf update"
+    alias remove="sudo dnf remove"
+    alias search="dnf search"
+    alias clean="sudo dnf clean all"
+    alias autoremove="sudo dnf autoremove"
+else if type -q pacman
+    alias install="sudo pacman -S"
+    alias update="sudo pacman -Syu"
+    alias remove="sudo pacman -Rns"
+    alias search="pacman -Ss"
+    alias clean="sudo pacman -Sc"
+    alias autoremove="sudo pacman -Rns (pacman -Qtdq)"
+end
 
 # Ls Replacement
 alias ls="lsd"

@@ -3,7 +3,7 @@
 #  Installer UI and bookkeeping, sourced by install.sh.
 #  Layout: a checklist of parts that updates in place, with detail only under the one running and under
 #  what went wrong. Piped, in a dry run or in a tiny terminal it's one plain line per part instead.
-#  gum (https://github.com/charmbracelet/gum, in Fedora's repos) is used for the checklist and
+#  gum (https://github.com/charmbracelet/gum, in the distribution's repositories) is used for the checklist and
 #  yes/no questions when it's installed and we're on a terminal; everything has a plain fallback.
 # ─────────────────────────────────────────────────────────────────────────────
 

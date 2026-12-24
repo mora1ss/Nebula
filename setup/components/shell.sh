@@ -25,7 +25,7 @@ build_blobs() { # build_blobs [--if-needed]: with it, skip when the build matche
         ok "Gooey drawer plugin (up to date)"
         return 0
     fi
-    if command -v cmake >/dev/null && has_pkg qt6-qtshadertools-devel; then
+    if command -v cmake >/dev/null && distro_plugin_build_deps; then
         spin "Gooey drawer plugin (Ninomae.Blobs)" "$BLOBS/build.sh"
     else
         warn "Build tools missing (install the packages first), the shell falls back to plain drawers"

@@ -301,7 +301,7 @@ Item {
                             width: 40; height: 40; radius: 20
                             color: Qt.alpha(root.colPrimary, 0.16)
                             border { width: 1; color: Qt.alpha(root.colPrimary, 0.45) }
-                            Image { id: distroLogo; anchors.centerIn: parent; width: 20; height: 20; source: "fedora-symbolic.svg"; sourceSize: Qt.size(40, 40); visible: false }
+                            Image { id: distroLogo; anchors.centerIn: parent; width: 20; height: 20; source: "distro-symbolic.svg"; sourceSize: Qt.size(40, 40); visible: false }
                             MultiEffect { anchors.fill: distroLogo; source: distroLogo; brightness: 1; colorization: 1; colorizationColor: root.colPrimary }
                         }
                     }

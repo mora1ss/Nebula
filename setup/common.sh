@@ -2,6 +2,19 @@
 # shellcheck disable=SC1010,SC2034,SC2154 # result done, and names the other setup files use
 # What the components share: the checklist, paths, the links and each machine's own files
 
+# ── Distribution layer ──────────────────────────────────────────────────────
+# install.sh defers identification until after argument parsing; direct source (tests, helpers) gets it here.
+SETUP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+declare -F distro_identify >/dev/null || source "$SETUP_DIR/distro/detect.sh"
+# shellcheck source=/dev/null
+declare -F manifest_rows >/dev/null || source "$SETUP_DIR/packages.sh"
+# shellcheck source=/dev/null
+declare -F distro_load >/dev/null || source "$SETUP_DIR/distro/api.sh"
+if [[ -z ${NINOMAE_DEFER_DISTRO:-} ]]; then
+    distro_load || die "$DISTRO_UNSUPPORTED_MSG"
+fi
+
 QS_CONFIG="Ninomae"
 GENERATED="${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/user/generated" # What the wallpaper colours make
 VENV="$HOME/.local/state/quickshell/.venv"
@@ -51,21 +64,27 @@ LOCAL_COPIES=(
 KEEP_ACROSS_PULL=(config/gtk-3.0/bookmarks)
 
 # The checklist: "label|key|on-by-default". Labels mustn't contain commas
-COMPONENTS=(
-    "Packages and repositories — Hyprland · the shell · apps (needs sudo)|packages|on"
-    "Multimedia codecs — RPM Fusion · full ffmpeg · video drivers (needs sudo)|codecs|on"
-    "Configs — linked into ~/.config · fonts · icons · wallpapers|configs|on"
-    "Shell extras — Python helpers · gooey drawer plugin · wallpaper colours|shell|on"
-    "App themes — VS Code · Zen · Discord (the ones installed)|apps|on"
-    "Steam — Material theme · notifications · the launcher's download controls|steam|on"
-    "YouTube Music — the Pear Desktop app · themed with your wallpaper (needs sudo)|music|off"
-    "Login screen — SDDM theme (needs sudo)|sddm|on"
-    "Boot splash — Plymouth theme · rebuilds the boot image (needs sudo)|boot|off"
-    "fish as your login shell (needs sudo)|fish|on"
-)
-COMPONENT_KEYS=() # The keys above, in order
-for c in "${COMPONENTS[@]}"; do c=${c#*|}; COMPONENT_KEYS+=("${c%%|*}"); done
+COMPONENT_KEYS=(packages codecs configs shell apps steam music sddm boot fish)
+COMPONENTS=()
+components_refresh() {
+    local codecs_label
+    if declare -F distro_codecs_component_label >/dev/null; then codecs_label=$(distro_codecs_component_label)
+    else codecs_label='Multimedia codecs — RPM Fusion · full ffmpeg · video drivers (needs sudo)'; fi
+    COMPONENTS=(
+        "Packages and repositories — Hyprland · the shell · apps (needs sudo)|packages|on"
+        "$codecs_label|codecs|on"
+        "Configs — linked into ~/.config · fonts · icons · wallpapers|configs|on"
+        "Shell extras — Python helpers · gooey drawer plugin · wallpaper colours|shell|on"
+        "App themes — VS Code · Zen · Discord (the ones installed)|apps|on"
+        "Steam — Material theme · notifications · the launcher's download controls|steam|on"
+        "YouTube Music — the Pear Desktop app · themed with your wallpaper (needs sudo)|music|off"
+        "Login screen — SDDM theme (needs sudo)|sddm|on"
+        "Boot splash — Plymouth theme · rebuilds the boot image (needs sudo)|boot|off"
+        "fish as your login shell (needs sudo)|fish|on"
+    )
+}
+components_refresh
 component_label() { local c; for c in "${COMPONENTS[@]}"; do [[ $c == *"|$1|"* ]] && { echo "${c%%|*}"; return; }; done; }
-has_pkg() { rpm -q "$1" >/dev/null 2>&1; }
+has_pkg() { distro_has_pkg "$1"; }
 component_name() { local l; l=$(component_label "$1"); l=${l%% — *}; case $1 in packages) l=Packages ;; codecs) l=Codecs ;; fish) l="fish shell" ;; esac; echo "$l"; }
 component_needs_sudo() { [[ $(component_label "$1") == *"(needs sudo)"* ]]; }

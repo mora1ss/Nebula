@@ -3,13 +3,16 @@
 # it, asks for your account's email (and a self-hosted server's address, if you use one), registers this device with
 # bitwarden.com (it asks new devices for your account's API key) and logs in.
 set -euo pipefail
+here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+. "$here/../lib/distro.sh"
 trap 'echo; read -rp "Something went wrong (above). Press Enter to close"' ERR
 
 echo "Bitwarden for the search"
 echo
 if ! command -v rbw >/dev/null; then
     echo "Installing rbw..."
-    sudo dnf install -y rbw
+    ninomae_pkg_install rbw
     echo
 fi
 

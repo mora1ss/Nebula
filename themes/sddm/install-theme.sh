@@ -58,6 +58,18 @@ case "${1:-install}" in
         fi
         install -d -o root -g root -m 0755 "$theme_target"
         cp -a "$theme_source"/. "$theme_target"/
+        # Distro badge in the login screen: Fedora keeps the Fedora mark; CachyOS gets its own.
+        theme_id=fedora
+        if [[ -r ${NINOMAE_OS_RELEASE:-/etc/os-release} ]]; then
+            # shellcheck disable=SC1091
+            . "$script_dir/../../setup/distro/detect.sh"
+            if distro_os_release_parse "${NINOMAE_OS_RELEASE:-/etc/os-release}" && [[ $DISTRO_ID == cachyos ]]; then
+                theme_id=cachyos
+            fi
+        fi
+        if [[ -f "$theme_source/$theme_id-symbolic.svg" ]]; then
+            install -m 0644 "$theme_source/$theme_id-symbolic.svg" "$theme_target/distro-symbolic.svg"
+        fi
         # The lock screen's password shapes: the shell's shapes library, as it is (plain QtQuick and JavaScript)
         rm -rf "$theme_target/shapes"
         cp -r "$shapes_source" "$theme_target/shapes"
