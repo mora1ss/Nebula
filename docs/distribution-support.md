@@ -53,6 +53,10 @@ keyring PAM check, KDE portal removal, services, update/check/uninstall and all 
 adapter owns the Fedora-only packages (`dnf5-plugins`, `terra-release`, `sddm-wayland-plasma`,
 `intel-gpu-firmware`, `ddcutil`, `libva-intel-media-driver`) in addition to the shared manifest rows.
 
+Fedora Workstation already ships `tuned-ppd`, which provides the same Power Profiles API as
+`power-profiles-daemon` and conflicts with it. The installer keeps `tuned-ppd` when it is installed and
+does not try to replace it. A system without either still gets `power-profiles-daemon`.
+
 ### CachyOS
 
 Resolution order is strict:
@@ -75,7 +79,8 @@ AUR rules:
   repositories).
 
 CachyOS also uses the official `ffmpeg` (full codecs) and Mesa VA-API, and installs `intel-media-driver` for
-Intel GPUs. It checks the configured pacman repositories, warns if `multilib` is needed for Steam but
+Intel GPUs. `tesseract-data-eng` and `mpv` are installed in the same transaction as `tesseract` and
+`mpvpaper`, so pacman does not stop to pick a `tessdata` or `libmpv.so` provider. It checks the configured pacman repositories, warns if `multilib` is needed for Steam but
 disabled (without editing `/etc/pacman.conf`), uses KWin + `plasma-keyboard` for the SDDM greeter, and warns
 about SDDM's keyring PAM configuration without editing PAM automatically.
 

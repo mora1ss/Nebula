@@ -55,7 +55,9 @@ PACKAGE_MANIFEST=(
     "cliphist|cliphist|cliphist|base|"
     "grim|grim|grim|base|"
     "slurp|slurp|slurp|base|"
-    "tesseract|tesseract|tesseract|base|"
+    # tesseract-data-eng satisfies Arch's tessdata provider in the same transaction (otherwise pacman
+    # stops and asks, and the default is Afrikaans). Fedora's tesseract already pulls its English data.
+    "tesseract|tesseract|tesseract tesseract-data-eng|base|"
     "wtype|wtype|wtype|base|"
     # Audio, media, hardware
     "wireplumber|wireplumber|wireplumber|base|"
@@ -63,6 +65,9 @@ PACKAGE_MANIFEST=(
     "pavucontrol|pavucontrol|pavucontrol|base|"
     "playerctl|playerctl|playerctl|base|"
     "cava|cava|cava|base|"
+    # mpv is its own row so it stays a required repo package. Named in the same pacman transaction as
+    # mpvpaper, it satisfies libmpv.so and pacman doesn't stop to choose between mpv and mpv-git.
+    "mpv|-|mpv|base|"
     "mpvpaper|mpvpaper|mpvpaper|base|arch-aur"
     "ffmpeg|ffmpeg-free|ffmpeg|base|"
     "brightnessctl|brightnessctl|brightnessctl|base|"

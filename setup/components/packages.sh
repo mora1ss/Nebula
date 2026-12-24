@@ -9,7 +9,7 @@ mapfile -t PACKAGES < <(manifest_packages_for_distro "$DISTRO_MANIFEST_COLUMN" b
 ready_packages() {
     [[ -z $(missing_packages) && -z $(old_quickshell) ]] && distro_repos_ready \
         && distro_greeter_ready && ! hardware_fixes_pending \
-        && systemctl -q is-enabled NetworkManager bluetooth power-profiles-daemon 2>/dev/null
+        && distro_runtime_services_ready
 }
 comp_packages() {
     step "Packages and repositories"
@@ -32,11 +32,11 @@ comp_packages() {
 
     distro_remove_kde_portal || failed=1
 
-    local svc
-    for svc in NetworkManager bluetooth power-profiles-daemon; do
-        run sudo systemctl enable --now "$svc" || { warn "Couldn't enable $svc"; failed=1; }
-    done
-    ok "Services enabled (network, bluetooth, power profiles)"
+    if distro_enable_runtime_services; then
+        ok "Services enabled (network, bluetooth, power profiles)"
+    else
+        failed=1
+    fi
 
     # Optional packages that aren't in the official repositories are offered separately (CachyOS/AUR).
     # They never block the base shell: declined, unavailable or non-interactive ones become a warning.

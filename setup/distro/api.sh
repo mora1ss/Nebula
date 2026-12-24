@@ -22,6 +22,8 @@
 #    hardware_fixes_pending / hardware_fixes
 #    distro_greeter_deps / distro_greeter_ready
 #    distro_repos_ready                 repositories required by ready_packages are configured
+#    distro_runtime_services_ready      NetworkManager, bluetooth and a power-profile daemon are enabled
+#    distro_enable_runtime_services     enable those services (Fedora keeps tuned-ppd when it is already there)
 #    distro_keyring_check               warn when login doesn't unlock gnome-keyring
 #    distro_remove_kde_portal           optional removal of xdg-desktop-portal-kde
 #    distro_offer_optional_packages S   offer/warn optional repo-limited packages (base|music)
@@ -71,6 +73,19 @@ has_gpu() {
 # Desktop monitors don't have a backlight, so brightness goes over DDC/CI (ddcutil).
 # Laptops dim their own panel, so they skip it.
 need_ddcutil() { ! compgen -G "${NINOMAE_BACKLIGHT_DIR:-/sys/class/backlight}/*" >/dev/null && ! has_pkg ddcutil; }
+
+# Default runtime services. Fedora overrides these: Workstation already has tuned-ppd, which conflicts
+# with power-profiles-daemon and speaks the same Power Profiles API.
+distro_runtime_services_ready() {
+    systemctl -q is-enabled NetworkManager bluetooth power-profiles-daemon 2>/dev/null
+}
+distro_enable_runtime_services() {
+    local svc failed=0
+    for svc in NetworkManager bluetooth power-profiles-daemon; do
+        run sudo systemctl enable --now "$svc" || { warn "Couldn't enable $svc"; failed=1; }
+    done
+    return $failed
+}
 
 # Moves the legacy noctalia-qs cache into Quickshell's cache directory (without overwriting).
 migrate_noctalia_cache() {

@@ -37,7 +37,10 @@ distro_codecs_component_label() {
 missing_packages() {
     rpm -q --qf '' "${PACKAGES[@]}" 2>/dev/null | sed -n 's/^package \(.*\) is not installed$/\1/p' |
         # RPM Fusion's full ffmpeg (the codecs component swaps it in) stands in for Fedora's ffmpeg-free
-        { if has_pkg ffmpeg; then grep -vx 'ffmpeg-free'; else cat; fi; }
+        { if has_pkg ffmpeg; then grep -vx 'ffmpeg-free'; else cat; fi; } |
+        # Workstation ships tuned-ppd, which provides the same Power Profiles API and conflicts with
+        # power-profiles-daemon. Asking dnf for both fails the whole transaction.
+        { if has_pkg tuned-ppd; then grep -vx 'power-profiles-daemon'; else cat; fi; }
 }
 
 # ── Hardware fixes ──────────────────────────────────────────────────────────
@@ -120,6 +123,41 @@ distro_greeter_deps() {
 }
 distro_greeter_ready() { has_pkg sddm-wayland-plasma; }
 distro_repos_ready() { has_terra && has_copr; }
+
+# Workstation (Fedora 41+) uses tuned-ppd instead of power-profiles-daemon. Same D-Bus API
+# (net.hadess.PowerProfiles); the two packages conflict, so the one already installed is kept.
+distro_runtime_services_ready() {
+    systemctl -q is-enabled NetworkManager bluetooth 2>/dev/null || return 1
+    if has_pkg power-profiles-daemon; then
+        systemctl -q is-enabled power-profiles-daemon 2>/dev/null
+        return
+    fi
+    has_pkg tuned-ppd || return 1
+    systemctl -q is-enabled tuned-ppd 2>/dev/null && return 0
+    systemctl show -p UnitFileState --value tuned-ppd.service 2>/dev/null | grep -qx static
+}
+distro_enable_runtime_services() {
+    local failed=0 svc
+    for svc in NetworkManager bluetooth; do
+        run sudo systemctl enable --now "$svc" || { warn "Couldn't enable $svc"; failed=1; }
+    done
+    if has_pkg power-profiles-daemon; then
+        run sudo systemctl enable --now power-profiles-daemon || { warn "Couldn't enable power-profiles-daemon"; failed=1; }
+    elif has_pkg tuned-ppd; then
+        if systemctl -q is-enabled tuned-ppd 2>/dev/null \
+            || systemctl show -p UnitFileState --value tuned-ppd.service 2>/dev/null | grep -qx static; then
+            ok "Power profiles: tuned-ppd (Fedora's, same API as power-profiles-daemon)"
+        elif run sudo systemctl enable --now tuned-ppd; then
+            ok "Power profiles: tuned-ppd (Fedora's, same API as power-profiles-daemon)"
+        else
+            warn "Couldn't enable tuned-ppd"
+            failed=1
+        fi
+    else
+        run sudo systemctl enable --now power-profiles-daemon || { warn "Couldn't enable power-profiles-daemon"; failed=1; }
+    fi
+    return $failed
+}
 
 distro_keyring_check() {
     # Login unlocks the keyring: without pam_gnome_keyring.so, SDDM's "-auth optional pam_gnome_keyring.so"

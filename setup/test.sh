@@ -178,6 +178,13 @@ check "the next run puts it in" grep -qx cava /tmp/rpms
 echo xdg-desktop-portal-kde >>/tmp/rpms; : >$CALLS; inst -y --only packages --redo
 check "-y doesn't remove the KDE portal" not hit "dnf remove"
 
+t "Fedora power profiles"
+fresh; echo tuned-ppd >>/tmp/rpms; inst -y --only packages
+check "Workstation's tuned-ppd is left in place" not grep -qx power-profiles-daemon /tmp/rpms
+check "the packages step succeeds" test $STATUS -eq 0
+check "power-profiles-daemon is not enabled" not hit "systemctl enable --now power-profiles-daemon"
+check "tuned-ppd is reported as the power profile daemon" grep -q "ok: Power profiles: tuned-ppd" "$HOME"/.cache/ninomae-install/*.log
+
 t "Update"
 fresh; inst -y --only configs
 echo new >/tmp/origin/config/new; sed -i 's|^LINKS=(|&\n    ".config/new\|config/new"|' /tmp/origin/setup/common.sh
@@ -328,6 +335,7 @@ fresh_cachyos; inst -y --only packages
 check "installs the base packages" test $STATUS -eq 0
 check "with the CachyOS summary" out "packages · CachyOS repositories"
 check "including Hyprland and Quickshell" sh -c 'grep -qx hyprland /tmp/pacpkgs && grep -qx quickshell /tmp/pacpkgs'
+check "with English tessdata and mpv, so pacman isn't asked to pick a provider" sh -c 'grep -qx tesseract-data-eng /tmp/pacpkgs && grep -qx mpv /tmp/pacpkgs'
 check "using pacman" hit "pacman -S --needed --noconfirm"
 check "with no Fedora package commands" not hit "dnf"
 fresh_cachyos; echo cava >/tmp/nopkg; inst -y --only packages
