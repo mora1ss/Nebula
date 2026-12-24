@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# shellcheck disable=SC2034 # DISTRO_UNSUPPORTED_MSG is set for common.sh after a failed distro_load
 # ─────────────────────────────────────────────────────────────────────────────
 #  Distro adapter interface and small shared helpers.
 #

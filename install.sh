@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC1010,SC2034,SC2154 # result done, and names the other setup files use
 # ─────────────────────────────────────────────────────────────────────────────
 #  Ninomae dotfiles installer (Fedora and CachyOS)
 #

@@ -1,4 +1,5 @@
 # shellcheck shell=bash
+# shellcheck disable=SC2034 # this module sets DISTRO_* state globals consumed by api.sh/adapters/core
 # Distribution detection from /etc/os-release. Supported explicitly: Fedora and CachyOS.
 # Other distributions (including plain Arch Linux and derivatives) are detected and refused clearly
 # before any installer action. The adapter name is kept separate from the family so a future
