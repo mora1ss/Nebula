@@ -44,6 +44,12 @@ ContentPage {
             description: Translation.tr("Super+Shift+G while a game runs: save a clip or screenshot, the crosshair, do not disturb, game mode, performance and each app's volume")
         }
         ConfigSwitch {
+            text: Translation.tr("Game mode")
+            description: Translation.tr("Turns off animations, blur, shadows, rounding and gaps for better performance")
+            checked: GameModeService.active
+            onClicked: GameModeService.toggle()
+        }
+        ConfigSwitch {
             text: Translation.tr("Start Steam at login")
             option: "gameLauncher.steamAtLogin"
             tooltip: Translation.tr("Hidden in the tray, without its window. Games start without waiting for Steam,\nand updates download before you play. Uses some memory while it runs")
