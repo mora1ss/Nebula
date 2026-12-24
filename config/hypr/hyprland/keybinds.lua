@@ -225,7 +225,7 @@ hl.define_submap("global", function()
     local openSettings = "~/.config/quickshell/" .. qs .. "/scripts/open-settings.sh"
     bind("SUPER + Slash",  exec(openSettings .. " keybinds"), { description = "Shell: Keybinds" })
     bind("SUPER + I",      exec("XDG_CURRENT_DESKTOP=gnome " .. launch .. [["]] .. openSettings .. [[" "systemsettings" "gnome-control-center" "better-control"]]), { description = "Apps: Ninomae Settings" })
-    bind("CTRL + SHIFT + Escape", exec(launch .. [["kitty -1 btop"]]), { description = "Apps: Task manager" }) -- Same as the session screen's Tasks
+    bind("CTRL + SHIFT + Escape", exec(launch .. [["kitty -1 btop" "gnome-system-monitor"]]), { description = "Apps: Task manager" }) -- Same as the session screen's Tasks
 
     -- Your own shortcuts (Settings → Keybinds → Add shortcut)
     for _, b in ipairs(user.added or {}) do

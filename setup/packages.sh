@@ -39,6 +39,7 @@ PACKAGE_MANIFEST=(
     "fastfetch|fastfetch|fastfetch|base|"
     "nautilus|nautilus|nautilus|base|"
     "btop|btop|btop|base|"
+    "gnome-system-monitor|gnome-system-monitor|gnome-system-monitor|base|"
     # Steam and Vesktop (Discord with Vencord). Vesktop is AUR-only on plain Arch, but in CachyOS's repo.
     "steam|steam|steam|base|"
     "vesktop|vesktop|vesktop-bin|base|arch-aur"
