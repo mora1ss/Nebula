@@ -2,7 +2,7 @@
 --
 -- The keybinds in keybinds.lua are written for US Dvorak. On any other layout, every key is swapped
 -- for the US QWERTY key at the same physical position, so each shortcut stays on the same key under
--- your fingers: Super+L (lock) becomes Super+P, Super+O (sidebar) Super+S, and so on.
+-- your fingers: Super+N (lock) becomes Super+L, Super+O (sidebar) Super+S, and so on.
 -- Letters are bound by name, so on German or French they're the key with that letter printed on it.
 -- Punctuation (- = [ ] ; ' , . /) is bound by position (code:NN) away from plain US layouts, as many
 -- layouts don't have those keys without AltGr: Settings → Keybinds shows them as your layout prints them.

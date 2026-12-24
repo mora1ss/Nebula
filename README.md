@@ -274,7 +274,7 @@ change any of them there.
 | **Screenshot** | `Super+Shift+A` | `Super+Shift+A` | Area, window or screen. Copy, save, mark it up, search it, copy its text |
 | **Record the screen** | `Super+Shift+O` | `Super+Shift+R` | Area, window or screen, with or without sound. Again to stop. Edit it from the notification: cut parts out, crop, speed, sound |
 | **Settings** | `Super+G` | `Super+I` | Every option, your own shortcuts and window rules |
-| **Lock** | `Super+P` | `Super+L` | Also locks after 5 minutes idle |
+| **Lock** | `Super+L` | `Super+N` | Also locks after 5 minutes idle |
 | **Power menu** | `Ctrl+Alt+Delete` | `Ctrl+Alt+Delete` | Reboot and shut down wait 5 s so apps can save |
 
 **On the bar**, click anything for more: the player for its controls, the battery for its graph, the clock for

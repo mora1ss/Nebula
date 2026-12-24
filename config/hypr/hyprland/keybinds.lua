@@ -198,7 +198,7 @@ hl.define_submap("global", function()
     bind("SUPER + S",        hl.dsp.workspace.toggle_special(), { description = "Workspace: Toggle scratchpad" })
 
     -- Power Option Binds
-    bind("SUPER + L",                     exec("loginctl lock-session"),                         { description = "Session: Lock screen" })
+    bind("SUPER + N",                     exec("loginctl lock-session"),                         { description = "Session: Lock screen" })
     bind("SUPER + SHIFT + L",             exec("systemctl suspend || loginctl suspend"),         { locked = true, description = "Session: Sleep" })
     bind("CTRL + SHIFT + ALT + SUPER + Delete", exec("systemctl poweroff || loginctl poweroff"), { description = "Session: Power off" })
 
