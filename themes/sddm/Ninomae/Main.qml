@@ -961,7 +961,7 @@ Item {
         property string iconName: ""
         property string avatar: ""
         signal clicked()
-        width: popupCol.width
+        width: parent ? parent.width : 200
         height: 48
         radius: 12
         color: pitem.selected ? Qt.alpha(root.colPrimary, 0.16) : (pMouse.containsMouse ? Qt.alpha(root.colOnSurface, 0.07) : "transparent")
@@ -979,8 +979,8 @@ Item {
             Avatar { visible: pitem.avatar !== ""; size: 28; source: pitem.avatar }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
-                Label { text: pitem.label; font.pixelSize: 15; color: root.colOnSurface }
-                Label { visible: pitem.sublabel !== ""; text: pitem.sublabel; font.pixelSize: 12; color: root.colOnSurfaceVariant }
+                Label { text: pitem.label; font.pixelSize: 15; color: root.colOnSurface; elide: Text.ElideRight; width: pitem.width - 70 }
+                Label { visible: pitem.sublabel !== ""; text: pitem.sublabel; font.pixelSize: 12; color: root.colOnSurfaceVariant; elide: Text.ElideRight; width: pitem.width - 70 }
             }
         }
         MouseArea { id: pMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pitem.clicked() }
