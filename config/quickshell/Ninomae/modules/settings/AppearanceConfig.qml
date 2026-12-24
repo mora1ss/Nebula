@@ -15,6 +15,11 @@ ContentPage {
                 Layout.fillWidth: true
             }
         }
+        ConfigSwitch {
+            text: Translation.tr("Move wallpaper with workspaces")
+            description: Translation.tr("Slide the wallpaper when switching workspaces")
+            option: "background.parallax.enableWorkspace"
+        }
     }
     ContentSection {
         title: Translation.tr("Panels")
