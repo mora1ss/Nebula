@@ -220,15 +220,6 @@ MouseArea {
                 }
             }
 
-            StyledText {
-                opacity: root.awake ? 0 : 0.75
-                visible: opacity > 0.01
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: Translation.tr("Type or move mouse to unlock")
-                font.pixelSize: Math.round(18 * root.u)
-                color: Appearance.colors.colSubtext
-                Behavior on opacity { animation: Appearance.animation.elementMove.numberAnimation.createObject(this) }
-            }
         }
     }
 
