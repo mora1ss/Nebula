@@ -32,6 +32,7 @@ Scope {
         Connections {
             target: GlobalStates
             function onScreenLockedChanged() {
+                lockContext.active = GlobalStates.screenLocked;
                 if (GlobalStates.screenLocked) {
                     lockContext.reset();
                     lockContext.tryFingerUnlock();

@@ -1,11 +1,10 @@
-// Ninomae SDDM greeter, the twin of the shell's lock screen (modules/lock/LockSurface.qml): one dark glass panel on
-// the right. At its top a well with the time, and rimmed rows along its foot: the day and this computer, the session
-// (a click opens the list), what PAM says when it says something. Under the well a lit drawer that you rise out of,
-// with the greeting and the password field. Keyboard layout, battery and the power buttons along its foot. Colors come
-// from theme.conf, which matugen regenerates from the wallpaper.
+// Veil-style SDDM greeter (prototype) — Ninomae-Shell
+// Ambient: huge centered Titan One clock. On key/mouse: clock shrinks and moves to
+// bottom-left (Nebula Veil position) revealing the login UI.
+// Keeps theme.conf options working: background, blur, dim, clock12, passwordShapes.
+// Session selection is available in the revealed panel.
 import QtQuick
 import QtQuick.Effects
-// The lock screen's password shapes (the shell's shapes library, copied in by install-theme.sh)
 import "shapes"
 import "shapes/material-shapes.js" as MaterialShapes
 
@@ -14,7 +13,7 @@ Item {
     width: Screen.width
     height: Screen.height
 
-    // ── Palette (matugen → theme.conf), with the current values as fallbacks ──
+    // ── Palette (matugen → theme.conf) ──
     readonly property color colBackground: config.background_color || "#14121c"
     readonly property color colContainer: config.surface_container || "#211e28"
     readonly property color colContainerHigh: config.surface_container_high || "#2b2833"
@@ -24,22 +23,22 @@ Item {
     readonly property color colOnPrimary: config.on_primary || "#350097"
     readonly property color colSecondaryContainer: config.secondary_container || "#4d3d88"
     readonly property color colError: config.error || "#ffb4ab"
-    // The accent, red after a wrong password
     readonly property color colAccent: failed ? colError : colPrimary
     function ink(a) { return Qt.alpha(colOnSurface, a) }
 
-    // ── Fonts (bundled: the sddm user cannot read ~/.local/share/fonts) ──
+    // ── Fonts (bundled) ──
     FontLoader { id: fontMain; source: "fonts/RobotoFlex.ttf" }
     FontLoader { id: fontExpressive; source: "fonts/SpaceGrotesk.ttf" }
     FontLoader { id: fontIcons; source: "fonts/MaterialSymbolsRounded.ttf" }
-    // Same Roboto Flex tuning as quickshell's Appearance.font.variableAxes.main
+    FontLoader { id: fontClock; source: "fonts/TitanOne-Regular.ttf" }
     readonly property var mainAxes: ({ "YTUC": 716, "YTFI": 716, "YTAS": 716, "YTLC": 490, "XTRA": 488, "wdth": 105, "GRAD": 175, "wght": 350 })
 
-    // ── Motion: the shell's drawer and expressive curves ──
+    // ── Motion ──
     readonly property var curveDrawerOpen: [0.12, 0.9, 0.22, 1.08, 1, 1]
     readonly property var curveFastSpatial: [0.42, 1.67, 0.21, 0.90, 1, 1]
     readonly property var curveEffects: [0.34, 0.80, 0.34, 1.00, 1, 1]
     readonly property var curveDecel: [0.05, 0.7, 0.1, 1, 1, 1]
+    readonly property var curveStandard: [0.2, 0.0, 0.0, 1.0, 1, 1]
 
     // ── State ──
     property date now: new Date()
@@ -53,25 +52,75 @@ Item {
     property bool busy: false
     property bool failed: false
     property string infoMessage: ""
-    property string openPopup: ""   // "", "users", "sessions"
+    property string openPopup: ""
     property bool revealed: false
+    property bool awake: false
     property real shakeOffset: 0
-    // Laptop battery, read from sysfs (needs QML_XHR_ALLOW_FILE_READ=1, set in 99-ninomae-theme.conf).
-    // -1 = no battery (or not readable): its segment stays hidden
+    property point lastPointer: Qt.point(-1, -1)
+    property real pointerTravel: 0
+    property string pendingText: ""
     property int batteryPercent: -1
     property bool batteryCharging: false
-    // Blur and dim from theme.conf: the lock screen's blur (sync-theme.sh writes it from Settings), dim off
+    property string distroName: "Linux"
+    property string distroId: ""
+    property string distroLogo: "distro-symbolic.svg"
+
+    function detectDistro() {
+        readSysfs("/etc/os-release", text => {
+            if (!text) return
+            const lines = text.split("\n")
+            let id = ""
+            let name = ""
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i]
+                if (line.indexOf("ID=") === 0) id = line.substring(3).replace(/"/g, "").trim()
+                if (line.indexOf("NAME=") === 0) name = line.substring(5).replace(/"/g, "").trim()
+            }
+            root.distroId = id
+            if (id === "cachyos") { root.distroName = "CachyOS"; root.distroLogo = "cachyos-symbolic.svg" }
+            else if (id === "fedora") { root.distroName = "Fedora"; root.distroLogo = "fedora-symbolic.svg" }
+            else if (name !== "") { root.distroName = name.split(" ")[0] }
+        })
+    }
+
     readonly property real blurAmount: Number(config.blur || 0)
     readonly property real dimAmount: Number(config.dim || 0)
-    // The clock as the shell shows it: 12-hour without AM/PM when theme.conf says so (sync-theme.sh), else 24-hour
     readonly property bool clock12: String(config.clock12) === "true"
-    // The password as shapes, as the lock screen's "Shapes instead of dots" (sync-theme.sh), else dots
     readonly property bool passwordShapes: String(config.passwordShapes) !== "false"
+
+    readonly property real u: Math.min(width / 1920, height / 1080)
+
+    function isPrintable(t) { return t.length === 1 && t.charCodeAt(0) >= 32 && t.charCodeAt(0) !== 127 }
+
+    function wake(text) {
+        if (text !== "") pendingText += text
+        if (!awake) awake = true
+        if (awake) focusPassword()
+    }
+    function flushPending() {
+        if (pendingText === "" || busy) return
+        passwordInput.text = passwordInput.text + pendingText
+        pendingText = ""
+    }
+    onAwakeChanged: {
+        pointerTravel = 0
+        lastPointer = Qt.point(-1, -1)
+        if (awake) {
+            Qt.callLater(flushPending)
+            Qt.callLater(focusPassword)
+        } else {
+            passwordInput.text = ""
+            passwordInput.showPassword = false
+            failed = false
+            infoMessage = ""
+            openPopup = ""
+        }
+    }
 
     function login() {
         const user = manualUser ? manualUserInput.text.trim() : userName
         if (user.length === 0) {
-            manualUserInput.forceActiveFocus()
+            if (manualUser) manualUserInput.forceActiveFocus()
             return
         }
         busy = true
@@ -81,6 +130,7 @@ Item {
     }
 
     function focusPassword() {
+        if (!awake) return
         if (manualUser && manualUserInput.text.length === 0)
             manualUserInput.forceActiveFocus()
         else
@@ -89,16 +139,25 @@ Item {
 
     function greeting() {
         const h = now.getHours()
-        if (h < 5) return "Up late"
+        if (h < 5) return "Still up"
         if (h < 12) return "Good morning"
-        if (h < 18) return "Good afternoon"
-        return "Good evening"
+        if (h < 17) return "Good afternoon"
+        if (h < 22) return "Good evening"
+        return "Still up"
     }
 
-    Timer {
-        interval: 1000; running: true; repeat: true
-        onTriggered: root.now = new Date()
+    function timeText() {
+        if (clock12)
+            return Qt.formatTime(now, "h:mm AP").replace(/\s*[AaPp][Mm]$/, "")
+        return Qt.formatTime(now, "hh:mm")
     }
+    function ampmText() {
+        if (!clock12) return ""
+        const t = Qt.formatTime(now, "AP")
+        return t || ""
+    }
+
+    Timer { interval: 1000; running: true; repeat: true; onTriggered: root.now = new Date() }
 
     function readSysfs(path, done) {
         const xhr = new XMLHttpRequest()
@@ -117,18 +176,43 @@ Item {
             })
         }
     }
-    Timer {
-        interval: 30000; running: true; repeat: true; triggeredOnStart: true
-        onTriggered: root.readBattery()
+    Timer { interval: 30000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.readBattery() }
+
+    Component.onCompleted: { revealed = true; forceActiveFocusOnce(); detectDistro() }
+    function forceActiveFocusOnce() { root.forceActiveFocus() }
+
+    Keys.onPressed: event => {
+        if (!awake) {
+            wake(isPrintable(event.text) ? event.text : "")
+            event.accepted = true
+            return
+        }
+        if (event.key === Qt.Key_Escape) {
+            if (passwordInput.text !== "") {
+                passwordInput.text = ""
+            } else {
+                awake = false
+            }
+            event.accepted = true
+            return
+        }
+        if (isPrintable(event.text)) {
+            // let the focused TextInput handle it; ensure focus
+            if (manualUser && manualUserInput.activeFocus) return
+            if (!passwordInput.activeFocus) {
+                passwordInput.forceActiveFocus()
+                passwordInput.text = passwordInput.text + event.text
+                event.accepted = true
+            }
+        }
     }
 
     // ════════════════════════ Background ════════════════════════
     Rectangle { anchors.fill: parent; color: root.colBackground }
 
-    // The wallpaper, settling from a slight zoom. Blur set in theme.conf: all of it through the blur. None: drawn as
-    // it is, and the blur shows only through the panel's shape (frostMask), as the lock screen's
     property real wallpaperScale: revealed ? 1.0 : 1.08
     Behavior on wallpaperScale { NumberAnimation { duration: 1600; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveDecel } }
+
     Image {
         id: wallpaper
         anchors.fill: parent
@@ -145,413 +229,341 @@ Item {
         autoPaddingEnabled: false
         blurEnabled: true
         blurMax: 64
-        blur: root.blurAmount > 0 ? root.blurAmount : 1
-        maskEnabled: root.blurAmount <= 0
-        maskSource: frostMask
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 1
-        opacity: wallpaper.status === Image.Ready ? (root.blurAmount > 0 ? 1 : panel.opacity) : 0
+        blur: root.blurAmount > 0 ? Math.max(0.001, root.blurAmount) : (root.awake ? 0.35 : 0.0)
+        maskEnabled: false
+        opacity: wallpaper.status === Image.Ready ? 1 : 0
         scale: root.wallpaperScale
+        Behavior on blur { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
     }
-    Item { // The panel's shape, where the frost shows
-        id: frostMask
-        anchors.fill: parent
-        layer.enabled: root.blurAmount <= 0
-        visible: false
-        Rectangle {
-            x: panel.x; y: panel.y
-            width: panel.width; height: panel.height
-            radius: panel.radius
-            scale: panel.scale
-            transformOrigin: panel.transformOrigin
-            transform: Translate { x: slideIn.x }
-            color: "white"
-        }
-    }
-    Rectangle { // An even dim, only when theme.conf asks for one
+    Rectangle {
         anchors.fill: parent
         visible: root.dimAmount > 0
         color: root.colBackground
         opacity: root.dimAmount
     }
-    Rectangle { // A light shade at the top, a deeper one at the foot
+    Rectangle { // Veil-style shade
         anchors.fill: parent
         gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.alpha(root.colBackground, 0.15) }
-            GradientStop { position: 0.35; color: "transparent" }
-            GradientStop { position: 0.7; color: "transparent" }
-            GradientStop { position: 1.0; color: Qt.alpha(root.colBackground, 0.45) }
+            GradientStop { position: 0.0; color: Qt.alpha(root.colBackground, root.awake ? 0.10 : 0.18) }
+            GradientStop { position: 0.45; color: "transparent" }
+            GradientStop { position: 1.0; color: Qt.alpha(root.colBackground, root.awake ? 0.55 : 0.35) }
         }
+        Behavior on opacity { NumberAnimation { duration: 300 } }
     }
 
-    // Clicking empty space closes popups and returns focus to the password field
     MouseArea {
         anchors.fill: parent
-        onClicked: { root.openPopup = ""; root.focusPassword() }
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton
+        onPositionChanged: mouse => {
+            if (root.lastPointer.x >= 0)
+                root.pointerTravel += Math.hypot(mouse.x - root.lastPointer.x, mouse.y - root.lastPointer.y)
+            root.lastPointer = Qt.point(mouse.x, mouse.y)
+            if (!root.awake && root.pointerTravel > 80) root.wake("")
+        }
+        onPressed: mouse => {
+            if (!root.awake) { root.wake(""); return }
+            root.openPopup = ""
+            root.focusPassword()
+        }
     }
 
-    // ════════════════════════ The panel ════════════════════════
-    Rectangle {
-        id: panel
-        // Shorter screens: the whole panel a size down rather than squeezed
-        readonly property real designHeight: 990
-        scale: Math.min(1, (root.height - 64) / designHeight)
-        transformOrigin: Item.TopRight
-        anchors.right: parent.right
-        anchors.rightMargin: 32
-        y: 32
-        width: 480
-        height: (root.height - 64) / scale
-        radius: 40
-        color: Qt.alpha(root.colBackground, 0.8)
-        border { width: 1; color: root.ink(0.1) }
-        opacity: root.revealed ? 1 : 0
-        transform: Translate {
-            id: slideIn
-            x: root.revealed ? 0 : 48
-            Behavior on x { NumberAnimation { duration: 650; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveDrawerOpen } }
+    // ════════════════════════ Ambient / Veil clock (Titan One) ════════════════════════
+    Item {
+        id: clockBlock
+        readonly property real bigSize: Math.min(root.width * 0.24, root.height * 0.42)
+        readonly property real smallSize: Math.round(260 * root.u)
+        readonly property real targetSize: root.awake ? smallSize : bigSize
+        readonly property real targetX: root.awake ? Math.round(112 * root.u) : Math.round((root.width - clockRow.implicitWidth) / 2)
+        readonly property real targetY: root.awake ? Math.round(root.height - height - 104 * root.u) : Math.round((root.height - height) / 2 - 20 * root.u)
+        x: targetX
+        y: targetY
+        width: clockColumn.implicitWidth
+        height: clockColumn.implicitHeight
+
+        Behavior on x { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+        Behavior on y { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+
+        Column {
+            id: clockColumn
+            spacing: root.awake ? Math.round(6 * root.u) : Math.round(10 * root.u)
+            Behavior on spacing { NumberAnimation { duration: 400; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+
+            // Date (visible in revealed Veil state; fades in)
+            Text {
+                id: dateText
+                opacity: root.awake ? 1 : 0
+                visible: opacity > 0.01
+                text: Qt.formatDate(root.now, "dddd, d MMMM").toUpperCase()
+                font.family: fontClock.name
+                font.pixelSize: Math.round(30 * root.u)
+                font.weight: Font.Medium
+                font.letterSpacing: 4 * root.u
+                color: root.colOnSurfaceVariant
+                Behavior on opacity { NumberAnimation { duration: 350; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+            }
+
+            Row {
+                id: clockRow
+                spacing: 0
+                Text {
+                    id: clockText
+                    text: root.timeText()
+                    font.family: fontClock.name
+                    font.pixelSize: clockBlock.targetSize
+                    font.weight: Font.DemiBold
+                    font.letterSpacing: root.awake ? -10 * root.u : -6 * root.u
+                    color: root.colOnSurface
+                    renderType: Text.NativeRendering
+                    Behavior on font.pixelSize { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+                    Behavior on font.letterSpacing { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+                }
+                Text {
+                    visible: root.ampmText() !== ""
+                    anchors.baseline: clockText.baseline
+                    anchors.baselineOffset: root.awake ? -clockText.font.pixelSize * 0.1 : -clockText.font.pixelSize * 0.08
+                    text: " " + root.ampmText()
+                    font.family: fontClock.name
+                    font.pixelSize: clockBlock.targetSize * 0.18
+                    font.weight: Font.Medium
+                    color: root.colOnSurfaceVariant
+                    Behavior on font.pixelSize { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+                }
+            }
+
         }
-        Behavior on opacity { NumberAnimation { duration: 400 } }
-        MouseArea { anchors.fill: parent; onClicked: { root.openPopup = ""; root.focusPassword() } } // Keep clicks inside
-        Rectangle { // The light along the top: brightest in the middle
-            anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: 120; rightMargin: 120 }
-            height: 1
+    }
+
+    // ════════════════════════ Revealed Veil panel (right side) ════════════════════════
+    Item {
+        id: revealPane
+        anchors.fill: parent
+        opacity: root.awake ? 1 : 0
+        visible: opacity > 0.01
+        Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveStandard } }
+
+        // subtle right-side scrim for readability
+        Rectangle {
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: Math.max(640 * root.u, root.width * 0.34)
             gradient: Gradient {
                 orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: "transparent" }
-                GradientStop { position: 0.5; color: Qt.rgba(1, 1, 1, 0.45) }
-                GradientStop { position: 1; color: "transparent" }
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 0.35; color: Qt.alpha(root.colBackground, 0.10) }
+                GradientStop { position: 1.0; color: Qt.alpha(root.colBackground, 0.35) }
             }
         }
 
-        // ── The well: the time, then the rows ──
-        Rectangle {
-            id: well
-            x: 14
-            y: 14
-            width: parent.width - 28
-            height: drawer.y - 70 - y // Down to the drawer, leaving room for your picture rising out of it
-            radius: 28
-            color: Qt.alpha(root.colBackground, 0.6)
-            border { width: 1; color: root.ink(0.08) }
-            Row { // 11:19, the colon in the accent
-                id: bigTime
-                readonly property string text: root.clock12 ? Qt.formatTime(root.now, "h:mm AP").replace(/\s*[AaPp][Mm]$/, "") : Qt.formatTime(root.now, "hh:mm")
-                readonly property int colon: text.indexOf(":")
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: Math.max(14, (rows.y - height) / 2 + 10) // Centred over the rows
-                BigDigits { text: bigTime.colon < 0 ? bigTime.text : bigTime.text.slice(0, bigTime.colon) }
-                BigDigits { visible: bigTime.colon >= 0; text: ":"; color: root.colPrimary }
-                BigDigits { visible: bigTime.colon >= 0; text: bigTime.text.slice(bigTime.colon + 1) }
-            }
-            Column {
-                id: rows
-                x: 10
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 10
-                width: parent.width - 20
-                spacing: 6
-
-                Seg { // What PAM says, when it says something
-                    visible: root.infoMessage !== ""
-                    width: parent.width
-                    height: noticeText.implicitHeight + 28
-                    rl: 18; rr: 18
-                    Icon { x: 18; anchors.verticalCenter: parent.verticalCenter; text: "info"; filled: true; color: root.colPrimary; font.pixelSize: 20 }
-                    Label {
-                        id: noticeText
-                        x: 48
-                        width: parent.width - x - 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.infoMessage
-                        wrapMode: Text.Wrap
-                        color: root.colOnSurface
-                        font.pixelSize: 15
-                    }
-                }
-
-                Seg { // The day, and the computer you're signing in to
-                    width: parent.width
-                    height: 76
-                    rl: 18; rr: 18
-                    Column {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        Label { text: Qt.formatDate(root.now, "dddd"); color: root.colOnSurface; font.pixelSize: 22; font.weight: Font.DemiBold }
-                        Label { text: Qt.formatDate(root.now, "MMMM d"); color: root.colOnSurfaceVariant; font.pixelSize: 15 }
-                    }
-                    Row {
-                        anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
-                        spacing: 12
-                        Column {
-                            anchors.verticalCenter: parent.verticalCenter
-                            Label { anchors.right: parent.right; text: "Signing in to"; color: root.colOnSurfaceVariant; font.pixelSize: 13 }
-                            Label {
-                                anchors.right: parent.right
-                                width: Math.min(implicitWidth, 170)
-                                elide: Text.ElideRight
-                                text: sddm.hostName || "this computer"
-                                color: root.colOnSurface
-                                font.pixelSize: 17
-                                font.weight: Font.DemiBold
-                            }
-                        }
-                        Rectangle {
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 40; height: 40; radius: 20
-                            color: Qt.alpha(root.colPrimary, 0.16)
-                            border { width: 1; color: Qt.alpha(root.colPrimary, 0.45) }
-                            Image { id: distroLogo; anchors.centerIn: parent; width: 20; height: 20; source: "distro-symbolic.svg"; sourceSize: Qt.size(40, 40); visible: false }
-                            MultiEffect { anchors.fill: distroLogo; source: distroLogo; brightness: 1; colorization: 1; colorizationColor: root.colPrimary }
-                        }
-                    }
-                }
-
-                SegButton { // The session: opens the list when there's more than one
-                    id: sessionRow
-                    width: parent.width
-                    height: 64
-                    rl: 18; rr: 18
-                    lit: root.openPopup === "sessions"
-                    enabled: sessionModel.count > 1
-                    onClicked: root.openPopup = root.openPopup === "sessions" ? "" : "sessions"
-                    Rectangle {
-                        x: 14
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 36; height: 36; radius: 12
-                        color: Qt.alpha(root.colPrimary, 0.16)
-                        Icon { anchors.centerIn: parent; text: "desktop_windows"; filled: true; color: root.colPrimary; font.pixelSize: 19 }
-                    }
-                    Column {
-                        x: 62
-                        width: parent.width - x - 48
-                        anchors.verticalCenter: parent.verticalCenter
-                        Label { text: "Session"; color: root.colOnSurfaceVariant; font.pixelSize: 13 }
-                        Label { width: parent.width; elide: Text.ElideRight; text: root.sessionName; color: root.colOnSurface; font.pixelSize: 16; font.weight: Font.DemiBold }
-                    }
-                    Icon {
-                        anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
-                        visible: sessionModel.count > 1
-                        text: "expand_more"
-                        color: root.colOnSurfaceVariant
-                        font.pixelSize: 20
-                        rotation: sessionRow.lit ? 180 : 0
-                        Behavior on rotation { NumberAnimation { duration: 250; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveDrawerOpen } }
-                    }
-                }
-            }
-        }
-
-        // ── You: the lit drawer you rise out of, the greeting and the field. It shakes on a wrong password ──
-        Item {
-            id: you
-            anchors.fill: parent
+        Column {
+            id: rightColumn
+            anchors.right: parent.right
+            anchors.rightMargin: Math.round(112 * root.u)
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: Math.round(104 * root.u)
+            width: Math.round(520 * root.u)
+            spacing: Math.round(22 * root.u)
             transform: Translate { x: root.shakeOffset }
-            // The drawer: the accent from the top, a brighter rim, a round bump in its top for your picture
-            Item {
-                id: drawer
-                readonly property real bump: 66
-                readonly property real rise: 44
-                readonly property color fill: Qt.alpha(root.colAccent, 0.28)
-                readonly property color rim: Qt.alpha(root.colAccent, 0.45)
-                x: 14
-                y: parent.height - height - 14
-                width: parent.width - 28
-                height: root.manualUser ? 366 : 300 // Room for the username too when it's typed in
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 32
-                    border { width: 1; color: drawer.rim }
-                    gradient: Gradient {
-                        GradientStop { position: 0; color: drawer.fill }
-                        GradientStop { position: 0.55; color: Qt.alpha(root.colAccent, 0.08) }
-                        GradientStop { position: 1; color: root.ink(0.04) }
+
+            // Power actions (icons, Veil style)
+            Row {
+                anchors.right: parent.right
+                spacing: Math.round(14 * root.u)
+                visible: sddm.canSuspend || sddm.canReboot || sddm.canPowerOff
+
+                Repeater {
+                    model: [
+                        { icon: "bedtime", show: sddm.canSuspend, action: function() { sddm.suspend() } },
+                        { icon: "restart_alt", show: sddm.canReboot, action: function() { sddm.reboot() } },
+                        { icon: "power_settings_new", show: sddm.canPowerOff, action: function() { sddm.powerOff() } }
+                    ]
+                    delegate: Rectangle {
+                        required property var modelData
+                        visible: modelData.show
+                        width: Math.round(64 * root.u)
+                        height: Math.round(64 * root.u)
+                        radius: width / 2
+                        color: powerMouse.containsMouse ? Qt.alpha(root.colContainerHigh, 0.85) : Qt.alpha(root.colContainer, 0.55)
+                        border.width: 1
+                        border.color: Qt.alpha(root.colOnSurface, 0.08)
+                        Behavior on color { ColorAnimation { duration: 120 } }
+                        Icon { anchors.centerIn: parent; text: modelData.icon; filled: true; color: root.colOnSurface; font.pixelSize: Math.round(28 * root.u) }
+                        MouseArea {
+                            id: powerMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: modelData.action()
+                        }
                     }
                 }
-                Item {
-                    x: parent.width / 2 - drawer.bump
-                    y: -drawer.rise
-                    width: drawer.bump * 2
-                    height: drawer.rise + 1
-                    clip: true
-                    Rectangle {
-                        width: drawer.bump * 2
-                        height: width
-                        radius: drawer.bump
-                        color: drawer.fill
-                        border { width: 1; color: drawer.rim }
-                    }
-                }
-                Rectangle { // No rim where the bump meets the card
-                    x: parent.width / 2 - drawer.bump + 1
-                    y: -1
-                    width: drawer.bump * 2 - 2
-                    height: 2
-                    color: drawer.fill
-                }
             }
-            Item { // Your picture in a fine ring: switches users when there are several
-                id: face
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: drawer.y - drawer.rise
-                width: 114
-                height: 114
-                Rectangle {
-                    anchors.fill: parent
-                    radius: width / 2
-                    color: "transparent"
-                    border { width: 2; color: root.colAccent }
-                    Behavior on border.color { ColorAnimation { duration: 150 } }
-                }
-                Avatar { anchors.centerIn: parent; size: 96; source: root.manualUser ? "" : root.userIcon }
-                MouseArea {
-                    anchors.fill: parent
-                    enabled: userModel.count > 1
-                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    onClicked: root.openPopup = root.openPopup === "users" ? "" : "users"
-                }
-            }
-            Row { // The greeting with your name (or what went wrong); the arrows switch users
-                id: greetingRow
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: face.y + 120
-                spacing: 6
-                Label {
-                    width: Math.min(implicitWidth, you.width - 100)
-                    elide: Text.ElideRight
-                    text: root.failed ? "Incorrect password"
-                        : root.manualUser ? root.greeting()
-                        : `${root.greeting()}, ${root.userRealName || root.userName}`
-                    color: root.failed ? root.colError : root.colOnSurface
-                    font.pixelSize: 22
-                    font.weight: Font.DemiBold
-                }
-                Icon {
-                    visible: userModel.count > 1 && !root.failed
+
+            // User + avatar
+            Row {
+                anchors.right: parent.right
+                spacing: Math.round(18 * root.u)
+
+                Column {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: "unfold_more"
-                    color: root.colOnSurfaceVariant
-                    font.pixelSize: 20
+                    spacing: 2
+                    Text {
+                        anchors.right: parent.right
+                        text: root.manualUser ? (manualUserInput.text.trim() || "user") : (root.userRealName || root.userName || "user")
+                        font.family: fontClock.name
+                        font.pixelSize: Math.round(32 * root.u)
+                        font.weight: Font.DemiBold
+                        color: root.colOnSurface
+                    }
+                    Text {
+                        anchors.right: parent.right
+                        text: root.failed ? "Incorrect password" : (root.awake ? "Sign in to continue" : "")
+                        font.family: fontMain.name
+                        font.pixelSize: Math.round(19 * root.u)
+                        color: root.failed ? root.colError : root.colOnSurfaceVariant
+                    }
+                }
+
+                Item {
+                    width: Math.round(80 * root.u)
+                    height: Math.round(80 * root.u)
+                    visible: true
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: width / 2
+                        color: Qt.alpha(root.colSecondaryContainer, 0.9)
+                        border.width: Math.max(2, Math.round(3 * root.u))
+                        border.color: root.failed ? root.colError : root.colPrimary
+                        Behavior on border.color { ColorAnimation { duration: 150 } }
+                    }
+                    Avatar {
+                        anchors.centerIn: parent
+                        size: Math.round(68 * root.u)
+                        source: root.manualUser ? "" : root.userIcon
+                    }
                     MouseArea {
                         anchors.fill: parent
-                        anchors.margins: -6
-                        cursorShape: Qt.PointingHandCursor
+                        enabled: userModel.count > 1
+                        cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
                         onClicked: root.openPopup = root.openPopup === "users" ? "" : "users"
                     }
                 }
             }
 
-            Rectangle { // The username, typed in when there's no list of users
-                id: userField
+            // Username field (manual user mode only)
+            Rectangle {
                 visible: root.manualUser
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: face.y + 164
-                width: parent.width - 72
-                height: 56
-                radius: 28
-                color: Qt.alpha(root.colBackground, 0.7)
-                border { width: 1.5; color: Qt.alpha(root.colAccent, manualUserInput.activeFocus ? 0.65 : 0.3) }
-                MouseArea { anchors.fill: parent; onClicked: manualUserInput.forceActiveFocus() }
-                Icon { id: userIcon; x: 18; anchors.verticalCenter: parent.verticalCenter; text: "person"; filled: true; color: root.colAccent; font.pixelSize: 20 }
+                width: parent.width
+                height: Math.round(56 * root.u)
+                radius: height / 2
+                color: Qt.alpha(root.colOnSurface, 0.10)
+                border.width: 1
+                border.color: Qt.alpha(root.colOnSurface, manualUserInput.activeFocus ? 0.35 : 0.18)
+                Icon { id: userIcon2; x: 20; anchors.verticalCenter: parent.verticalCenter; text: "person"; filled: true; color: root.colPrimary; font.pixelSize: 20 }
                 TextInput {
                     id: manualUserInput
-                    anchors { left: userIcon.right; leftMargin: 10; right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
+                    anchors { left: userIcon2.right; leftMargin: 12; right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
                     color: root.colOnSurface
                     font.family: fontMain.name
-                    font.variableAxes: root.mainAxes
-                    font.pixelSize: 16
+                    font.pixelSize: Math.round(18 * root.u)
                     selectionColor: root.colSecondaryContainer
                     clip: true
                     onAccepted: passwordInput.forceActiveFocus()
-                    Label {
-                        visible: !parent.text
-                        text: "Username"
-                        color: root.colOnSurfaceVariant
-                        font.pixelSize: 16
-                    }
+                    Label { visible: !parent.text; text: "Username"; color: Qt.alpha(root.colOnSurface, 0.55); font.pixelSize: Math.round(18 * root.u) }
                 }
             }
 
-            // The field: a rimmed capsule, its rim lit while you type, the accent disc to sign in
+            // Password field (Veil style)
             Rectangle {
                 id: field
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: face.y + (root.manualUser ? 230 : 164)
-                width: parent.width - 72
-                height: 56
-                radius: 28
-                color: Qt.alpha(root.colBackground, 0.7)
-                border { width: 1.5; color: Qt.alpha(root.colAccent, passwordInput.activeFocus || root.failed ? 0.65 : 0.3) }
+                width: parent.width
+                height: Math.round(76 * root.u)
+                radius: height / 2
+                color: Qt.alpha(root.colOnSurface, 0.12)
+                border.width: 1.5
+                border.color: root.failed ? Qt.alpha(root.colError, 0.8) : (passwordInput.activeFocus ? Qt.alpha(root.colPrimary, 0.7) : Qt.alpha(root.colOnSurface, 0.2))
+                Behavior on border.color { ColorAnimation { duration: 120 } }
+
                 MouseArea { anchors.fill: parent; onClicked: root.focusPassword() }
-                Icon { id: lockIcon; x: 18; anchors.verticalCenter: parent.verticalCenter; text: root.failed ? "lock_reset" : "lock"; filled: true; color: root.colAccent; font.pixelSize: 20 }
+
+                Icon {
+                    id: lockIcon
+                    x: 24
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: root.failed ? "lock_reset" : "lock"
+                    filled: true
+                    color: root.colAccent
+                    font.pixelSize: Math.round(22 * root.u)
+                }
 
                 TextInput {
                     id: passwordInput
-                    anchors { left: lockIcon.right; leftMargin: 10; right: capsBadge.visible ? capsBadge.left : confirmButton.left; rightMargin: 10; verticalCenter: parent.verticalCenter }
-                    height: 26
+                    anchors {
+                        left: lockIcon.right; leftMargin: 14
+                        right: rightActions.left; rightMargin: 10
+                        verticalCenter: parent.verticalCenter
+                    }
+                    height: 28
                     verticalAlignment: TextInput.AlignVCenter
-                    echoMode: TextInput.Password
-                    color: root.passwordShapes ? "transparent" : root.colOnSurface // Shapes: drawn by hand below
+                    property bool showPassword: false
+                    echoMode: showPassword ? TextInput.Normal : TextInput.Password
+                    color: (root.passwordShapes && !showPassword) ? "transparent" : root.colOnSurface
                     passwordCharacter: "●"
                     selectionColor: "transparent"
                     selectedTextColor: "transparent"
-                    cursorDelegate: Rectangle { // Dots: its own caret (the shapes draw theirs)
-                        width: 2
-                        radius: 1
-                        color: root.colPrimary
-                        visible: !root.passwordShapes && passwordInput.activeFocus && !root.busy
-                        SequentialAnimation on opacity {
-                            loops: Animation.Infinite
-                            NumberAnimation { to: 1; duration: 500 }
-                            NumberAnimation { to: 0; duration: 500 }
-                        }
+                    cursorDelegate: Rectangle {
+                        width: 2; radius: 1; color: root.colPrimary
+                        visible: !(root.passwordShapes && !passwordInput.showPassword) && passwordInput.activeFocus && !root.busy
+                        SequentialAnimation on opacity { loops: Animation.Infinite; NumberAnimation { to: 1; duration: 500 } NumberAnimation { to: 0; duration: 500 } }
                     }
-                    font.pixelSize: 16
+                    font.family: fontMain.name
+                    font.pixelSize: Math.round(20 * root.u)
                     font.letterSpacing: 3
                     enabled: !root.busy
                     opacity: root.busy ? 0.45 : 1
-                    focus: true
+                    focus: false
                     inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText
-                    onTextChanged: if (text.length > 0) { root.failed = false; root.infoMessage = "" }
+                    onTextChanged: { if (text.length > 0) { root.failed = false; root.infoMessage = "" } }
                     onAccepted: root.login()
-                    Keys.onEscapePressed: text = ""
+                    Keys.onEscapePressed: {
+                        if (text !== "") text = ""
+                        else root.awake = false
+                    }
                 }
 
                 Label {
                     anchors { left: passwordInput.left; verticalCenter: passwordInput.verticalCenter }
                     visible: passwordInput.text.length === 0
-                    text: root.busy ? "Signing in…" : root.failed ? "Try again" : "Password"
-                    color: root.failed ? root.colError : root.colOnSurfaceVariant
-                    font.pixelSize: 16
+                    text: root.busy ? "Checking…" : root.failed ? "Try again" : "Password"
+                    color: root.failed ? root.colError : Qt.alpha(root.colOnSurface, 0.6)
+                    font.pixelSize: Math.round(20 * root.u)
+                    font.family: fontMain.name
                 }
 
-                // Material-shape password characters, as the lock screen's (modules/lock/PasswordChars.qml)
+                // Material-shape password characters
                 Item {
-                    visible: root.passwordShapes
+                    visible: root.passwordShapes && !passwordInput.showPassword
                     anchors { left: passwordInput.left; right: passwordInput.right; top: passwordInput.top; bottom: passwordInput.bottom }
                     clip: true
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
                         x: Math.min(0, parent.width - width - 4)
-                        spacing: 2 // 20 px apart, as the lock screen's
+                        spacing: 2
                         Behavior on x { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
-
                         Repeater {
                             model: passwordInput.text.length
                             delegate: Item {
                                 required property int index
-                                width: 18
-                                height: 18
+                                width: 18; height: 18
                                 ShapeCanvas {
                                     id: dot
                                     anchors.centerIn: parent
-                                    // The lock screen's shapes, in its order
                                     readonly property var shapes: [MaterialShapes.getClover4Leaf, MaterialShapes.getArrow, MaterialShapes.getPill,
                                         MaterialShapes.getSoftBurst, MaterialShapes.getDiamond, MaterialShapes.getClamShell, MaterialShapes.getPentagon]
                                     roundedPolygon: shapes[parent.index % shapes.length]()
                                     polygonIsNormalized: true
-                                    width: size
-                                    height: size
+                                    width: size; height: size
                                     property real size: 0
                                     color: root.colPrimary
                                     scale: 0.5
@@ -567,38 +579,56 @@ Item {
                                 }
                             }
                         }
-
-                        Rectangle { // Caret
+                        Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 2; height: 18; radius: 1
                             color: root.colPrimary
                             visible: passwordInput.activeFocus && !root.busy
-                            SequentialAnimation on opacity {
-                                loops: Animation.Infinite
-                                NumberAnimation { to: 1; duration: 500 }
-                                NumberAnimation { to: 0; duration: 500 }
+                            SequentialAnimation on opacity { loops: Animation.Infinite; NumberAnimation { to: 1; duration: 500 } NumberAnimation { to: 0; duration: 500 } }
+                        }
+                    }
+                }
+
+                Row {
+                    id: rightActions
+                    anchors.right: confirmButton.left
+                    anchors.rightMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 4
+
+                    Rectangle {
+                        visible: keyboard.capsLock
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 30; height: 30; radius: 15
+                        color: Qt.alpha(root.colError, 0.18)
+                        Icon { anchors.centerIn: parent; text: "keyboard_capslock"; color: root.colError; font.pixelSize: 17 }
+                    }
+
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 34; height: 34; radius: 17
+                        color: eyeMouse.containsMouse ? Qt.alpha(root.colOnSurface, 0.08) : "transparent"
+                        Icon { anchors.centerIn: parent; text: passwordInput.showPassword ? "visibility_off" : "visibility"; color: root.colOnSurfaceVariant; font.pixelSize: 19 }
+                        MouseArea {
+                            id: eyeMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                passwordInput.showPassword = !passwordInput.showPassword
+                                root.focusPassword()
                             }
                         }
                     }
                 }
 
-                Rectangle { // Caps Lock, when it's on
-                    id: capsBadge
-                    visible: keyboard.capsLock
-                    anchors { right: confirmButton.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
-                    width: 30; height: 30; radius: 15
-                    color: Qt.alpha(root.colError, 0.18)
-                    Icon { anchors.centerIn: parent; text: "keyboard_capslock"; color: root.colError; font.pixelSize: 17 }
-                }
-
                 Rectangle {
                     id: confirmButton
-                    anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
-                    width: 44; height: 44
-                    radius: 22
-                    readonly property color base: root.colAccent
-                    color: confirmMouse.pressed ? Qt.darker(base, 1.08)
-                         : confirmMouse.containsMouse ? Qt.lighter(base, 1.06) : base
+                    anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
+                    width: Math.round(56 * root.u); height: Math.round(56 * root.u)
+                    radius: width / 2
+                    color: confirmMouse.pressed ? Qt.darker(root.colAccent, 1.08)
+                         : confirmMouse.containsMouse ? Qt.lighter(root.colAccent, 1.06) : root.colAccent
                     scale: confirmMouse.pressed ? 0.94 : 1
                     Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveFastSpatial } }
                     Behavior on color { ColorAnimation { duration: 150 } }
@@ -607,12 +637,8 @@ Item {
                         text: root.busy ? "progress_activity" : "arrow_forward"
                         filled: true
                         color: root.failed ? root.colBackground : root.colOnPrimary
-                        font.pixelSize: 21
-                        RotationAnimator on rotation {
-                            running: root.busy
-                            from: 0; to: 360; duration: 900
-                            loops: Animation.Infinite
-                        }
+                        font.pixelSize: 22
+                        RotationAnimator on rotation { running: root.busy; from: 0; to: 360; duration: 900; loops: Animation.Infinite }
                         onTextChanged: if (!root.busy) rotation = 0
                     }
                     MouseArea {
@@ -625,72 +651,156 @@ Item {
                     }
                 }
             }
-        }
 
-        // ── Along the foot: keyboard layout and battery, the power buttons ──
-        Row {
-            x: 36
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 32
-            spacing: 3
-            SegButton { // The keyboard layout: a click switches to the next one, when there are more
-                width: layoutRow.implicitWidth + 32
-                height: 34
-                rl: 17
-                rr: root.batteryPercent >= 0 ? 8 : 17
-                enabled: keyboard.layouts.length > 1
-                onClicked: keyboard.currentLayout = (keyboard.currentLayout + 1) % keyboard.layouts.length
+            // Session selector (required)
+            Rectangle {
+                id: sessionRow
+                width: parent.width
+                height: Math.round(56 * root.u)
+                radius: Math.round(18 * root.u)
+                color: sessionMouse.containsMouse ? Qt.alpha(root.colOnSurface, 0.10) : Qt.alpha(root.colOnSurface, 0.06)
+                border.width: 1
+                border.color: root.openPopup === "sessions" ? Qt.alpha(root.colPrimary, 0.55) : Qt.alpha(root.colOnSurface, 0.08)
+                Behavior on color { ColorAnimation { duration: 120 } }
+
                 Row {
-                    id: layoutRow
-                    anchors.centerIn: parent
-                    spacing: 6
-                    Icon { anchors.verticalCenter: parent.verticalCenter; text: "keyboard_alt"; filled: true; color: root.colPrimary; font.pixelSize: 16 }
-                    Label {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 16
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 12
+                    Rectangle {
+                        width: Math.round(36 * root.u); height: Math.round(36 * root.u); radius: Math.round(12 * root.u)
+                        color: Qt.alpha(root.colPrimary, 0.16)
+                        Icon { anchors.centerIn: parent; text: "desktop_windows"; filled: true; color: root.colPrimary; font.pixelSize: Math.round(20 * root.u) }
+                    }
+                    Column {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: {
-                            const l = keyboard.layouts[keyboard.currentLayout]
-                            return l ? (l.longName.toLowerCase().indexOf("dvorak") >= 0 ? "dvorak" : l.shortName) : "us"
+                        Label { text: "Session"; color: root.colOnSurfaceVariant; font.pixelSize: Math.round(13 * root.u) }
+                        Label { text: root.sessionName || "Default"; color: root.colOnSurface; font.pixelSize: Math.round(17 * root.u); font.weight: Font.DemiBold; width: sessionRow.width - 120; elide: Text.ElideRight }
+                    }
+                }
+                Icon {
+                    anchors.right: parent.right
+                    anchors.rightMargin: 18
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "expand_more"
+                    color: root.colOnSurfaceVariant
+                    font.pixelSize: 20
+                    rotation: root.openPopup === "sessions" ? 180 : 0
+                    Behavior on rotation { NumberAnimation { duration: 200 } }
+                    visible: sessionModel.count > 1
+                }
+                MouseArea {
+                    id: sessionMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: sessionModel.count > 1 ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    enabled: sessionModel.count > 1
+                    onClicked: root.openPopup = root.openPopup === "sessions" ? "" : "sessions"
+                }
+            }
+
+            // Info / host row (Ninomae style)
+            Item {
+                width: parent.width
+                height: Math.max(hostRow.implicitHeight, msgText.implicitHeight)
+
+                Text {
+                    id: msgText
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: root.infoMessage !== "" || keyboard.capsLock
+                    text: root.infoMessage !== "" ? root.infoMessage : "Caps Lock is on"
+                    color: root.infoMessage !== "" ? root.colPrimary : root.colError
+                    font.family: fontMain.name
+                    font.pixelSize: Math.round(14 * root.u)
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.Wrap
+                    width: parent.width
+                }
+
+                Row {
+                    id: hostRow
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: Math.round(12 * root.u)
+                    visible: !msgText.visible
+
+                    Column {
+                        anchors.verticalCenter: parent.verticalCenter
+                        Label { anchors.right: parent.right; text: "Signing in to"; color: root.colOnSurfaceVariant; font.pixelSize: Math.round(13 * root.u) }
+                        Label { anchors.right: parent.right; text: root.distroName; color: root.colOnSurface; font.pixelSize: Math.round(17 * root.u); font.weight: Font.DemiBold }
+                    }
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.round(40 * root.u); height: Math.round(40 * root.u); radius: width / 2
+                        color: Qt.alpha(root.colPrimary, 0.16)
+                        border.width: 1
+                        border.color: Qt.alpha(root.colPrimary, 0.45)
+                        Image {
+                            id: distroLogo
+                            anchors.centerIn: parent
+                            width: Math.round(20 * root.u); height: Math.round(20 * root.u)
+                            source: root.distroLogo
+                            sourceSize: Qt.size(40, 40)
+                            fillMode: Image.PreserveAspectFit
+                            visible: false
                         }
-                        color: root.colOnSurface
-                        font.pixelSize: 14
+                        MultiEffect {
+                            anchors.fill: distroLogo
+                            source: distroLogo
+                            brightness: 1
+                            colorization: 1
+                            colorizationColor: root.colPrimary
+                            visible: distroLogo.status === Image.Ready
+                        }
                     }
                 }
             }
-            Seg { // Battery (laptops)
-                visible: root.batteryPercent >= 0
-                readonly property bool warn: root.batteryPercent <= 20 && !root.batteryCharging
-                width: batteryRow.implicitWidth + 32
-                height: 34
-                rr: 17
-                Row {
-                    id: batteryRow
-                    anchors.centerIn: parent
-                    spacing: 5
-                    Icon { anchors.verticalCenter: parent.verticalCenter; text: root.batteryCharging ? "bolt" : "battery_android_full"; filled: true; color: parent.parent.warn ? root.colError : root.colPrimary; font.pixelSize: 16 }
-                    Label { anchors.verticalCenter: parent.verticalCenter; text: root.batteryPercent + "%"; color: parent.parent.warn ? root.colError : root.colOnSurface; font.pixelSize: 14 }
-                }
-            }
-        }
-        Row {
-            anchors.right: parent.right
-            anchors.rightMargin: 36
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 32
-            spacing: 3
-            readonly property var shown: [sddm.canSuspend, sddm.canReboot, sddm.canPowerOff]
-            readonly property int first: shown.indexOf(true)
-            readonly property int last: shown.lastIndexOf(true)
-            SegButton { visible: sddm.canSuspend; width: 40; height: 34; rl: parent.first === 0 ? 17 : 8; rr: parent.last === 0 ? 17 : 8; icon: "bedtime"; onClicked: sddm.suspend() }
-            SegButton { visible: sddm.canReboot; width: 40; height: 34; rl: parent.first === 1 ? 17 : 8; rr: parent.last === 1 ? 17 : 8; icon: "restart_alt"; onClicked: sddm.reboot() }
-            SegButton { visible: sddm.canPowerOff; width: 40; height: 34; rl: parent.first === 2 ? 17 : 8; rr: 17; icon: "power_settings_new"; danger: true; onClicked: sddm.powerOff() }
         }
 
-        // ════════════════════════ Popups, in the panel ════════════════════════
-        PopupCard { // Rises over your picture
+        // Bottom-left status (keyboard layout / battery) - minimal Veil-like
+        Row {
+            anchors.left: parent.left
+            anchors.leftMargin: Math.round(112 * root.u)
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: Math.round(48 * root.u)
+            spacing: Math.round(18 * root.u)
+
+            Row {
+                spacing: 8
+                visible: keyboard.layouts.length > 0
+                Icon { anchors.verticalCenter: parent.verticalCenter; text: "keyboard_alt"; filled: true; color: root.colPrimary; font.pixelSize: 18 }
+                Label {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: {
+                        const l = keyboard.layouts[keyboard.currentLayout]
+                        return l ? (l.longName.toLowerCase().indexOf("dvorak") >= 0 ? "dvorak" : l.shortName) : "us"
+                    }
+                    color: root.colOnSurfaceVariant
+                    font.pixelSize: Math.round(15 * root.u)
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    enabled: keyboard.layouts.length > 1
+                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    onClicked: keyboard.currentLayout = (keyboard.currentLayout + 1) % keyboard.layouts.length
+                }
+            }
+
+            Row {
+                spacing: 6
+                visible: root.batteryPercent >= 0
+                Icon { anchors.verticalCenter: parent.verticalCenter; text: root.batteryCharging ? "bolt" : "battery_android_full"; filled: true; color: (root.batteryPercent <= 20 && !root.batteryCharging) ? root.colError : root.colPrimary; font.pixelSize: 18 }
+                Label { anchors.verticalCenter: parent.verticalCenter; text: root.batteryPercent + "%"; color: root.colOnSurfaceVariant; font.pixelSize: Math.round(15 * root.u) }
+            }
+        }
+
+        // User popup (near top of right column / user area)
+        PopupCard {
             shown: root.openPopup === "users"
-            x: (panel.width - width) / 2
-            y: face.y - height - 10 + (shown ? 0 : 12)
-            transformOrigin: Item.Bottom
+            x: rightColumn.x + rightColumn.width - width
+            y: rightColumn.y - height - 10
             Repeater {
                 model: userModel
                 delegate: PopupItem {
@@ -713,11 +823,11 @@ Item {
             }
         }
 
-        PopupCard { // Rises over the session row
-            shown: root.openPopup === "sessions"
-            x: (panel.width - width) / 2
-            y: well.y + rows.y + sessionRow.y - height - 8 + (shown ? 0 : 12)
-            transformOrigin: Item.Bottom
+        // Session popup (anchored near session row)
+        PopupCard {
+            shown: root.openPopup === "sessions" && sessionModel.count > 1
+            x: rightColumn.x + rightColumn.width - width
+            y: rightColumn.y + sessionRow.y - height - 8
             Repeater {
                 model: sessionModel
                 delegate: PopupItem {
@@ -744,6 +854,7 @@ Item {
         NumberAnimation { target: root; property: "shakeOffset"; to: 9; duration: 40 }
         NumberAnimation { target: root; property: "shakeOffset"; to: 0; duration: 30 }
     }
+    // shake is applied via transform on rightColumn
 
     Connections {
         target: sddm
@@ -756,192 +867,122 @@ Item {
         }
         function onLoginSucceeded() {
             root.revealed = false
+            root.awake = false
         }
-        function onInformationMessage(message) {
-            root.infoMessage = message
-        }
-    }
-
-    Keys.onEscapePressed: root.openPopup = ""
-
-    Component.onCompleted: {
-        revealed = true
-        focusPassword()
+        function onInformationMessage(message) { root.infoMessage = message }
     }
 
     // ════════════════════════ Components ════════════════════════
     component Label: Text {
+        color: root.colOnSurface
         font.family: fontMain.name
         font.variableAxes: root.mainAxes
+        font.pixelSize: 16
         renderType: Text.NativeRendering
     }
-
-    // Same approach as quickshell's MaterialSymbol: curve rendering avoids artifacts on filled glyphs
     component Icon: Text {
         property bool filled: false
+        color: root.colOnSurface
         renderType: filled ? Text.CurveRendering : Text.NativeRendering
-        font.family: fontIcons.name
+        font.family: fontIcons.name !== "" ? fontIcons.name : "Material Symbols Rounded"
         font.hintingPreference: Font.PreferFullHinting
-        font.variableAxes: ({ "FILL": filled ? 1 : 0, "opsz": 24 })
+        font.variableAxes: ({ "FILL": filled ? 1 : 0, "opsz": 24, "wght": 500, "GRAD": 0 })
+        font.pixelSize: 22
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
     }
-
-    component BigDigits: Text {
-        font.family: fontExpressive.name
-        font.pixelSize: 176
-        font.weight: Font.DemiBold
-        color: root.colOnSurface
-        renderType: Text.NativeRendering
-    }
-
-    // A rimmed piece, as the shell's bar segments and the calendar's rows: joined ones sit 3 px apart, outer ends round
-    component Seg: Rectangle {
-        property bool lit: false
-        property bool hovered: false
-        property bool danger: false // Red while pointed at (shut down)
-        property real rl: 8
-        property real rr: 8
-        topLeftRadius: rl
-        bottomLeftRadius: rl
-        topRightRadius: rr
-        bottomRightRadius: rr
-        color: lit ? Qt.alpha(root.colPrimary, hovered ? 0.3 : 0.22)
-            : danger && hovered ? Qt.alpha(root.colError, 0.25)
-            : root.ink(hovered ? 0.1 : 0.05)
-        border { width: 1; color: lit ? Qt.alpha(root.colPrimary, 0.55) : root.ink(0.09) }
-        Behavior on color { ColorAnimation { duration: 120 } }
-    }
-
-    // A segment you can press: an icon (or its own contents), lit while its list is open
-    component SegButton: Seg {
-        id: segButton
-        property string icon
-        signal clicked()
-        hovered: segMouse.containsMouse && enabled
-        scale: segMouse.pressed && enabled ? 0.97 : 1
-        Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveFastSpatial } }
-        Icon {
-            visible: segButton.icon !== ""
-            anchors.centerIn: parent
-            text: segButton.icon
-            filled: true
-            color: segButton.danger && segButton.hovered ? root.colError : root.colOnSurface
-            font.pixelSize: 17
-        }
-        MouseArea {
-            id: segMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            enabled: segButton.enabled
-            cursorShape: segButton.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-            onClicked: segButton.clicked()
-        }
-    }
-
     component Avatar: Item {
         id: avatar
-        property string source
-        property real size: 28
+        property real size: 96
+        property alias source: faceImage.source
         width: size; height: size
-        // sddm's stock placeholder face looks out of place; use the M3 account icon instead
-        readonly property bool hasImage: img.status === Image.Ready && source.indexOf("/.face.icon") < 0
-        Image {
-            id: img
-            anchors.fill: parent
-            source: avatar.source ? avatar.source : ""
-            sourceSize: Qt.size(avatar.size * 2, avatar.size * 2)
-            fillMode: Image.PreserveAspectCrop
-            visible: false
-        }
-        Rectangle { id: avatarMask; anchors.fill: parent; radius: width / 2; visible: false; layer.enabled: true }
-        MultiEffect {
-            anchors.fill: parent
-            visible: avatar.hasImage
-            source: img
-            maskEnabled: true
-            maskSource: avatarMask
-        }
         Rectangle {
             anchors.fill: parent
-            visible: !avatar.hasImage
             radius: width / 2
-            color: root.colSecondaryContainer
-            Icon { anchors.centerIn: parent; text: "person"; filled: true; color: root.colPrimary; font.pixelSize: avatar.size * 0.6 }
+            color: Qt.alpha(root.colSecondaryContainer, 0.9)
+        }
+        Image {
+            id: faceImage
+            anchors.fill: parent
+            anchors.margins: 2
+            fillMode: Image.PreserveAspectCrop
+            smooth: true
+            mipmap: true
+            asynchronous: true
+            visible: false
+            source: (avatar.source && avatar.source !== "") ? ("file://" + avatar.source) : ""
+        }
+        MultiEffect {
+            anchors.fill: faceImage
+            source: faceImage
+            maskEnabled: true
+            maskSource: avatarMask
+            visible: faceImage.status === Image.Ready
+        }
+        Item {
+            id: avatarMask
+            anchors.fill: parent
+            layer.enabled: true
+            visible: false
+            Rectangle { anchors.fill: parent; radius: width / 2; color: "white" }
+        }
+        Label {
+            anchors.centerIn: parent
+            visible: faceImage.status !== Image.Ready
+            text: ((root.userRealName || root.userName || "U").charAt(0)).toUpperCase()
+            font.pixelSize: avatar.size * 0.36
+            font.weight: Font.DemiBold
+            color: root.colOnSurface
         }
     }
-
-    // Solid popup card (users / sessions)
     component PopupCard: Rectangle {
-        id: popupCard
+        id: card
         property bool shown: false
-        default property alias items: list.data
-        width: Math.max(240, list.implicitWidth + 16)
-        height: list.implicitHeight + 16
-        radius: 20
-        color: root.colContainer
-        border.width: 1
-        border.color: root.ink(0.14)
+        visible: opacity > 0.01
         opacity: shown ? 1 : 0
-        visible: opacity > 0
-        scale: shown ? 1 : 0.94
-        Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveEffects } }
-        Behavior on y { NumberAnimation { duration: 320; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveDrawerOpen } }
-        Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveDrawerOpen } }
-        Column {
-            id: list
-            anchors { fill: parent; margins: 8 }
-            spacing: 2
-        }
+        scale: shown ? 1 : 0.96
+        width: Math.round(320 * root.u)
+        height: popupCol.implicitHeight + 20
+        radius: 20
+        color: Qt.alpha(root.colContainer, 0.96)
+        border.width: 1
+        border.color: Qt.alpha(root.colOnSurface, 0.1)
+        z: 50
+        Behavior on opacity { NumberAnimation { duration: 180 } }
+        Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveFastSpatial } }
+        default property alias content: popupCol.data
+        Column { id: popupCol; anchors { left: parent.left; right: parent.right; top: parent.top; margins: 10 } spacing: 4 }
     }
-
     component PopupItem: Rectangle {
-        id: item
+        id: pitem
         property bool selected: false
-        property string label
-        property string sublabel
-        property string avatar
-        property string iconName
+        property string label: ""
+        property string sublabel: ""
+        property string iconName: ""
+        property string avatar: ""
         signal clicked()
-        width: 290
-        height: sublabel ? 54 : 44
+        width: popupCol.width
+        height: 48
         radius: 12
-        // Neutral row; the chosen one shows as an accent squircle behind its icon and its name in accent
-        // (the shell's Wi-Fi / Bluetooth menus)
-        color: itemMouse.containsMouse ? root.colContainerHigh : "transparent"
-        Behavior on color { ColorAnimation { duration: 120 } }
+        color: pitem.selected ? Qt.alpha(root.colPrimary, 0.16) : (pMouse.containsMouse ? Qt.alpha(root.colOnSurface, 0.07) : "transparent")
         Row {
-            anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
-            spacing: 12
-            Avatar { visible: item.iconName === ""; anchors.verticalCenter: parent.verticalCenter; size: 36; source: item.avatar }
+            anchors.left: parent.left
+            anchors.leftMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 10
             Rectangle {
-                visible: item.iconName !== ""
-                anchors.verticalCenter: parent.verticalCenter
-                width: 30; height: 30; radius: 10
-                color: item.selected ? root.colPrimary : root.colContainerHigh
-                Behavior on color { ColorAnimation { duration: 120 } }
-                Icon { anchors.centerIn: parent; text: item.iconName; filled: item.selected; font.pixelSize: 17; color: item.selected ? root.colOnPrimary : root.colOnSurfaceVariant }
+                visible: pitem.iconName !== "" && pitem.avatar === ""
+                width: 28; height: 28; radius: 8
+                color: Qt.alpha(root.colPrimary, 0.14)
+                Icon { anchors.centerIn: parent; text: pitem.iconName; filled: true; color: root.colPrimary; font.pixelSize: 16 }
             }
+            Avatar { visible: pitem.avatar !== ""; size: 28; source: pitem.avatar }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
-                width: item.width - x - 52   // leave room for the check mark
-                Label { width: parent.width; elide: Text.ElideRight; text: item.label; font.pixelSize: 14; font.weight: item.selected ? Font.DemiBold : Font.Normal; color: item.selected ? root.colPrimary : root.colOnSurface }
-                Label { visible: item.sublabel !== ""; text: item.sublabel; font.pixelSize: 12; color: root.colOnSurfaceVariant }
+                Label { text: pitem.label; font.pixelSize: 15; color: root.colOnSurface }
+                Label { visible: pitem.sublabel !== ""; text: pitem.sublabel; font.pixelSize: 12; color: root.colOnSurfaceVariant }
             }
         }
-        Icon {
-            anchors { right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
-            visible: item.selected
-            text: "check"
-            font.pixelSize: 20
-            color: root.colPrimary
-        }
-        MouseArea {
-            id: itemMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: item.clicked()
-        }
+        MouseArea { id: pMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pitem.clicked() }
     }
 }
