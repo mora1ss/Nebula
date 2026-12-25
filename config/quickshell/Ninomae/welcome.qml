@@ -412,6 +412,14 @@ ApplicationWindow {
                                     options: [{ displayName: Translation.tr("Top"), icon: "arrow_upward", value: false }, { displayName: Translation.tr("Bottom"), icon: "arrow_downward", value: true }]
                                 }
                             }
+                            WelcomeRow {
+                                symbol: "workspaces"
+                                text: Translation.tr("Workspace style")
+                                WelcomeChoice {
+                                    option: "bar.workspaces.style"
+                                    options: [{ displayName: Translation.tr("Dots"), value: "dots" }, { displayName: Translation.tr("Shapes"), value: "shapes" }]
+                                }
+                            }
                         }
                     }
 
