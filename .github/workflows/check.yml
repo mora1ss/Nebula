@@ -22,7 +22,7 @@ jobs:
       options: --privileged # bubblewrap makes its sandbox inside the container
     steps:
       - name: Programs
-        run: dnf install -y -q --setopt=install_weak_deps=False git-core ShellCheck ruff fish jq lua bubblewrap python3 findutils diffutils procps-ng util-linux ImageMagick
+        run: dnf install -y -q --setopt=install_weak_deps=False --setopt=retries=10 --setopt=timeout=30 git-core ShellCheck ruff fish jq lua bubblewrap python3 findutils diffutils procps-ng util-linux ImageMagick
       - uses: actions/checkout@v7
       - name: A normal user (the installer refuses root)
         run: |
@@ -45,9 +45,9 @@ jobs:
     steps:
       - name: Quickshell and Qt
         run: |
-          dnf install -y -q --setopt=install_weak_deps=False dnf5-plugins git-core findutils jq python3
+          dnf install -y -q --setopt=install_weak_deps=False --setopt=retries=10 --setopt=timeout=30 dnf5-plugins git-core findutils jq python3
           dnf copr enable -y lionheartp/Hyprland
-          dnf install -y -q --setopt=install_weak_deps=False quickshell qt6-qtsvg qt6-qtpositioning qt6-qtwayland qt6-qtimageformats qt6-qtmultimedia qt6-qtdeclarative sway
+          dnf install -y -q --setopt=install_weak_deps=False --setopt=retries=10 --setopt=timeout=30 quickshell qt6-qtsvg qt6-qtpositioning qt6-qtwayland qt6-qtimageformats qt6-qtmultimedia qt6-qtdeclarative sway
       - uses: actions/checkout@v7
       - name: Compile
         run: |
