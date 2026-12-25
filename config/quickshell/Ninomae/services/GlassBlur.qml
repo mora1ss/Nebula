@@ -7,7 +7,7 @@ import qs.modules.common.functions
 
 /**
  * The glass look's blur (Settings → Appearance → Glass panels). Hyprland does the blurring behind the bar, the sidebar, app search,
- * the game launcher and every drawer on DrawerBackground, not the shell: a layer on the gooey drawer hung the Intel GPU before. This writes the layer rule to
+ * every drawer on DrawerBackground, not the shell: a layer on the gooey drawer hung the Intel GPU before. This writes the layer rule to
  * ~/.local/state/quickshell/user/glass.lua (hypr/hyprland/Windowrules.lua loads it), or a note with no rule
  * when glass is off, and reloads Hyprland only when that file would change.
  * The glass blurs what's really behind it (a window). The bar sits above its glass drawers (Bar.qml), so their blur

@@ -277,7 +277,7 @@ Singleton {
                     property int padding: 10
                 }
                 // Screenshots are always copied; with save on they're also kept in saveDir (~ allowed). Beside
-                // Screenshots/Games, where the game launcher keeps each game's (find_screenshots.py)
+                // Screenshots/Games
                 property bool save: true
                 property string saveDir: "~/Pictures/Screenshots/Desktop"
             }

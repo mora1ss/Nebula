@@ -184,7 +184,7 @@ void BlobRect::updateDeformMatrix() {
 // ── Where everything is ────────────────────────────────────────────────────
 
 // Positions go through the full mapping into the frame, never "top-left + size", and the frame is the rects' parent
-// rather than the scene: the game launcher's drawer is the top drawer flipped (yScale -1) and its side menus grow
+// rather than the scene: a drawer can be flipped (yScale -1) and its side menus grow
 // sideways (rotation -90). In scene space rects of different sizes disagreed on where shared pixels are (flip), or had
 // width and height swapped (rotation), which broke the joins. In the parent's frame every rect is transformed alike,
 // so none of that applies. Without a parent, the scene is the frame

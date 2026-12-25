@@ -8,7 +8,7 @@ import qs.services
  * An entry is a setting's name given through Translation.tr(): a row's `text:` (ConfigSwitch, SettingRow,
  * ConfigSpinBox…), a group's `title:`, or a named field's `placeholderText:`. Buttons, chips and status text
  * aren't settings, so they're left out. Descriptions, tooltips and choice names are added to the entry before
- * them as extra words to match. A part of a page in a file of its own (WeatherSection, ProtonGeSection) is read where
+ * them as extra words to match. A part of a page in a file of its own (WeatherSection) is read where
  * the page places it. Keybinds come from Hyprland.
  *   results(query) → [{ page, label, section, where, keybind, keys }] best first; `label` is what the page shows,
  *   `keys` a keybind's keys (Super_L/R left out, as the Keybinds page)

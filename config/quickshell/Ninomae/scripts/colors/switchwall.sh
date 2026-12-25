@@ -278,7 +278,7 @@ switch() {
     apply_wallpaper_video
     gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode_flag"
     {
-        # Every template (the same output as reading the picture again) and their hooks: VS Code, Zen, Steam…
+        # Every template (the same output as reading the picture again) and their hooks: VS Code, Zen…
         matugen json "$scheme" "${render_args[@]}" >/dev/null 2>&1
         "$SCRIPT_DIR"/applycolor.sh
         # Hyprland's border and background colours, set on the running Hyprland: they're written outside its

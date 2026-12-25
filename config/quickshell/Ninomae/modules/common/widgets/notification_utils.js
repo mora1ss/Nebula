@@ -21,8 +21,6 @@ function findSuitableMaterialSymbol(summary = "", appName = "", body = "") {
         'network': 'wifi',
         'bluetooth': 'bluetooth',
         'blueman': 'bluetooth',
-        'steam': 'sports_esports',
-        'game launcher': 'sports_esports',
         'screenshot': 'screenshot_monitor',
         'screen snip': 'screenshot_monitor',
         'color picker': 'colorize',

@@ -31,7 +31,7 @@ Singleton {
         property double time
         property string urgency: notification?.urgency.toString() ?? "normal"
         // Command to run when the notification is clicked, sent by apps that want the click to keep
-        // working after the shell restarts (the Steam notifications plugin sends ["steam", "steam://…"])
+        // working after the shell restarts (sent as an "omarchy-exec-argv" hint)
         property var execArgv: root.parseExecArgv(notification?.hints?.["omarchy-exec-argv"])
         property Timer timer
         onNotificationChanged: {
@@ -190,30 +190,8 @@ Singleton {
             saveDebounceTimer.restart();
         }
     }
-    // Short-lived news only matters in the moment: dropped from the history a few minutes later
-    // (once it isn't showing as a popup). So far, Steam's friend activity ("is playing …", "is now online")
-    readonly property int ephemeralLifetime: 5 * 60 * 1000
-    // Steam's friend activity as the notifications plugin reads it off Steam's pop-up: the parts joined with " — ",
-    // a lone "*" (Steam's mark for a nickname you gave them) among them. "* — is playing — Deadlock" reads
-    // "is playing Deadlock"
     function tidyBody(appName, body) {
-        if (appName !== "Steam" || !body.includes(" — ")) return body;
-        const parts = body.split(" — ").map(p => p.trim()).filter(p => p !== "*" && p !== "");
-        return /^is (now )?(playing|in-game)$/i.test(parts[0] ?? "") ? parts.join(" ") : parts.join(" — ");
-    }
-    function isEphemeral(notif) {
-        return notif.appName === "Steam" && /^is (now )?(playing|online|in-game)\b/i.test(notif.body);
-    }
-    function sweepEphemeral() {
-        const cutoff = Date.now() - root.ephemeralLifetime;
-        root.list.filter(n => !n.popup && n.time < cutoff && root.isEphemeral(n))
-            .forEach(n => root.discardNotification(n.notificationId));
-    }
-    Timer {
-        interval: 60 * 1000
-        running: root.list.length > 0
-        repeat: true
-        onTriggered: root.sweepEphemeral()
+        return body;
     }
     // Removed notifications are destroyed a moment later, once the list's remove animation is done with them
     property var _disposeQueue: []

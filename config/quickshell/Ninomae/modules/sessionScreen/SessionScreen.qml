@@ -52,7 +52,7 @@ Scope {
     }
     Process {
         id: detectDownloadProc
-        // Not curl or wget: the shell itself runs them now and then (weather, the game launcher)
+        // Not curl or wget: the shell itself runs them now and then (weather)
         command: ["bash", "-c", "pidof aria2c yt-dlp || ls ~/Downloads | grep -E '\.crdownload$|\.part$'"]
         onExited: (exitCode, exitStatus) => {
             root.downloadRunning = (exitCode === 0);

@@ -266,14 +266,14 @@ Item { // Wrapper
         }
     }
     // ---- The results, for the segment ----
-    // Apps for the query (or all, most used first, with none), without game shortcuts: Apps and All share them
+    // Apps for the query (or all, most used first, with none): Apps and All share them
     function appEntries(query) {
         const list = query.trim() === ""
-            ? AppSearch.list.filter(e => !root.isGameShortcut(e))
+            ? AppSearch.list
                 .map(entry => ({ entry: entry, score: AppSearch.usageScore(entry) }))
                 .sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name))
                 .map(({ entry }) => entry)
-            : root.byWordStart(AppSearch.fuzzyQuery(query).filter(e => !root.isGameShortcut(e) && e.id !== root.pavucontrolId), query);
+            : root.byWordStart(AppSearch.fuzzyQuery(query).filter(e => e.id !== root.pavucontrolId), query);
         return list.map(entry => {
             entry.clickActionName = Translation.tr("Launch");
             entry.type = Translation.tr("App");
@@ -533,12 +533,6 @@ Item { // Wrapper
     // Drawer that slides out of the bar (inspired by caelestia-dots/shell):
     // same colour and border as the bar, joined to it by concave corners.
     // ════════════════════════════════════════════════════════════════════
-    // Games have their own launcher (Super+Shift+O): hide Steam/Lutris game shortcuts here.
-    // The Steam and Lutris apps themselves still show.
-    function isGameShortcut(entry) {
-        const cmd = (entry?.execString ?? entry?.command?.join(" ") ?? "");
-        return cmd.includes("steam://rungameid/") || cmd.includes("lutris:rungame");
-    }
     readonly property real panelWidth: 540 // One column: the chosen result grows in place
     readonly property real panelPadding: 14
     readonly property real cornerRadius: Appearance.rounding.windowRounding // matches the bar's rounding

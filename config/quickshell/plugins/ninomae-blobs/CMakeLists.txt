@@ -36,7 +36,7 @@ qt_add_shaders(ninomae-blobs "blob_shaders"
         src/shaders/blob.vert
 )
 
-# Ninomae.Particles: the game launcher's particles drawn on the GPU (our own code, not from caelestia). It needs
+# Ninomae.Particles: particles drawn on the GPU (our own code, not from caelestia). It needs
 # Qt's GPU headers (qt6-qtbase-private-devel); without them it's left out and the launcher draws on a Canvas
 set(QT_NO_PRIVATE_MODULE_WARNING ON) # QRhi's headers are public in all but name since Qt 6.6
 find_package(Qt6 QUIET COMPONENTS GuiPrivate)

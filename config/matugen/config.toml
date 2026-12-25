@@ -46,10 +46,6 @@ input_path = '~/.config/matugen/templates/zen/ninomae-colors.css'
 output_path = '~/Ninomae-Shell/themes/zen/chrome/ninomae-colors.css'
 post_hook = 'bash ~/Ninomae-Shell/themes/zen/apply-theme.sh'
 
-[templates.steam]
-input_path = '~/.config/matugen/templates/steam/material-theme.css'
-output_path = '~/Ninomae-Shell/themes/steam/matugen.css'
-post_hook = 'bash ~/Ninomae-Shell/themes/steam/apply-theme.sh'
 
 [templates.discord]
 input_path = '~/.config/matugen/templates/discord/ninomae.theme.css'

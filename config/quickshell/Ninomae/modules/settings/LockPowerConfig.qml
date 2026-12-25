@@ -241,7 +241,7 @@ ContentPage {
         }
         ConfigSwitch {
             text: Translation.tr("Unlocking also unlocks the keyring")
-            description: Translation.tr("Where saved passwords and the game launcher's API keys are kept")
+            description: Translation.tr("Where saved passwords are kept")
             option: "lock.security.unlockKeyring"
         }
         ConfigSwitch {

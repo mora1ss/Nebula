@@ -40,7 +40,7 @@ ContentPage {
         ConfigSwitch {
             text: Translation.tr("Colour everything from the wallpaper")
             option: "appearance.wallpaperTheming.enableAppsAndShell"
-            tooltip: Translation.tr("The shell, window borders, GTK apps, Steam, Discord, VS Code, Zen and the login screen")
+            tooltip: Translation.tr("The shell, window borders, GTK apps, Discord, VS Code, Zen and the login screen")
         }
         ContentSubsection {
             title: Translation.tr("Also colour")

@@ -60,10 +60,6 @@ ensure_repos() {
                 grep -qx "$req" <<<"$repos" || { err "Pacman repository '$req' is not enabled in /etc/pacman.conf"; failed=1; }
             done
             grep -q '^cachyos' <<<"$repos" || info "CachyOS repositories aren't listed in pacman.conf; using the configured repositories"
-            # Steam comes from multilib. Don't edit pacman.conf automatically: warn with the manual step.
-            if ! has_pkg steam && ! grep -qx multilib <<<"$repos"; then
-                warn "The multilib repository is disabled: Steam needs it. Enable [multilib] in /etc/pacman.conf, then run: sudo pacman -Sy"
-            fi
         fi
     fi
     if (( failed )); then return 1; fi

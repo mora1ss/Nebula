@@ -289,7 +289,7 @@ Singleton {
         readonly property list<real> drawerClose: [0.3, 0.3, 0.2, 1, 1, 1]
         readonly property real drawerOpenDuration: 360
         readonly property real drawerCloseDuration: 220
-        readonly property real drawerLargeExtra: 40 // Added for the big drawers (sidebar, game launcher)
+        readonly property real drawerLargeExtra: 40 // Added for the big drawers (sidebar)
         readonly property real expressiveFastSpatialDuration: 350
         readonly property real expressiveDefaultSpatialDuration: 500
         readonly property real expressiveEffectsDuration: 200

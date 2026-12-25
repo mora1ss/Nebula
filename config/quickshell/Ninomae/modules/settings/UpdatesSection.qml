@@ -153,9 +153,9 @@ ContentSection {
     function iconFor(name) {
         const icons = [[/calendar/, "calendar_month"], [/news/, "newspaper"], [/clock/, "schedule"], [/search/, "manage_search"], [/screenshot|captures|clips/, "screenshot_region"],
             [/notification/, "notifications"], [/sidebar/, "side_navigation"], [/bar\b/, "toast"], [/drawer/, "toast"], [/control centre/, "tune"],
-            [/settings/, "settings"], [/session|power/, "power_settings_new"], [/lock|login/, "lock"], [/launcher|game|steam|achievements/, "sports_esports"],
+            [/settings/, "settings"], [/session|power/, "power_settings_new"], [/lock|login/, "lock"],
             [/downloads|install|update/, "download"], [/welcome/, "waving_hand"], [/customi[sz]e|wallpaper|colour/, "palette"], [/media|player|volume/, "music_note"],
-            [/weather/, "partly_cloudy_day"], [/display/, "monitor"], [/keyb/, "keyboard"], [/crosshair/, "my_location"]];
+            [/weather/, "partly_cloudy_day"], [/display/, "monitor"], [/keyb/, "keyboard"]];
         return icons.find(i => i[0].test(name.toLowerCase()))?.[1] ?? "auto_awesome";
     }
 
@@ -314,7 +314,7 @@ ContentSection {
                 }
             }
         }
-        Repeater { // What it left for you (close Steam, say)
+        Repeater { // What it left for you
             model: root.state === "done" ? root.run?.needs ?? [] : []
             RowLayout {
                 id: need

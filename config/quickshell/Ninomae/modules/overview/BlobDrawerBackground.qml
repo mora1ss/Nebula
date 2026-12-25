@@ -25,7 +25,7 @@ Item {
     // The drawer blob reaches this far up under the bar (clipped), so the jelly
     // squash/stretch, which scales about its centre, can't pull it off the bar
     readonly property real topOverlap: 60
-    // Defaults match the bar; large drawers over busy content (game launcher) can go more solid
+    // Defaults match the bar; large drawers over busy content can go more solid
     property color fillColor: Appearance.colors.colLayer0
     property real fillOpacity: 0.92
     // Stand-in bar extent. Defaults to a very wide bar (the real bar spans the screen); a drawer

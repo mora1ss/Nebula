@@ -40,17 +40,8 @@ PACKAGE_MANIFEST=(
     "nautilus|nautilus|nautilus|base|"
     "btop|btop|btop|base|"
     "gnome-system-monitor|gnome-system-monitor|gnome-system-monitor|base|"
-    # Steam and Vesktop (Discord with Vencord). Vesktop is AUR-only on plain Arch, but in CachyOS's repo.
-    "steam|steam|steam|base|"
+    # Vesktop (Discord with Vencord). Vesktop is AUR-only on plain Arch, but in CachyOS's repo.
     "vesktop|vesktop|vesktop-bin|base|arch-aur"
-    # Gaming tools the game launcher's per-game "Launch options" can switch on
-    "gamemode|gamemode|gamemode|base|"
-    "mangohud|mangohud|mangohud|base|"
-    "gamescope|gamescope|gamescope|base|"
-    # Gameplay clips: recorder, Qt Multimedia and yt-dlp
-    "gpu-screen-recorder|gpu-screen-recorder|gpu-screen-recorder|base|"
-    "qt6-multimedia|qt6-qtmultimedia|qt6-multimedia qt6-multimedia-ffmpeg|base|"
-    "yt-dlp|yt-dlp|yt-dlp|base|"
     # Clipboard, screenshots, input
     "wl-clipboard|wl-clipboard|wl-clipboard|base|"
     "cliphist|cliphist|cliphist|base|"
