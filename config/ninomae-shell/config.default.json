@@ -74,7 +74,8 @@
       "useUSCS": false
     },
     "workspaces": {
-      "shown": 8
+      "shown": 8,
+      "style": "dots"
     }
   },
   "battery": {

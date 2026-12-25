@@ -137,6 +137,7 @@ Singleton {
                 }
                 property JsonObject workspaces: JsonObject {
                     property int shown: 10
+                    property string style: "dots" // "dots" | "shapes"
                 }
                 property JsonObject weather: JsonObject {
                     property bool enable: false

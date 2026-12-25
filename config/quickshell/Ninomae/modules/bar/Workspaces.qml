@@ -44,6 +44,16 @@ Item {
     property int hoveredIndex: -1
     readonly property int targetId: (hoveredIndex >= 0 && hoveredIndex < shown) ? (firstId + hoveredIndex) : activeId
     readonly property bool previewing: targetId !== activeId
+    readonly property bool useShapes: Config.options.bar.workspaces.style === "shapes"
+    readonly property var workspaceShapes: [
+        MaterialShape.Shape.Clover4Leaf,
+        MaterialShape.Shape.Arrow,
+        MaterialShape.Shape.Pill,
+        MaterialShape.Shape.SoftBurst,
+        MaterialShape.Shape.Diamond,
+        MaterialShape.Shape.ClamShell,
+        MaterialShape.Shape.Pentagon,
+    ]
     implicitWidth: cellSize * shown + padding * 2
     implicitHeight: Appearance.sizes.barHeight
 
@@ -139,9 +149,22 @@ Item {
                     else if (root.hoveredIndex === index) root.hoveredIndex = -1;
                 }
                 background: Item {
+                    Loader {
+                        anchors.centerIn: parent
+                        active: root.useShapes
+                        visible: active
+                        sourceComponent: MaterialShape {
+                            shape: root.workspaceShapes[((button.workspaceId - 1) % root.workspaceShapes.length + root.workspaceShapes.length) % root.workspaceShapes.length]
+                            implicitSize: button.current ? 14 : 10
+                            color: button.current ? Appearance.colors.colOnLayer0
+                                : root.occupiedIds.includes(button.workspaceId) ? Appearance.colors.colOnLayer0
+                                : Appearance.colors.colOnLayer1Inactive
+                        }
+                    }
                     Rectangle { // The dot (the current one's a touch bigger, on its lit pill; even, as the pill is: an
                         // odd size sat half a pixel off its middle)
                         anchors.centerIn: parent
+                        visible: !root.useShapes
                         width: button.current ? 6 : 4
                         height: width
                         radius: width / 2
