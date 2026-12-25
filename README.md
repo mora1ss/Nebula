@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner-3.webp" alt="Nebula: a Fedora / CachyOS + Hyprland desktop that colours itself from your wallpaper" width="100%">
+<img src="assets/readme/banner-3.jpeg" alt="Nebula: a Fedora / CachyOS + Hyprland desktop that colours itself from your wallpaper" width="100%">
 
 <br>
 
