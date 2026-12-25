@@ -16,11 +16,11 @@
 -- ######## Workspace rules ########
 hl.workspace_rule({ workspace = "special:special", gaps_out = 30 })
 
--- The shell's drawers and popups (launcher, sidebar, OSD…) animate themselves;
+-- The shell's drawers and popups (sidebar, OSD…) animate themselves;
 -- Hyprland's layer pop-in on top of that made them look detached.
 hl.layer_rule({
     name    = "drawers-no-anim",
-    match   = { namespace = [[^quickshell:(overview|barDrawer|sidebarRight|gamelauncher|mediaControls|notificationPopup|onScreenDisplay|trayMenu|reloadPopup|session|drawerDim|polkit|gameOverlay|themeTransition)$]] },
+    match   = { namespace = [[^quickshell:(overview|barDrawer|sidebarRight|mediaControls|notificationPopup|onScreenDisplay|trayMenu|reloadPopup|session|drawerDim|polkit|themeTransition)$]] },
     no_anim = true,
 })
 

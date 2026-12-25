@@ -30,7 +30,7 @@ Singleton {
         saveData.stdinEnabled = true;
         saveData.running = true;
     }
-    // get("gameLauncher", "steamApiKey") / set(…, value): one value in the stored JSON
+    // get("namespace", "key") / set(…, value): one value in the stored JSON
     function get(group, key) { return root.keyringData?.[group]?.[key] ?? ""; }
     function set(group, key, value) {
         const data = Object.assign({}, root.keyringData);

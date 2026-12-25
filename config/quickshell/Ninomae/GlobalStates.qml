@@ -53,9 +53,6 @@ Singleton {
     property bool themeHold: false
     property real themeRevealX: 0
     property real themeRevealY: 0
-    property bool gameLauncherOpen: false
-    property bool gameOverlayOpen: false // The in-game overlay (modules/gameOverlay, Super+Shift+G)
-    property bool gameLauncherAside: false
     property bool sidebarRightOpen: false
     property bool sidebarMoreOpen: false // The sidebar's ⋯ menu: its ⋯ lit while it's open
     // Quick settings window (modules/controlCenter): Sound, Wi-Fi, Bluetooth, Display. The sidebar tiles open it at theirs
@@ -92,13 +89,6 @@ Singleton {
     }
     Behavior on screenZoom {
         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-    }
-    GlobalShortcut {
-        name: "gameLauncher"
-        description: "Toggle game launcher"
-        onPressed: {
-            root.gameLauncherOpen = !root.gameLauncherOpen
-        }
     }
     IpcHandler {
         target: "zoom"

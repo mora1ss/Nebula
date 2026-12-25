@@ -20,8 +20,6 @@ ContentPage {
         "Toggle right sidebar": Translation.tr("Sidebar"),
         "Toggle bar": Translation.tr("Bar"),
         "Toggle overview/launcher": Translation.tr("Overview"),
-        "Toggle game launcher": Translation.tr("Game launcher"),
-        "Show/hide crosshair": Translation.tr("Crosshair"),
         "Toggle scratchpad": Translation.tr("Scratchpad"),
         "Close active window": Translation.tr("Close window"),
         "Forcefully kill active window": Translation.tr("Force quit window"),
@@ -85,8 +83,7 @@ ContentPage {
         return !/^(code:|mouse)/.test(key) && key !== "1–0";
     }
     function isCustom(description) { return (description ?? "").startsWith("Custom: "); }
-    // Set somewhere else, so no edit buttons here: the clip key is in Settings → Captures
-    function fixed(description) { return description === "Shell: Save gameplay clip (while a game runs)"; }
+    function fixed(description) { return false; }
     function customIndex(description) {
         const name = description.substring("Custom: ".length);
         return KeybindOverrides.added.findIndex(b => (b.name || b.command) === name);

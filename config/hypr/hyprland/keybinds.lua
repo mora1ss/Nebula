@@ -67,29 +67,7 @@ hl.define_submap("global", function()
     ---- Shell Binds: these absolutely need to be on top, or they won't work consistently ----
     -- Lets Quickshell show the Caps Lock OSD without polling (key still reaches apps)
     bind("Caps_Lock", global("capsLock"), { non_consuming = true, ignore_mods = true, description = "[hidden] Caps Lock OSD" })
-    -- The gameplay clip key (` by default), as Settings → Games sets it: the shell (services/GameClips.qml)
-    -- writes it to ~/.local/state/quickshell/user/clip_key.lua ("" with clips off) and reloads Hyprland
-    -- when it changes. Never bound or unbound at runtime: removing a bind through hyprctl eval crashed
-    -- Hyprland (0.56.2, keybindRemove). Pass-through: the key still types everywhere; dont_inhibit: it
-    -- works while a game holds the keyboard
-    do
-        local ok, key = pcall(dofile, os.getenv("HOME") .. "/.local/state/quickshell/user/clip_key.lua")
-        if not ok or type(key) ~= "string" then key = "grave" end
-        if key ~= "" then
-            hl.bind(key, global("clipSave"), { non_consuming = true, dont_inhibit = true,
-                description = "Shell: Save gameplay clip (while a game runs)" })
-        end
-    end
 
-    -- Screenshot of the running game, Steam's too (services/GameClips.qml: the shell's Steam plugin turns Steam's
-    -- own F12 off). Passed on to the game too, and works while it holds the keyboard
-    hl.bind("F12", global("gameScreenshot"), { non_consuming = true, dont_inhibit = true,
-        description = "Shell: Screenshot (in a game)" })
-
-    -- Crosshair overlay (services/Crosshair.qml): dont_inhibit, so it works while a game holds the keyboard
-    bind("SUPER + G", global("crosshairToggle"), { dont_inhibit = true, description = "Shell: Show/hide crosshair" })
-    -- In-game overlay (modules/gameOverlay): clips, screenshot, crosshair, performance, sound
-    bind("SUPER + SHIFT + G", global("gameOverlayToggle"), { dont_inhibit = true, description = "Shell: In-game overlay" })
     bind("SUPER + P",       global("overviewToggle"), { description = "Shell: Toggle overview/launcher" })
     bind("SUPER + Super_R", global("overviewToggle"), { description = "[hidden] Toggle overview/launcher (alt)" })
     -- Use fallback launch logic when Quickshell is unavailable.
@@ -106,9 +84,6 @@ hl.define_submap("global", function()
     end
     bind("SUPER + mouse_up",   global("overviewToggleReleaseInterrupt"))
     bind("SUPER + mouse_down", global("overviewToggleReleaseInterrupt"))
-
-    -- Game launcher
-    bind("SUPER + SHIFT + O", global("gameLauncher"), { description = "Shell: Toggle game launcher" })
 
 
     -- Quickshell toggles & binds

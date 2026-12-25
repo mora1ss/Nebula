@@ -217,57 +217,8 @@ ClippingRectangle {
             }
         }
     }
-    Fade { // Gaming
-        at: 5
-        Pane {
-            x: 18; y: 18; width: 220; height: root.height - 36
-            Column {
-                anchors { fill: parent; margins: 16 }
-                spacing: 10
-                StyledText { text: Translation.tr("Your game"); font.pixelSize: 26; font.weight: Font.Black; color: Appearance.colors.colOnLayer0 }
-                Item {
-                    width: parent.width; height: 46
-                    LitCapsule { anchors.fill: parent; strength: 2 }
-                    Rectangle { x: 5; y: 5; width: 36; height: 36; radius: 18; color: Appearance.colors.colPrimary; MaterialSymbol { anchors.centerIn: parent; text: "play_arrow"; fill: 1; iconSize: 22; color: Appearance.colors.colOnPrimary } }
-                    StyledText { anchors.centerIn: parent; text: Translation.tr("Play"); color: Appearance.colors.colInk }
-                }
-                Repeater {
-                    model: [["trophy", Translation.tr("Achievements")], ["photo_library", Translation.tr("Captures")], ["newspaper", Translation.tr("News")], ["tune", Translation.tr("Launch options")]]
-                    Rectangle {
-                        required property var modelData
-                        width: parent.width; height: 38; radius: 19
-                        color: Appearance.ink(0.05)
-                        border { width: 1; color: Appearance.ink(0.1) }
-                        Row {
-                            x: 14; anchors.verticalCenter: parent.verticalCenter; spacing: 8
-                            MaterialSymbol { text: modelData[0]; iconSize: 18; color: Appearance.colors.colPrimary }
-                            StyledText { text: modelData[1]; font.pixelSize: 13; color: Appearance.colors.colOnLayer0 }
-                        }
-                    }
-                }
-            }
-        }
-        Pane {
-            id: saved
-            anchors { right: parent.right; top: parent.top; margins: 18 }
-            width: savedRow.implicitWidth + 32; height: 58; radius: 29
-            opacity: Config.options.gameLauncher.clipsEnabled ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: 180 } }
-            Row {
-                id: savedRow
-                x: 9; anchors.verticalCenter: parent.verticalCenter; spacing: 10
-                Rectangle { width: 40; height: 40; radius: 20; color: Appearance.colors.colPrimary; MaterialSymbol { anchors.centerIn: parent; text: "movie"; fill: 1; iconSize: 21; color: Appearance.colors.colOnPrimary } }
-                Column {
-                    anchors.verticalCenter: parent.verticalCenter
-                    StyledText { text: Translation.tr("Clip saved"); font.weight: Font.DemiBold; font.pixelSize: 13; color: Appearance.colors.colOnLayer0 }
-                    StyledText { text: Config.options.gameLauncher.clipMic ? Translation.tr("Game sound and your mic") : Translation.tr("Game sound only"); font.pixelSize: 11; color: Appearance.colors.colSubtext }
-                }
-            }
-        }
-        CrosshairShape { x: Math.round((238 + root.width) / 2); y: Math.round(root.height / 2) }
-    }
     Fade { // Basics
-        at: 6
+        at: 5
         KeyBoard { anchors.centerIn: parent; width: Math.min(620, root.width - 40); lit: root.litKeys }
     }
 }

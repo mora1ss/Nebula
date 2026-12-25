@@ -33,13 +33,10 @@ import qs.modules.lock
 import qs.modules.themeTransition
 import qs.modules.sessionScreen
 import qs.modules.overview
-import qs.modules.gameLauncher
 import qs.modules.mediaControls
 
 // Utility modules
 import qs.modules.onScreenDisplay
-import qs.modules.crosshair
-import qs.modules.gameOverlay
 
 // ============================================================================
 // MAIN SHELL
@@ -68,7 +65,6 @@ ShellRoot {
     property bool enableLock: true
     property bool enableSessionScreen: true
     property bool enableOverview: true
-    property bool enableGameLauncher: true
     property bool enableMediaControls: true
 
     // Utility modules
@@ -85,9 +81,6 @@ ShellRoot {
         FirstRunExperience.load()
         ConflictKiller.load()
         Cliphist.refresh()
-        GameClips.load()
-        SteamAutostart.load()
-        Crosshair.load()
         WindowRules.load()
         GlassBlur.load()
         KeybindOverrides.load()
@@ -122,9 +115,6 @@ ShellRoot {
     LazyLoader { active: enableLock; component: Lock {} }
     LazyLoader { active: enableSessionScreen; component: SessionScreen {} }
     LazyLoader { active: enableOverview; component: Overview {} }
-    LazyLoader { active: enableGameLauncher; component: GameLauncher {} }
-    CrosshairOverlay {}
-    GameOverlay {}
     LazyLoader { active: enableMediaControls; component: MediaControls {} }
 
     // ------------------------------------------------------------------------

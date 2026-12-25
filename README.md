@@ -4,8 +4,7 @@
 
 <br>
 
-A frosted-glass shell built on [Quickshell](https://quickshell.org), a game launcher that can take over from Steam,<br>
-and settings that apply the moment you change them.
+A frosted-glass shell built on [Quickshell](https://quickshell.org), with settings that apply the moment you change them.
 
 ![Fedora](https://img.shields.io/badge/Fedora-8b5cf6?style=flat-square&logo=fedora&logoColor=white)
 ![CachyOS](https://img.shields.io/badge/CachyOS-8b5cf6?style=flat-square&logo=archlinux&logoColor=white)
@@ -14,7 +13,7 @@ and settings that apply the moment you change them.
 ![kitty + fish](https://img.shields.io/badge/kitty-fish-8b5cf6?style=flat-square&logo=gnometerminal&logoColor=white)
 ![Licence GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-8b5cf6?style=flat-square)
 
-**[Tour](#tour)** · **[Install](#install)** · **[Getting around](#getting-around)** · **[Gaming](#gaming)** · **[Colours](#colours)** · **[Help](#help)**
+**[Tour](#tour)** · **[Install](#install)** · **[Getting around](#getting-around)** · **[Colours](#colours)** · **[Help](#help)**
 
 </div>
 
@@ -31,7 +30,7 @@ and settings that apply the moment you change them.
 
 ### Pick a wallpaper, everything follows
 
-The shell, window borders, cursor, folder icons, terminal, Steam, Discord, VS Code and
+The shell, window borders, cursor, folder icons, terminal, Discord, VS Code and
 the login screen all take its colours. Video wallpapers work too.
 
 <sub>Settings → Appearance, or <code>/wallpaper</code> in app search</sub>
@@ -50,32 +49,6 @@ apps that allow it. Not into glass? Turn it off and the same design goes solid.
 
 </td>
 <td width="58%"><img src="assets/readme/sidebar-panel.jpg" alt="The sidebar: system stats, quick toggles, volume and mic, and notifications"></td>
-</tr>
-<tr>
-<td width="58%"><img src="assets/readme/launcher-grid-2.jpg" alt="The game launcher's library: a row of cover art under a toolbar"></td>
-<td>
-
-### All your games in one place
-
-Steam, Lutris and anything you add, with cover art, news, achievements, captures, ProtonDB, launch options
-and Steam's download queue.
-
-<sub><code>Super+Shift+S</code> opens the launcher</sub>
-
-</td>
-</tr>
-<tr>
-<td>
-
-### Never leave the game
-
-An overlay with CPU and GPU dials, each app's volume and the notifications you missed. Save the last
-minute as a clip, take a screenshot, or put up your own crosshair.
-
-<sub><code>Super+Shift+U</code> opens the overlay</sub>
-
-</td>
-<td width="58%"><img src="assets/readme/overlay.jpg" alt="The in-game overlay over a game's menu: quick actions, CPU and GPU dials, volumes, captures and notifications"></td>
 </tr>
 <tr>
 <td width="58%"><img src="assets/readme/settings.jpg" alt="The Settings window on its Appearance page with the wallpaper carousel"></td>
@@ -115,46 +88,20 @@ hidden, and each machine keeps its own settings.
 <table>
 <tr>
 <td width="50%" align="center">
-<img src="assets/readme/launcher-2.jpg" alt="A game's page in the launcher, its art behind Play, News, Captures, Achievements and ProtonDB"><br>
-<sub><b>Game page</b> · news, captures, achievements, ProtonDB</sub>
-</td>
-<td width="50%" align="center">
 <img src="assets/readme/overview.jpg" alt="App search dropping from the bar, the chosen app showing its actions"><br>
 <sub><b>App search</b> · apps, clipboard, emoji, passwords, maths, web</sub>
 </td>
-</tr>
-<tr>
-<td align="center">
-<img src="assets/readme/stats.jpg" alt="Launcher stats: hours played, recently and most played, storage and captures"><br>
-<sub><b>Stats</b> · hours, recent and most played, storage</sub>
-</td>
-<td align="center">
-<img src="assets/readme/news.jpg" alt="A game's news: the list of posts and the chosen one open beside it"><br>
-<sub><b>News</b> · announcements and patch notes</sub>
-</td>
-</tr>
-<tr>
-<td align="center">
-<img src="assets/readme/launch-options.jpg" alt="Launch options for a game: GameMode, MangoHud, gamescope, Proton's switches and the launch line"><br>
-<sub><b>Launch options</b> · GameMode, MangoHud, gamescope, Proton</sub>
-</td>
-<td align="center">
-<img src="assets/readme/crosshair-2.jpg" alt="Settings on the Crosshair page: a big preview, styles, colours and the parts"><br>
-<sub><b>Crosshair</b> · start from a style, tune each part</sub>
-</td>
-</tr>
-<tr>
-<td align="center">
+<td width="50%" align="center">
 <img src="assets/readme/power-menu-2.jpg" alt="The power menu dropping from the bar: lock, sleep, reboot and shut down with their keys"><br>
 <sub><b>Power menu</b> · a countdown before anything closes your apps</sub>
 </td>
+</tr>
+<tr>
 <td align="center">
 <img src="assets/readme/cursor-accent.jpg" alt="The cursor in four accents: lavender, teal, coral and grey" width="70%"><br>
 <sub><b>Cursor</b> · takes the wallpaper's accent, like the folder icons</sub>
 </td>
-</tr>
-<tr>
-<td colspan="2" align="center">
+<td align="center">
 <img src="assets/readme/calendar.jpg" alt="The calendar window: the month with each event as a coloured bar, and the chosen day and the weeks ahead beside it"><br>
 <sub><b>Calendar</b> · your CalDAV calendars, each in its own colour, with reminders</sub>
 </td>
@@ -200,12 +147,11 @@ git clone https://github.com/mora1ss/Ninomae-Shell.git ~/Ninomae-Shell
 
 **2.** Reboot and pick the **Hyprland** session on the login screen.
 
-**3.** A welcome window walks you through the look, screens, input, layout, weather, gaming and shortcuts.
+**3.** A welcome window walks you through the look, screens, input, layout, weather and shortcuts.
 
 **What it changes.** On **Fedora** it adds the [Terra](https://terra.fyralabs.com) and
 [lionheartp/Hyprland](https://copr.fedorainfracloud.org/coprs/lionheartp/Hyprland/) repositories; on
-**CachyOS** it uses the configured official Arch/CachyOS repositories (and warns if `multilib` is needed for
-Steam but not enabled). It links the shared configs into `~/.config`, and anything in the way is moved to
+**CachyOS** it uses the configured official Arch/CachyOS repositories. It links the shared configs into `~/.config`, and anything in the way is moved to
 `~/.dotfiles-backup-<date>` first.
 
 **CachyOS packages.** Official Arch/CachyOS repositories are always preferred. AUR is never assumed: no
@@ -233,7 +179,7 @@ distributions and how to add another one: [`docs/distribution-support.md`](docs/
 | `./install.sh --uninstall` | Removes the config links and restores your backups. Packages and the login screen theme stay |
 
 <details>
-<summary><b>Installer options, codecs, Steam and Zen</b></summary>
+<summary><b>Installer options, codecs and Zen</b></summary>
 
 <br>
 
@@ -243,16 +189,15 @@ distributions and how to add another one: [`docs/distribution-support.md`](docs/
 | `--dry-run` | Shows what would happen without changing anything |
 | `-y` | Uses the defaults without asking |
 | `--redo` | Redoes steps that are already done |
-| `--only a,b` / `--skip a,b` | `packages` `codecs` `configs` `shell` `apps` `steam` `music` `sddm` `boot` `fish` |
+| `--only a,b` / `--skip a,b` | `packages` `codecs` `configs` `shell` `apps` `music` `sddm` `boot` `fish` |
 | `--boot` | Also installs the boot splash |
 | `--music` | Also installs [Pear Desktop](https://github.com/pear-devs/pear-desktop) (YouTube Music), themed |
 | `--keyboard LAYOUT` | `us`, `de`, `fr`, `us:dvorak`, `de:nodeadkeys`… |
 
 **Codecs** are on by default. On Fedora they enable [RPM Fusion](https://rpmfusion.org) for full ffmpeg and
-video drivers (AMD clips need its VA-API driver). On CachyOS full ffmpeg and Mesa VA-API already come from the
+video drivers. On CachyOS full ffmpeg and Mesa VA-API already come from the
 official repositories, and the full Intel driver (`intel-media-driver`) is installed when an Intel GPU is
-present. **Steam** gets themed once you've signed in: a notification offers it, or run
-`themes/steam/install-theme.sh`. **Zen** themes itself, and Tuta Mail and your Immich server in it.
+present. **Zen** themes itself, and Tuta Mail and your Immich server in it.
 
 </details>
 
@@ -268,8 +213,6 @@ change any of them there.
 |---|---|---|---|
 | **App search** | `Super+D` | `Super+E` | Apps, settings, clipboard, emoji, your Bitwarden logins, maths, the web |
 | **Sidebar** | `Super+S` | `Super+O` | Toggles, sound, notifications and stats. Click CPU or RAM to end the busiest apps |
-| **Game launcher** | `Super+Shift+S` | `Super+Shift+O` | Steam, Lutris and added games |
-| **In-game overlay** | `Super+Shift+U` | `Super+Shift+G` | Clips, screenshots, crosshair, performance and sound |
 | **Control centre** | `Ctrl+Super+.` | `Ctrl+Super+V` | Sound, network, Bluetooth, display and power |
 | **Screenshot** | `Super+Shift+A` | `Super+Shift+A` | Area, window or screen. Copy, save, mark it up, search it, copy its text |
 | **Record the screen** | `Super+Shift+O` | `Super+Shift+R` | Area, window or screen, with or without sound. Again to stop. Edit it from the notification: cut parts out, crop, speed, sound |
@@ -342,53 +285,6 @@ Start a search with one of these to look in just one place:
 
 <br>
 
-## Gaming
-
-<table>
-<tr><th width="50%">In the launcher</th><th width="50%">While you play</th></tr>
-<tr valign="top"><td>
-
-- **Library.** Steam, Lutris, Flatpaks and any app. Hover a cover for hours played. Updated games are marked.
-- **Game pages.** News, achievements, captures and ProtonDB. **Stats** shows your hours and what's using the disk.
-- **Launch options.** GameMode, MangoHud, gamescope and Proton, kept in step with Steam. On an ultrawide,
-  gamescope can run a game at 21:9 or 16:9 in the middle.
-- **Customize.** Background, cover, logo and particles from SteamGridDB or a file.
-- **Downloads.** Pause, resume and reorder Steam's queue.
-
-</td><td>
-
-- **Overlay** · `Super+Shift+U`. Dials, FPS, each app's volume, captures and notifications.
-- **Clip** · `` ` ``. The last minute with sound, and your mic if you turn it on. Only records in games.
-- **Screenshot** · `F12`. Works in any game, from Steam or not.
-- **Crosshair** · `Super+U`. Design it in Settings, turn it on per game.
-- **Game mode** · in the sidebar. Turns off animations, blur and gaps.
-
-</td></tr>
-</table>
-
-<sub>Keys for QWERTY. On Dvorak the overlay is <code>Super+Shift+G</code> and the crosshair <code>Super+G</code>.</sub>
-
-Clips land in `~/Videos/Clips/<game>/` and screenshots in `~/Pictures/Screenshots/Games/<game>/`. Both show
-on the game's page, where `T` trims a clip and `Ctrl+C` copies it for Discord. **Settings → Games** installs
-GE-Proton and removes versions no game uses.
-
-<details>
-<summary><b>Steam, Immich and API keys</b></summary>
-
-<br>
-
-- **Steam** is themed with [Millennium](https://github.com/SteamClientHomebrew/Millennium) and
-  [Material-Theme](https://github.com/kuska1/Material-Theme). A small Ninomae plugin lets the launcher
-  control downloads and launch options without restarting Steam. If a Steam update breaks it, the launcher
-  opens Steam's own pages instead.
-- **Immich.** Set an [Immich](https://immich.app) server in **Settings → Captures** and the cloud button
-  backs captures up to an album per game.
-- **API keys** for Steam and SteamGridDB are optional and fetch better art. They're kept in your keyring.
-
-</details>
-
-<br>
-
 ## Colours
 
 [matugen](https://github.com/InioX/matugen) makes the colours from your wallpaper, and the rest of the
@@ -396,7 +292,7 @@ desktop follows.
 
 | When | What updates |
 |---|---|
-| **Straight away** | Shell, borders, cursor, folder icons, kitty, Steam, Discord (Vesktop), VS Code, login screen |
+| **Straight away** | Shell, borders, cursor, folder icons, kitty, Discord (Vesktop), VS Code, login screen |
 | **Next time they open** | GTK and Qt apps, Zen (with Tuta Mail and Immich), YouTube Music |
 | **After** `sudo themes/boot/install-boot-theme.sh` | The boot splash |
 
@@ -435,8 +331,8 @@ Still stuck? [Open an issue](https://github.com/mora1ss/Ninomae-Shell/issues) wi
 │   ├── ninomae-shell/          config.default.json → config.json (yours, not in git)
 │   └── quickshell/
 │       ├── Ninomae/            the shell: modules/ on screen, services/ behind it
-│       └── plugins/            ninomae-blobs: gooey drawers and launcher particles
-├── themes/                     login, boot splash, Steam, Zen, Discord, VS Code, YouTube Music
+│       └── plugins/            ninomae-blobs: gooey drawers
+├── themes/                     login, boot splash, Zen, Discord, VS Code, YouTube Music
 └── assets/                     fonts, icons, cursors, wallpapers
 ```
 

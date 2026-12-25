@@ -33,7 +33,7 @@ build_blobs() { # build_blobs [--if-needed]: with it, skip when the build matche
     fi
 }
 # The colour files (theme.conf, matugen.css, …) aren't in git: matugen writes them from the wallpaper.
-# The shell step makes them. Theme steps run on their own (--only steam) make them first if they're missing
+# The shell step makes them. Theme steps run on their own make them first if they're missing
 make_colours() {
     local switch="$HOME/.config/quickshell/$QS_CONFIG/scripts/colors/switchwall.sh" wall mode=()
     # Your wallpaper, with its mode kept, when one is set. Without generated colours it's a first run: dark

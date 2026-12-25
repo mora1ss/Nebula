@@ -36,8 +36,6 @@ ApplicationWindow {
             about: TilingLayouts.about(TilingLayouts.chosen) },
         { name: Translation.tr("Time"), icon: "schedule", title: Translation.tr("Time and weather"),
             about: Translation.tr("On the bar, the lock screen and in the clock drawer") },
-        { name: Translation.tr("Gaming"), icon: "sports_esports", title: Translation.tr("Built for games"),
-            about: Translation.tr("Your Steam, Lutris and other games in one launcher") },
         { name: Translation.tr("Basics"), icon: "keyboard", title: Translation.tr("Getting around"),
             about: Translation.tr("Point at one to see its keys") }
     ]
@@ -470,27 +468,9 @@ ApplicationWindow {
                         }
                     }
 
-                    // 6 · Gaming
+                    // 6 · Basics: windows, then the shell
                     Step {
                         at: 5
-                        sourceComponent: ColumnLayout {
-                            spacing: 2 // The rows one stack
-                            WelcomeRow { symbol: "sports_esports"; text: Translation.tr("Game launcher"); detail: Translation.tr("Covers, playtime, news, achievements"); keys: root.bindFor("Shell", "Toggle game launcher") }
-                            WelcomeRow { symbol: "movie"; text: Translation.tr("Gameplay clips"); detail: Translation.tr("While you play, %1 saves the last minute").arg((l => l === "`" ? Translation.tr("the ~ ` key") : l)(Config.options.gameLauncher.clipKeyLabel || "`")); option: "gameLauncher.clipsEnabled" }
-                            WelcomeRow { visible: Config.options.gameLauncher.clipsEnabled; symbol: "mic"; text: Translation.tr("Your mic in clips"); detail: Translation.tr("Off: only the game's sound"); option: "gameLauncher.clipMic" }
-                            WelcomeRow { symbol: "point_scan"; text: Translation.tr("Crosshair"); detail: Translation.tr("Turned on per game, from its page"); keys: root.bindFor("Shell", "Show/hide crosshair") }
-                            WelcomeRow {
-                                symbol: "login"
-                                text: "Steam"
-                                detail: Translation.tr("Open it once and sign in, then close it. A notification offers to theme it")
-                                WelcomeButton { materialIcon: "open_in_new"; mainText: Translation.tr("Open"); onClicked: Quickshell.execDetached(["sh", "-c", "command -v steam >/dev/null && exec steam || notify-send -a Ninomae Steam \"It isn't installed\""]) }
-                            }
-                        }
-                    }
-
-                    // 7 · Basics: windows, then the shell
-                    Step {
-                        at: 6
                         sourceComponent: ColumnLayout {
                             spacing: 2 // The rows one stack
                             WelcomeChoice {

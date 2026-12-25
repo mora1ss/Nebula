@@ -60,7 +60,9 @@
     "showBackground": true,
     "tray": {
       "filterPassive": true,
-      "hiddenItems": ["easyeffects"],
+      "hiddenItems": [
+        "easyeffects"
+      ],
       "invertPinnedItems": true,
       "monochromeIcons": true,
       "pinnedItems": [],
@@ -96,32 +98,6 @@
     "autoKillNotificationDaemons": false,
     "autoKillTrays": false
   },
-  "crosshair": {
-    "circle": false,
-    "circleOpacity": 100,
-    "circleRadius": 10,
-    "circleThickness": 1,
-    "color": "#3febb9",
-    "dot": false,
-    "dotOpacity": 100,
-    "dotSize": 2,
-    "games": [],
-    "gap": 1,
-    "length": 7,
-    "lineOpacity": 100,
-    "lines": true,
-    "outerGap": 10,
-    "outerLength": 2,
-    "outerLines": false,
-    "outerOpacity": 50,
-    "outerThickness": 2,
-    "outline": true,
-    "outlineOpacity": 100,
-    "outlineThickness": 1,
-    "thickness": 2,
-    "topLine": true,
-    "verticalLength": 0
-  },
   "dock": {
     "enable": false,
     "height": 60,
@@ -134,30 +110,6 @@
       "kitty"
     ],
     "pinnedOnStartup": false
-  },
-  "gameLauncher": {
-    "clipKey": "grave",
-    "clipKeyLabel": "`",
-    "clipMic": false,
-    "clipSeconds": 60,
-    "clipsEnabled": true,
-    "overlayEnabled": true,
-    "clipsFolder": "~/Videos/Clips",
-    "fallbackToIcons": false,
-    "hidePartialBoxArt": true,
-    "hideWithoutBoxArt": true,
-    "immichEnabled": true,
-    "immichUrl": "",
-    "launchAnimation": true,
-    "particleDepth": true,
-    "particleParallax": false,
-    "newsUpdatesOnly": false,
-    "newsVideoVolume": 1,
-    "sortOrder": "recency",
-    "showOnly": "all",
-    "steamAtLogin": false,
-    "steamApiKey": "",
-    "steamGridDbApiKey": ""
   },
   "hacks": {
     "arbitraryRaceConditionDelay": 20

@@ -26,14 +26,7 @@ Singleton {
         property string appIcon: notification?.appIcon ?? ""
         property string appName: notification?.appName ?? ""
         property string body: root.tidyBody(appName, notification?.body ?? "")
-        // What the app sent; `image` is what shows. A Steam friend's notification with only Steam's icon shows
-        // the friend's avatar once it's found, or the game they're playing when they aren't (SteamAvatars)
-        property string sourceImage: notification?.image ?? ""
-        readonly property bool steamIconOnly: appName === "Steam" && sourceImage.startsWith("image://icon/")
-        readonly property string playing: steamIconOnly ? (body.match(/^is (?:now )?playing (.+)$/i)?.[1] ?? "") : ""
-        readonly property string image: steamIconOnly
-            ? (SteamAvatars.paths[SteamAvatars.key(summary, playing)] || sourceImage) : sourceImage
-        Component.onCompleted: if (steamIconOnly) SteamAvatars.request(summary, playing)
+        property string image: notification?.image ?? ""
         property string summary: notification?.summary ?? ""
         property double time
         property string urgency: notification?.urgency.toString() ?? "normal"

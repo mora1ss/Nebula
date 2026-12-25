@@ -175,34 +175,6 @@ Singleton {
                 property bool autoKillNotificationDaemons: false
                 property bool autoKillTrays: false
             }
-            property JsonObject crosshair: JsonObject {
-                property list<string> games: [] // Launcher game ids it shows in (the crosshair button under Play on a game's page)
-                property string color: "accent" // "accent", or "#rrggbb"
-                property bool outline: true
-                property int outlineThickness: 1
-                property int outlineOpacity: 60 // %, of each part's own
-                property bool dot: false
-                property int dotSize: 2
-                property int dotOpacity: 100
-                property bool lines: true // Inner lines
-                property bool topLine: true // Off: a T (inner and outer)
-                property int length: 6
-                property int verticalLength: 0 // 0: same as length
-                property int thickness: 2
-                property int gap: 3
-                property int lineOpacity: 100
-                property bool outerLines: false
-                property int outerLength: 2
-                property int outerThickness: 2
-                property int outerGap: 10
-                property int outerOpacity: 50
-                property bool circle: false
-                property int circleRadius: 10
-                property int circleThickness: 1
-                property int circleOpacity: 100
-                property list<var> presets: [] // Saved crosshairs: { name, look: the settings above but `games` }
-                property string preset: "" // The saved one last used or saved: a change to it shows as Changed
-            }
             property JsonObject dock: JsonObject {
                 property bool enable: false
                 property bool monochromeIcons: true
@@ -213,34 +185,6 @@ Singleton {
                 property list<string> pinnedApps: [ // IDs of pinned entries
                     "org.gnome.Nautilus", "kitty",]
                 property list<string> ignoredAppRegexes: []
-            }
-            property JsonObject gameLauncher: JsonObject {
-                property string sortOrder: "recency" // recency, playtime or name
-                property string showOnly: "all" // all, favorites or completed
-                property bool fallbackToIcons: true
-                property bool hideWithoutBoxArt: true
-                property bool hidePartialBoxArt: true
-                property bool steamAtLogin: false // Start Steam hidden when you log in (services/SteamAutostart.qml)
-                property bool launchAnimation: true // Drawer under the bar following a launched game until its window opens (LaunchSplash.qml)
-                property bool particleDepth: true // Far particles drawn soft and out of focus (Ninomae.Particles only)
-                property bool particleParallax: false // The particles shift a little with the pointer (Ninomae.Particles only)
-                // A game's way to start that Play uses without asking, as Steam's default launch option:
-                // "<game id>:<option>", the option one of its Steam launch options (GameDetailsPanel's launchMenu)
-                property list<string> launchDefaults: []
-                property bool newsUpdatesOnly: false // News sheet: only game updates (patch notes), not events and promos
-                property real newsVideoVolume: 1 // News sheet: its videos' volume (YouTubePlayer)
-                property string steamApiKey: ""
-                property string steamGridDbApiKey: ""
-                property bool immichEnabled: false // Screenshots panel: upload button to an Immich server
-                property string immichUrl: "" // Older setups only: the server URL is in the keyring with its key, out of the dotfiles
-                // Gameplay clips (services/GameClips.qml): a replay buffer while a game runs, saved with `
-                property bool clipsEnabled: true
-                property bool overlayEnabled: true // The in-game overlay (Super+Shift+G, modules/gameOverlay)
-                property int clipSeconds: 60
-                property bool clipMic: true // Your mic mixed in with the game audio
-                property string clipsFolder: "~/Videos/Clips"
-                property string clipKey: "grave"   // The save key as Hyprland writes it ("SUPER + F9", "code:49"…)
-                property string clipKeyLabel: "`"  // …and as it's shown
             }
             // Settings → Input (applied by services/DeviceSettings.qml over hypr/hyprland/general.lua's values,
             // which these defaults match)

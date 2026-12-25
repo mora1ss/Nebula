@@ -8,8 +8,7 @@
 #  Modes
 #    (none)          Install: pick what to set up from a checklist
 #    --update        Update an existing install: latest files, missing packages,
-#                    new links, Python helpers, drawer plugin, Millennium and
-#                    the Steam plugins, login screen
+#                    new links, Python helpers, drawer plugin, login screen
 #    --uninstall     Remove the config links and put back what they replaced
 #                    (packages and system themes stay)
 #    --check         See if everything is in place (links, settings, packages, the
@@ -27,13 +26,12 @@
 #    --no-boot       Skip the boot splash (off by default anyway)
 #    --boot          Include the boot splash
 #    --music         Include YouTube Music (Pear Desktop, themed; off by default)
-#    --no-steam      Skip the Steam theme
 #    --no-shell      Don't make fish the login shell (uninstall: don't offer bash)
 #    --keyboard K    Keyboard layout for the desktop and login screen, as xkb names it:
 #                    us, de, fr, gb, us:dvorak, de:nodeadkeys… (qwerty and dvorak work too).
 #                    Default: the one this computer uses now
 #    --only a,b      Only these components, with no checklist (install mode): packages, codecs, configs,
-#                    shell, apps, steam, music, sddm, boot, fish
+#                    shell, apps, music, sddm, boot, fish
 #    --skip a,b      Everything except these components
 #    -h, --help      Show this help
 # ─────────────────────────────────────────────────────────────────────────────
@@ -73,7 +71,6 @@ while (( $# )); do
         --no-boot) FORCE[boot]=off ;;
         --boot) FORCE[boot]=on ;;
         --music) FORCE[music]=on ;;
-        --no-steam) FORCE[steam]=off ;;
         --no-shell) FORCE[fish]=off ;;
         --keyboard)
             KEYBOARD=${2:-}; shift
@@ -255,8 +252,8 @@ install)
     ;;
 
 update)
-    steps=(update_files update_packages update_codecs comp_configs update_shell update_steam_plugin update_login_screen update_apps)
-    names=("Latest files" "Packages" "Codecs" "Configs" "Shell extras" "Steam" "Login screen" "App themes")
+    steps=(update_files update_packages update_codecs comp_configs update_shell update_login_screen update_apps)
+    names=("Latest files" "Packages" "Codecs" "Configs" "Shell extras" "Login screen" "App themes")
     NAMES=("${names[@]}") # For the progress file, before the list starts
     [[ -n $PROGRESS ]] || (( DRY_RUN )) || rm -f "$PROGRESS_FILE" # Settings' last one is out of date now
     if (( ! RESTARTED )); then
@@ -273,14 +270,14 @@ update)
         fi
     else
         STEP_NUM=1 RES_NAME=("Latest files") RES_STATUS=("${NINOMAE_PULLED%%|*}") RES_NOTES=("") RES_MSG=("${NINOMAE_PULLED#*|}")
-        unset NINOMAE_PULLED NINOMAE_LOG # Not for what this starts (the shell, Steam)
+        unset NINOMAE_PULLED NINOMAE_LOG # Not for what this starts (the shell)
     fi
     # Noted before the rest, which may not get to the end
     pulled=no news=0; [[ ${RES_MSG[0]} == Pulled* ]] && pulled=yes
     news_mark $pulled && news=1
     # Only installing new packages, a hardware fix, a codec swap or a new login screen needs it
     [[ -n $(missing_packages) || -n $(old_quickshell) ]] || hardware_fixes_pending || { rpmfusion_free && codec_swaps_pending; } \
-        || login_theme_outdated || [[ -e /etc/systemd/system/ninomae-steam-port-guard@.service ]] && sudo_keepalive
+        || login_theme_outdated && sudo_keepalive
     list_start "Updating" "${names[@]}"
     (( LIVE || DRY_RUN )) || print_part 0
     for s in "${steps[@]:1}"; do "$s"; done
@@ -298,8 +295,8 @@ update)
     ;;
 
 check)
-    steps=(check_links check_settings check_packages check_plugin check_steam check_login_screen check_colours check_python check_running)
-    list_start "Checking" "Config links" "Settings" "Packages" "Drawer plugin" "Steam" "Login screen" "Colours" "Python helpers" "Running shell"
+    steps=(check_links check_settings check_packages check_plugin check_login_screen check_colours check_python check_running)
+    list_start "Checking" "Config links" "Settings" "Packages" "Drawer plugin" "Login screen" "Colours" "Python helpers" "Running shell"
     for s in "${steps[@]}"; do "$s"; done
     if flagged; then report "Fix what's flagged with ${c_bold}ninomae update${c_off}"; else report; fi
     (( REPORT_TODO )) && REPORT_FAILED=1 # A check passes only when nothing is flagged
@@ -310,13 +307,12 @@ uninstall)
     printf '\n  %sUninstall will%s\n' "$c_bold" "$c_off"
     info "remove the config links that point into ${DOTFILES/#$HOME/\~}"
     info "put back the files they replaced, from your newest backups"
-    info "remove the Ninomae Steam plugin, and offer to remove the notifications one$( (( keep_fish )) || echo ', and switch back to bash')"
     printf '\n  %sPackages, the login screen and boot themes, and this folder stay%s\n\n' "$c_dim" "$c_off"
     (( ASSUME_YES )) || confirm "Uninstall?" no || die "Cancelled; nothing was changed."
-    names=("Configs" "Steam plugins" "Login shell"); (( keep_fish )) && unset 'names[2]'
+    names=("Configs" "Login shell"); (( keep_fish )) && unset 'names[1]'
     list_start "Uninstalling" "${names[@]}"
     (( DRY_RUN )) || rm -f "$UNFINISHED"
-    uninstall_links; uninstall_steam_plugin
+    uninstall_links
     (( keep_fish )) || uninstall_shell
     report "Log out to leave this desktop; the packages are still installed if you come back" \
            "Remove packages yourself if you like, e.g. ${c_bold}$(distro_remove_hint)${c_off}"

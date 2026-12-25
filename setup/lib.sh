@@ -61,7 +61,7 @@ run() {
     "$@" >>"$LOG" 2>&1 8>&- # 8: the lock. Whatever is started here may outlive the run
 }
 # run_visible CMD…: like run, but the command's own output is shown as well as logged, for steps
-# that talk to the user (the Steam theme's installer, say)
+# that talk to the user
 run_visible() {
     log "\$ $*"
     if (( DRY_RUN )); then dry "$@"; return 0; fi

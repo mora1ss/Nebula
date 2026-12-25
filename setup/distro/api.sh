@@ -93,8 +93,8 @@ migrate_noctalia_cache() {
     [[ -d $from ]] || return 0
     run mkdir -p "$to"
     local d
-    for d in game-launcher media notifications; do
+    for d in media notifications; do
         [[ -d $from/$d ]] && run cp -rn "$from/$d" "$to/"
     done
-    ok "Moved the shell's cache over (box art, cover art, notifications)"
+    ok "Moved the shell's cache over (cover art, notifications)"
 }

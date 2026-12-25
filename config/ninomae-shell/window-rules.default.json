@@ -4,7 +4,7 @@
     "note": "Slightly transparent, so the wallpaper shows through",
     "enabled": true,
     "match": {
-      "class": "^(com\\.microsoft\\.VSCode|kitty|discord|vesktop|org\\.gnome\\.Nautilus|org\\.gnome\\.Loupe|xdg-desktop-portal-gtk|net\\.lutris\\.Lutris|steam|com\\.github\\.th[-_]ch\\.youtube[-_]music)$"
+      "class": "^(com\\.microsoft\\.VSCode|kitty|discord|vesktop|org\\.gnome\\.Nautilus|org\\.gnome\\.Loupe|xdg-desktop-portal-gtk|com\\.github\\.th[-_]ch\\.youtube[-_]music)$"
     },
     "effects": {
       "opacity": "0.94 override 0.94 override"
@@ -244,22 +244,6 @@
     "builtin": true
   },
   {
-    "name": "steam-launching-dialog",
-    "note": "Steam's \"Starting game\" dialog: the shell's launch drawer (modules/gameLauncher/LaunchSplash.qml) already shows the launch and update progress. Put on a hidden workspace, not closed (closing it may cancel the launch), and not just moved off-screen: Steam moves it back",
-    "enabled": true,
-    "match": {
-      "class": "^steam$",
-      "title": "^Launching\\.\\.\\.$"
-    },
-    "effects": {
-      "float": true,
-      "no_initial_focus": true,
-      "no_anim": true,
-      "workspace": "special:steamlaunch silent"
-    },
-    "builtin": true
-  },
-  {
     "name": "picture-in-picture",
     "note": "Picture-in-Picture",
     "enabled": true,
@@ -272,30 +256,6 @@
       "move": "73% 72%",
       "size": "25% 28%",
       "pin": true
-    },
-    "builtin": true
-  },
-  {
-    "name": "tearing-exe",
-    "note": "Lets Windows games (.exe) tear, for lower input lag",
-    "enabled": true,
-    "match": {
-      "title": ".*\\.exe"
-    },
-    "effects": {
-      "immediate": true
-    },
-    "builtin": true
-  },
-  {
-    "name": "tearing-steam-app",
-    "note": "Lets Steam games tear, for lower input lag",
-    "enabled": true,
-    "match": {
-      "class": "^(steam_app).*"
-    },
-    "effects": {
-      "immediate": true
     },
     "builtin": true
   },

@@ -36,9 +36,9 @@ if nvidia and not amd and not intel then
 elseif amd and not nvidia and not intel then
     hl.env("LIBVA_DRIVER_NAME", "radeonsi")
 end
--- Qt's video (the game launcher's Clips) looks for hardware decoders on the GPU that draws the desktop
+-- Qt's video stack looks for hardware decoders on the GPU that draws the desktop
 -- only. Left to check all five kinds, it woke a hybrid laptop's NVIDIA card and froze the shell ~0.4 s
--- the first time Captures opened. VA-API is Intel's and AMD's; an NVIDIA-only machine keeps Qt's default
+-- the first time a video view opened. VA-API is Intel's and AMD's; an NVIDIA-only machine keeps Qt's default
 if amd or intel then
     hl.env("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "vaapi")
     hl.env("QT_FFMPEG_ENCODING_HW_DEVICE_TYPES", "vaapi")

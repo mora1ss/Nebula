@@ -1,5 +1,5 @@
 #pragma once
-// Ninomae.Particles: draws the game launcher's particles (modules/gameLauncher/GameParticles.qml) on the GPU.
+// Ninomae.Particles: draws particle effects on the GPU.
 // The particles still move in JavaScript; each frame it hands over a list of primitives (submit), drawn here into
 // the item's own texture with the Canvas's blend modes (source-over, lighter, screen), so it looks the same as the
 // Canvas did without rasterising and uploading the whole banner every frame. Each primitive is 24 floats:

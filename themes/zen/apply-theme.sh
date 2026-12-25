@@ -17,26 +17,9 @@ colors_json() {
     sed -n 's/^ *--nino-\([a-z0-9-]*\): *\(#[0-9a-fA-F]\{6\}\);.*/"\1": "\2"/p' "$SRC/ninomae-colors.css" |
         paste -sd, | sed 's/^/{/; s/$/}/'
 }
-# Immich's server (host[:port]) for chrome/immich.css.in, or "": from the keyring, where Settings → Games
-# keeps its URL, so the address isn't in the dotfiles. The keyring can be locked when this runs (matugen
-# at login): then the last one found, kept in local state (also outside the dotfiles)
+# Immich's server (host[:port]) for chrome/immich.css.in, or "": from the last one found, kept in local state
 immich_host() {
     local cache="${XDG_STATE_HOME:-$HOME/.local/state}/ninomae-shell/immich-host"
-    local unlocked="$HERE/../../config/quickshell/Ninomae/scripts/keyring/is_unlocked.sh"
-    if "$unlocked" 2>/dev/null; then
-        local host
-        host=$(secret-tool lookup application ninomae-shell 2>/dev/null | python3 -c '
-import json, re, sys, urllib.parse
-try:
-    url = json.load(sys.stdin).get("gameLauncher", {}).get("immichUrl", "").strip()
-except ValueError:
-    sys.exit()
-host = urllib.parse.urlsplit(url if "//" in url else "https://" + url).netloc if url else ""
-print(host if re.fullmatch(r"[A-Za-z0-9.:-]+", host) else "")  # It goes inside a CSS string
-' 2>/dev/null) || host=""
-        mkdir -p "$(dirname "$cache")"
-        if [ -n "$host" ]; then printf '%s\n' "$host" > "$cache"; else rm -f "$cache"; fi
-    fi
     [ -f "$cache" ] && head -1 "$cache"
     return 0
 }

@@ -18,11 +18,6 @@ fi
 QS_CONFIG="Ninomae"
 GENERATED="${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/user/generated" # What the wallpaper colours make
 VENV="$HOME/.local/state/quickshell/.venv"
-STEAM_PLUGIN_ID="me.tysmith.steam-native-notifications"
-STEAM_PLUGIN="${XDG_DATA_HOME:-$HOME/.local/share}/millennium/plugins/$STEAM_PLUGIN_ID.star"
-STEAM_THEME="$HOME/.local/share/Steam/millennium/themes/Material-Theme"
-NINOMAE_PLUGIN="${XDG_DATA_HOME:-$HOME/.local/share}/millennium/plugins/ninomae"
-STEAM_CONTROL="$DOTFILES/config/quickshell/Ninomae/scripts/game-launcher/steam_control.py"
 
 # home path (relative to $HOME)  →  path inside this repo
 LINKS=(
@@ -64,7 +59,7 @@ LOCAL_COPIES=(
 KEEP_ACROSS_PULL=(config/gtk-3.0/bookmarks)
 
 # The checklist: "label|key|on-by-default". Labels mustn't contain commas
-COMPONENT_KEYS=(packages codecs configs shell apps steam music sddm boot fish)
+COMPONENT_KEYS=(packages codecs configs shell apps music sddm boot fish)
 COMPONENTS=()
 components_refresh() {
     local codecs_label
@@ -76,7 +71,6 @@ components_refresh() {
         "Configs — linked into ~/.config · fonts · icons · wallpapers|configs|on"
         "Shell extras — Python helpers · gooey drawer plugin · wallpaper colours|shell|on"
         "App themes — VS Code · Zen · Discord (the ones installed)|apps|on"
-        "Steam — Material theme · notifications · the launcher's download controls|steam|on"
         "YouTube Music — the Pear Desktop app · themed with your wallpaper (needs sudo)|music|off"
         "Login screen — SDDM theme (needs sudo)|sddm|on"
         "Boot splash — Plymouth theme · rebuilds the boot image (needs sudo)|boot|off"
