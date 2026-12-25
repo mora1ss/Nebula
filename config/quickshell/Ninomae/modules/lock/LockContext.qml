@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pam
-import qs.services
 
 Scope {
     id: root
@@ -21,7 +20,8 @@ Scope {
     property bool active: false
     property bool clockAwake: false
     property int failedAttempts: 0
-    readonly property bool capsLockOn: CapsLock.capsLockActive
+    property bool capsLockState: false
+    readonly property bool capsLockOn: capsLockState
 
     function wakeClock() {
         root.clockAwake = true
@@ -48,8 +48,8 @@ Scope {
             showFailure = false
             currentText = ""
             clockAwake = false
-            CapsLock.checkCapsLock()
         }
+        capsLockState = false
     }
 
     function resetTargetAction() { root.targetAction = LockContext.ActionEnum.Unlock; }
@@ -76,6 +76,34 @@ Scope {
         GlobalStates.screenLockContainsCharacters = currentText.length > 0;
         passwordClearTimer.restart();
         pokeClock();
+    }
+
+    Process {
+        id: capsLockProc
+        command: ["hyprctl", "devices", "-j"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const data = JSON.parse(text);
+                    const keyboards = data.keyboards ?? [];
+                    const main = keyboards.find(kb => kb.main === true);
+                    root.capsLockState = main?.capsLock === true;
+                } catch (e) {
+                    // Keep previous state on transient read/parse errors.
+                }
+            }
+        }
+    }
+
+    Timer {
+        interval: 400
+        running: root.active
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            if (!capsLockProc.running)
+                capsLockProc.running = true;
+        }
     }
 
     function tryUnlock() {
