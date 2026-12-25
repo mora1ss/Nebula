@@ -8,7 +8,7 @@ ToolTip {
     property bool alternativeVisibleCondition: false
     property color backgroundColor: Appearance?.colors.colTooltip ?? "#3C4043"
     property color textColor: Appearance?.colors.colOnTooltip ?? "#FFFFFF"
-    readonly property bool internalVisibleCondition: (extraVisibleCondition && !!parent && (parent.hovered === undefined || parent.hovered)) || alternativeVisibleCondition
+    readonly property bool internalVisibleCondition: (extraVisibleCondition && !!parent && parent.visible && (parent.hovered === undefined || parent.hovered)) || alternativeVisibleCondition
     verticalPadding: 5
     horizontalPadding: 10
     background: null

@@ -526,7 +526,10 @@ MouseArea {
                         implicitWidth: 30; implicitHeight: 30; radius: 15
                         color: ColorUtils.transparentize(Appearance.colors.colError, 0.82)
                         MaterialSymbol { anchors.centerIn: parent; text: "keyboard_capslock"; iconSize: 17; color: Appearance.colors.colError }
-                        StyledToolTip { text: Translation.tr("Caps Lock is on") }
+                        StyledToolTip {
+                            extraVisibleCondition: root.context.capsLockOn
+                            text: Translation.tr("Caps Lock is on")
+                        }
                     }
 
                     RippleButton {
