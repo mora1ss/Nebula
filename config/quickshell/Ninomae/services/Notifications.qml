@@ -328,7 +328,6 @@ Singleton {
                 maxId = Math.max(maxId, notif.notificationId)
             })
             root.idOffset = maxId
-            root.sweepEphemeral() // Yesterday's "is playing" shouldn't greet you on login
             root.loaded = true
         }
         onLoadFailed: (error) => {
