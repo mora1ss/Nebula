@@ -60,20 +60,20 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 --   quickshell.dbus.properties  a media player or tray app that can't answer a property (Zen's
 --                            playback position, apps that quit), many times over
 hl.env("QT_LOGGING_RULES", "qt.qpa.wayland.textinput=false;quickshell.desktopentry.warning=false;qt.qpa.services.warning=false;qt.qml.propertyCache.append.warning=false;quickshell.service.pipewire.loop.warning=false;quickshell.dbus.properties.warning=false")
--- User QML modules (Ninomae.Blobs for the launcher, see config/quickshell/plugins)
+-- User QML modules (Nebula.Blobs for the launcher, see config/quickshell/plugins)
 hl.env("QML_IMPORT_PATH", os.getenv("HOME") .. "/.local/lib/qt6/qml")
 
--- Cursor: Rosé Pine in the wallpaper's accent (recolor_cursor.py makes Ninomae-Cursor-accent, both formats
+-- Cursor: Rosé Pine in the wallpaper's accent (recolor_cursor.py makes Nebula-Cursor-accent, both formats
 -- in one folder); the plain Rosé Pine one until it has been made
-local accentCursor = io.open(os.getenv("HOME") .. "/.local/share/icons/Ninomae-Cursor-accent/manifest.hl")
+local accentCursor = io.open(os.getenv("HOME") .. "/.local/share/icons/Nebula-Cursor-accent/manifest.hl")
 if accentCursor then accentCursor:close() end
-hl.env("XCURSOR_THEME", accentCursor and "Ninomae-Cursor-accent" or "BreezeX-RosePine-Linux")
+hl.env("XCURSOR_THEME", accentCursor and "Nebula-Cursor-accent" or "BreezeX-RosePine-Linux")
 hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", accentCursor and "Ninomae-Cursor-accent" or "rose-pine-hyprcursor")
+hl.env("HYPRCURSOR_THEME", accentCursor and "Nebula-Cursor-accent" or "rose-pine-hyprcursor")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Quickshell virtual environment
-hl.env("NINOMAE_SHELL_VIRTUAL_ENV", os.getenv("HOME") .. "/.local/state/quickshell/.venv") -- Full path: scripts use it as-is
+hl.env("NEBULA_SHELL_VIRTUAL_ENV", os.getenv("HOME") .. "/.local/state/quickshell/.venv") -- Full path: scripts use it as-is
 
 -- Default terminal emulator
 hl.env("TERMINAL", "kitty -1")

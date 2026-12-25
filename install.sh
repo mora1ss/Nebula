@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1010,SC2034,SC2154 # result done, and names the other setup files use
 # ─────────────────────────────────────────────────────────────────────────────
-#  Ninomae dotfiles installer (Fedora and CachyOS)
+#  Nebula dotfiles installer (Fedora and CachyOS)
 #
 #  Usage:  ./install.sh [mode] [options]
 #
@@ -15,7 +15,7 @@
 #                    drawer plugin, colours, the running shell). Changes nothing
 #    --news          What the last update brought. Changes nothing
 #
-#  In fish, `ninomae update`, `ninomae check` and `ninomae news` run these
+#  In fish, `nebula update`, `nebula check` and `nebula news` run these
 #
 #  Options
 #    --dry-run       Show what would happen, change nothing
@@ -37,8 +37,23 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -uo pipefail
 
-DOTFILES="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-DOTFILES_HOME="$HOME/Ninomae-Shell" # Where the folder has to live (matugen's config points here)
+REPO_URL="https://github.com/mora1ss/Nebula.git"
+DOTFILES_HOME="$HOME/.local/share/Nebula" # Where the folder has to live (matugen's config points here)
+
+# Bootstrap: allow `bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/main/install.sh)"`
+_self="${BASH_SOURCE[0]:-}"
+_self_dir=""
+[[ -n $_self ]] && _self_dir="$(cd -- "$(dirname -- "$_self")" && pwd 2>/dev/null || true)"
+if [[ -z $_self_dir || ! -f "$_self_dir/setup/lib.sh" ]]; then
+    if [[ ! -d "$DOTFILES_HOME/.git" ]]; then
+        command -v git >/dev/null 2>&1 || { echo "git is required. Install it, then run this again." >&2; exit 1; }
+        mkdir -p "$(dirname "$DOTFILES_HOME")"
+        git clone "$REPO_URL" "$DOTFILES_HOME" || { echo "Couldn't clone $REPO_URL" >&2; exit 1; }
+    fi
+    exec bash "$DOTFILES_HOME/install.sh" "$@"
+fi
+
+DOTFILES="$_self_dir"
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 ORIG_ARGS=("$@") # Kept for re-running from $DOTFILES_HOME after the folder is moved there
 
@@ -53,7 +68,7 @@ usage() { # The comment header at the top of this file
 source "$DOTFILES/setup/lib.sh"
 # The distribution is identified after the arguments are parsed (below), so common.sh only loads the
 # detection, manifest and adapter interface here; the adapter and components follow the parse.
-NINOMAE_DEFER_DISTRO=1
+NEBULA_DEFER_DISTRO=1
 # shellcheck source=/dev/null
 for f in progress common keyboard news; do source "$DOTFILES/setup/$f.sh"; done
 
@@ -108,7 +123,7 @@ exec 8>"$LOG_DIR/install.lock"
 flock -n 8 || die "The installer is already running in another terminal."
 
 # ── Welcome ─────────────────────────────────────────────────────────────────
-RESTARTED=0; [[ -n ${NINOMAE_PULLED:-} && $MODE == update ]] && RESTARTED=1 # By update, after its pull
+RESTARTED=0; [[ -n ${NEBULA_PULLED:-} && $MODE == update ]] && RESTARTED=1 # By update, after its pull
 (( RESTARTED )) || banner "${MODE/#install/installer}" "$(distro_banner_info)"
 (( DRY_RUN && ! RESTARTED )) && printf '  %sDry run: nothing will be changed%s\n' "$c_warn" "$c_off"
 
@@ -121,26 +136,27 @@ if [[ $MODE == install ]]; then
     (( free_gb < 4 )) && warn "Only ${free_gb} GB free in your home, the install needs about 4 GB"
 fi
 
-# Some configs (matugen's output paths) refer to ~/Ninomae-Shell directly, so the script auto puts the files into that directory and symlinks them
+# Some configs (matugen's output paths) refer to ~/.local/share/Nebula directly, so the script auto puts the files into that directory and symlinks them
 if [[ $DOTFILES != "$DOTFILES_HOME" ]]; then
     [[ $MODE == install ]] || die "Run this from $DOTFILES_HOME (where the installed copy lives)."
-    section "Putting Ninomae-Shell at $DOTFILES_HOME"
+    section "Putting Nebula at $DOTFILES_HOME"
     [[ $DOTFILES_HOME == "$DOTFILES"/* ]] && die "Can't move $DOTFILES into a folder inside itself."
     if [[ -e $DOTFILES_HOME || -L $DOTFILES_HOME ]]; then
         confirm "$DOTFILES_HOME already exists. Move it to $BACKUP_DIR and use this copy?" \
             || die "Left $DOTFILES_HOME alone. Move or remove it, or run $DOTFILES_HOME/install.sh instead."
-        run mkdir -p "$BACKUP_DIR" && run mv "$DOTFILES_HOME" "$BACKUP_DIR/Ninomae-Shell" \
+        run mkdir -p "$BACKUP_DIR" && run mv "$DOTFILES_HOME" "$BACKUP_DIR/Nebula" \
             || die "Couldn't move the old $DOTFILES_HOME aside."
-        warn "Previous $DOTFILES_HOME moved to $BACKUP_DIR/Ninomae-Shell"
+        warn "Previous $DOTFILES_HOME moved to $BACKUP_DIR/Nebula"
     fi
-    if [[ $DOTFILES == "$HOME"/* ]]; then run mv "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't move the folder."; ok "Moved from $DOTFILES"
+    if [[ -d "$DOTFILES/.git" ]]; then run cp -a "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't copy the folder."; ok "Copied from $DOTFILES"
+    elif [[ $DOTFILES == "$HOME"/* ]]; then run mv "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't move the folder."; ok "Moved from $DOTFILES"
     else run cp -a "$DOTFILES" "$DOTFILES_HOME" || die "Couldn't copy the folder."; ok "Copied from $DOTFILES"; fi
     if (( DRY_RUN )); then warn "Dry run continues from $DOTFILES"
     else cd "$DOTFILES_HOME" && exec bash "$DOTFILES_HOME/install.sh" "${ORIG_ARGS[@]}"; fi
 fi
 
 # Nothing asked for: open on what fits. A run that didn't finish, an install, or (below) the checklist
-UNFINISHED="${XDG_STATE_HOME:-$HOME/.local/state}/ninomae-install/unfinished" # The components it still had to do
+UNFINISHED="${XDG_STATE_HOME:-$HOME/.local/state}/nebula-install/unfinished" # The components it still had to do
 if (( INTERACTIVE && ! ASSUME_YES && ! MODE_GIVEN && ! ${#FORCE[@]} && ! REDO )); then
     if [[ -s $UNFINISHED ]]; then
         read -ra left <"$UNFINISHED"; names=()
@@ -148,7 +164,7 @@ if (( INTERACTIVE && ! ASSUME_YES && ! MODE_GIVEN && ! ${#FORCE[@]} && ! REDO ))
         printf '\n  The last run left: %s\n' "$(printf '%s · ' "${names[@]}" | sed 's/ · $//')"
         pick=$(choose_one "What would you like to do?" finish "Finish it|finish" "Choose what to set up|install" "Uninstall|uninstall") || die "Cancelled; nothing was changed."
     elif ready_configs; then
-        pick=$(choose_one "Ninomae is installed. What would you like to do?" update "Update|update" "Change what's set up|install" \
+        pick=$(choose_one "Nebula is installed. What would you like to do?" update "Update|update" "Change what's set up|install" \
             "Check everything|check" "Uninstall|uninstall") || die "Cancelled; nothing was changed."
     else pick=install; fi
     case $pick in
@@ -169,7 +185,7 @@ sudo_keepalive() { # Ask for the password once, and keep sudo alive for the rest
     list_leave
     if [[ -n $PROGRESS ]]; then
         sudo -v; local s=$?
-        qs -c Ninomae ipc call password "done" >/dev/null 2>&1 # The prompt can go
+        qs -c Nebula ipc call password "done" >/dev/null 2>&1 # The prompt can go
         (( s == 0 )) || die "It needs your password to go on"
     else sudo -v || die "sudo is required for the steps you picked."; fi
     # 8>&-: not the lock, or the next run would be told this one is still going until the sleep ends
@@ -266,11 +282,11 @@ update)
         # The rest runs from the files just pulled: this process has the old ones loaded, so it would miss
         # whatever packages, links and steps the pull added
         if (( ! DRY_RUN )); then
-            NINOMAE_PULLED="${RES_STATUS[0]}|${RES_MSG[0]}" NINOMAE_LOG="$LOG" exec bash "$DOTFILES/install.sh" "${ORIG_ARGS[@]}"
+            NEBULA_PULLED="${RES_STATUS[0]}|${RES_MSG[0]}" NEBULA_LOG="$LOG" exec bash "$DOTFILES/install.sh" "${ORIG_ARGS[@]}"
         fi
     else
-        STEP_NUM=1 RES_NAME=("Latest files") RES_STATUS=("${NINOMAE_PULLED%%|*}") RES_NOTES=("") RES_MSG=("${NINOMAE_PULLED#*|}")
-        unset NINOMAE_PULLED NINOMAE_LOG # Not for what this starts (the shell)
+        STEP_NUM=1 RES_NAME=("Latest files") RES_STATUS=("${NEBULA_PULLED%%|*}") RES_NOTES=("") RES_MSG=("${NEBULA_PULLED#*|}")
+        unset NEBULA_PULLED NEBULA_LOG # Not for what this starts (the shell)
     fi
     # Noted before the rest, which may not get to the end
     pulled=no news=0; [[ ${RES_MSG[0]} == Pulled* ]] && pulled=yes
@@ -281,7 +297,7 @@ update)
     list_start "Updating" "${names[@]}"
     (( LIVE || DRY_RUN )) || print_part 0
     for s in "${steps[@]:1}"; do "$s"; done
-    report "Check everything any time: ${c_bold}ninomae check${c_off}"
+    report "Check everything any time: ${c_bold}nebula check${c_off}"
     (( news )) && { news_show short; echo; }
     if [[ -n $PROGRESS ]]; then progress_end "done"; exit $(( REPORT_FAILED > 0 )); fi # Restarting is the page's button
     # A running shell keeps the old files loaded until it restarts
@@ -298,7 +314,7 @@ check)
     steps=(check_links check_settings check_packages check_plugin check_login_screen check_colours check_python check_running)
     list_start "Checking" "Config links" "Settings" "Packages" "Drawer plugin" "Login screen" "Colours" "Python helpers" "Running shell"
     for s in "${steps[@]}"; do "$s"; done
-    if flagged; then report "Fix what's flagged with ${c_bold}ninomae update${c_off}"; else report; fi
+    if flagged; then report "Fix what's flagged with ${c_bold}nebula update${c_off}"; else report; fi
     (( REPORT_TODO )) && REPORT_FAILED=1 # A check passes only when nothing is flagged
     ;;
 

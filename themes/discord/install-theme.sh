@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sets up the Discord theme in Vesktop (Discord client with Vencord built in): copies the Ninomae
+# Sets up the Discord theme in Vesktop (Discord client with Vencord built in): copies the Nebula
 # theme (midnight, coloured by matugen) into Vesktop's themes folder and turns it on. Safe to re-run.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,16 +14,16 @@ fi
 
 mkdir -p "$DATA/themes" "$(dirname "$SETTINGS")"
 "$HERE/apply-theme.sh"
-[[ -f "$DATA/themes/ninomae.theme.css" ]] || echo "  ! No colours yet; they're generated on the next wallpaper change"
+[[ -f "$DATA/themes/nebula.theme.css" ]] || echo "  ! No colours yet; they're generated on the next wallpaper change"
 
 python3 - "$SETTINGS" <<'PY'
 import json, os, sys
 path = sys.argv[1]
 settings = json.load(open(path)) if os.path.exists(path) else {}
 themes = settings.setdefault("enabledThemes", [])
-if "ninomae.theme.css" not in themes:
-    themes.append("ninomae.theme.css")
+if "nebula.theme.css" not in themes:
+    themes.append("nebula.theme.css")
 with open(path, "w") as f:
     json.dump(settings, f, indent=4)
 PY
-echo "  ✓ Ninomae theme enabled in Vesktop"
+echo "  ✓ Nebula theme enabled in Vesktop"

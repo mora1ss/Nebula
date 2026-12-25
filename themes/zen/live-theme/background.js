@@ -1,4 +1,4 @@
-// Ninomae live theme: puts the shell's wallpaper colours on Zen as they change, without a restart.
+// Nebula live theme: puts the shell's wallpaper colours on Zen as they change, without a restart.
 // themes/zen/apply-theme.sh writes colors.json next to this file whenever matugen regenerates the
 // colours (it runs from a folder Zen's sandbox can see, through a proxy file in the profile). This
 // reads it once a second and, when it changed, sets it as the browser theme.

@@ -29,7 +29,7 @@ comp_apps() {
     ensure_colours
     local did=() failed=0
     if command -v code >/dev/null || command -v codium >/dev/null; then
-        run "$DOTFILES/themes/vscode/install-theme.sh" && { ok "VS Code: Ninomae theme selected"; did+=("VS Code"); } || failed=1
+        run "$DOTFILES/themes/vscode/install-theme.sh" && { ok "VS Code: Nebula theme selected"; did+=("VS Code"); } || failed=1
     else info "VS Code isn't installed, skipped"; fi
     if [[ -f "$HOME/.var/app/app.zen_browser.zen/.zen/profiles.ini" || -f "$HOME/.zen/profiles.ini" ]]; then
         run "$DOTFILES/themes/zen/apply-theme.sh" && { ok "Zen: theme copied into your profiles"; did+=("Zen"); } || failed=1

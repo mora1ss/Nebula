@@ -1,10 +1,10 @@
-/* Ninomae theme for Zen's own pages (new tab, settings, about:*). Colours from ninomae-colors.css, which
+/* Nebula theme for Zen's own pages (new tab, settings, about:*). Colours from nebula-colors.css, which
    Zen reads at startup; the new tab's main colours also follow the live theme as they change (below). */
-@import "ninomae-colors.css";
+@import "nebula-colors.css";
 
 /* New tab / home / private window */
 @-moz-document url-prefix("about:newtab"), url-prefix("about:home"), url-prefix("about:privatebrowsing") {
-  /* Live colours: the browser theme from the Ninomae live theme extension reaches these pages as
+  /* Live colours: the browser theme from the Nebula live theme extension reaches these pages as
      their three new-tab colours (on the root; the rules below set the body's from --nino-*) */
   :root[lwt-newtab] {
     --nino-bg: var(--newtab-background-color);

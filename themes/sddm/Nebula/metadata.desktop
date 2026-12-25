@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Nebula
+Description=Material 3 greeter matching the Nebula quickshell lock screen
+Author=mora1ss
+Type=sddm-theme
+Version=3.0
+Main=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

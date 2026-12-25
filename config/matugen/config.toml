@@ -33,24 +33,24 @@ output_path = '~/.local/state/quickshell/user/generated/wallpaper/path.txt'
 
 [templates.sddm]
 input_path = '~/.config/matugen/templates/sddm/theme.conf'
-output_path = '~/Ninomae-Shell/themes/sddm/Ninomae/theme.conf'
-post_hook = 'bash ~/Ninomae-Shell/themes/sddm/sync-theme.sh'
+output_path = '~/.local/share/Nebula/themes/sddm/Nebula/theme.conf'
+post_hook = 'bash ~/.local/share/Nebula/themes/sddm/sync-theme.sh'
 
 [templates.vscode]
-input_path = '~/.config/matugen/templates/vscode/ninomae-color-theme.json'
-output_path = '~/Ninomae-Shell/themes/vscode/ninomae-theme/themes/ninomae-color-theme.json'
-post_hook = 'bash ~/Ninomae-Shell/themes/vscode/apply-live.sh'
+input_path = '~/.config/matugen/templates/vscode/nebula-color-theme.json'
+output_path = '~/.local/share/Nebula/themes/vscode/nebula-theme/themes/nebula-color-theme.json'
+post_hook = 'bash ~/.local/share/Nebula/themes/vscode/apply-live.sh'
 
 [templates.zen]
-input_path = '~/.config/matugen/templates/zen/ninomae-colors.css'
-output_path = '~/Ninomae-Shell/themes/zen/chrome/ninomae-colors.css'
-post_hook = 'bash ~/Ninomae-Shell/themes/zen/apply-theme.sh'
+input_path = '~/.config/matugen/templates/zen/nebula-colors.css'
+output_path = '~/.local/share/Nebula/themes/zen/chrome/nebula-colors.css'
+post_hook = 'bash ~/.local/share/Nebula/themes/zen/apply-theme.sh'
 
 
 [templates.discord]
-input_path = '~/.config/matugen/templates/discord/ninomae.theme.css'
-output_path = '~/Ninomae-Shell/themes/discord/ninomae.theme.css'
-post_hook = 'bash ~/Ninomae-Shell/themes/discord/apply-theme.sh'
+input_path = '~/.config/matugen/templates/discord/nebula.theme.css'
+output_path = '~/.local/share/Nebula/themes/discord/nebula.theme.css'
+post_hook = 'bash ~/.local/share/Nebula/themes/discord/apply-theme.sh'
 
 [templates.mangohud]
 input_path = '~/.config/matugen/templates/mangohud/MangoHud.conf'
@@ -58,6 +58,6 @@ output_path = '~/.config/MangoHud/MangoHud.conf'
 post_hook = 'sed -i "s|@HOME@|$HOME|" ~/.config/MangoHud/MangoHud.conf' # MangoHud wants the font's full path
 
 [templates.btop]
-input_path = '~/.config/matugen/templates/btop/ninomae.theme'
-output_path = '~/.config/btop/themes/ninomae.theme'
+input_path = '~/.config/matugen/templates/btop/nebula.theme'
+output_path = '~/.config/btop/themes/nebula.theme'
 post_hook = 'pkill -USR2 -x btop || true' # btop reloads its config (and theme) on SIGUSR2

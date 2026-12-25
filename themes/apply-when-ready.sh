@@ -7,7 +7,7 @@
 # when nothing is.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/ninomae-shell"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/nebula-shell"
 ZEN_ROOTS=("$HOME/.var/app/app.zen_browser.zen/.zen" "$HOME/.zen")
 
 mkdir -p "$STATE"
@@ -37,12 +37,12 @@ zen_failed=0 ytm_failed=0
 while true; do
     if (( ! zen_failed )) && zen_installed && zen_unthemed; then
         if "$HERE/zen/apply-theme.sh" >/dev/null 2>&1; then
-            notify-send -a "Ninomae" -i applications-internet "Zen themed" "It matches your wallpaper from the next time you open it." 2>/dev/null
+            notify-send -a "Nebula" -i applications-internet "Zen themed" "It matches your wallpaper from the next time you open it." 2>/dev/null
         else zen_failed=1; fi # Not again this session: themes/zen/apply-theme.sh by hand shows why
     fi
     if (( ! ytm_failed )) && ytm_installed && ytm_unthemed && ytm_closed; then
         if "$HERE/youtube-music/install-theme.sh" >/dev/null 2>&1; then
-            notify-send -a "Ninomae" -i youtube-music "YouTube Music themed" "It matches your wallpaper from the next time you open it." 2>/dev/null
+            notify-send -a "Nebula" -i youtube-music "YouTube Music themed" "It matches your wallpaper from the next time you open it." 2>/dev/null
         else ytm_failed=1; fi
     fi
     # Anything left that could still happen this session?

@@ -2,8 +2,8 @@
 # shellcheck disable=SC1010,SC2034,SC2154 # result done, and names the other setup files use
 # Shell extras: Python helpers, the drawer plugin, colours
 
-BLOBS="$DOTFILES/config/quickshell/plugins/ninomae-blobs"
-BLOBS_BUILT="$HOME/.local/lib/qt6/qml/Ninomae/Blobs/.built-against"
+BLOBS="$DOTFILES/config/quickshell/plugins/nebula-blobs"
+BLOBS_BUILT="$HOME/.local/lib/qt6/qml/Nebula/Blobs/.built-against"
 PIP_STAMP="$VENV/.upgraded" # When the helpers were last upgraded
 python_env() { # python_env [--upgrade]: with it, also when they work but were last upgraded over a week ago
     if [[ ! -x "$VENV/bin/python" ]]; then
@@ -26,7 +26,7 @@ build_blobs() { # build_blobs [--if-needed]: with it, skip when the build matche
         return 0
     fi
     if command -v cmake >/dev/null && distro_plugin_build_deps; then
-        spin "Gooey drawer plugin (Ninomae.Blobs)" "$BLOBS/build.sh"
+        spin "Gooey drawer plugin (Nebula.Blobs)" "$BLOBS/build.sh"
     else
         warn "Build tools missing (install the packages first), the shell falls back to plain drawers"
         return 1
@@ -37,7 +37,7 @@ build_blobs() { # build_blobs [--if-needed]: with it, skip when the build matche
 make_colours() {
     local switch="$HOME/.config/quickshell/$QS_CONFIG/scripts/colors/switchwall.sh" wall mode=()
     # Your wallpaper, with its mode kept, when one is set. Without generated colours it's a first run: dark
-    wall=$(jq -r '.background.wallpaperPath // ""' "$DOTFILES/config/ninomae-shell/config.json" 2>/dev/null)
+    wall=$(jq -r '.background.wallpaperPath // ""' "$DOTFILES/config/nebula-shell/config.json" 2>/dev/null)
     wall=${wall/#\~\//$HOME/}
     [[ -f $GENERATED/material_colors.scss ]] || mode=(--mode dark)
     if [[ -f $wall ]]; then
@@ -63,7 +63,7 @@ finish_colours() {
     return 0
 }
 ensure_colours() {
-    [[ -f "$DOTFILES/themes/sddm/Ninomae/theme.conf" ]] && return 0
+    [[ -f "$DOTFILES/themes/sddm/Nebula/theme.conf" ]] && return 0
     info "No colours yet: making them from the wallpaper first"
     make_colours
 }
@@ -88,8 +88,8 @@ update_shell() {
 
 check_plugin() {
     step "Gooey drawer plugin"
-    if [[ ! -f $BLOBS_BUILT ]]; then result todo "Not built, run ninomae update"
-    elif ! blobs_current; then result todo "Out of date, run ninomae update"
+    if [[ ! -f $BLOBS_BUILT ]]; then result todo "Not built, run nebula update"
+    elif ! blobs_current; then result todo "Out of date, run nebula update"
     else result done "Up to date"; fi
 }
 
@@ -103,7 +103,7 @@ check_colours() {
 check_python() {
     step "Python helpers"
     if python_works; then result done "Working"
-    else result todo "Missing or broken, run ninomae update"; fi
+    else result todo "Missing or broken, run nebula update"; fi
 }
 
 check_running() {
@@ -123,7 +123,7 @@ missing_colours() { # The generated colour files that aren't there, one per line
     local f
     for f in "$GENERATED/material_colors.scss" "$GENERATED/terminal/sequences.txt" "$GENERATED/terminal/kitty-colors.conf" \
              "$DOTFILES/config/gtk-3.0/gtk.css" "$DOTFILES/config/gtk-4.0/gtk.css" \
-             "$DOTFILES/config/fuzzel/fuzzel_theme.ini" "$DOTFILES/config/btop/themes/ninomae.theme"; do
+             "$DOTFILES/config/fuzzel/fuzzel_theme.ini" "$DOTFILES/config/btop/themes/nebula.theme"; do
         [[ -f $f ]] || echo "${f/#$HOME/\~}"
     done
 }

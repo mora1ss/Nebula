@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # VS Code only reads a colour theme's file when the theme loads, so an open window kept its old colours
-# after a wallpaper change. It does apply settings.json live, so this copies the Ninomae theme's colours
-# into settings.json as overrides scoped to "[Ninomae]" (ignored with any other theme). Run by matugen.
-THEME="$(dirname "$(readlink -f "$0")")/ninomae-theme/themes/ninomae-color-theme.json"
+# after a wallpaper change. It does apply settings.json live, so this copies the Nebula theme's colours
+# into settings.json as overrides scoped to "[Nebula]" (ignored with any other theme). Run by matugen.
+THEME="$(dirname "$(readlink -f "$0")")/nebula-theme/themes/nebula-color-theme.json"
 [[ -f "$THEME" ]] || exit 0
 for settings in "${XDG_CONFIG_HOME:-$HOME/.config}/Code/User/settings.json" "${XDG_CONFIG_HOME:-$HOME/.config}/VSCodium/User/settings.json"; do
     [[ -f "$settings" ]] || continue
@@ -14,7 +14,7 @@ try:
     settings = json.load(open(settings_path))
 except ValueError:
     sys.exit(0)  # Has comments or isn't plain JSON: leave the user's file alone
-key = "[" + theme.get("name", "Ninomae") + "]"
+key = "[" + theme.get("name", "Nebula") + "]"
 settings.setdefault("workbench.colorCustomizations", {})[key] = theme.get("colors", {})
 settings.setdefault("editor.tokenColorCustomizations", {})[key] = {"textMateRules": theme.get("tokenColors", [])}
 if theme.get("semanticTokenColors"):

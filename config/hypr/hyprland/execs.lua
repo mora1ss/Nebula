@@ -26,14 +26,14 @@ hl.on("hyprland.start", function()
 
     -- GTK theme (needs the adw-gtk3-theme package). Set here so a fresh install is themed
     -- without nwg-look. Colours come from matugen's gtk.css; light/dark is set by switchwall.sh.
-    local accentCursor = io.open(os.getenv("HOME") .. "/.local/share/icons/Ninomae-Cursor-accent/manifest.hl")
+    local accentCursor = io.open(os.getenv("HOME") .. "/.local/share/icons/Nebula-Cursor-accent/manifest.hl")
     if accentCursor then accentCursor:close() end
     local gtk = {
         ["gtk-theme"]    = "adw-gtk3-dark",
-        -- Ninomae-Icons-purple with its accent recoloured to the wallpaper's (recolor_icons.py)
-        ["icon-theme"]   = "Ninomae-Icons-accent",
+        -- Nebula-Icons-purple with its accent recoloured to the wallpaper's (recolor_icons.py)
+        ["icon-theme"]   = "Nebula-Icons-accent",
         -- Rosé Pine in the accent once recolor_cursor.py has made it (see env.lua)
-        ["cursor-theme"] = accentCursor and "Ninomae-Cursor-accent" or "BreezeX-RosePine-Linux",
+        ["cursor-theme"] = accentCursor and "Nebula-Cursor-accent" or "BreezeX-RosePine-Linux",
         ["cursor-size"]  = "24",
     }
     for key, value in pairs(gtk) do
@@ -51,9 +51,9 @@ hl.on("hyprland.start", function()
     -- centre's Sound page sets them, services/EasyEffects.qml)
     hl.exec_cmd("easyeffects --service-mode --hide-window")
     -- Rebuild the gooey drawer plugin if Qt was updated (or its sources changed); offers a shell restart after
-    hl.exec_cmd("~/.config/quickshell/plugins/ninomae-blobs/ensure-built.sh")
+    hl.exec_cmd("~/.config/quickshell/plugins/nebula-blobs/ensure-built.sh")
     -- Theme Zen and YouTube Music once they've been opened (a fresh install hasn't yet); exits straight away when they're done
-    hl.exec_cmd("~/Ninomae-Shell/themes/apply-when-ready.sh")
+    hl.exec_cmd("~/.local/share/Nebula/themes/apply-when-ready.sh")
     -- Bring a video wallpaper back (switchwall.sh writes this; it's empty for image wallpapers)
     hl.exec_cmd("sh -c 'f=~/.config/hypr/custom/scripts/__restore_video_wallpaper.sh; [ -x \"$f\" ] && exec \"$f\"'")
 

@@ -6,8 +6,8 @@ import os
 import pty
 import sys
 
-env = {k: v for k, v in os.environ.items() if k not in ("NINOMAE_SETTINGS_APP", "NINOMAE_PULLED", "NINOMAE_LOG")}
-env.update(NINOMAE_PROGRESS="1", NO_COLOR="1", TERM="dumb")
+env = {k: v for k, v in os.environ.items() if k not in ("NEBULA_SETTINGS_APP", "NEBULA_PULLED", "NEBULA_LOG")}
+env.update(NEBULA_PROGRESS="1", NO_COLOR="1", TERM="dumb")
 installer = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "install.sh")
 pid, terminal = pty.fork()
 if pid == 0:

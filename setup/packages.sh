@@ -93,7 +93,7 @@ PACKAGE_MANIFEST=(
     "sddm|sddm|sddm|base|"
     "greeter-kwin|-|kwin|base|"
     "greeter-keyboard|-|plasma-keyboard|base|"
-    # Building the Ninomae.Blobs/Particles plugins and the shell's Python helpers
+    # Building the Nebula.Blobs/Particles plugins and the shell's Python helpers
     "git|git-core|git|base|"
     "cmake|cmake|cmake|base|"
     "ninja|ninja-build|ninja|base|"

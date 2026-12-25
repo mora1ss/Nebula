@@ -2,11 +2,11 @@
 # shellcheck disable=SC2154 # The colours are lib.sh's
 # ─────────────────────────────────────────────────────────────────────────────
 #  What's new, sourced by install.sh: what an update brought, from the commit titles ("Calendar: a week view"),
-#  by the part before the colon. A line each after an update, all of it with --news (`ninomae news`).
+#  by the part before the colon. A line each after an update, all of it with --news (`nebula news`).
 #  The range is kept in $NEWS ("from to"): the last update's, until another brings something.
 # ─────────────────────────────────────────────────────────────────────────────
 
-NEWS="${XDG_STATE_HOME:-$HOME/.local/state}/ninomae-install/news"
+NEWS="${XDG_STATE_HOME:-$HOME/.local/state}/nebula-install/news"
 NEWS_LINES=10 # Parts named after an update, the rest counted
 
 news_git() { git -C "$DOTFILES" "$@" 2>/dev/null; }
@@ -70,7 +70,7 @@ news_show() {
             done < <(fold -s -w $((WIDTH - NAME_W)) <<<"$text")
         done
     done
-    (( more )) && printf '\n  %s→%s All of it: %sninomae news%s\n' "$c_pink" "$c_off" "$c_bold" "$c_off"
+    (( more )) && printf '\n  %s→%s All of it: %snebula news%s\n' "$c_pink" "$c_off" "$c_bold" "$c_off"
     [[ $1 == short ]] || echo
     return 0
 }

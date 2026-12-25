@@ -16,20 +16,20 @@ config/hypr/custom/scripts/
 config/fuzzel/fuzzel_theme.ini
 config/gtk-3.0/gtk.css
 config/gtk-4.0/gtk.css
-config/btop/themes/ninomae.theme
+config/btop/themes/nebula.theme
 config/Kvantum/MaterialAdw/MaterialAdw.kvconfig
-themes/sddm/Ninomae/theme.conf
-themes/sddm/Ninomae/wallpaper.jpg
+themes/sddm/Nebula/theme.conf
+themes/sddm/Nebula/wallpaper.jpg
 themes/steam/matugen.css
-themes/discord/ninomae.theme.css
-themes/zen/chrome/ninomae-colors.css
-themes/vscode/ninomae-theme/themes/ninomae-color-theme.json
+themes/discord/nebula.theme.css
+themes/zen/chrome/nebula-colors.css
+themes/vscode/nebula-theme/themes/nebula-color-theme.json
 
 # Per-machine state. config.json starts as a copy of config.default.json (the shell or install.sh makes it)
-config/ninomae-shell/config.json
-config/ninomae-shell/displays.json
-config/ninomae-shell/keybinds.json
-config/ninomae-shell/window-rules.json
+config/nebula-shell/config.json
+config/nebula-shell/displays.json
+config/nebula-shell/keybinds.json
+config/nebula-shell/window-rules.json
 # Your keyboard layout (from hypr/hyprland/keyboard.default.lua; ./install.sh and Settings → Input write it)
 config/hypr/hyprland/keyboard.lua
 config/fish/fish_variables

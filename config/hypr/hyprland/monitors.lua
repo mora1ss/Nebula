@@ -8,7 +8,7 @@
 -- └─────────────────────────────────────────┘
 -- Default for every screen: 1920x1080@60, placed next to the others, at 100%.
 -- Settings → Display changes a screen from there. It's saved by the monitor's name
--- (ninomae-shell/displays.json), so the settings follow that monitor to any computer, and the shell
+-- (nebula-shell/displays.json), so the settings follow that monitor to any computer, and the shell
 -- re-applies them over this after every config reload.
 
 hl.monitor({

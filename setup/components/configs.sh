@@ -55,7 +55,7 @@ comp_configs() {
 
     # Settings that store absolute paths: point any other user's home in them at this one. Whole-path
     # matches only (followed by / or "), so a re-run changes nothing and /home/ann won't touch /home/anna
-    local f="config/ninomae-shell/config.json" other
+    local f="config/nebula-shell/config.json" other
     if [[ -f "$DOTFILES/$f" ]]; then
         while IFS= read -r other; do
             [[ $other == "$HOME" ]] && continue
@@ -134,14 +134,14 @@ check_links() {
     broken=$(find "$HOME/.config" -maxdepth 2 -xtype l ! -name 'Singleton*' 2>/dev/null | sed "s|^$HOME|~|" | tr '\n' ' ')
     (( ${#bad[@]} )) && warn "Not linked to this folder: ${bad[*]}"
     [[ -n $broken ]] && warn "Broken links: $broken"
-    if (( ${#bad[@]} )); then result fail "${#bad[@]} not linked, run ninomae update"
+    if (( ${#bad[@]} )); then result fail "${#bad[@]} not linked, run nebula update"
     elif [[ -n $broken ]]; then result todo "Broken links in ~/.config"
     else result done "${#LINKS[@]} linked"; fi
 }
 
 check_settings() {
     step "Shell settings"
-    local dir="$DOTFILES/config/ninomae-shell" f unreadable=0
+    local dir="$DOTFILES/config/nebula-shell" f unreadable=0
     for f in config.json config.default.json window-rules.default.json; do
         if [[ ! -f $dir/$f ]]; then
             if [[ $f == config.json ]]; then info "No config.json yet: the shell makes it from the defaults"

@@ -2,15 +2,15 @@
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-theme_source="$script_dir/Ninomae"
+theme_source="$script_dir/Nebula"
 fonts_source="$(cd -- "$script_dir/../../assets/fonts" && pwd)"
-shapes_source="$(cd -- "$script_dir/../../config/quickshell/Ninomae/modules/common/widgets/shapes" && pwd)"
-theme_target="/usr/share/sddm/themes/Ninomae"
+shapes_source="$(cd -- "$script_dir/../../config/quickshell/Nebula/modules/common/widgets/shapes" && pwd)"
+theme_target="/usr/share/sddm/themes/Nebula"
 cursor_source="$(cd -- "$script_dir/../../assets/icons/BreezeX-RosePine-Linux" && pwd)"
 cursor_target="/usr/share/icons/BreezeX-RosePine-Linux"
-sddm_override="/etc/sddm.conf.d/99-ninomae-theme.conf"
+sddm_override="/etc/sddm.conf.d/99-nebula-theme.conf"
 keyboard_config="/etc/X11/xorg.conf.d/00-keyboard.conf"
-keyboard_state="/var/lib/sddm-ninomae"
+keyboard_state="/var/lib/sddm-nebula"
 keyboard_backup="$keyboard_state/00-keyboard.conf.before"
 keyboard_was_missing="$keyboard_state/keyboard-config-was-missing"
 keyboard_installed_hash="$keyboard_state/00-keyboard.conf.installed.sha256"
@@ -32,7 +32,7 @@ case "${1:-install}" in
             printf 'Refusing to overwrite existing theme: %s\n' "$theme_target" >&2
             exit 1
         fi
-        if [[ -e "$sddm_override" ]] && ! grep -qx 'Current=Ninomae' "$sddm_override"; then
+        if [[ -e "$sddm_override" ]] && ! grep -qx 'Current=Nebula' "$sddm_override"; then
             printf 'Refusing to overwrite existing SDDM override: %s\n' "$sddm_override" >&2
             exit 1
         fi
@@ -60,10 +60,10 @@ case "${1:-install}" in
         cp -a "$theme_source"/. "$theme_target"/
         # Distro badge in the login screen: Fedora keeps the Fedora mark; CachyOS gets its own.
         theme_id=fedora
-        if [[ -r ${NINOMAE_OS_RELEASE:-/etc/os-release} ]]; then
+        if [[ -r ${NEBULA_OS_RELEASE:-/etc/os-release} ]]; then
             # shellcheck disable=SC1091
             . "$script_dir/../../setup/distro/detect.sh"
-            if distro_os_release_parse "${NINOMAE_OS_RELEASE:-/etc/os-release}" && [[ $DISTRO_ID == cachyos ]]; then
+            if distro_os_release_parse "${NEBULA_OS_RELEASE:-/etc/os-release}" && [[ $DISTRO_ID == cachyos ]]; then
                 theme_id=cachyos
             fi
         fi
@@ -104,12 +104,12 @@ case "${1:-install}" in
                 chmod 0664 "$theme_target/$synced"
             done
         fi
-        install -D -o root -g root -m 0644 "$script_dir/99-ninomae-theme.conf" "$sddm_override"
+        install -D -o root -g root -m 0644 "$script_dir/99-nebula-theme.conf" "$sddm_override"
         # The clock format and the current wallpaper, as you: sync-theme.sh reads your shell config
         [[ -n "${SUDO_USER:-}" && "$SUDO_USER" != root ]] && sudo -H -u "$SUDO_USER" "$script_dir/sync-theme.sh" || true
         sha256sum "$keyboard_config" | cut -d' ' -f1 > "$keyboard_installed_hash"
         chmod 0600 "$keyboard_installed_hash"
-        printf 'Installed Ninomae SDDM theme. It will be used at the next greeter start.\n'
+        printf 'Installed Nebula SDDM theme. It will be used at the next greeter start.\n'
         printf 'Set the keyboard layout to %s for the greeter.\n' "$kb_layout${kb_variant:+ ($kb_variant)}"
         ;;
     --uninstall)
@@ -117,11 +117,11 @@ case "${1:-install}" in
             printf 'Run with sudo: %s --uninstall\n' "$0" >&2
             exit 1
         fi
-        if [[ -f "$sddm_override" ]] && grep -qx 'Current=Ninomae' "$sddm_override"; then
+        if [[ -f "$sddm_override" ]] && grep -qx 'Current=Nebula' "$sddm_override"; then
             rm "$sddm_override"
-            printf 'Removed the Ninomae SDDM override.\n'
+            printf 'Removed the Nebula SDDM override.\n'
         else
-            printf 'No Ninomae SDDM override found; nothing changed.\n'
+            printf 'No Nebula SDDM override found; nothing changed.\n'
         fi
         if [[ -f "$keyboard_installed_hash" && -f "$keyboard_config" ]]; then
             current_hash="$(sha256sum "$keyboard_config" | cut -d' ' -f1)"

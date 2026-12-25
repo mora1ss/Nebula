@@ -1,13 +1,13 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2034,SC2154 # The list's variables are lib.sh's
 # ─────────────────────────────────────────────────────────────────────────────
-#  An update started from Settings → About (setup/background.py sets NINOMAE_PROGRESS), sourced by install.sh: no
+#  An update started from Settings → About (setup/background.py sets NEBULA_PROGRESS), sourced by install.sh: no
 #  terminal to show the list in, so it's written to a file the page reads. Questions take the answer -y gives them,
 #  and a password is asked for by the shell's own prompt (setup/askpass.sh).
 # ─────────────────────────────────────────────────────────────────────────────
 
-PROGRESS=${NINOMAE_PROGRESS:-}
-PROGRESS_FILE="${XDG_RUNTIME_DIR:-/run/user/$UID}/ninomae-update.json" # Gone with the login session
+PROGRESS=${NEBULA_PROGRESS:-}
+PROGRESS_FILE="${XDG_RUNTIME_DIR:-/run/user/$UID}/nebula-update.json" # Gone with the login session
 PROGRESS_STATE=running PROGRESS_ERROR=""
 
 json_text() { # json_text "text" → $JSON, quoted

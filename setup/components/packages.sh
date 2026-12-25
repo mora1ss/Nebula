@@ -67,7 +67,7 @@ update_packages() {
 check_packages() {
     step "Packages"
     local missing; mapfile -t missing < <(missing_packages)
-    if (( ${#missing[@]} )); then info "Missing: ${missing[*]}"; result todo "${#missing[@]} missing, run ninomae update"
+    if (( ${#missing[@]} )); then info "Missing: ${missing[*]}"; result todo "${#missing[@]} missing, run nebula update"
     else
         distro_note_optional_missing base || true
         result done "All installed"

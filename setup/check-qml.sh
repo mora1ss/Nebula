@@ -4,14 +4,14 @@
 #   setup/check-qml.sh
 # PanelWindow and the layer-shell, lock and screencopy types need a compositor. With Sway installed (as on GitHub)
 # it starts a headless one; `--session` uses yours (files are only compiled, nothing opens). With neither they're
-# allowed to fail, and a mistake in the files that use them can go unseen. The Ninomae plugins may be missing.
+# allowed to fail, and a mistake in the files that use them can go unseen. The Nebula plugins may be missing.
 set -uo pipefail
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-src="$repo/config/quickshell/Ninomae"
+src="$repo/config/quickshell/Nebula"
 tmp=$(mktemp -d); comp=""
 trap '[[ -n $comp ]] && kill "$comp" 2>/dev/null; rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/home/.config" "$tmp/run"; chmod 700 "$tmp/run"
-cp -r "$repo/config/ninomae-shell" "$tmp/home/.config/"
+cp -r "$repo/config/nebula-shell" "$tmp/home/.config/"
 cp -r "$src" "$tmp/shell"
 platform=offscreen display=() run="$tmp/run"
 if [[ ${1:-} == --session ]]; then
@@ -43,8 +43,8 @@ cd "$tmp/shell" || exit 1
     cat <<'Q'
 
   let bad = 0, allowed = 0;
-  const plugins = /module "Ninomae\.(Blobs|Particles)" is not installed|Type .* unavailable/;
-  const fine = compositor ? plugins : /No PanelWindow backend|PanelWindow|backend|WlSession|Wlr|Screencopy|module "Ninomae\.(Blobs|Particles)" is not installed|Type .* unavailable/;
+  const plugins = /module "Nebula\.(Blobs|Particles)" is not installed|Type .* unavailable/;
+  const fine = compositor ? plugins : /No PanelWindow backend|PanelWindow|backend|WlSession|Wlr|Screencopy|module "Nebula\.(Blobs|Particles)" is not installed|Type .* unavailable/;
   for (const f of files) {
     const c = Qt.createComponent(Quickshell.shellPath(f));
     if (c.status !== Component.Error) continue;
@@ -58,7 +58,7 @@ cd "$tmp/shell" || exit 1
 }
 Q
 } >shell.qml
-out=$(env -i HOME="$tmp/home" USER="${USER:-ci}" PATH=/usr/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$run" "${display[@]}" NINOMAE_SETTINGS_APP=1 \
+out=$(env -i HOME="$tmp/home" USER="${USER:-ci}" PATH=/usr/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$run" "${display[@]}" NEBULA_SETTINGS_APP=1 \
     QT_QPA_PLATFORM=$platform timeout -k 5 120 qs -n -p "$tmp/shell" 2>&1 | sed 's/\x1b\[[0-9;]*m//g')
 grep -E 'BAD |CHECKED ' <<<"$out" | sed 's/.*: \(BAD\|CHECKED\)/\1/'
 if grep -qE 'CHECKED [1-9][0-9]* files, 0 bad' <<<"$out"; then exit 0; fi

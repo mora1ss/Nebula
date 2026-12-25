@@ -7,7 +7,7 @@
 
 # Parses os-release without eval: KEY=VALUE, comments, single/double quotes and the usual escapes.
 distro_os_release_parse() {
-    local file=${1:-${NINOMAE_OS_RELEASE:-/etc/os-release}} line key val
+    local file=${1:-${NEBULA_OS_RELEASE:-/etc/os-release}} line key val
     DISTRO_ID="" DISTRO_LIKE="" DISTRO_NAME="" DISTRO_PRETTY_NAME=""
     DISTRO_VERSION_ID="" DISTRO_VERSION=""
     [[ -r $file ]] || return 1
@@ -36,7 +36,7 @@ distro_os_release_parse() {
 # Populates DISTRO_* and DISTRO_SUPPORTED / DISTRO_ADAPTER / DISTRO_FAMILY / DISTRO_UNSUPPORTED_MSG.
 # Returns 0 when the distribution is supported, 1 otherwise (the caller decides how to report it).
 distro_identify() {
-    local file=${NINOMAE_OS_RELEASE:-/etc/os-release} label name
+    local file=${NEBULA_OS_RELEASE:-/etc/os-release} label name
     DISTRO_SUPPORTED=0 DISTRO_FAMILY="" DISTRO_ADAPTER="" DISTRO_UNSUPPORTED_MSG=""
     if ! distro_os_release_parse "$file"; then
         DISTRO_UNSUPPORTED_MSG="Could not read $file (or it has no ID= line). Supported: Fedora and CachyOS."

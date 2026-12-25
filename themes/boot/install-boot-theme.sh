@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ninomae boot splash: a Plymouth theme in the desktop's colours and shapes: the distro logo in an accent
+# Nebula boot splash: a Plymouth theme in the desktop's colours and shapes: the distro logo in an accent
 # squircle badge (the shell's bar and lock screen badge), a progress bar while booting, a spinner and a
 # title when shutting down or restarting.
 # Colours come from the matugen-generated SDDM theme.conf.
@@ -9,22 +9,22 @@
 # verifies the rebuild path before changing anything; aborts with manual instructions if that can't be done).
 #
 #   sudo ./install-boot-theme.sh               install the boot splash
-#   sudo ./install-boot-theme.sh --remove-grub undo the old Ninomae GRUB theme (back to the stock menu)
+#   sudo ./install-boot-theme.sh --remove-grub undo the old Nebula GRUB theme (back to the stock menu)
 #   sudo ./install-boot-theme.sh --uninstall   remove the splash too (and any GRUB theme leftovers)
 #        ./install-boot-theme.sh --build DIR   just render the splash into DIR (no root, for previews)
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 dotfiles="$(cd -- "$script_dir/../.." && pwd)"
-colors_file="$dotfiles/themes/sddm/Ninomae/theme.conf"
+colors_file="$dotfiles/themes/sddm/Nebula/theme.conf"
 fonts_dir="$dotfiles/assets/fonts"
-plymouth_theme_dir="/usr/share/plymouth/themes/ninomae"
-state_dir="/var/lib/ninomae-boot-theme"
+plymouth_theme_dir="/usr/share/plymouth/themes/nebula"
+state_dir="/var/lib/nebula-boot-theme"
 # Left by the earlier GRUB theme; only used to clean it up
-grub_theme_dir="/boot/grub2/themes/ninomae"
+grub_theme_dir="/boot/grub2/themes/nebula"
 grub_default="/etc/default/grub"
-grub_backup="/etc/default/grub.before-ninomae"
-grub_fonts_script="/etc/grub.d/05_ninomae_fonts"
+grub_backup="/etc/default/grub.before-nebula"
+grub_fonts_script="/etc/grub.d/05_nebula_fonts"
 
 say() { printf '\033[1;35m::\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
@@ -32,7 +32,7 @@ die() { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 detect_distro() {
     # shellcheck source=/dev/null
     . "$dotfiles/setup/distro/detect.sh"
-    distro_os_release_parse "${NINOMAE_OS_RELEASE:-/etc/os-release}" || die "Could not read the distribution's /etc/os-release"
+    distro_os_release_parse "${NEBULA_OS_RELEASE:-/etc/os-release}" || die "Could not read the distribution's /etc/os-release"
     case $DISTRO_ID in
         fedora) DETECTED_FAMILY=fedora ;;
         cachyos) DETECTED_FAMILY=arch ;;
@@ -49,8 +49,8 @@ color() { # color <key>: a hex colour from theme.conf
 
 logo_svg() {
     case ${DETECTED_FAMILY:-fedora} in
-        fedora) printf '%s' "$dotfiles/themes/sddm/Ninomae/fedora-symbolic.svg" ;;
-        arch)   printf '%s' "$dotfiles/themes/sddm/Ninomae/cachyos-symbolic.svg" ;;
+        fedora) printf '%s' "$dotfiles/themes/sddm/Nebula/fedora-symbolic.svg" ;;
+        arch)   printf '%s' "$dotfiles/themes/sddm/Nebula/cachyos-symbolic.svg" ;;
     esac
 }
 
@@ -63,7 +63,7 @@ build_plymouth() { # build_plymouth <dir>
     [[ -f $logo ]] || die "distro logo not found: $logo"
     mkdir -p "$d"
     sed -e "s/@background_hex@/0x${bg#\#}/g" -e "s/@primary_hex@/0x${primary#\#}/g" \
-        -e "s/@track_hex@/0x${surface_high#\#}/g" "$script_dir/plymouth/ninomae.plymouth" > "$d/ninomae.plymouth"
+        -e "s/@track_hex@/0x${surface_high#\#}/g" "$script_dir/plymouth/nebula.plymouth" > "$d/nebula.plymouth"
     # The logo in an accent squircle badge, like the shell's distro badge (accent at 18% on the background,
     # radius about a third of the size: 28 px / 9 in the bar)
     magick -background none -density 600 "$logo" -resize 60x60 \
@@ -97,7 +97,7 @@ install_plymouth_fedora() {
     build_plymouth "$plymouth_theme_dir"
     chown -R root:root "$plymouth_theme_dir"; find "$plymouth_theme_dir" -type f -exec chmod 0644 {} +
     say "Setting the splash and rebuilding the initramfs (this takes a minute)"
-    plymouth-set-default-theme -R ninomae
+    plymouth-set-default-theme -R nebula
 }
 
 # ── Arch family (CachyOS): verify every step before touching the system ────
@@ -228,7 +228,7 @@ install_plymouth_arch() {
     build_plymouth "$plymouth_theme_dir"
     chown -R root:root "$plymouth_theme_dir"; find "$plymouth_theme_dir" -type f -exec chmod 0644 {} +
     say "Setting the Plymouth theme"
-    plymouth-set-default-theme ninomae || die "Couldn't set the Plymouth theme"
+    plymouth-set-default-theme nebula || die "Couldn't set the Plymouth theme"
     say "Regenerating the initramfs (this takes a minute or two)"
     if ! "${ARCH_INITRD_CMD[@]}"; then
         # Put the previous theme back so the next boot isn't left pointing at a half-written setup
@@ -276,7 +276,7 @@ remove_grub_theme() {
         else die "No GRUB config tool found to regenerate the menu"; fi
         say "GRUB is back to the stock menu"
     else
-        say "No Ninomae GRUB theme found; nothing to undo"
+        say "No Nebula GRUB theme found; nothing to undo"
     fi
 }
 

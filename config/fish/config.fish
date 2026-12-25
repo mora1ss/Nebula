@@ -6,7 +6,7 @@
 # plugin and the __done_min_cmd_duration it sets).
 if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
     source /usr/share/cachyos-fish-config/cachyos-config.fish
-    # Ninomae doesn't want a greeting (below); the CachyOS config defines a fastfetch one
+    # Nebula doesn't want a greeting (below); the CachyOS config defines a fastfetch one
     functions -e fish_greeting
     # The done plugin needs this; the distro config sets it, but a default if it didn't
     if not set -q __done_min_cmd_duration
@@ -47,21 +47,21 @@ function fastfetch --wraps fastfetch
     end
 end
 
-# ninomae update: pull the latest Ninomae-Shell, install what's new, keep your settings
-# ninomae check: see if everything is in place (changes nothing)
-# ninomae news: what the last update brought
-function ninomae --description "Update, check or set up Ninomae-Shell"
+# nebula update: pull the latest Nebula, install what's new, keep your settings
+# nebula check: see if everything is in place (changes nothing)
+# nebula news: what the last update brought
+function nebula --description "Update, check or set up Nebula"
     switch "$argv[1]"
         case update
-            ~/Ninomae-Shell/install.sh --update $argv[2..]
+            ~/.local/share/Nebula/install.sh --update $argv[2..]
         case check
-            ~/Ninomae-Shell/install.sh --check $argv[2..]
+            ~/.local/share/Nebula/install.sh --check $argv[2..]
         case news
-            ~/Ninomae-Shell/install.sh --news
+            ~/.local/share/Nebula/install.sh --news
         case setup
-            ~/.config/quickshell/Ninomae/scripts/open-welcome.sh
+            ~/.config/quickshell/Nebula/scripts/open-welcome.sh
         case '*'
-            echo "Usage: ninomae update | check | news | setup"
+            echo "Usage: nebula update | check | news | setup"
             return 1
     end
 end

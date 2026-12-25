@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner-3.webp" alt="Ninomae: a Fedora / CachyOS + Hyprland desktop that colours itself from your wallpaper" width="100%">
+<img src="assets/readme/banner-3.webp" alt="Nebula: a Fedora / CachyOS + Hyprland desktop that colours itself from your wallpaper" width="100%">
 
 <br>
 
@@ -138,12 +138,13 @@ system integration differ.
 > On an NVIDIA card, install your driver first: [RPM Fusion](https://rpmfusion.org/Howto/NVIDIA) on Fedora,
 > or your CachyOS NVIDIA package/driver setup. AMD and Intel need nothing.
 
-**1.** Clone it and run the installer.
+**1.** Run the installer.
 
 ```sh
-git clone https://github.com/mora1ss/Ninomae-Shell.git ~/Ninomae-Shell
-~/Ninomae-Shell/install.sh
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mora1ss/Nebula/main/install.sh)"
 ```
+
+It clones the repo to `~/.local/share/Nebula` and runs the installer from there.
 
 **2.** Reboot and pick the **Hyprland** session on the login screen.
 
@@ -172,10 +173,10 @@ distributions and how to add another one: [`docs/distribution-support.md`](docs/
 
 | Command | What it does |
 |---|---|
-| `ninomae update` | Pulls new files, packages and plugins, says what's new and restarts the shell. Your settings stay as they are. Settings → About does the same without a terminal |
-| `ninomae check` | Checks the whole setup and tells you what to fix. Changes nothing |
-| `ninomae news` | Everything the last update brought |
-| `ninomae setup` | Opens the welcome window again |
+| `nebula update` | Pulls new files, packages and plugins, says what's new and restarts the shell. Your settings stay as they are. Settings → About does the same without a terminal |
+| `nebula check` | Checks the whole setup and tells you what to fix. Changes nothing |
+| `nebula news` | Everything the last update brought |
+| `nebula setup` | Opens the welcome window again |
 | `./install.sh --uninstall` | Removes the config links and restores your backups. Packages and the login screen theme stay |
 
 <details>
@@ -185,7 +186,7 @@ distributions and how to add another one: [`docs/distribution-support.md`](docs/
 
 | Option | What it does |
 |---|---|
-| `--update` / `--check` | Same as `ninomae update` / `check`, for when fish isn't set up |
+| `--update` / `--check` | Same as `nebula update` / `check`, for when fish isn't set up |
 | `--dry-run` | Shows what would happen without changing anything |
 | `-y` | Uses the defaults without asking |
 | `--redo` | Redoes steps that are already done |
@@ -307,13 +308,13 @@ desktop follows.
 
 | Problem | Fix |
 |---|---|
-| Not sure what's wrong | `ninomae check` |
+| Not sure what's wrong | `nebula check` |
 | The shell is stuck or looks wrong | `Ctrl+Super+O` restarts it (Dvorak `Ctrl+Super+R`) |
-| Something isn't working | `qs log -c Ninomae` shows the log |
-| A setup step failed | `ninomae update`, or run `./install.sh` again |
+| Something isn't working | `qs log -c Nebula` shows the log |
+| A setup step failed | `nebula update`, or run `./install.sh` again |
 | Colours didn't update | **Settings → Appearance → Apply theming changes** |
 
-Still stuck? [Open an issue](https://github.com/mora1ss/Ninomae-Shell/issues) with what `ninomae check` says.
+Still stuck? [Open an issue](https://github.com/mora1ss/Nebula/issues) with what `nebula check` says.
 
 <details>
 <summary><b>Where things are</b></summary>
@@ -321,17 +322,17 @@ Still stuck? [Open an issue](https://github.com/mora1ss/Ninomae-Shell/issues) wi
 <br>
 
 ```text
-~/Ninomae-Shell
+~/.local/share/Nebula
 ├── install.sh, setup/          the installer and its checks
 │   ├── distro/                 Fedora and CachyOS adapters (shared interface)
 │   └── packages.sh             central package manifest per role and distribution
 ├── config/                     app configs, linked into ~/.config
 │   ├── hypr/                   Hyprland
 │   ├── matugen/                colour templates
-│   ├── ninomae-shell/          config.default.json → config.json (yours, not in git)
+│   ├── nebula-shell/          config.default.json → config.json (yours, not in git)
 │   └── quickshell/
-│       ├── Ninomae/            the shell: modules/ on screen, services/ behind it
-│       └── plugins/            ninomae-blobs: gooey drawers
+│       ├── Nebula/            the shell: modules/ on screen, services/ behind it
+│       └── plugins/            nebula-blobs: gooey drawers
 ├── themes/                     login, boot splash, Zen, Discord, VS Code, YouTube Music
 └── assets/                     fonts, icons, cursors, wallpapers
 ```

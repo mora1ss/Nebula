@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Keeps the installed login screen in sync with the desktop: copies the matugen colours (theme.conf)
-# and the current wallpaper into /usr/share/sddm/themes/Ninomae. Run by matugen after it regenerates
+# and the current wallpaper into /usr/share/sddm/themes/Nebula. Run by matugen after it regenerates
 # colours. Needs no sudo: install-theme.sh makes just these two files writable by your user. Until
 # that has run, it does nothing.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET="/usr/share/sddm/themes/Ninomae"
-SHELL_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/ninomae-shell/config.json"
-LAST="${XDG_CACHE_HOME:-$HOME/.cache}/ninomae-sddm-wallpaper" # Source of the last synced wallpaper
+TARGET="/usr/share/sddm/themes/Nebula"
+SHELL_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/nebula-shell/config.json"
+LAST="${XDG_CACHE_HOME:-$HOME/.cache}/nebula-sddm-wallpaper" # Source of the last synced wallpaper
 
 # Colours, and what the lock screen shows (the greeter can't read the shell's config): the clock 12-hour when its
 # format has AM/PM in it, the wallpaper's blur (as the lock screen works it out: radius / 64, at most 1) and the
@@ -20,7 +20,7 @@ if [[ -w "$TARGET/theme.conf" ]]; then
         blur=$(jq -r 'if (.lock.blur.enable // false) then ([(.lock.blur.radius // 100) / 64, 1] | min) else 0 end' "$SHELL_CONFIG" 2>/dev/null || echo 0)
         jq -e '.lock.materialShapeChars == false' "$SHELL_CONFIG" >/dev/null 2>&1 && shapes=false
     fi
-    { grep -v '^blur=' "$HERE/Ninomae/theme.conf"; printf 'clock12=%s\nblur=%s\npasswordShapes=%s\n' "$clock12" "${blur:-0}" "$shapes"; } > "$TARGET/theme.conf"
+    { grep -v '^blur=' "$HERE/Nebula/theme.conf"; printf 'clock12=%s\nblur=%s\npasswordShapes=%s\n' "$clock12" "${blur:-0}" "$shapes"; } > "$TARGET/theme.conf"
 fi
 
 # Wallpaper (only when it changed: re-encoding a big image on every light/dark toggle is wasted work).
@@ -55,7 +55,7 @@ wallpaper="$(for_main_screen "$wallpaper")"
     tmp="$(mktemp --suffix=.jpg)"
     if magick "$wallpaper" -resize '2560x1440^' -quality 90 "$tmp"; then
         cat "$tmp" > "$TARGET/wallpaper.jpg"
-        cp "$tmp" "$HERE/Ninomae/wallpaper.jpg" # Keep the repo's copy current for the next install
+        cp "$tmp" "$HERE/Nebula/wallpaper.jpg" # Keep the repo's copy current for the next install
         mkdir -p "$(dirname "$LAST")" && printf '%s' "$wallpaper" > "$LAST"
     fi
     rm -f "$tmp"

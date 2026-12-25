@@ -1,0 +1,14 @@
+{
+  "name": "nebula-theme",
+  "displayName": "Nebula",
+  "description": "Colour theme generated from the current wallpaper by matugen (Nebula dotfiles)",
+  "version": "1.0.0",
+  "publisher": "nebula",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Nebula", "uiTheme": "vs-dark", "path": "./themes/nebula-color-theme.json" }
+    ]
+  }
+}

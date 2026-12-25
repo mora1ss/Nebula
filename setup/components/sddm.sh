@@ -19,20 +19,20 @@ comp_sddm() {
 }
 
 # The installed login theme is older than this folder's (its files differ). Not installed: not outdated
-SDDM_INSTALLED=/usr/share/sddm/themes/Ninomae
+SDDM_INSTALLED=/usr/share/sddm/themes/Nebula
 login_theme_outdated() {
     [[ -f $SDDM_INSTALLED/Main.qml ]] || return 1
     local f
     for f in Main.qml metadata.desktop fedora-symbolic.svg cachyos-symbolic.svg; do
-        cmp -s "$DOTFILES/themes/sddm/Ninomae/$f" "$SDDM_INSTALLED/$f" || return 0
+        cmp -s "$DOTFILES/themes/sddm/Nebula/$f" "$SDDM_INSTALLED/$f" || return 0
     done
-    cmp -s "$DOTFILES/themes/sddm/99-ninomae-theme.conf" /etc/sddm.conf.d/99-ninomae-theme.conf || return 0
+    cmp -s "$DOTFILES/themes/sddm/99-nebula-theme.conf" /etc/sddm.conf.d/99-nebula-theme.conf || return 0
     return 1
 }
 
 update_login_screen() {
     step "Login screen"
-    if [[ ! -f $SDDM_INSTALLED/Main.qml ]]; then info "The Ninomae login screen isn't installed"; result none "Not installed"; return; fi
+    if [[ ! -f $SDDM_INSTALLED/Main.qml ]]; then info "The Nebula login screen isn't installed"; result none "Not installed"; return; fi
     if login_theme_outdated; then
         # A new design: put in with sudo (the theme lives in /usr/share). It also syncs the colours and clock.
         # The password is asked up front when it's known before the pull; a design the pull brought asks here,
@@ -52,7 +52,7 @@ update_login_screen() {
 check_login_screen() {
     step "Login screen"
     if [[ ! -f $SDDM_INSTALLED/Main.qml ]]; then result none "Not installed"
-    elif login_theme_outdated; then warn "The login screen is older than this folder's"; result todo "Outdated, run ninomae update"
+    elif login_theme_outdated; then warn "The login screen is older than this folder's"; result todo "Outdated, run nebula update"
     else ok "Login screen theme is the latest"; result done "Latest"; fi
 }
 

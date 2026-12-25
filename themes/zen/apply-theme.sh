@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Copies the Ninomae Zen theme into every Zen profile (Flatpak and native), and keeps the live theme
-# extension's colours current. Copies rather than symlinks because the Flatpak can't read ~/Ninomae-Shell.
+# Copies the Nebula Zen theme into every Zen profile (Flatpak and native), and keeps the live theme
+# extension's colours current. Copies rather than symlinks because the Flatpak can't read ~/.local/share/Nebula.
 # Run by matugen after it regenerates colours.
 #
-# Zen only reads userChrome.css at startup, so the colours also go to the Ninomae live theme extension
+# Zen only reads userChrome.css at startup, so the colours also go to the Nebula live theme extension
 # (live-theme/), which sets them as the browser theme while Zen runs. It's loaded unpacked from a
 # folder Zen can see (a proxy file in each profile points at it), so rewriting its colors.json there
 # is all a colour change takes. Zen asks once, at its next start, whether to enable it.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$HERE/chrome"
-EXT_ID="ninomae-live-theme@ninomae"
+EXT_ID="nebula-live-theme@nebula"
 
-# The palette as JSON for the extension: {"bg": "#14121c", "surface-2": …} from ninomae-colors.css
+# The palette as JSON for the extension: {"bg": "#14121c", "surface-2": …} from nebula-colors.css
 colors_json() {
-    sed -n 's/^ *--nino-\([a-z0-9-]*\): *\(#[0-9a-fA-F]\{6\}\);.*/"\1": "\2"/p' "$SRC/ninomae-colors.css" |
+    sed -n 's/^ *--nino-\([a-z0-9-]*\): *\(#[0-9a-fA-F]\{6\}\);.*/"\1": "\2"/p' "$SRC/nebula-colors.css" |
         paste -sd, | sed 's/^/{/; s/$/}/'
 }
 # Immich's server (host[:port]) for chrome/immich.css.in, or "": from the last one found, kept in local state
 immich_host() {
-    local cache="${XDG_STATE_HOME:-$HOME/.local/state}/ninomae-shell/immich-host"
+    local cache="${XDG_STATE_HOME:-$HOME/.local/state}/nebula-shell/immich-host"
     [ -f "$cache" ] && head -1 "$cache"
     return 0
 }
@@ -33,10 +33,10 @@ add_pref() {
 for root in "$HOME/.var/app/app.zen_browser.zen/.zen" "$HOME/.zen"; do
     [ -f "$root/profiles.ini" ] || continue
     # The extension's folder, next to the profiles (for the Flatpak, inside the folder it can see)
-    ext="$root/ninomae-live-theme"
+    ext="$root/nebula-live-theme"
     mkdir -p "$ext"
     cp -f "$HERE/live-theme/manifest.json" "$HERE/live-theme/background.js" "$ext/"
-    if [ -f "$SRC/ninomae-colors.css" ]; then
+    if [ -f "$SRC/nebula-colors.css" ]; then
         colors_json > "$ext/colors.json.tmp"
         mv -f "$ext/colors.json.tmp" "$ext/colors.json" # Whole, never half-written
     fi
@@ -49,7 +49,7 @@ for root in "$HOME/.var/app/app.zen_browser.zen/.zen" "$HOME/.zen"; do
         [ -n "$IMMICH_HOST" ] && sed "s/@IMMICH_HOST@/$IMMICH_HOST/g" "$SRC/immich.css.in" >> "$prof/chrome/userContent.css"
         # Tuta Mail's styles (its public address, so nothing to fill in)
         cat "$SRC/tuta.css" >> "$prof/chrome/userContent.css"
-        [ -f "$SRC/ninomae-colors.css" ] && cp -f "$SRC/ninomae-colors.css" "$prof/chrome/"
+        [ -f "$SRC/nebula-colors.css" ] && cp -f "$SRC/nebula-colors.css" "$prof/chrome/"
         # Proxy file: the extension is loaded from the folder it names
         printf '%s\n' "$ext" > "$prof/extensions/$EXT_ID"
         # userChrome.css is only read with this on

@@ -11,11 +11,11 @@ declare -F distro_identify >/dev/null || source "$SETUP_DIR/distro/detect.sh"
 declare -F manifest_rows >/dev/null || source "$SETUP_DIR/packages.sh"
 # shellcheck source=/dev/null
 declare -F distro_load >/dev/null || source "$SETUP_DIR/distro/api.sh"
-if [[ -z ${NINOMAE_DEFER_DISTRO:-} ]]; then
+if [[ -z ${NEBULA_DEFER_DISTRO:-} ]]; then
     distro_load || die "$DISTRO_UNSUPPORTED_MSG"
 fi
 
-QS_CONFIG="Ninomae"
+QS_CONFIG="Nebula"
 GENERATED="${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/user/generated" # What the wallpaper colours make
 VENV="$HOME/.local/state/quickshell/.venv"
 
@@ -23,7 +23,7 @@ VENV="$HOME/.local/state/quickshell/.venv"
 LINKS=(
     ".config/hypr|config/hypr"
     ".config/quickshell|config/quickshell"
-    ".config/ninomae-shell|config/ninomae-shell"
+    ".config/nebula-shell|config/nebula-shell"
     ".config/matugen|config/matugen"
     ".config/kitty|config/kitty"
     ".config/fish|config/fish"
@@ -38,16 +38,16 @@ LINKS=(
     ".config/xdg-desktop-portal|config/xdg-desktop-portal"
     ".config/systemd/user/hyprland-session.target|config/systemd/user/hyprland-session.target" # Lets the portal start (Fedora 44+)
     ".icons|assets/icons"
-    ".local/share/icons/Ninomae-Icons-purple|assets/icons/Ninomae-Icons-purple" # KDE/Qt icon lookup skips ~/.icons
+    ".local/share/icons/Nebula-Icons-purple|assets/icons/Nebula-Icons-purple" # KDE/Qt icon lookup skips ~/.icons
     ".local/share/fonts|assets/fonts"
     "Pictures/Wallpapers|assets/wallpapers"
 )
 
 # Each machine's own copy of a file the repo ships a default for: "yours|default". Made once from the default,
 # then git ignores it: the shell's settings, and configs the apps rewrite themselves (so a change in btop or
-# Kvantum Manager never shows up in git, or stops `ninomae update` from pulling)
+# Kvantum Manager never shows up in git, or stops `nebula update` from pulling)
 LOCAL_COPIES=(
-    "config/ninomae-shell/config.json|config/ninomae-shell/config.default.json"
+    "config/nebula-shell/config.json|config/nebula-shell/config.default.json"
     "config/btop/btop.conf|config/btop/btop.default.conf"
     "config/qt6ct/qt6ct.conf|config/qt6ct/qt6ct.default.conf"
     "config/Kvantum/kvantum.kvconfig|config/Kvantum/kvantum.default.kvconfig"

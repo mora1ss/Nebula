@@ -1,6 +1,6 @@
 # Distribution support
 
-Ninomae Shell has one shared implementation for all supported distributions: the same Quickshell shell,
+Nebula Shell has one shared implementation for all supported distributions: the same Quickshell shell,
 Hyprland config, components, themes and visuals. Only package management, repositories and system
 integration are distribution-specific.
 
@@ -39,7 +39,7 @@ install.sh
 - **`setup/distro/api.sh`** documents the adapter interface. Core code and shared components call wrapper
   functions (`has_pkg`, `missing_packages`, `ensure_repos`, `install_packages`, `distro_codecs_*`,
   `distro_install_package_role`, etc.) and do not call `dnf`, `rpm`, `pacman` or AUR helpers directly.
-- **Runtime helpers** in `config/quickshell/Ninomae/scripts/lib/distro.sh` cover the few shell/QML scripts
+- **Runtime helpers** in `config/quickshell/Nebula/scripts/lib/distro.sh` cover the few shell/QML scripts
   that need package queries or install hints (for example the video-wallpaper missing-package prompt and the
   drawer plugin rebuild helpers). They resolve package names from the same manifest where practical.
 
@@ -89,7 +89,7 @@ about SDDM's keyring PAM configuration without editing PAM automatically.
 The boot splash is optional and **off by default** (`--boot` or `--only boot`; direct command
 `sudo themes/boot/install-boot-theme.sh`).
 
-- **Fedora:** the original Plymouth implementation is preserved (`plymouth-set-default-theme -R ninomae`).
+- **Fedora:** the original Plymouth implementation is preserved (`plymouth-set-default-theme -R nebula`).
 - **CachyOS:** the script first detects and verifies, read-only, the bootloader and initramfs path:
   - Limine with `limine-mkinitcpio` hook (checks `limine-entry-tool` and the installed alpm hook script),
   - `mkinitcpio --allpresets` with Limine/GRUB/systemd-boot detection,
@@ -130,11 +130,11 @@ Do not fork the shell or duplicate QML/components. Add an adapter and manifest m
 
 ## Preserved authorship references
 
-Operational repository links point to `mora1ss/Ninomae-Shell` (clone/update URLs, issues, docs and metadata).
+Operational repository links point to `mora1ss/Nebula` (clone/update URLs, issues, docs and metadata).
 Original authorship and third-party provenance are intentionally preserved, for example:
 
-- `themes/sddm/Ninomae/metadata.desktop` — `Author=Doctoena`
-- `config/fastfetch/config.jsonc` — `// By Doctoena`
+- `themes/sddm/Nebula/metadata.desktop` — `Author=mora1ss`
+- `config/fastfetch/config.jsonc` — `// By mora1ss`
 - third-party schema/attribution URLs and notices (for example the Millennium plugin schema and bundle
   NOTICE files) remain unchanged.
 

@@ -37,7 +37,7 @@
 #    distro_codecs_update               --update codec step (records its own result)
 #    distro_codecs_ready                ready/check predicate
 #
-#    distro_plugin_build_deps           Qt shader/build deps needed for Ninomae.Blobs
+#    distro_plugin_build_deps           Qt shader/build deps needed for Nebula.Blobs
 #    distro_install_package_role ROLE NAME
 #                                       install an optional app by manifest role
 #                                       returns 0 installed, 1 failed, 2 unavailable (warned with manual step)
@@ -60,9 +60,9 @@ distro_load() {
 }
 
 # Display controller (PCI class 0x03xxxx) from the given vendor is present.
-# NINOMAE_GPU_DIR is a test seam: point it at an empty directory for deterministic tests.
+# NEBULA_GPU_DIR is a test seam: point it at an empty directory for deterministic tests.
 has_gpu() {
-    local d base=${NINOMAE_GPU_DIR:-/sys/bus/pci/devices}
+    local d base=${NEBULA_GPU_DIR:-/sys/bus/pci/devices}
     for d in "$base"/*; do
         [[ -e $d/vendor && -e $d/class ]] || continue
         [[ $(<"$d/vendor") == "$1" && $(<"$d/class") == 0x03* ]] && return 0
@@ -72,7 +72,7 @@ has_gpu() {
 
 # Desktop monitors don't have a backlight, so brightness goes over DDC/CI (ddcutil).
 # Laptops dim their own panel, so they skip it.
-need_ddcutil() { ! compgen -G "${NINOMAE_BACKLIGHT_DIR:-/sys/class/backlight}/*" >/dev/null && ! has_pkg ddcutil; }
+need_ddcutil() { ! compgen -G "${NEBULA_BACKLIGHT_DIR:-/sys/class/backlight}/*" >/dev/null && ! has_pkg ddcutil; }
 
 # Default runtime services. Fedora overrides these: Workstation already has tuned-ppd, which conflicts
 # with power-profiles-daemon and speaks the same Power Profiles API.

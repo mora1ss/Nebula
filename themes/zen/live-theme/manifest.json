@@ -1,10 +1,10 @@
 {
   "manifest_version": 2,
-  "name": "Ninomae live theme",
+  "name": "Nebula live theme",
   "version": "1.0",
-  "description": "Follows the Ninomae shell's wallpaper colours live, without restarting Zen.",
+  "description": "Follows the Nebula shell's wallpaper colours live, without restarting Zen.",
   "browser_specific_settings": {
-    "gecko": { "id": "ninomae-live-theme@ninomae" }
+    "gecko": { "id": "nebula-live-theme@nebula" }
   },
   "permissions": ["theme"],
   "background": { "scripts": ["background.js"] }

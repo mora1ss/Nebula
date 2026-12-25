@@ -91,7 +91,7 @@ hl.define_submap("global", function()
     bind("SUPER + O", global("sidebarRightToggle"), { description = "Shell: Toggle right sidebar" })
     bind("CTRL + ALT + Delete", global("sessionToggle"), { description = "Shell: Power menu" })
     -- Also catches a Qt update since login: rebuilds the drawer plugin in the background and offers another restart
-    bind("CTRL + SUPER + R", exec("~/.config/quickshell/plugins/ninomae-blobs/ensure-built.sh & ~/.config/hypr/hyprland/scripts/restart_shell.sh " .. qs), { description = "Shell: Restart the shell" })
+    bind("CTRL + SUPER + R", exec("~/.config/quickshell/plugins/nebula-blobs/ensure-built.sh & ~/.config/hypr/hyprland/scripts/restart_shell.sh " .. qs), { description = "Shell: Restart the shell" })
 
 
     -- Clipboard binds
@@ -199,7 +199,7 @@ hl.define_submap("global", function()
     -- open-settings.sh brings an already open Settings window forward instead of doing nothing
     local openSettings = "~/.config/quickshell/" .. qs .. "/scripts/open-settings.sh"
     bind("SUPER + Slash",  exec(openSettings .. " keybinds"), { description = "Shell: Keybinds" })
-    bind("SUPER + I",      exec("XDG_CURRENT_DESKTOP=gnome " .. launch .. [["]] .. openSettings .. [[" "systemsettings" "gnome-control-center" "better-control"]]), { description = "Apps: Ninomae Settings" })
+    bind("SUPER + I",      exec("XDG_CURRENT_DESKTOP=gnome " .. launch .. [["]] .. openSettings .. [[" "systemsettings" "gnome-control-center" "better-control"]]), { description = "Apps: Nebula Settings" })
     bind("CTRL + SHIFT + Escape", exec(launch .. [["kitty -1 btop" "gnome-system-monitor"]]), { description = "Apps: Task manager" }) -- Same as the session screen's Tasks
 
     -- Your own shortcuts (Settings → Keybinds → Add shortcut)
@@ -213,6 +213,6 @@ end)
 
 -- While Settings records a new shortcut it switches to this submap, so keys that already have a bind reach
 -- it instead of running. Escape always leaves it, in case Settings can't switch back
-hl.define_submap("ninomae_capture", function()
+hl.define_submap("nebula_capture", function()
     hl.bind("Escape", hl.dsp.submap("global"), { non_consuming = true, description = "[hidden] Stop recording a shortcut" })
 end)

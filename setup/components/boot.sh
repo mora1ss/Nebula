@@ -10,4 +10,4 @@ comp_boot() {
     else result fail "See the log"; fi
 }
 
-ready_boot() { [[ "$(plymouth-set-default-theme 2>/dev/null)" == ninomae ]]; }
+ready_boot() { [[ "$(plymouth-set-default-theme 2>/dev/null)" == nebula ]]; }

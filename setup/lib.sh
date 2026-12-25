@@ -19,10 +19,10 @@ COLS=$( (( INTERACTIVE )) && tput cols 2>/dev/null || echo 80 )
 WIDTH=$(( COLS < 82 ? COLS - 4 : 78 )) # Content width (boxes, rules), with a 2-column margin
 
 # ── Log: every command's output goes here; the screen only shows a summary ──
-LOG_DIR="$HOME/.cache/ninomae-install"
+LOG_DIR="$HOME/.cache/nebula-install"
 mkdir -p "$LOG_DIR"
 find "$LOG_DIR" -name '*.log' -mtime +30 -delete 2>/dev/null # Keep a month of logs
-LOG="${NINOMAE_LOG:-$LOG_DIR/$(date +%Y%m%d-%H%M%S).log}" # Set when the installer restarts itself: one log per run
+LOG="${NEBULA_LOG:-$LOG_DIR/$(date +%Y%m%d-%H%M%S).log}" # Set when the installer restarts itself: one log per run
 : >>"$LOG"
 log() { # Without the colours some messages carry
     local m=$* c
@@ -35,7 +35,7 @@ log() { # Without the colours some messages carry
 fit() { local t=$1 n=$2; (( ${#t} > n )) && t="${t:0:n-1}…"; printf '%s' "$t"; }
 
 banner() { # banner "what this run is" "system info"
-    printf '\n  %s◆%s %sNinomae%s  %s%s · %s%s\n' "$c_acc" "$c_off" "$c_bold" "$c_off" "$c_dim" "$1" "$2" "$c_off"
+    printf '\n  %s◆%s %sNebula%s  %s%s · %s%s\n' "$c_acc" "$c_off" "$c_bold" "$c_off" "$c_dim" "$1" "$2" "$c_off"
 }
 section() { # section "Title": a heading outside the steps
     printf '\n  %s◆%s %s%s%s\n' "$c_acc" "$c_off" "$c_bold" "$*" "$c_off"
