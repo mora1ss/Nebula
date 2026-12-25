@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pam
+import qs.services
 
 Scope {
     id: root
@@ -20,7 +21,7 @@ Scope {
     property bool active: false
     property bool clockAwake: false
     property int failedAttempts: 0
-    property bool capsLockOn: false
+    readonly property bool capsLockOn: CapsLock.capsLockActive
 
     function wakeClock() {
         root.clockAwake = true
@@ -47,9 +48,7 @@ Scope {
             showFailure = false
             currentText = ""
             clockAwake = false
-            capsLockOn = false
-        } else {
-            capsLockOn = false
+            CapsLock.checkCapsLock()
         }
     }
 
@@ -77,20 +76,6 @@ Scope {
         GlobalStates.screenLockContainsCharacters = currentText.length > 0;
         passwordClearTimer.restart();
         pokeClock();
-    }
-
-    // Caps lock watcher (same pattern as Nebula)
-    Process {
-        id: capsWatcher
-        running: root.active
-        command: ["bash", "-c",
-            "prev=x; while :; do s=0; " +
-            "for f in /sys/class/leds/*::capslock/brightness; do " +
-            "[ -r \"$f\" ] || continue; read -r v < \"$f\"; " +
-            "[ \"$v\" != 0 ] && s=1; done; " +
-            "if [ \"$s\" != \"$prev\" ]; then echo \"$s\"; prev=$s; fi; " +
-            "sleep 0.4; done"]
-        stdout: SplitParser { onRead: data => root.capsLockOn = data.trim() === "1" }
     }
 
     function tryUnlock() {
