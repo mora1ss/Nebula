@@ -512,6 +512,7 @@ Item {
                     passwordCharacter: "●"
                     selectionColor: "transparent"
                     selectedTextColor: "transparent"
+                    cursorVisible: !(root.passwordShapes && !passwordInput.showPassword)
                     cursorDelegate: Rectangle {
                         width: 2; radius: 1; color: root.colPrimary
                         visible: !(root.passwordShapes && !passwordInput.showPassword) && passwordInput.activeFocus && !root.busy
@@ -700,10 +701,10 @@ Item {
                 }
             }
 
-            // Info / host row (Nebula style)
+            // Info row (caps lock / messages)
             Item {
                 width: parent.width
-                height: Math.max(hostRow.implicitHeight, msgText.implicitHeight)
+                height: msgText.visible ? msgText.implicitHeight : 0
 
                 Text {
                     id: msgText
@@ -717,44 +718,6 @@ Item {
                     horizontalAlignment: Text.AlignRight
                     wrapMode: Text.Wrap
                     width: parent.width
-                }
-
-                Row {
-                    id: hostRow
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: Math.round(12 * root.u)
-                    visible: !msgText.visible
-
-                    Column {
-                        anchors.verticalCenter: parent.verticalCenter
-                        Label { anchors.right: parent.right; text: "Signing in to"; color: root.colOnSurfaceVariant; font.pixelSize: Math.round(13 * root.u) }
-                        Label { anchors.right: parent.right; text: root.distroName; color: root.colOnSurface; font.pixelSize: Math.round(17 * root.u); font.weight: Font.DemiBold }
-                    }
-                    Rectangle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: Math.round(40 * root.u); height: Math.round(40 * root.u); radius: width / 2
-                        color: Qt.alpha(root.colPrimary, 0.16)
-                        border.width: 1
-                        border.color: Qt.alpha(root.colPrimary, 0.45)
-                        Image {
-                            id: distroLogo
-                            anchors.centerIn: parent
-                            width: Math.round(20 * root.u); height: Math.round(20 * root.u)
-                            source: root.distroLogo
-                            sourceSize: Qt.size(40, 40)
-                            fillMode: Image.PreserveAspectFit
-                            visible: false
-                        }
-                        MultiEffect {
-                            anchors.fill: distroLogo
-                            source: distroLogo
-                            brightness: 1
-                            colorization: 1
-                            colorizationColor: root.colPrimary
-                            visible: distroLogo.status === Image.Ready
-                        }
-                    }
                 }
             }
         }

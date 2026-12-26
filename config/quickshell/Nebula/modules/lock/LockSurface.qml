@@ -487,6 +487,7 @@ MouseArea {
                     font.letterSpacing: root.showPassword ? 0 : 3
                     readonly property bool materialShapeChars: Config.options.lock.materialShapeChars
                     color: ColorUtils.transparentize(Appearance.colors.colOnLayer0, materialShapeChars && !root.showPassword ? 1 : 0)
+                    cursorVisible: !(materialShapeChars && !root.showPassword)
                     onTextChanged: root.context.currentText = text
                     onAccepted: root.context.tryUnlock()
                     Keys.onPressed: event => root.context.resetClearTimer()
@@ -509,7 +510,10 @@ MouseArea {
                     Loader {
                         active: passwordInput.materialShapeChars && !root.showPassword
                         anchors.fill: parent
-                        sourceComponent: PasswordChars { length: root.context.currentText.length }
+                        sourceComponent: PasswordChars {
+                            length: root.context.currentText.length
+                            active: passwordInput.activeFocus && !root.context.unlockInProgress
+                        }
                     }
                 }
 

@@ -6,6 +6,7 @@ import Quickshell
 StyledFlickable {
     id: root
     required property int length
+    property bool active: true
     contentWidth: dotsRow.implicitWidth
     contentX: (Math.max(contentWidth - width, 0))
     Behavior on contentX {
@@ -18,7 +19,7 @@ StyledFlickable {
             verticalCenter: parent.verticalCenter
             leftMargin: 4
         }
-        spacing: 10
+        spacing: 2
         Repeater {
             model: ScriptModel {
                 values: Array(root.length)
@@ -26,8 +27,8 @@ StyledFlickable {
             delegate: Item {
                 id: charItem
                 required property int index
-                implicitWidth: 10
-                implicitHeight: 10
+                implicitWidth: 18
+                implicitHeight: 18
                 MaterialShape {
                     id: materialShape
                     anchors.centerIn: parent
@@ -85,6 +86,20 @@ StyledFlickable {
                         }
                     }
                 }
+            }
+        }
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 2
+            height: 18
+            radius: 1
+            color: Appearance.colors.colPrimary
+            visible: root.active
+            SequentialAnimation on opacity {
+                loops: Animation.Infinite
+                running: root.active
+                NumberAnimation { to: 1; duration: 500 }
+                NumberAnimation { to: 0; duration: 500 }
             }
         }
     }
