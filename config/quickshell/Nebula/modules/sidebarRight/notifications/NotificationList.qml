@@ -13,6 +13,8 @@ import QtQuick.Layouts
 ColumnLayout {
     id: root
     readonly property bool empty: Notifications.list.length === 0
+    property bool animateHeightChanges: true
+    property bool animateCards: true
     spacing: 0
     Item { // The header: joined pieces, 2 px apart, round at the top corners (the stack joins under it)
         Layout.fillWidth: true
@@ -20,9 +22,11 @@ ColumnLayout {
         clip: true
         opacity: root.empty ? 0 : 1
         Behavior on implicitHeight {
+            enabled: root.animateHeightChanges
             animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
         }
         Behavior on opacity {
+            enabled: root.animateHeightChanges
             animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(this)
         }
         RowLayout {
@@ -86,6 +90,7 @@ ColumnLayout {
         // A card coming or going: the sidebar glides to its new height. Short, as a card opening or folding already
         // animates its own height and this follows it every frame: a long glide here trailed it by a quarter second
         Behavior on Layout.preferredHeight {
+            enabled: root.animateHeightChanges
             NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
         }
         NotificationListView { // Scrollable window
@@ -93,6 +98,7 @@ ColumnLayout {
             anchors.fill: parent
             clip: true // No rounding layer: an offscreen layer that size is what hung the Intel GPU in the drawers
             popup: false
+            animateAppearance: root.animateCards
         }
         // Nothing to show: one line on the well, the round accent tick with its glow as the tiles' icons (quiet while
         // Do not disturb is on, the bell lit instead)
@@ -103,6 +109,7 @@ ColumnLayout {
             visible: opacity > 0
             opacity: root.empty ? 1 : 0
             Behavior on opacity {
+                enabled: root.animateHeightChanges
                 animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(this)
             }
             RowLayout {
