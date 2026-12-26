@@ -489,7 +489,6 @@ MouseArea {
                     readonly property bool shapeModeActive: materialShapeChars && !root.showPassword
                     color: ColorUtils.transparentize(Appearance.colors.colOnLayer0, shapeModeActive ? 1 : 0)
                     cursorVisible: !shapeModeActive
-                    cursorColor: shapeModeActive ? "transparent" : color
                     cursorDelegate: Rectangle {
                         width: shapeModeActive ? 0 : 2
                         radius: 1
