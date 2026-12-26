@@ -31,6 +31,7 @@ Singleton {
         id: cityFile
         path: root.path
         watchChanges: true
+        printErrors: false // No file yet is normal on first run
         onFileChanged: reload()
         onLoaded: {
             if (!saveTimer.running) root.city = text().trim(); // Not while a typed city waits to be saved

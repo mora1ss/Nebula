@@ -28,7 +28,8 @@ LazyLoader {
 
     // Hover with a short grace period: when a popup window maps, Hyprland can briefly take the
     // pointer off the bar (seen on the battery popup); without this the drawer would stutter.
-    readonly property bool hovered: !!hoverTarget && hoverTarget.containsMouse
+    // hoverTarget may be a MouseArea (containsMouse) or a control like RippleButton (hovered).
+    readonly property bool hovered: !!hoverTarget && (hoverTarget.containsMouse ?? hoverTarget.hovered ?? false)
     property bool wanted: false
     onHoveredChanged: {
         if (!openOnHover) return;
