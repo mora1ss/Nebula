@@ -4,6 +4,7 @@ import qs.modules.common.widgets
 import qs.modules.common.functions
 import qs.services
 import qs.modules.sidebarRight.resourceMonitor
+import qs.modules.sidebarRight.quickToggles
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -144,6 +145,50 @@ BarDrawerPopup {
                 }
             }
 
+            // Quick toggles
+            SectionLabel { label: Translation.tr("Toggles") }
+            Item {
+                Layout.fillWidth: true
+                implicitHeight: togglesColumn.implicitHeight
+                ColumnLayout {
+                    id: togglesColumn
+                    anchors { left: parent.left; right: parent.right }
+                    spacing: 8
+                    Loader {
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.fillWidth: false
+                        visible: active
+                        active: Config.options.sidebar.quickToggles.style === "classic"
+                        sourceComponent: ClassicQuickPanel {}
+                        onLoaded: {
+                            if (!item) return;
+                            item.openAudioOutputPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("sound"); });
+                            item.openAudioInputPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("sound"); });
+                            item.openBluetoothPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("bluetooth"); });
+                            item.openNightLightPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("display"); });
+                            item.openWifiPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("wifi"); });
+                            item.openMore.connect(() => {});
+                        }
+                    }
+                    Loader {
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.fillWidth: true
+                        visible: active
+                        active: Config.options.sidebar.quickToggles.style === "android"
+                        sourceComponent: AndroidQuickPanel { editMode: false }
+                        onLoaded: {
+                            if (!item) return;
+                            item.openAudioOutputPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("sound"); });
+                            item.openAudioInputPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("sound"); });
+                            item.openBluetoothPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("bluetooth"); });
+                            item.openNightLightPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("display"); });
+                            item.openWifiPage.connect(() => { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("wifi"); });
+                            item.openMore.connect(() => {});
+                        }
+                    }
+                }
+            }
+
             // Quick shortcuts
             SectionLabel { label: Translation.tr("Quick access") }
             RowLayout {
@@ -153,6 +198,29 @@ BarDrawerPopup {
                 QuickAction { symbol: "brightness_6"; label: Translation.tr("Display"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("display"); } }
                 QuickAction { symbol: "bolt"; label: Translation.tr("Power"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("power"); } }
                 QuickAction { symbol: "tune"; label: Translation.tr("Control"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter(""); } }
+            }
+
+            // Shell actions
+            SectionLabel { label: Translation.tr("Actions") }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+                QuickAction {
+                    symbol: "refresh"
+                    label: Translation.tr("Reload shell")
+                    onClicked: {
+                        GlobalStates.systemPanelOpen = false;
+                        Quickshell.reload(true);
+                    }
+                }
+                QuickAction {
+                    symbol: "restart_alt"
+                    label: Translation.tr("Reload Hyprland")
+                    onClicked: {
+                        GlobalStates.systemPanelOpen = false;
+                        Quickshell.execDetached(["hyprctl", "reload"]);
+                    }
+                }
             }
         }
     }
