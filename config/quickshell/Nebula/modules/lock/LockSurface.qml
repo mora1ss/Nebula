@@ -486,8 +486,15 @@ MouseArea {
                     font.pixelSize: Appearance.font.pixelSize.normal
                     font.letterSpacing: root.showPassword ? 0 : 3
                     readonly property bool materialShapeChars: Config.options.lock.materialShapeChars
-                    color: ColorUtils.transparentize(Appearance.colors.colOnLayer0, materialShapeChars && !root.showPassword ? 1 : 0)
-                    cursorVisible: !(materialShapeChars && !root.showPassword)
+                    readonly property bool shapeModeActive: materialShapeChars && !root.showPassword
+                    color: ColorUtils.transparentize(Appearance.colors.colOnLayer0, shapeModeActive ? 1 : 0)
+                    cursorVisible: !shapeModeActive
+                    cursorColor: shapeModeActive ? "transparent" : color
+                    cursorDelegate: Rectangle {
+                        width: shapeModeActive ? 0 : 2
+                        radius: 1
+                        color: passwordInput.color
+                    }
                     onTextChanged: root.context.currentText = text
                     onAccepted: root.context.tryUnlock()
                     Keys.onPressed: event => root.context.resetClearTimer()

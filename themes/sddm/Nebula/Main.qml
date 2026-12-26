@@ -514,7 +514,9 @@ Item {
                     selectedTextColor: "transparent"
                     cursorVisible: !(root.passwordShapes && !passwordInput.showPassword)
                     cursorDelegate: Rectangle {
-                        width: 2; radius: 1; color: root.colPrimary
+                        width: (root.passwordShapes && !passwordInput.showPassword) ? 0 : 2
+                        radius: 1
+                        color: root.colPrimary
                         visible: !(root.passwordShapes && !passwordInput.showPassword) && passwordInput.activeFocus && !root.busy
                         SequentialAnimation on opacity { loops: Animation.Infinite; NumberAnimation { to: 1; duration: 500 } NumberAnimation { to: 0; duration: 500 } }
                     }
