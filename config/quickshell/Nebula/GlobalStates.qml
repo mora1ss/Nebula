@@ -62,10 +62,55 @@ Singleton {
     function openControlCenter(section) {
         if (section) controlCenterSection = section;
         sidebarRightOpen = false;
+        closeBarPanels();
         if (controlCenterOpen) controlCenterRaiseRequested();
         controlCenterOpen = true;
     }
     property bool calendarOpen: false // The calendar window (modules/calendar)
+
+    // Contextual bar drawers (Option A): click icons to open, no hover
+    property bool weatherPanelOpen: false
+    property bool systemPanelOpen: false
+    property bool notificationsPanelOpen: false
+
+    function closeBarPanels() {
+        weatherPanelOpen = false;
+        systemPanelOpen = false;
+        notificationsPanelOpen = false;
+    }
+    function toggleWeatherPanel() {
+        const next = !weatherPanelOpen;
+        closeBarPanels();
+        sidebarRightOpen = false;
+        weatherPanelOpen = next;
+    }
+    function openWeatherPanel() {
+        closeBarPanels();
+        sidebarRightOpen = false;
+        weatherPanelOpen = true;
+    }
+    function toggleSystemPanel() {
+        const next = !systemPanelOpen;
+        closeBarPanels();
+        sidebarRightOpen = false;
+        systemPanelOpen = next;
+    }
+    function openSystemPanel() {
+        closeBarPanels();
+        sidebarRightOpen = false;
+        systemPanelOpen = true;
+    }
+    function toggleNotificationsPanel() {
+        const next = !notificationsPanelOpen;
+        closeBarPanels();
+        sidebarRightOpen = false;
+        notificationsPanelOpen = next;
+    }
+    function openNotificationsPanel() {
+        closeBarPanels();
+        sidebarRightOpen = false;
+        notificationsPanelOpen = true;
+    }
     property bool sysTrayOpen: false
     property bool mediaControlsOpen: false
     property bool osdBrightnessOpen: false
@@ -79,6 +124,13 @@ Singleton {
     property bool superReleaseMightTrigger: true
     onSidebarRightOpenChanged: {
         if (GlobalStates.sidebarRightOpen) {
+            closeBarPanels();
+            Notifications.timeoutAll();
+            Notifications.markAllRead();
+        }
+    }
+    onNotificationsPanelOpenChanged: {
+        if (GlobalStates.notificationsPanelOpen) {
             Notifications.timeoutAll();
             Notifications.markAllRead();
         }

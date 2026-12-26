@@ -3,8 +3,8 @@ import qs.modules.common.widgets
 import qs.services
 import QtQuick
 import QtQuick.Layouts
-// Bar clock: the time bold in the accent and a muted date, on its lit segment at the bar's right end (BarContent),
-// the accent line under it while pointed at (which also shows the clock/weather drawer)
+// Bar clock: the time bold in the accent and a muted date, on its lit segment at the bar's right end (BarContent).
+// Click opens the weather/now panel (no hover popout).
 Item {
     id: root
     implicitWidth: pill.width
@@ -16,7 +16,7 @@ Item {
         height: 36 // As every part of the bar
         width: Math.ceil(row.implicitWidth) + 14 * 2 // Whole pixels, so the parts left of it stay sharp
         color: "transparent"
-        HoverLine { shown: mouseArea.containsMouse; capsule: true }
+        HoverLine { shown: mouseArea.containsMouse || GlobalStates.weatherPanelOpen; capsule: true }
 
         RowLayout {
             id: row
@@ -42,9 +42,17 @@ Item {
         id: mouseArea
         anchors.fill: parent
         hoverEnabled: true
-        acceptedButtons: Qt.NoButton
+        acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.PointingHandCursor
+        onClicked: GlobalStates.toggleWeatherPanel()
+        StyledToolTip { text: Translation.tr("Weather and time") }
         ClockWidgetTooltip {
             hoverTarget: mouseArea
+            openOnHover: false
+            wanted: GlobalStates.weatherPanelOpen
+            onCloseRequested: {
+                if (!mouseArea.containsMouse) GlobalStates.weatherPanelOpen = false;
+            }
         }
     }
 }

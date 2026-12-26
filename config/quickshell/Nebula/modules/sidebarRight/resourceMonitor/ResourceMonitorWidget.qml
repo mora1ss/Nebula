@@ -25,13 +25,13 @@ Item {
         animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
     }
 
-    // Keep ResourceUsage polling only while the sidebar is open
-    readonly property bool _watching: GlobalStates.sidebarRightOpen
+    // Keep ResourceUsage polling only while a panel that shows it is open
+    readonly property bool _watching: GlobalStates.sidebarRightOpen || GlobalStates.systemPanelOpen
     on_WatchingChanged: {
         ResourceUsage.watchers += _watching ? 1 : -1;
         if (_watching) foldTimer.stop(); else foldTimer.restart();
     }
-    Timer { // Fold the panel once the sidebar has closed (not while its drawer is still sliding away)
+    Timer { // Fold the panel once the panel has closed (not while its drawer is still sliding away)
         id: foldTimer
         interval: 500
         onTriggered: root.selected = ""

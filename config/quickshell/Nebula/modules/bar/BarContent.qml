@@ -176,16 +176,22 @@ Item { // Bar content region
         tone: Battery.isLowAndUnplugged ? Appearance.colors.colError : Appearance.colors.colPrimary
     }
     BarPiece {
-        x: root.rightX + rightSidebarButton.x
-        width: rightSidebarButton.width
+        x: root.rightX + notifStatusButton.x
+        width: notifStatusButton.width
         roundStart: !recordWidget.visible && !shareWidget.visible && !trayPart.visible && !batteryWidget.visible
-        lit: rightSidebarButton.toggled
+        lit: notifStatusButton.toggled
+    }
+    BarPiece {
+        x: root.rightX + systemStatusButton.x
+        width: systemStatusButton.width
+        lit: systemStatusButton.toggled
     }
     BarPiece {
         x: root.rightX + rightClock.x
         width: rightClock.width
         roundEnd: true
-        lit: true
+        lit: GlobalStates.weatherPanelOpen
+        tone: Appearance.colors.colPrimary
     }
     BarPiece {
         visible: nextEventPart.visible
@@ -312,6 +318,7 @@ Item { // Bar content region
     }
     FocusedScrollMouseArea { // Right side | scroll to change volume
         id: barRightSideMouseArea
+        acceptedButtons: Qt.NoButton
         anchors {
             top: parent.top
             bottom: parent.bottom
@@ -323,11 +330,7 @@ Item { // Bar content region
         onScrollDown: Audio.stepVolume(false)
         onScrollUp: Audio.stepVolume(true)
         onMovedAway: GlobalStates.osdVolumeOpen = false;
-        onPressed: event => {
-            if (event.button === Qt.LeftButton) {
-                GlobalStates.sidebarRightOpen = !GlobalStates.sidebarRightOpen;
-            }
-        }
+        // Clicks are handled by individual bar icons (weather/system/notifications).
         // The tray, battery, status (opens the sidebar) and clock, each on its segment, the accent line under the
         // one pointed at (HoverLine)
         RowLayout {
@@ -341,14 +344,12 @@ Item { // Bar content region
                 id: rightClock
                 Layout.alignment: Qt.AlignVCenter
             }
-            // === Status indicators ===
+            // === System / connectivity (Ethernet, Bluetooth) ===
             RippleButton {
-                id: rightSidebarButton
+                id: systemStatusButton
                 Layout.alignment: Qt.AlignVCenter
                 Layout.fillWidth: false
-                implicitWidth: Math.ceil(indicatorsRowLayout.implicitWidth) + 9 * 2 // Whole pixels (as every right part, or those left of it blur). The icons' own boxes pad them a little more
-                // Its segment (BarSegment, under it) is its background: lit while the sidebar is open, with the icons
-                // in the accent and a short accent line under them
+                implicitWidth: Math.ceil(systemIndicatorsRow.implicitWidth) + 9 * 2
                 implicitHeight: 30
                 buttonRadius: 4
                 colBackground: "transparent"
@@ -357,67 +358,125 @@ Item { // Bar content region
                 colBackgroundToggled: "transparent"
                 colBackgroundToggledHover: "transparent"
                 colRippleToggled: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.7)
-                toggled: GlobalStates.sidebarRightOpen
+                toggled: GlobalStates.systemPanelOpen
                 property color colText: toggled ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer0
                 readonly property bool online: Network.ethernet || Network.wifiStatus === "connected"
                 Behavior on colText {
                     animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
                 }
-                onPressed: {
-                    GlobalStates.sidebarRightOpen = !GlobalStates.sidebarRightOpen;
-                }
-                HoverLine { shown: rightSidebarButton.hovered && !rightSidebarButton.toggled; capsule: true }
+                onPressed: GlobalStates.toggleSystemPanel()
+                StyledToolTip { text: Translation.tr("Network & system") }
+                HoverLine { shown: systemStatusButton.hovered && !systemStatusButton.toggled; capsule: true }
                 Rectangle { // Open: the short accent line under the icons
                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 3 }
-                    width: rightSidebarButton.toggled ? 16 : 0
+                    width: systemStatusButton.toggled ? 16 : 0
                     height: 2
                     radius: 1
                     color: Appearance.colors.colPrimary
-                    opacity: rightSidebarButton.toggled ? 1 : 0
+                    opacity: systemStatusButton.toggled ? 1 : 0
                     Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
                     Behavior on opacity { NumberAnimation { duration: 120 } }
                 }
                 RowLayout {
-                    id: indicatorsRowLayout
+                    id: systemIndicatorsRow
                     anchors.centerIn: parent
-                    anchors.verticalCenterOffset: rightSidebarButton.toggled ? -1 : 0 // Room for the line
+                    anchors.verticalCenterOffset: systemStatusButton.toggled ? -1 : 0
+                    spacing: 4
+                    StatusChip {
+                        visible: BluetoothStatus.available
+                        icon: BluetoothStatus.connected ? "bluetooth_connected" : BluetoothStatus.enabled ? "bluetooth" : "bluetooth_disabled"
+                        on: BluetoothStatus.connected
+                        dim: !BluetoothStatus.enabled
+                        active: systemStatusButton.toggled
+                    }
+                    StatusChip {
+                        icon: Network.materialSymbol
+                        on: systemStatusButton.online
+                        dim: !systemStatusButton.online
+                        active: systemStatusButton.toggled
+                    }
+                }
+                SystemDashboardDrawer {
+                    hoverTarget: systemStatusButton
+                    onCloseRequested: {
+                        if (!systemStatusButton.hovered) GlobalStates.systemPanelOpen = false;
+                    }
+                }
+            }
+
+            // === Notifications / quick status ===
+            RippleButton {
+                id: notifStatusButton
+                Layout.alignment: Qt.AlignVCenter
+                Layout.fillWidth: false
+                implicitWidth: Math.ceil(notifIndicatorsRow.implicitWidth) + 9 * 2
+                implicitHeight: 30
+                buttonRadius: 4
+                colBackground: "transparent"
+                colBackgroundHover: "transparent"
+                colRipple: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.7)
+                colBackgroundToggled: "transparent"
+                colBackgroundToggledHover: "transparent"
+                colRippleToggled: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.7)
+                toggled: GlobalStates.notificationsPanelOpen || GlobalStates.sidebarRightOpen
+                property color colText: toggled ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer0
+                Behavior on colText {
+                    animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+                }
+                onPressed: GlobalStates.toggleNotificationsPanel()
+                StyledToolTip { text: Translation.tr("Notifications") }
+                HoverLine { shown: notifStatusButton.hovered && !notifStatusButton.toggled; capsule: true }
+                Rectangle { // Open: the short accent line under the icons
+                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 3 }
+                    width: notifStatusButton.toggled ? 16 : 0
+                    height: 2
+                    radius: 1
+                    color: Appearance.colors.colPrimary
+                    opacity: notifStatusButton.toggled ? 1 : 0
+                    Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+                    Behavior on opacity { NumberAnimation { duration: 120 } }
+                }
+                RowLayout {
+                    id: notifIndicatorsRow
+                    anchors.centerIn: parent
+                    anchors.verticalCenterOffset: notifStatusButton.toggled ? -1 : 0
                     property real realSpacing: 10
                     spacing: 0
                     Revealer {
                         reveal: Audio.sink?.audio?.muted ?? false
                         Layout.fillHeight: true
-                        Layout.rightMargin: reveal ? indicatorsRowLayout.realSpacing : 0
+                        Layout.rightMargin: reveal ? notifIndicatorsRow.realSpacing : 0
                         Behavior on Layout.rightMargin {
                             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                         }
                         MaterialSymbol {
                             text: "volume_off"
                             iconSize: Appearance.font.pixelSize.larger
-                            color: rightSidebarButton.colText
+                            color: notifStatusButton.colText
                         }
                     }
                     Revealer {
                         reveal: Audio.source?.audio?.muted ?? false
                         Layout.fillHeight: true
-                        Layout.rightMargin: reveal ? indicatorsRowLayout.realSpacing : 0
+                        Layout.rightMargin: reveal ? notifIndicatorsRow.realSpacing : 0
                         Behavior on Layout.rightMargin {
                             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                         }
                         MaterialSymbol {
                             text: "mic_off"
                             iconSize: Appearance.font.pixelSize.larger
-                            color: rightSidebarButton.colText
+                            color: notifStatusButton.colText
                         }
                     }
                     HyprlandXkbIndicator {
                         Layout.alignment: Qt.AlignVCenter
-                        Layout.rightMargin: indicatorsRowLayout.realSpacing
-                        color: rightSidebarButton.colText
+                        Layout.rightMargin: notifIndicatorsRow.realSpacing
+                        color: notifStatusButton.colText
                     }
                     Revealer {
                         reveal: Notifications.silent || Notifications.unread > 0
                         Layout.fillHeight: true
-                        Layout.rightMargin: reveal ? indicatorsRowLayout.realSpacing : 0
+                        Layout.rightMargin: reveal ? notifIndicatorsRow.realSpacing : 0
                         implicitHeight: reveal ? notificationUnreadCount.implicitHeight : 0
                         implicitWidth: reveal ? notificationUnreadCount.implicitWidth : 0
                         Behavior on Layout.rightMargin {
@@ -425,20 +484,20 @@ Item { // Bar content region
                         }
                         NotificationUnreadCount {
                             id: notificationUnreadCount
-                            color: rightSidebarButton.colText
+                            color: notifStatusButton.colText
                         }
                     }
-                    StatusChip {
-                        visible: BluetoothStatus.available
-                        Layout.rightMargin: 4
-                        icon: BluetoothStatus.connected ? "bluetooth_connected" : BluetoothStatus.enabled ? "bluetooth" : "bluetooth_disabled"
-                        on: BluetoothStatus.connected
-                        dim: !BluetoothStatus.enabled
+                    MaterialSymbol { // Always-visible notifications entry point
+                        visible: !(Notifications.silent || Notifications.unread > 0)
+                        text: "notifications"
+                        iconSize: Appearance.font.pixelSize.larger
+                        color: notifStatusButton.colText
                     }
-                    StatusChip {
-                        icon: Network.materialSymbol
-                        on: rightSidebarButton.online
-                        dim: !rightSidebarButton.online
+                }
+                NotificationsDrawer {
+                    hoverTarget: notifStatusButton
+                    onCloseRequested: {
+                        if (!notifStatusButton.hovered) GlobalStates.notificationsPanelOpen = false;
                     }
                 }
             }
@@ -556,7 +615,7 @@ Item { // Bar content region
         property string icon
         property bool on: false
         property bool dim: false
-        readonly property bool sidebarOpen: rightSidebarButton.toggled
+        property bool active: false
         Layout.alignment: Qt.AlignVCenter
         implicitWidth: 24
         implicitHeight: 24
@@ -565,7 +624,7 @@ Item { // Bar content region
             text: chip.icon
             iconSize: Appearance.font.pixelSize.large
             fill: chip.on ? 1 : 0
-            color: chip.sidebarOpen ? rightSidebarButton.colText
+            color: chip.active ? Appearance.colors.colPrimary
                 : chip.on ? Appearance.colors.colPrimary
                 : chip.dim ? Appearance.colors.colOnLayer1Inactive : Appearance.colors.colOnLayer0
         }

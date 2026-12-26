@@ -195,4 +195,32 @@ Scope {
             GlobalStates.barOpen = false;
         }
     }
+
+    IpcHandler {
+        target: "panels"
+        function toggleWeather(): void { GlobalStates.toggleWeatherPanel(); }
+        function openWeather(): void { GlobalStates.openWeatherPanel(); }
+        function closeWeather(): void { GlobalStates.weatherPanelOpen = false; }
+        function toggleSystem(): void { GlobalStates.toggleSystemPanel(); }
+        function openSystem(): void { GlobalStates.openSystemPanel(); }
+        function closeSystem(): void { GlobalStates.systemPanelOpen = false; }
+        function toggleNotifications(): void { GlobalStates.toggleNotificationsPanel(); }
+        function closeAll(): void { GlobalStates.closeBarPanels(); }
+    }
+
+    GlobalShortcut {
+        name: "weatherPanelToggle"
+        description: "Toggles weather panel on press"
+        onPressed: { GlobalStates.toggleWeatherPanel(); }
+    }
+    GlobalShortcut {
+        name: "systemPanelToggle"
+        description: "Toggles system/dashboard panel on press"
+        onPressed: { GlobalStates.toggleSystemPanel(); }
+    }
+    GlobalShortcut {
+        name: "notificationsPanelToggle"
+        description: "Toggles notifications panel on press"
+        onPressed: { GlobalStates.toggleNotificationsPanel(); }
+    }
 }

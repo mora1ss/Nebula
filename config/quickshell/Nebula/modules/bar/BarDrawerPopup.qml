@@ -3,19 +3,28 @@ import qs.modules.common
 import qs.modules.common.widgets
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 
 /**
- * Hover popup that slides out of the top bar as a gooey drawer, the same way the
- * launcher (overview/SearchWidget.qml) does: set hoverTarget and give it the content. With the bar along the bottom
- * it rises out of it instead (GlobalStates.barAtBottom).
+ * Popup that slides out of the bar as a gooey drawer, the same way the launcher
+ * (overview/SearchWidget.qml) does. Hover mode: set hoverTarget. Click/pin mode:
+ * set openOnHover to false and bind/control `wanted`; listen to closeRequested()
+ * (focus loss / Escape) to clear your state.
+ * With the bar along the bottom it rises out of it instead (GlobalStates.barAtBottom).
  */
 LazyLoader {
     id: root
     property Item hoverTarget
     default property Item contentItem
-    // false: the caller opens and closes it by binding `wanted` (e.g. the tray overflow, on click)
+    // false: the caller opens and closes it by binding `wanted` (click/keybind)
     property bool openOnHover: true
+    signal closeRequested()
+
+    function requestClose() {
+        if (openOnHover) wanted = false;
+        closeRequested();
+    }
 
     // Hover with a short grace period: when a popup window maps, Hyprland can briefly take the
     // pointer off the bar (seen on the battery popup); without this the drawer would stutter.
@@ -137,6 +146,14 @@ LazyLoader {
         }
         mask: Region { item: maskArea }
 
+        HyprlandFocusGrab {
+            windows: [win]
+            active: !root.openOnHover && root.wanted
+            onCleared: () => {
+                if (!active) root.requestClose();
+            }
+        }
+
         Item {
             id: maskArea
             x: win.sideMargin
@@ -173,6 +190,13 @@ LazyLoader {
                 width: root.contentItem.implicitWidth
                 height: root.contentItem.implicitHeight
                 opacity: 1 - win.offsetScale
+                focus: !root.openOnHover && root.wanted
+                Keys.onPressed: event => {
+                    if (event.key === Qt.Key_Escape) {
+                        root.requestClose();
+                        event.accepted = true;
+                    }
+                }
                 children: [root.contentItem]
                 transform: [
                     BarSideFlip { size: contentHolder.height }, // Upright in a flipped stage
