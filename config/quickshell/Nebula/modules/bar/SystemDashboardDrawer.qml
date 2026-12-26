@@ -104,14 +104,10 @@ BarDrawerPopup {
                 }
             }
 
-            // Consumption
-            SectionLabel { label: Translation.tr("Consumption") }
             ResourceMonitorWidget {
                 Layout.fillWidth: true
             }
 
-            // Connectivity
-            SectionLabel { label: Translation.tr("Connectivity") }
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -145,8 +141,6 @@ BarDrawerPopup {
                 }
             }
 
-            // Quick toggles
-            SectionLabel { label: Translation.tr("Toggles") }
             Item {
                 Layout.fillWidth: true
                 implicitHeight: togglesColumn.implicitHeight
@@ -189,8 +183,6 @@ BarDrawerPopup {
                 }
             }
 
-            // Quick shortcuts
-            SectionLabel { label: Translation.tr("Quick access") }
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -200,8 +192,6 @@ BarDrawerPopup {
                 QuickAction { symbol: "tune"; label: Translation.tr("Control"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter(""); } }
             }
 
-            // Shell actions
-            SectionLabel { label: Translation.tr("Actions") }
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
