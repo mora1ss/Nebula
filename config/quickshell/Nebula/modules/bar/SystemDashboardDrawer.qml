@@ -118,7 +118,7 @@ BarDrawerPopup {
                 InfoCard {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    icon: Network.materialSymbol
+                    symbol: Network.materialSymbol
                     title: Network.ethernet ? Translation.tr("Ethernet") : Translation.tr("Wi-Fi")
                     value: root.networkLabel
                     status: root.networkState
@@ -132,7 +132,7 @@ BarDrawerPopup {
                 InfoCard {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
-                    icon: BluetoothStatus.connected ? "bluetooth_connected" : BluetoothStatus.enabled ? "bluetooth" : "bluetooth_disabled"
+                    symbol: BluetoothStatus.connected ? "bluetooth_connected" : BluetoothStatus.enabled ? "bluetooth" : "bluetooth_disabled"
                     title: Translation.tr("Bluetooth")
                     value: root.bluetoothState
                     status: BluetoothStatus.enabled ? (BluetoothStatus.connected ? Translation.tr("Connected") : Translation.tr("Ready")) : Translation.tr("Disabled")
@@ -149,10 +149,10 @@ BarDrawerPopup {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                QuickAction { icon: "volume_up"; label: Translation.tr("Sound"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("sound"); } }
-                QuickAction { icon: "brightness_6"; label: Translation.tr("Display"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("display"); } }
-                QuickAction { icon: "bolt"; label: Translation.tr("Power"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("power"); } }
-                QuickAction { icon: "tune"; label: Translation.tr("Control"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter(""); } }
+                QuickAction { symbol: "volume_up"; label: Translation.tr("Sound"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("sound"); } }
+                QuickAction { symbol: "brightness_6"; label: Translation.tr("Display"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("display"); } }
+                QuickAction { symbol: "bolt"; label: Translation.tr("Power"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter("power"); } }
+                QuickAction { symbol: "tune"; label: Translation.tr("Control"); onClicked: { GlobalStates.systemPanelOpen = false; GlobalStates.openControlCenter(""); } }
             }
         }
     }
@@ -169,7 +169,7 @@ BarDrawerPopup {
 
     component InfoCard: RippleButton {
         id: card
-        required property string icon
+        required property string symbol
         required property string title
         required property string value
         required property string status
@@ -190,7 +190,7 @@ BarDrawerPopup {
                     Layout.fillWidth: true
                     spacing: 8
                     MaterialSymbol {
-                        text: card.icon
+                        text: card.symbol
                         iconSize: 20
                         fill: card.active ? 1 : 0
                         color: card.active ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer0
@@ -230,7 +230,7 @@ BarDrawerPopup {
 
     component QuickAction: RippleButton {
         id: action
-        required property string icon
+        required property string symbol
         required property string label
         Layout.fillWidth: true
         implicitHeight: 56
@@ -245,7 +245,7 @@ BarDrawerPopup {
                 spacing: 4
                 MaterialSymbol {
                     Layout.alignment: Qt.AlignHCenter
-                    text: action.icon
+                    text: action.symbol
                     iconSize: 18
                     color: Appearance.colors.colOnLayer0
                 }
