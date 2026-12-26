@@ -29,7 +29,8 @@ BarDrawerPopup {
 
         NotificationList {
             id: notifList
-            anchors { left: parent.left; right: parent.right; top: parent.top; bottom: parent.bottom; margins: 12; topMargin: 12 }
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12; topMargin: 12 }
+            height: wrap.implicitHeight - 24
         }
     }
 }
